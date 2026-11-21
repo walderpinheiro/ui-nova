@@ -1,0 +1,2129 @@
+[
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_Accordion",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "dataModel": {
+    "abertos": [
+     "q1"
+    ]
+   },
+   "components": [
+    {
+     "id": "root",
+     "component": "Accordion",
+     "value": {
+      "@path": "/abertos"
+     },
+     "children": [
+      "q1",
+      "q2"
+     ]
+    },
+    {
+     "id": "q1",
+     "component": "AccordionItem",
+     "value": "q1",
+     "title": "Como funciona?",
+     "child": "a1"
+    },
+    {
+     "id": "q2",
+     "component": "AccordionItem",
+     "value": "q2",
+     "title": "Quanto custa?",
+     "child": "a2"
+    },
+    {
+     "id": "a1",
+     "component": "Text",
+     "text": "O agente envia JSON; a surface renderiza."
+    },
+    {
+     "id": "a2",
+     "component": "Text",
+     "text": "Nada além da lib."
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_AccordionItem",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "Accordion",
+     "children": [
+      "q1"
+     ]
+    },
+    {
+     "id": "q1",
+     "component": "AccordionItem",
+     "value": "q1",
+     "title": "Pergunta",
+     "child": "a1"
+    },
+    {
+     "id": "a1",
+     "component": "Text",
+     "text": "Resposta."
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_ActionList",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "ActionList",
+     "selectAction": {
+      "event": {
+       "name": "acao.escolher"
+      }
+     },
+     "sections": [
+      {
+       "id": "conta",
+       "label": "Conta",
+       "items": [
+        {
+         "value": "perfil",
+         "label": "Perfil",
+         "icon": "user"
+        },
+        {
+         "value": "sair",
+         "label": "Sair"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_AgentChip",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "AgentChip",
+     "label": "Pesquisando",
+     "status": "pending"
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_Alert",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "Alert",
+     "variant": "success",
+     "title": "Salvo",
+     "description": "As alterações foram salvas."
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_AutoLayoutGrid",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "AutoLayoutGrid",
+     "minItemWidth": 120,
+     "children": [
+      "i1",
+      "i2",
+      "i3"
+     ]
+    },
+    {
+     "id": "i1",
+     "component": "AutoLayoutGridItem",
+     "child": "t1"
+    },
+    {
+     "id": "i2",
+     "component": "AutoLayoutGridItem",
+     "child": "t2"
+    },
+    {
+     "id": "i3",
+     "component": "AutoLayoutGridItem",
+     "child": "t3"
+    },
+    {
+     "id": "t1",
+     "component": "Text",
+     "text": "A"
+    },
+    {
+     "id": "t2",
+     "component": "Text",
+     "text": "B"
+    },
+    {
+     "id": "t3",
+     "component": "Text",
+     "text": "C"
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_AutoLayoutGridItem",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "AutoLayoutGrid",
+     "children": [
+      "i1"
+     ]
+    },
+    {
+     "id": "i1",
+     "component": "AutoLayoutGridItem",
+     "child": "t1",
+     "action": {
+      "event": {
+       "name": "grade.item"
+      }
+     }
+    },
+    {
+     "id": "t1",
+     "component": "Text",
+     "text": "Item da grade"
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_Avatar",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "Avatar",
+     "initials": "AS",
+     "alt": "Ana Souza"
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_Badge",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "Badge",
+     "text": "Novo",
+     "variant": "subtle"
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_Banner",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "dataModel": {
+    "aberto": true
+   },
+   "components": [
+    {
+     "id": "root",
+     "component": "Banner",
+     "title": "Manutenção hoje às 22h",
+     "description": "O sistema fica fora do ar por 10 minutos.",
+     "open": {
+      "@path": "/aberto"
+     },
+     "closable": true,
+     "closeAction": {
+      "event": {
+       "name": "banner.fechar"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_BarChart",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "BarChart",
+     "data": [
+      {
+       "label": "Jan",
+       "value": 12
+      },
+      {
+       "label": "Fev",
+       "value": 18
+      },
+      {
+       "label": "Mar",
+       "value": 9
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_BarList",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "BarList",
+     "items": [
+      {
+       "label": "Orgânico",
+       "value": 420
+      },
+      {
+       "label": "Pago",
+       "value": 280
+      },
+      {
+       "label": "Indicação",
+       "value": 90
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_Breadcrumb",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "Breadcrumb",
+     "navigateAction": {
+      "event": {
+       "name": "nav.ir"
+      }
+     },
+     "items": [
+      {
+       "label": "Início"
+      },
+      {
+       "label": "Clientes"
+      },
+      {
+       "label": "Atlas Logística"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_Button",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "Button",
+     "variant": "primary",
+     "child": "txt",
+     "action": {
+      "event": {
+       "name": "botao.clicar"
+      }
+     }
+    },
+    {
+     "id": "txt",
+     "component": "Text",
+     "text": "Salvar"
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_Card",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "Card",
+     "title": "Plano Pro",
+     "description": "Tudo do básico e mais.",
+     "child": "c"
+    },
+    {
+     "id": "c",
+     "component": "Text",
+     "text": "R$ 49/mês"
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_CardGrid",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "CardGrid",
+     "children": [
+      "c1",
+      "c2"
+     ]
+    },
+    {
+     "id": "c1",
+     "component": "Card",
+     "title": "Um",
+     "child": "t1"
+    },
+    {
+     "id": "c2",
+     "component": "Card",
+     "title": "Dois",
+     "child": "t2"
+    },
+    {
+     "id": "t1",
+     "component": "Text",
+     "text": "Primeiro"
+    },
+    {
+     "id": "t2",
+     "component": "Text",
+     "text": "Segundo"
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_Checkbox",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "dataModel": {
+    "ok": true
+   },
+   "components": [
+    {
+     "id": "root",
+     "component": "Checkbox",
+     "label": "Aceito os termos",
+     "value": {
+      "@path": "/ok"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_ColorPicker",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "dataModel": {
+    "cor": "#6d5efc"
+   },
+   "components": [
+    {
+     "id": "root",
+     "component": "ColorPicker",
+     "label": "Cor do tema",
+     "value": {
+      "@path": "/cor"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_Column",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "Column",
+     "gap": "2",
+     "children": [
+      "a",
+      "b"
+     ]
+    },
+    {
+     "id": "a",
+     "component": "Text",
+     "text": "Primeira linha"
+    },
+    {
+     "id": "b",
+     "component": "Text",
+     "text": "Segunda linha",
+     "tone": "muted"
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_DashboardColumn",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "dataModel": {
+    "recolhida": false
+   },
+   "components": [
+    {
+     "id": "root",
+     "component": "DashboardColumn",
+     "title": "Visão geral",
+     "variant": "collapsible",
+     "collapsed": {
+      "@path": "/recolhida"
+     },
+     "menu": true,
+     "menuAction": {
+      "event": {
+       "name": "coluna.menu"
+      }
+     },
+     "children": [
+      "k1",
+      "k2"
+     ]
+    },
+    {
+     "id": "k1",
+     "component": "StatCard",
+     "label": "Usuários",
+     "value": "12.486",
+     "delta": "+12%",
+     "size": "sm"
+    },
+    {
+     "id": "k2",
+     "component": "StatCard",
+     "label": "Sessões",
+     "value": "8.421",
+     "delta": "+8%",
+     "size": "sm"
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_DashboardRow",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "DashboardRow",
+     "variant": "split",
+     "title": "Análise do produto",
+     "subtitle": "Últimos 30 dias",
+     "wrap": true,
+     "divider": true,
+     "actions": [
+      "filtros",
+      "exportar"
+     ]
+    },
+    {
+     "id": "filtros",
+     "component": "Button",
+     "variant": "secondary",
+     "size": "sm",
+     "child": "tf",
+     "action": {
+      "event": {
+       "name": "dashboard.filtrar"
+      }
+     }
+    },
+    {
+     "id": "exportar",
+     "component": "Button",
+     "size": "sm",
+     "child": "te",
+     "action": {
+      "event": {
+       "name": "dashboard.exportar"
+      }
+     }
+    },
+    {
+     "id": "tf",
+     "component": "Text",
+     "text": "Filtros"
+    },
+    {
+     "id": "te",
+     "component": "Text",
+     "text": "Exportar"
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_DatePicker",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "dataModel": {
+    "data": "2026-11-15"
+   },
+   "components": [
+    {
+     "id": "root",
+     "component": "DatePicker",
+     "label": "Data",
+     "value": {
+      "@path": "/data"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_DateRangePicker",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "dataModel": {
+    "periodo": {
+     "start": "2026-11-01",
+     "end": "2026-11-15"
+    }
+   },
+   "components": [
+    {
+     "id": "root",
+     "component": "DateRangePicker",
+     "label": "Período",
+     "value": {
+      "@path": "/periodo"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_DateTile",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "DateTile",
+     "date": "2026-11-15"
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_DescriptionList",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "DescriptionList",
+     "items": [
+      {
+       "label": "Cliente",
+       "value": "Atlas Logística"
+      },
+      {
+       "label": "Plano",
+       "value": "Pro"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_DiffStat",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "DiffStat",
+     "additions": 120,
+     "deletions": 34
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_Divider",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "Column",
+     "children": [
+      "a",
+      "d",
+      "b"
+     ]
+    },
+    {
+     "id": "a",
+     "component": "Text",
+     "text": "Acima"
+    },
+    {
+     "id": "d",
+     "component": "Divider"
+    },
+    {
+     "id": "b",
+     "component": "Text",
+     "text": "Abaixo"
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_Drawer",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "dataModel": {
+    "aberto": false
+   },
+   "components": [
+    {
+     "id": "root",
+     "component": "Drawer",
+     "title": "Detalhes",
+     "open": {
+      "@path": "/aberto"
+     },
+     "child": "c",
+     "closeAction": {
+      "event": {
+       "name": "drawer.fechar"
+      }
+     }
+    },
+    {
+     "id": "c",
+     "component": "Text",
+     "text": "Conteúdo da gaveta."
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_DropdownMenu",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "dataModel": {
+    "escolha": ""
+   },
+   "components": [
+    {
+     "id": "root",
+     "component": "DropdownMenu",
+     "label": "Ações",
+     "value": {
+      "@path": "/escolha"
+     },
+     "selectAction": {
+      "event": {
+       "name": "menu.escolher"
+      }
+     },
+     "items": [
+      {
+       "value": "editar",
+       "label": "Editar"
+      },
+      {
+       "value": "duplicar",
+       "label": "Duplicar"
+      },
+      {
+       "value": "excluir",
+       "label": "Excluir",
+       "destructive": true
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_EmptyState",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "EmptyState",
+     "title": "Nada por aqui",
+     "description": "Crie o primeiro item para começar."
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_FlowPath",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "FlowPath",
+     "nodes": [
+      {
+       "id": "a",
+       "title": "Pedido"
+      },
+      {
+       "id": "b",
+       "title": "Pagamento"
+      },
+      {
+       "id": "c",
+       "title": "Entrega"
+      }
+     ],
+     "edges": [
+      {
+       "label": "98%",
+       "status": "success"
+      },
+      {
+       "label": "91%",
+       "status": "warning"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_FunnelChart",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "FunnelChart",
+     "stages": [
+      {
+       "label": "Visitas",
+       "value": 1000
+      },
+      {
+       "label": "Cadastros",
+       "value": 320
+      },
+      {
+       "label": "Compras",
+       "value": 80
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_GroupAvatar",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "GroupAvatar",
+     "members": [
+      {
+       "initials": "AS",
+       "alt": "Ana"
+      },
+      {
+       "initials": "BR",
+       "alt": "Bruno"
+      },
+      {
+       "initials": "CL",
+       "alt": "Clara"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_Icon",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "Icon",
+     "icon": "check"
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_Image",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "Image",
+     "url": "https://picsum.photos/seed/ui-nova/480/320",
+     "alt": "Paisagem de exemplo",
+     "radius": "12",
+     "aspectRatio": "16:9"
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_ImageGallery",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "dataModel": {
+    "sel": []
+   },
+   "components": [
+    {
+     "id": "root",
+     "component": "ImageGallery",
+     "selected": {
+      "@path": "/sel"
+     },
+     "images": [
+      {
+       "src": "https://picsum.photos/seed/g1/320/240",
+       "alt": "Foto 1"
+      },
+      {
+       "src": "https://picsum.photos/seed/g2/320/240",
+       "alt": "Foto 2"
+      },
+      {
+       "src": "https://picsum.photos/seed/g3/320/240",
+       "alt": "Foto 3"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_Kbd",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "Kbd",
+     "keys": [
+      "Ctrl",
+      "K"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_List",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "dataModel": {
+    "itens": [
+     {
+      "nome": "Item 1"
+     },
+     {
+      "nome": "Item 2"
+     },
+     {
+      "nome": "Item 3"
+     }
+    ]
+   },
+   "components": [
+    {
+     "id": "root",
+     "component": "List",
+     "dividers": true,
+     "children": {
+      "componentId": "item",
+      "path": "/itens"
+     }
+    },
+    {
+     "id": "item",
+     "component": "Text",
+     "text": {
+      "@path": "nome"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_MasonryGrid",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "MasonryGrid",
+     "children": [
+      "m1",
+      "m2"
+     ]
+    },
+    {
+     "id": "m1",
+     "component": "MasonryItem",
+     "title": "Montanha",
+     "category": "Natureza",
+     "child": "i1"
+    },
+    {
+     "id": "m2",
+     "component": "MasonryItem",
+     "title": "Cidade",
+     "category": "Urbano",
+     "child": "i2"
+    },
+    {
+     "id": "i1",
+     "component": "Image",
+     "url": "https://picsum.photos/seed/montanha/320/400",
+     "alt": "Montanha"
+    },
+    {
+     "id": "i2",
+     "component": "Image",
+     "url": "https://picsum.photos/seed/cidade/320/220",
+     "alt": "Cidade"
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_MasonryItem",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "MasonryGrid",
+     "children": [
+      "m1"
+     ]
+    },
+    {
+     "id": "m1",
+     "component": "MasonryItem",
+     "title": "Praia",
+     "category": "Viagem",
+     "child": "i1",
+     "action": {
+      "event": {
+       "name": "galeria.abrir"
+      }
+     }
+    },
+    {
+     "id": "i1",
+     "component": "Image",
+     "url": "https://picsum.photos/seed/praia/320/240",
+     "alt": "Praia"
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_Modal",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "dataModel": {
+    "aberto": false
+   },
+   "components": [
+    {
+     "id": "root",
+     "component": "Modal",
+     "title": "Confirmar",
+     "open": {
+      "@path": "/aberto"
+     },
+     "confirmText": "Confirmar",
+     "cancelText": "Cancelar",
+     "child": "c",
+     "confirmAction": {
+      "event": {
+       "name": "modal.confirmar"
+      }
+     }
+    },
+    {
+     "id": "c",
+     "component": "Text",
+     "text": "Deseja continuar?"
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_NotificationItem",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "dataModel": {
+    "naoLida": true
+   },
+   "components": [
+    {
+     "id": "root",
+     "component": "NotificationItem",
+     "title": "Novo comentário",
+     "preview": "Ana comentou no chamado SUP-20931.",
+     "time": "há 2 min",
+     "unread": {
+      "@path": "/naoLida"
+     },
+     "action": {
+      "event": {
+       "name": "notificacao.abrir"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_NumberInput",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "dataModel": {
+    "qtd": 3
+   },
+   "components": [
+    {
+     "id": "root",
+     "component": "NumberInput",
+     "label": "Quantidade",
+     "value": {
+      "@path": "/qtd"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_OtpInput",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "dataModel": {
+    "codigo": ""
+   },
+   "components": [
+    {
+     "id": "root",
+     "component": "OtpInput",
+     "length": 6,
+     "value": {
+      "@path": "/codigo"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_Pagination",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "dataModel": {
+    "pagina": 2,
+    "tamanho": 10
+   },
+   "components": [
+    {
+     "id": "root",
+     "component": "Pagination",
+     "total": 120,
+     "value": {
+      "@path": "/pagina"
+     },
+     "pageSize": {
+      "@path": "/tamanho"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_Panel",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "dataModel": {
+    "aberto": true
+   },
+   "components": [
+    {
+     "id": "root",
+     "component": "Panel",
+     "title": "Painel",
+     "expanded": {
+      "@path": "/aberto"
+     },
+     "child": "c"
+    },
+    {
+     "id": "c",
+     "component": "Text",
+     "text": "Conteúdo do painel."
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_PasswordInput",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "dataModel": {
+    "senha": ""
+   },
+   "components": [
+    {
+     "id": "root",
+     "component": "PasswordInput",
+     "label": "Senha",
+     "value": {
+      "@path": "/senha"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_Progress",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "Progress",
+     "value": 64,
+     "label": "Importando"
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_RadioGroup",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "dataModel": {
+    "plano": "anual"
+   },
+   "components": [
+    {
+     "id": "root",
+     "component": "RadioGroup",
+     "label": "Plano",
+     "value": {
+      "@path": "/plano"
+     },
+     "options": [
+      {
+       "value": "mensal",
+       "label": "Mensal"
+      },
+      {
+       "value": "anual",
+       "label": "Anual",
+       "description": "2 meses grátis"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_Row",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "Row",
+     "gap": "3",
+     "children": [
+      "a",
+      "b"
+     ]
+    },
+    {
+     "id": "a",
+     "component": "Badge",
+     "text": "Linha"
+    },
+    {
+     "id": "b",
+     "component": "Badge",
+     "text": "Horizontal",
+     "variant": "subtle"
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_SearchField",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "dataModel": {
+    "busca": ""
+   },
+   "components": [
+    {
+     "id": "root",
+     "component": "SearchField",
+     "label": "Buscar",
+     "placeholder": "Buscar clientes",
+     "value": {
+      "@path": "/busca"
+     },
+     "searchAction": {
+      "event": {
+       "name": "busca.enviar",
+       "context": {
+        "termo": {
+         "@path": "/busca"
+        }
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_Section",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "Section",
+     "title": "Seção",
+     "description": "Agrupa conteúdo relacionado.",
+     "child": "c"
+    },
+    {
+     "id": "c",
+     "component": "Text",
+     "text": "Conteúdo da seção."
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_SegmentedControl",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "dataModel": {
+    "vis": "lista"
+   },
+   "components": [
+    {
+     "id": "root",
+     "component": "SegmentedControl",
+     "value": {
+      "@path": "/vis"
+     },
+     "options": [
+      {
+       "value": "lista",
+       "label": "Lista"
+      },
+      {
+       "value": "grade",
+       "label": "Grade"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_Select",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "dataModel": {
+    "cat": "acesso"
+   },
+   "components": [
+    {
+     "id": "root",
+     "component": "Select",
+     "label": "Categoria",
+     "value": {
+      "@path": "/cat"
+     },
+     "options": [
+      {
+       "value": "acesso",
+       "label": "Acesso"
+      },
+      {
+       "value": "cobranca",
+       "label": "Cobrança"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_Sheet",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "dataModel": {
+    "aberto": false
+   },
+   "components": [
+    {
+     "id": "root",
+     "component": "Sheet",
+     "title": "Filtros",
+     "open": {
+      "@path": "/aberto"
+     },
+     "child": "c",
+     "closeAction": {
+      "event": {
+       "name": "sheet.fechar"
+      }
+     }
+    },
+    {
+     "id": "c",
+     "component": "Text",
+     "text": "Conteúdo lateral."
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_Skeleton",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "Skeleton"
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_Slider",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "dataModel": {
+    "vol": 40
+   },
+   "components": [
+    {
+     "id": "root",
+     "component": "Slider",
+     "value": {
+      "@path": "/vol"
+     },
+     "min": 0,
+     "max": 100,
+     "@accessibility": {
+      "label": "Volume"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_Spinner",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "Spinner"
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_StatCard",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "StatCard",
+     "stats": [
+      {
+       "label": "Mês",
+       "value": "R$ 1,8 mi",
+       "color": "success"
+      },
+      {
+       "label": "Meta",
+       "value": "R$ 2 mi"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_StatusMark",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "StatusMark",
+     "state": "success",
+     "label": "Operacional"
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_Stepper",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "dataModel": {
+    "passo": "pagamento"
+   },
+   "components": [
+    {
+     "id": "root",
+     "component": "Stepper",
+     "value": {
+      "@path": "/passo"
+     },
+     "steps": [
+      {
+       "value": "dados",
+       "label": "Dados"
+      },
+      {
+       "value": "pagamento",
+       "label": "Pagamento"
+      },
+      {
+       "value": "fim",
+       "label": "Concluir"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_Switch",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "dataModel": {
+    "on": true
+   },
+   "components": [
+    {
+     "id": "root",
+     "component": "Switch",
+     "label": "Notificações",
+     "value": {
+      "@path": "/on"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_Table",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "Table",
+     "columns": [
+      {
+       "key": "nome",
+       "label": "Cliente"
+      },
+      {
+       "key": "plano",
+       "label": "Plano"
+      }
+     ],
+     "rows": [
+      {
+       "id": "r1",
+       "nome": "Atlas Logística",
+       "plano": "Pro"
+      },
+      {
+       "id": "r2",
+       "nome": "Beta Foods",
+       "plano": "Básico"
+      }
+     ],
+     "rowAction": {
+      "event": {
+       "name": "linha.abrir"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_Tabs",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "dataModel": {
+    "aba": "a"
+   },
+   "components": [
+    {
+     "id": "root",
+     "component": "Tabs",
+     "value": {
+      "@path": "/aba"
+     },
+     "tabs": [
+      {
+       "value": "a",
+       "label": "Resumo",
+       "child": "ta"
+      },
+      {
+       "value": "b",
+       "label": "Detalhes",
+       "child": "tb"
+      }
+     ]
+    },
+    {
+     "id": "ta",
+     "component": "Text",
+     "text": "Conteúdo do resumo."
+    },
+    {
+     "id": "tb",
+     "component": "Text",
+     "text": "Conteúdo dos detalhes."
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_Tag",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "Tag",
+     "text": "Design",
+     "action": {
+      "event": {
+       "name": "tag.clicar"
+      }
+     }
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_TagInput",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "dataModel": {
+    "tags": [
+     "vue",
+     "a2ui"
+    ]
+   },
+   "components": [
+    {
+     "id": "root",
+     "component": "TagInput",
+     "placeholder": "Adicionar tag",
+     "value": {
+      "@path": "/tags"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_Text",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "Text",
+     "text": "Texto com **negrito**, *itálico* e `código`.",
+     "variant": "body"
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_TextInput",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "dataModel": {
+    "nome": "Ana"
+   },
+   "components": [
+    {
+     "id": "root",
+     "component": "TextInput",
+     "label": "Nome",
+     "placeholder": "Seu nome",
+     "value": {
+      "@path": "/nome"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_Textarea",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "dataModel": {
+    "texto": "Linha de exemplo."
+   },
+   "components": [
+    {
+     "id": "root",
+     "component": "Textarea",
+     "label": "Descrição",
+     "value": {
+      "@path": "/texto"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_ThoughtLine",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "ThoughtLine",
+     "steps": [
+      {
+       "id": "s1",
+       "label": "Lendo o pedido"
+      },
+      {
+       "id": "s2",
+       "label": "Consultando o catálogo"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_ThumbnailGrid",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "dataModel": {
+    "escolhidos": [
+     "praia"
+    ]
+   },
+   "components": [
+    {
+     "id": "root",
+     "component": "ThumbnailGrid",
+     "selection": "multiple",
+     "selected": {
+      "@path": "/escolhidos"
+     },
+     "actions": true,
+     "action": {
+      "event": {
+       "name": "arquivo.abrir"
+      }
+     },
+     "itemAction": {
+      "event": {
+       "name": "arquivo.acao"
+      }
+     },
+     "items": [
+      {
+       "id": "montanhas",
+       "label": "montanhas.jpg",
+       "meta": "2,4 MB",
+       "src": "https://picsum.photos/seed/montanhas/240/240",
+       "alt": "Montanhas"
+      },
+      {
+       "id": "praia",
+       "label": "praia.jpg",
+       "meta": "1,8 MB",
+       "src": "https://picsum.photos/seed/praia/240/240",
+       "alt": "Praia"
+      },
+      {
+       "id": "guia",
+       "label": "guia-da-marca.pdf",
+       "meta": "4,2 MB",
+       "fileType": "pdf"
+      },
+      {
+       "id": "planilha",
+       "label": "orcamento.xlsx",
+       "meta": "1,3 MB"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_TimeRange",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "dataModel": {
+    "ini": "09:00",
+    "fim": "10:30"
+   },
+   "components": [
+    {
+     "id": "root",
+     "component": "TimeRange",
+     "start": {
+      "@path": "/ini"
+     },
+     "end": {
+      "@path": "/fim"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_Timeline",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "Timeline",
+     "items": [
+      {
+       "id": "t1",
+       "title": "Pedido criado",
+       "time": "09:12",
+       "state": "complete"
+      },
+      {
+       "id": "t2",
+       "title": "Em análise",
+       "time": "09:40",
+       "state": "current"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_Toast",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "dataModel": {
+    "aberto": true
+   },
+   "components": [
+    {
+     "id": "root",
+     "component": "Toast",
+     "message": "Link copiado",
+     "variant": "success",
+     "duration": 0,
+     "open": {
+      "@path": "/aberto"
+     }
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_Tooltip",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "Tooltip",
+     "content": "Copia o link",
+     "child": "b"
+    },
+    {
+     "id": "b",
+     "component": "Button",
+     "variant": "secondary",
+     "child": "bt",
+     "action": {
+      "event": {
+       "name": "link.copiar"
+      }
+     }
+    },
+    {
+     "id": "bt",
+     "component": "Text",
+     "text": "Copiar"
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_TreeNavigation",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "dataModel": {
+    "ativo": "app",
+    "abertos": [
+     "src"
+    ]
+   },
+   "components": [
+    {
+     "id": "root",
+     "component": "TreeNavigation",
+     "value": {
+      "@path": "/ativo"
+     },
+     "expanded": {
+      "@path": "/abertos"
+     },
+     "selectAction": {
+      "event": {
+       "name": "arvore.escolher"
+      }
+     },
+     "items": [
+      {
+       "key": "src",
+       "label": "src",
+       "children": [
+        {
+         "key": "app",
+         "label": "App.vue"
+        },
+        {
+         "key": "main",
+         "label": "main.ts"
+        }
+       ]
+      },
+      {
+       "key": "pkg",
+       "label": "package.json"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "version": "1.0",
+  "createSurface": {
+   "surfaceId": "galeria_WidgetCell",
+   "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+   "components": [
+    {
+     "id": "root",
+     "component": "Row",
+     "gap": "4",
+     "wrap": true,
+     "children": [
+      "w1",
+      "w2"
+     ]
+    },
+    {
+     "id": "w1",
+     "component": "WidgetCell",
+     "title": "Receita total",
+     "subtitle": "Este mês",
+     "icon": "wallet",
+     "value": "R$ 24.780",
+     "delta": "+12%",
+     "deltaCaption": "vs. mês passado",
+     "size": "small",
+     "menu": true,
+     "menuAction": {
+      "event": {
+       "name": "widget.menu"
+      }
+     },
+     "footerLabel": "Ver detalhes",
+     "footerAction": {
+      "event": {
+       "name": "widget.detalhes"
+      }
+     },
+     "updatedLabel": "Atualizado há 2 min"
+    },
+    {
+     "id": "w2",
+     "component": "WidgetCell",
+     "variant": "list",
+     "title": "Mais vendidos",
+     "size": "small",
+     "items": [
+      {
+       "label": "VueUI Pro",
+       "value": 482
+      },
+      {
+       "label": "Nova Icons",
+       "value": 320
+      },
+      {
+       "label": "UI Templates",
+       "value": 287
+      }
+     ]
+    }
+   ]
+  }
+ }
+]

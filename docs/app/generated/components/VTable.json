@@ -1,0 +1,2002 @@
+{
+ "name": "VTable",
+ "slug": "vtable",
+ "category": "dados",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/table/VTable/VTable.vue",
+ "typesFile": "src/components/table/VTable/VTable.types.ts",
+ "storyFile": "src/components/table/VTable/VTable.stories.ts",
+ "title": "Table",
+ "description": "Exibição de dados estruturados para ver, entender e operar: suporta sorting, seleção, inline actions e progressive disclosure num design limpo, consistente e flexível. (Tab) título \"Table — Structured data display\", subtítulo \"Turn rows into insight.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\nimport { VTable } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VTable selectable multiple />\n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "columns",
+   "type": "VTableColumn[]",
+   "expandedType": "VTableColumn[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/table/VTable/VTable.types.ts",
+   "default": "[]",
+   "defaultValue": []
+  },
+  {
+   "name": "rows",
+   "type": "VTableRow[]",
+   "expandedType": "VTableRow[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/table/VTable/VTable.types.ts",
+   "default": "[]",
+   "defaultValue": []
+  },
+  {
+   "name": "rowActions",
+   "type": "VDropdownMenuItem[]",
+   "expandedType": "VDropdownMenuItem[]",
+   "required": false,
+   "description": "Default items for each row's \"…\" menu. A row's own `actions` take precedence.",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/table/VTable/VTable.types.ts",
+   "default": "[]",
+   "defaultValue": []
+  },
+  {
+   "name": "variant",
+   "type": "VTableVariant",
+   "expandedType": "VTableVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "minimal",
+     "bordered",
+     "striped",
+     "comparison"
+    ]
+   },
+   "declaredIn": "src/components/table/VTable/VTable.types.ts",
+   "default": "\"default\"",
+   "defaultValue": "default"
+  },
+  {
+   "name": "size",
+   "type": "VTableSize",
+   "expandedType": "VTableSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "compact",
+     "comfortable"
+    ]
+   },
+   "declaredIn": "src/components/table/VTable/VTable.types.ts",
+   "default": "\"default\"",
+   "defaultValue": "default"
+  },
+  {
+   "name": "loading",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/table/VTable/VTable.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "selectable",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/table/VTable/VTable.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "multiple",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/table/VTable/VTable.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "selected",
+   "type": "Array<string | number>",
+   "expandedType": "(string | number)[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/table/VTable/VTable.types.ts",
+   "default": null
+  },
+  {
+   "name": "sort",
+   "type": "VTableSortState[]",
+   "expandedType": "VTableSortState[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/table/VTable/VTable.types.ts",
+   "default": null
+  },
+  {
+   "name": "search",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/table/VTable/VTable.types.ts",
+   "default": null
+  },
+  {
+   "name": "showToolbar",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/table/VTable/VTable.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "showActions",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Trailing row-actions column. Default true (always off for `comparison`).",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/table/VTable/VTable.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "showPagination",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Pagination footer. Default true (always off for `comparison`).",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/table/VTable/VTable.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "page",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/table/VTable/VTable.types.ts",
+   "default": "1",
+   "defaultValue": 1
+  },
+  {
+   "name": "pageSize",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/table/VTable/VTable.types.ts",
+   "default": "10",
+   "defaultValue": 10
+  },
+  {
+   "name": "total",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/table/VTable/VTable.types.ts",
+   "default": null
+  },
+  {
+   "name": "expandedRow",
+   "type": "string | number | null",
+   "expandedType": "string | number | null",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/table/VTable/VTable.types.ts",
+   "default": null
+  },
+  {
+   "name": "dataTestId",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/table/VTable/VTable.types.ts",
+   "default": null
+  }
+ ],
+ "events": [
+  {
+   "name": "update:selected",
+   "payload": "Array<string | number>",
+   "description": ""
+  },
+  {
+   "name": "update:sort",
+   "payload": "import('./VTable.types').VTableSortState[]",
+   "description": ""
+  },
+  {
+   "name": "update:search",
+   "payload": "string",
+   "description": ""
+  },
+  {
+   "name": "update:page",
+   "payload": "number",
+   "description": ""
+  },
+  {
+   "name": "update:pageSize",
+   "payload": "number",
+   "description": ""
+  },
+  {
+   "name": "update:expandedRow",
+   "payload": "string | number | null",
+   "description": ""
+  },
+  {
+   "name": "row-click",
+   "payload": "{ row: import('./VTable.types').VTableRow; index: number }",
+   "description": ""
+  },
+  {
+   "name": "row-action",
+   "payload": "import('./VTable.types').VTableRowActionEvent",
+   "description": ""
+  },
+  {
+   "name": "filter",
+   "payload": "",
+   "description": ""
+  },
+  {
+   "name": "add",
+   "payload": "",
+   "description": ""
+  }
+ ],
+ "slots": [
+  {
+   "name": "[`header-${column.key}`]",
+   "props": [
+    "column"
+   ]
+  },
+  {
+   "name": "[`cell-${column.key}`]",
+   "props": [
+    "row",
+    "value",
+    "column",
+    "index"
+   ]
+  }
+ ],
+ "defaults": {
+  "columns": [],
+  "rows": [],
+  "rowActions": [],
+  "variant": "default",
+  "size": "default",
+  "loading": false,
+  "selectable": true,
+  "multiple": true,
+  "showToolbar": true,
+  "showActions": true,
+  "showPagination": true,
+  "page": 1,
+  "pageSize": 10
+ },
+ "hasModel": false,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo.",
+   "args": {
+    "columns": [
+     {
+      "key": "name",
+      "label": "Name",
+      "sortable": true
+     },
+     {
+      "key": "role",
+      "label": "Role",
+      "sortable": true
+     },
+     {
+      "key": "status",
+      "label": "Status"
+     },
+     {
+      "key": "lastActive",
+      "label": "Last Active"
+     }
+    ],
+    "rows": [
+     {
+      "id": 1,
+      "name": "Alex Carter",
+      "role": "Product Designer",
+      "status": "active",
+      "lastActive": "2 hours ago",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop"
+     },
+     {
+      "id": 2,
+      "name": "Priya Shah",
+      "role": "Frontend Engineer",
+      "status": "in-review",
+      "lastActive": "1 day ago",
+      "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop"
+     },
+     {
+      "id": 3,
+      "name": "Marcus Lee",
+      "role": "Product Manager",
+      "status": "active",
+      "lastActive": "5 hours ago",
+      "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop"
+     },
+     {
+      "id": 4,
+      "name": "Elena Garcia",
+      "role": "UX Researcher",
+      "status": "away",
+      "lastActive": "2 days ago",
+      "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop"
+     },
+     {
+      "id": 5,
+      "name": "Daniel Kim",
+      "role": "DevOps Engineer",
+      "status": "inactive",
+      "lastActive": "1 week ago",
+      "disabledActions": true
+     },
+     {
+      "id": 6,
+      "name": "Sophia Chen",
+      "role": "Data Analyst",
+      "status": "active",
+      "lastActive": "3 hours ago",
+      "expandedContent": "Expanded details for Sophia Chen."
+     }
+    ],
+    "selectable": true,
+    "multiple": true
+   },
+   "render": null
+  },
+  {
+   "key": "Hero",
+   "name": "Hero",
+   "description": "Variação **Hero**.",
+   "args": {
+    "columns": [
+     {
+      "key": "name",
+      "label": "Name",
+      "sortable": true
+     },
+     {
+      "key": "role",
+      "label": "Role",
+      "sortable": true
+     },
+     {
+      "key": "status",
+      "label": "Status"
+     },
+     {
+      "key": "lastActive",
+      "label": "Last Active"
+     }
+    ],
+    "rows": [
+     {
+      "id": 1,
+      "name": "Alex Carter",
+      "role": "Product Designer",
+      "status": "active",
+      "lastActive": "2 hours ago",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop"
+     },
+     {
+      "id": 2,
+      "name": "Priya Shah",
+      "role": "Frontend Engineer",
+      "status": "in-review",
+      "lastActive": "1 day ago",
+      "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop"
+     },
+     {
+      "id": 3,
+      "name": "Marcus Lee",
+      "role": "Product Manager",
+      "status": "active",
+      "lastActive": "5 hours ago",
+      "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop"
+     },
+     {
+      "id": 4,
+      "name": "Elena Garcia",
+      "role": "UX Researcher",
+      "status": "away",
+      "lastActive": "2 days ago",
+      "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop"
+     },
+     {
+      "id": 5,
+      "name": "Daniel Kim",
+      "role": "DevOps Engineer",
+      "status": "inactive",
+      "lastActive": "1 week ago",
+      "disabledActions": true
+     },
+     {
+      "id": 6,
+      "name": "Sophia Chen",
+      "role": "Data Analyst",
+      "status": "active",
+      "lastActive": "3 hours ago",
+      "expandedContent": "Expanded details for Sophia Chen."
+     }
+    ],
+    "selectable": true,
+    "multiple": true
+   },
+   "render": null
+  },
+  {
+   "key": "Variants",
+   "name": "Variants",
+   "description": "Variação **Variantes**.",
+   "args": {
+    "columns": [
+     {
+      "key": "name",
+      "label": "Name",
+      "sortable": true
+     },
+     {
+      "key": "role",
+      "label": "Role",
+      "sortable": true
+     },
+     {
+      "key": "status",
+      "label": "Status"
+     },
+     {
+      "key": "lastActive",
+      "label": "Last Active"
+     }
+    ],
+    "rows": [
+     {
+      "id": 1,
+      "name": "Alex Carter",
+      "role": "Product Designer",
+      "status": "active",
+      "lastActive": "2 hours ago",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop"
+     },
+     {
+      "id": 2,
+      "name": "Priya Shah",
+      "role": "Frontend Engineer",
+      "status": "in-review",
+      "lastActive": "1 day ago",
+      "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop"
+     },
+     {
+      "id": 3,
+      "name": "Marcus Lee",
+      "role": "Product Manager",
+      "status": "active",
+      "lastActive": "5 hours ago",
+      "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop"
+     },
+     {
+      "id": 4,
+      "name": "Elena Garcia",
+      "role": "UX Researcher",
+      "status": "away",
+      "lastActive": "2 days ago",
+      "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop"
+     },
+     {
+      "id": 5,
+      "name": "Daniel Kim",
+      "role": "DevOps Engineer",
+      "status": "inactive",
+      "lastActive": "1 week ago",
+      "disabledActions": true
+     },
+     {
+      "id": 6,
+      "name": "Sophia Chen",
+      "role": "Data Analyst",
+      "status": "active",
+      "lastActive": "3 hours ago",
+      "expandedContent": "Expanded details for Sophia Chen."
+     }
+    ],
+    "selectable": true,
+    "multiple": true
+   },
+   "render": {
+    "template": "<div style=\"display:grid;gap:24px\">\n  <VTable :columns=\"columns\" :rows=\"rows\" variant=\"default\" />\n  <VTable :columns=\"columns\" :rows=\"rows\" variant=\"bordered\" />\n  <VTable :columns=\"columns\" :rows=\"rows\" variant=\"striped\" />\n  <VTable :columns=\"columns\" :rows=\"rows\" variant=\"minimal\" />\n</div>",
+    "state": {
+     "columns": [
+      {
+       "key": "name",
+       "label": "Name",
+       "sortable": true
+      },
+      {
+       "key": "role",
+       "label": "Role",
+       "sortable": true
+      },
+      {
+       "key": "status",
+       "label": "Status"
+      },
+      {
+       "key": "lastActive",
+       "label": "Last Active"
+      }
+     ],
+     "rows": [
+      {
+       "id": 1,
+       "name": "Alex Carter",
+       "role": "Product Designer",
+       "status": "active",
+       "lastActive": "2 hours ago",
+       "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop"
+      },
+      {
+       "id": 2,
+       "name": "Priya Shah",
+       "role": "Frontend Engineer",
+       "status": "in-review",
+       "lastActive": "1 day ago",
+       "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop"
+      },
+      {
+       "id": 3,
+       "name": "Marcus Lee",
+       "role": "Product Manager",
+       "status": "active",
+       "lastActive": "5 hours ago",
+       "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop"
+      },
+      {
+       "id": 4,
+       "name": "Elena Garcia",
+       "role": "UX Researcher",
+       "status": "away",
+       "lastActive": "2 days ago",
+       "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop"
+      },
+      {
+       "id": 5,
+       "name": "Daniel Kim",
+       "role": "DevOps Engineer",
+       "status": "inactive",
+       "lastActive": "1 week ago",
+       "disabledActions": true
+      },
+      {
+       "id": 6,
+       "name": "Sophia Chen",
+       "role": "Data Analyst",
+       "status": "active",
+       "lastActive": "3 hours ago",
+       "expandedContent": "Expanded details for Sophia Chen."
+      }
+     ]
+    },
+    "kinds": {
+     "columns": "plain",
+     "rows": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Variação **Tamanhos**.",
+   "args": {
+    "columns": [
+     {
+      "key": "name",
+      "label": "Name",
+      "sortable": true
+     },
+     {
+      "key": "role",
+      "label": "Role",
+      "sortable": true
+     },
+     {
+      "key": "status",
+      "label": "Status"
+     },
+     {
+      "key": "lastActive",
+      "label": "Last Active"
+     }
+    ],
+    "rows": [
+     {
+      "id": 1,
+      "name": "Alex Carter",
+      "role": "Product Designer",
+      "status": "active",
+      "lastActive": "2 hours ago",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop"
+     },
+     {
+      "id": 2,
+      "name": "Priya Shah",
+      "role": "Frontend Engineer",
+      "status": "in-review",
+      "lastActive": "1 day ago",
+      "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop"
+     },
+     {
+      "id": 3,
+      "name": "Marcus Lee",
+      "role": "Product Manager",
+      "status": "active",
+      "lastActive": "5 hours ago",
+      "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop"
+     },
+     {
+      "id": 4,
+      "name": "Elena Garcia",
+      "role": "UX Researcher",
+      "status": "away",
+      "lastActive": "2 days ago",
+      "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop"
+     },
+     {
+      "id": 5,
+      "name": "Daniel Kim",
+      "role": "DevOps Engineer",
+      "status": "inactive",
+      "lastActive": "1 week ago",
+      "disabledActions": true
+     },
+     {
+      "id": 6,
+      "name": "Sophia Chen",
+      "role": "Data Analyst",
+      "status": "active",
+      "lastActive": "3 hours ago",
+      "expandedContent": "Expanded details for Sophia Chen."
+     }
+    ],
+    "selectable": true,
+    "multiple": true
+   },
+   "render": {
+    "template": "<div style=\"display:grid;gap:24px\">\n  <VTable :columns=\"columns\" :rows=\"rows\" size=\"compact\" />\n  <VTable :columns=\"columns\" :rows=\"rows\" size=\"default\" />\n  <VTable :columns=\"columns\" :rows=\"rows\" size=\"comfortable\" />\n</div>",
+    "state": {
+     "columns": [
+      {
+       "key": "name",
+       "label": "Name",
+       "sortable": true
+      },
+      {
+       "key": "role",
+       "label": "Role",
+       "sortable": true
+      },
+      {
+       "key": "status",
+       "label": "Status"
+      },
+      {
+       "key": "lastActive",
+       "label": "Last Active"
+      }
+     ],
+     "rows": [
+      {
+       "id": 1,
+       "name": "Alex Carter",
+       "role": "Product Designer",
+       "status": "active",
+       "lastActive": "2 hours ago",
+       "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop"
+      },
+      {
+       "id": 2,
+       "name": "Priya Shah",
+       "role": "Frontend Engineer",
+       "status": "in-review",
+       "lastActive": "1 day ago",
+       "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop"
+      },
+      {
+       "id": 3,
+       "name": "Marcus Lee",
+       "role": "Product Manager",
+       "status": "active",
+       "lastActive": "5 hours ago",
+       "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop"
+      },
+      {
+       "id": 4,
+       "name": "Elena Garcia",
+       "role": "UX Researcher",
+       "status": "away",
+       "lastActive": "2 days ago",
+       "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop"
+      },
+      {
+       "id": 5,
+       "name": "Daniel Kim",
+       "role": "DevOps Engineer",
+       "status": "inactive",
+       "lastActive": "1 week ago",
+       "disabledActions": true
+      },
+      {
+       "id": 6,
+       "name": "Sophia Chen",
+       "role": "Data Analyst",
+       "status": "active",
+       "lastActive": "3 hours ago",
+       "expandedContent": "Expanded details for Sophia Chen."
+      }
+     ]
+    },
+    "kinds": {
+     "columns": "plain",
+     "rows": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "States",
+   "name": "States",
+   "description": "Variação **Estados**.",
+   "args": {
+    "columns": [
+     {
+      "key": "name",
+      "label": "Name",
+      "sortable": true
+     },
+     {
+      "key": "role",
+      "label": "Role",
+      "sortable": true
+     },
+     {
+      "key": "status",
+      "label": "Status"
+     },
+     {
+      "key": "lastActive",
+      "label": "Last Active"
+     }
+    ],
+    "rows": [
+     {
+      "id": 1,
+      "name": "Alex Carter",
+      "role": "Product Designer",
+      "status": "active",
+      "lastActive": "2 hours ago",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop"
+     },
+     {
+      "id": 2,
+      "name": "Priya Shah",
+      "role": "Frontend Engineer",
+      "status": "in-review",
+      "lastActive": "1 day ago",
+      "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop"
+     },
+     {
+      "id": 3,
+      "name": "Marcus Lee",
+      "role": "Product Manager",
+      "status": "active",
+      "lastActive": "5 hours ago",
+      "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop"
+     },
+     {
+      "id": 4,
+      "name": "Elena Garcia",
+      "role": "UX Researcher",
+      "status": "away",
+      "lastActive": "2 days ago",
+      "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop"
+     },
+     {
+      "id": 5,
+      "name": "Daniel Kim",
+      "role": "DevOps Engineer",
+      "status": "inactive",
+      "lastActive": "1 week ago",
+      "disabledActions": true
+     },
+     {
+      "id": 6,
+      "name": "Sophia Chen",
+      "role": "Data Analyst",
+      "status": "active",
+      "lastActive": "3 hours ago",
+      "expandedContent": "Expanded details for Sophia Chen."
+     }
+    ],
+    "selectable": true,
+    "multiple": true
+   },
+   "render": {
+    "template": "<div style=\"display:grid;gap:24px\">\n  <VTable :columns=\"columns\" :rows=\"rows\" :selected=\"[4]\" />\n  <VTable :columns=\"columns\" :rows=\"rows\" loading />\n  <VTable :columns=\"columns\" :rows=\"[]\" />\n</div>",
+    "state": {
+     "columns": [
+      {
+       "key": "name",
+       "label": "Name",
+       "sortable": true
+      },
+      {
+       "key": "role",
+       "label": "Role",
+       "sortable": true
+      },
+      {
+       "key": "status",
+       "label": "Status"
+      },
+      {
+       "key": "lastActive",
+       "label": "Last Active"
+      }
+     ],
+     "rows": [
+      {
+       "id": 1,
+       "name": "Alex Carter",
+       "role": "Product Designer",
+       "status": "active",
+       "lastActive": "2 hours ago",
+       "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop"
+      },
+      {
+       "id": 2,
+       "name": "Priya Shah",
+       "role": "Frontend Engineer",
+       "status": "in-review",
+       "lastActive": "1 day ago",
+       "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop"
+      },
+      {
+       "id": 3,
+       "name": "Marcus Lee",
+       "role": "Product Manager",
+       "status": "active",
+       "lastActive": "5 hours ago",
+       "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop"
+      },
+      {
+       "id": 4,
+       "name": "Elena Garcia",
+       "role": "UX Researcher",
+       "status": "away",
+       "lastActive": "2 days ago",
+       "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop"
+      },
+      {
+       "id": 5,
+       "name": "Daniel Kim",
+       "role": "DevOps Engineer",
+       "status": "inactive",
+       "lastActive": "1 week ago",
+       "disabledActions": true
+      },
+      {
+       "id": 6,
+       "name": "Sophia Chen",
+       "role": "Data Analyst",
+       "status": "active",
+       "lastActive": "3 hours ago",
+       "expandedContent": "Expanded details for Sophia Chen."
+      }
+     ]
+    },
+    "kinds": {
+     "columns": "plain",
+     "rows": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Comparison",
+   "name": "Comparison",
+   "description": "Variação **Comparison**. Props: `variant=\"comparison\"`, `selectable=false`, `showToolbar=false`.",
+   "args": {
+    "columns": [
+     {
+      "key": "field",
+      "label": "Context field"
+     },
+     {
+      "key": "sent",
+      "label": "Sent by router",
+      "cell": "mark"
+     },
+     {
+      "key": "expected",
+      "label": "Expected by billing",
+      "cell": "mark"
+     },
+     {
+      "key": "status",
+      "label": "Status",
+      "cell": "status"
+     }
+    ],
+    "rows": [
+     {
+      "id": "customer_id",
+      "field": "customer_id",
+      "tone": "match",
+      "sent": {
+       "ok": true,
+       "label": "present"
+      },
+      "expected": {
+       "ok": true,
+       "label": "required"
+      },
+      "status": "match"
+     },
+     {
+      "id": "intent",
+      "field": "intent",
+      "tone": "match",
+      "sent": {
+       "ok": true,
+       "label": "present"
+      },
+      "expected": {
+       "ok": true,
+       "label": "required"
+      },
+      "status": "match"
+     },
+     {
+      "id": "order_id",
+      "field": "order_id",
+      "tone": "match",
+      "sent": {
+       "ok": true,
+       "label": "present"
+      },
+      "expected": {
+       "ok": true,
+       "label": "required"
+      },
+      "status": "match"
+     },
+     {
+      "id": "scope",
+      "field": "authorization_scope",
+      "tone": "match",
+      "sent": {
+       "ok": true,
+       "label": "present"
+      },
+      "expected": {
+       "ok": true,
+       "label": "required"
+      },
+      "status": "match"
+     },
+     {
+      "id": "history",
+      "field": "conversation_history",
+      "tone": "match",
+      "sent": {
+       "ok": true,
+       "label": "present"
+      },
+      "expected": {
+       "ok": true,
+       "label": "optional"
+      },
+      "status": "match"
+     },
+     {
+      "id": "session",
+      "field": "session_metadata",
+      "tone": "neutral",
+      "sent": {
+       "ok": true,
+       "label": "present"
+      },
+      "expected": {
+       "ok": false,
+       "label": "not used"
+      },
+      "status": "unused"
+     }
+    ],
+    "selectable": false,
+    "multiple": true,
+    "variant": "comparison",
+    "showToolbar": false
+   },
+   "render": null
+  },
+  {
+   "key": "Sorting",
+   "name": "Sorting",
+   "description": "Variação **Sorting**.",
+   "args": {
+    "columns": [
+     {
+      "key": "name",
+      "label": "Name",
+      "sortable": true
+     },
+     {
+      "key": "role",
+      "label": "Role",
+      "sortable": true
+     },
+     {
+      "key": "status",
+      "label": "Status"
+     },
+     {
+      "key": "lastActive",
+      "label": "Last Active"
+     }
+    ],
+    "rows": [
+     {
+      "id": 1,
+      "name": "Alex Carter",
+      "role": "Product Designer",
+      "status": "active",
+      "lastActive": "2 hours ago",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop"
+     },
+     {
+      "id": 2,
+      "name": "Priya Shah",
+      "role": "Frontend Engineer",
+      "status": "in-review",
+      "lastActive": "1 day ago",
+      "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop"
+     },
+     {
+      "id": 3,
+      "name": "Marcus Lee",
+      "role": "Product Manager",
+      "status": "active",
+      "lastActive": "5 hours ago",
+      "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop"
+     },
+     {
+      "id": 4,
+      "name": "Elena Garcia",
+      "role": "UX Researcher",
+      "status": "away",
+      "lastActive": "2 days ago",
+      "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop"
+     },
+     {
+      "id": 5,
+      "name": "Daniel Kim",
+      "role": "DevOps Engineer",
+      "status": "inactive",
+      "lastActive": "1 week ago",
+      "disabledActions": true
+     },
+     {
+      "id": 6,
+      "name": "Sophia Chen",
+      "role": "Data Analyst",
+      "status": "active",
+      "lastActive": "3 hours ago",
+      "expandedContent": "Expanded details for Sophia Chen."
+     }
+    ],
+    "selectable": true,
+    "multiple": true,
+    "sort": [
+     {
+      "key": "name",
+      "direction": "desc",
+      "priority": 1
+     }
+    ]
+   },
+   "render": {
+    "template": "<VTable v-bind=\"args\" :columns=\"columns\" :rows=\"rows\" />",
+    "state": {
+     "args": {
+      "columns": [
+       {
+        "key": "name",
+        "label": "Name",
+        "sortable": true
+       },
+       {
+        "key": "role",
+        "label": "Role",
+        "sortable": true
+       },
+       {
+        "key": "status",
+        "label": "Status"
+       },
+       {
+        "key": "lastActive",
+        "label": "Last Active"
+       }
+      ],
+      "rows": [
+       {
+        "id": 1,
+        "name": "Alex Carter",
+        "role": "Product Designer",
+        "status": "active",
+        "lastActive": "2 hours ago",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop"
+       },
+       {
+        "id": 2,
+        "name": "Priya Shah",
+        "role": "Frontend Engineer",
+        "status": "in-review",
+        "lastActive": "1 day ago",
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop"
+       },
+       {
+        "id": 3,
+        "name": "Marcus Lee",
+        "role": "Product Manager",
+        "status": "active",
+        "lastActive": "5 hours ago",
+        "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop"
+       },
+       {
+        "id": 4,
+        "name": "Elena Garcia",
+        "role": "UX Researcher",
+        "status": "away",
+        "lastActive": "2 days ago",
+        "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop"
+       },
+       {
+        "id": 5,
+        "name": "Daniel Kim",
+        "role": "DevOps Engineer",
+        "status": "inactive",
+        "lastActive": "1 week ago",
+        "disabledActions": true
+       },
+       {
+        "id": 6,
+        "name": "Sophia Chen",
+        "role": "Data Analyst",
+        "status": "active",
+        "lastActive": "3 hours ago",
+        "expandedContent": "Expanded details for Sophia Chen."
+       }
+      ],
+      "selectable": true,
+      "multiple": true,
+      "sort": [
+       {
+        "key": "name",
+        "direction": "desc",
+        "priority": 1
+       }
+      ]
+     },
+     "columns": [
+      {
+       "key": "name",
+       "label": "Name",
+       "sortable": true
+      },
+      {
+       "key": "role",
+       "label": "Role",
+       "sortable": true
+      },
+      {
+       "key": "status",
+       "label": "Status"
+      },
+      {
+       "key": "lastActive",
+       "label": "Last Active"
+      }
+     ],
+     "rows": [
+      {
+       "id": 1,
+       "name": "Alex Carter",
+       "role": "Product Designer",
+       "status": "active",
+       "lastActive": "2 hours ago",
+       "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop"
+      },
+      {
+       "id": 2,
+       "name": "Priya Shah",
+       "role": "Frontend Engineer",
+       "status": "in-review",
+       "lastActive": "1 day ago",
+       "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop"
+      },
+      {
+       "id": 3,
+       "name": "Marcus Lee",
+       "role": "Product Manager",
+       "status": "active",
+       "lastActive": "5 hours ago",
+       "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop"
+      },
+      {
+       "id": 4,
+       "name": "Elena Garcia",
+       "role": "UX Researcher",
+       "status": "away",
+       "lastActive": "2 days ago",
+       "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop"
+      },
+      {
+       "id": 5,
+       "name": "Daniel Kim",
+       "role": "DevOps Engineer",
+       "status": "inactive",
+       "lastActive": "1 week ago",
+       "disabledActions": true
+      },
+      {
+       "id": 6,
+       "name": "Sophia Chen",
+       "role": "Data Analyst",
+       "status": "active",
+       "lastActive": "3 hours ago",
+       "expandedContent": "Expanded details for Sophia Chen."
+      }
+     ]
+    },
+    "kinds": {
+     "args": "plain",
+     "columns": "plain",
+     "rows": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "CustomCells",
+   "name": "Custom Cells",
+   "description": "Variação **Personalizado células**. Props: `selectable=false`, `showToolbar=false`. Slots usados: `#header-weight`, `#cell-name`, `#cell-weight`, `#cell-pl`.",
+   "args": {
+    "columns": [
+     {
+      "key": "name",
+      "label": "Holding"
+     },
+     {
+      "key": "weight",
+      "label": "Weight"
+     },
+     {
+      "key": "pl",
+      "label": "P/L"
+     }
+    ],
+    "rows": [
+     {
+      "id": 1,
+      "name": "Alex Carter",
+      "weight": 42,
+      "pl": 12.4
+     },
+     {
+      "id": 2,
+      "name": "Priya Shah",
+      "weight": 27,
+      "pl": -3.1
+     },
+     {
+      "id": 3,
+      "name": "Marcus Lee",
+      "weight": 18,
+      "pl": 5.8
+     },
+     {
+      "id": 4,
+      "name": "Sofia Reyes",
+      "weight": 13,
+      "pl": -0.6
+     }
+    ],
+    "selectable": false,
+    "multiple": true,
+    "showToolbar": false
+   },
+   "render": {
+    "template": "<VTable v-bind=\"args\">\n  <template #header-weight=\"{ column }\"><span style=\"font-weight:600\">{{ column.label }} (%)</span></template>\n  <template #cell-name=\"{ row }\">\n    <span style=\"display:inline-flex;align-items:center;gap:var(--v-space-2)\">\n      <VAvatar :alt=\"row.name\" size=\"sm\" decorative />\n      <strong>{{ row.name }}</strong>\n    </span>\n  </template>\n  <template #cell-weight=\"{ value }\">\n    <span style=\"display:flex;align-items:center;gap:var(--v-space-2);min-width:140px\">\n      <span style=\"flex:1;height:6px;border-radius:999px;background:var(--v-color-neutral-100);overflow:hidden\">\n        <span :style=\"{ display:'block', height:'100%', width: value + '%', background:'var(--v-color-primary-500)' }\" />\n      </span>\n      <span>{{ value }}%</span>\n    </span>\n  </template>\n  <template #cell-pl=\"{ value }\">\n    <VBadge :variant=\"value >= 0 ? 'success' : 'danger'\">{{ value >= 0 ? '+' : '' }}{{ value }}%</VBadge>\n  </template>\n</VTable>",
+    "state": {
+     "args": {
+      "columns": [
+       {
+        "key": "name",
+        "label": "Holding"
+       },
+       {
+        "key": "weight",
+        "label": "Weight"
+       },
+       {
+        "key": "pl",
+        "label": "P/L"
+       }
+      ],
+      "rows": [
+       {
+        "id": 1,
+        "name": "Alex Carter",
+        "weight": 42,
+        "pl": 12.4
+       },
+       {
+        "id": 2,
+        "name": "Priya Shah",
+        "weight": 27,
+        "pl": -3.1
+       },
+       {
+        "id": 3,
+        "name": "Marcus Lee",
+        "weight": 18,
+        "pl": 5.8
+       },
+       {
+        "id": 4,
+        "name": "Sofia Reyes",
+        "weight": 13,
+        "pl": -0.6
+       }
+      ],
+      "selectable": false,
+      "multiple": true,
+      "showToolbar": false
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Loading",
+   "name": "Loading",
+   "description": "Variação **Carregando**. Props: `loading=true`.",
+   "args": {
+    "columns": [
+     {
+      "key": "name",
+      "label": "Name",
+      "sortable": true
+     },
+     {
+      "key": "role",
+      "label": "Role",
+      "sortable": true
+     },
+     {
+      "key": "status",
+      "label": "Status"
+     },
+     {
+      "key": "lastActive",
+      "label": "Last Active"
+     }
+    ],
+    "rows": [
+     {
+      "id": 1,
+      "name": "Alex Carter",
+      "role": "Product Designer",
+      "status": "active",
+      "lastActive": "2 hours ago",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop"
+     },
+     {
+      "id": 2,
+      "name": "Priya Shah",
+      "role": "Frontend Engineer",
+      "status": "in-review",
+      "lastActive": "1 day ago",
+      "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop"
+     },
+     {
+      "id": 3,
+      "name": "Marcus Lee",
+      "role": "Product Manager",
+      "status": "active",
+      "lastActive": "5 hours ago",
+      "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop"
+     },
+     {
+      "id": 4,
+      "name": "Elena Garcia",
+      "role": "UX Researcher",
+      "status": "away",
+      "lastActive": "2 days ago",
+      "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop"
+     },
+     {
+      "id": 5,
+      "name": "Daniel Kim",
+      "role": "DevOps Engineer",
+      "status": "inactive",
+      "lastActive": "1 week ago",
+      "disabledActions": true
+     },
+     {
+      "id": 6,
+      "name": "Sophia Chen",
+      "role": "Data Analyst",
+      "status": "active",
+      "lastActive": "3 hours ago",
+      "expandedContent": "Expanded details for Sophia Chen."
+     }
+    ],
+    "selectable": true,
+    "multiple": true,
+    "loading": true
+   },
+   "render": null
+  },
+  {
+   "key": "SearchAndPagination",
+   "name": "Search And Pagination",
+   "description": "Variação **Busca e Pagination**. Props: `showPagination=true`, `page=1`, `pageSize=5`, `total=5`, `search=\"a\"`.",
+   "args": {
+    "columns": [
+     {
+      "key": "name",
+      "label": "Name",
+      "sortable": true
+     },
+     {
+      "key": "role",
+      "label": "Role",
+      "sortable": true
+     },
+     {
+      "key": "status",
+      "label": "Status"
+     },
+     {
+      "key": "lastActive",
+      "label": "Last Active"
+     }
+    ],
+    "rows": [
+     {
+      "id": 1,
+      "name": "Alex Carter",
+      "role": "Product Designer",
+      "status": "active",
+      "lastActive": "2 hours ago",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop"
+     },
+     {
+      "id": 2,
+      "name": "Priya Shah",
+      "role": "Frontend Engineer",
+      "status": "in-review",
+      "lastActive": "1 day ago",
+      "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop"
+     },
+     {
+      "id": 3,
+      "name": "Marcus Lee",
+      "role": "Product Manager",
+      "status": "active",
+      "lastActive": "5 hours ago",
+      "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop"
+     },
+     {
+      "id": 4,
+      "name": "Elena Garcia",
+      "role": "UX Researcher",
+      "status": "away",
+      "lastActive": "2 days ago",
+      "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop"
+     },
+     {
+      "id": 5,
+      "name": "Daniel Kim",
+      "role": "DevOps Engineer",
+      "status": "inactive",
+      "lastActive": "1 week ago",
+      "disabledActions": true
+     },
+     {
+      "id": 6,
+      "name": "Sophia Chen",
+      "role": "Data Analyst",
+      "status": "active",
+      "lastActive": "3 hours ago",
+      "expandedContent": "Expanded details for Sophia Chen."
+     }
+    ],
+    "selectable": true,
+    "multiple": true,
+    "showPagination": true,
+    "page": 1,
+    "pageSize": 5,
+    "total": 5,
+    "search": "a"
+   },
+   "render": null
+  },
+  {
+   "key": "NoRowActions",
+   "name": "No Row Actions",
+   "description": "Variação **Sem Row ações**. Props: `showActions=false`.",
+   "args": {
+    "columns": [
+     {
+      "key": "name",
+      "label": "Name",
+      "sortable": true
+     },
+     {
+      "key": "role",
+      "label": "Role",
+      "sortable": true
+     },
+     {
+      "key": "status",
+      "label": "Status"
+     },
+     {
+      "key": "lastActive",
+      "label": "Last Active"
+     }
+    ],
+    "rows": [
+     {
+      "id": 1,
+      "name": "Alex Carter",
+      "role": "Product Designer",
+      "status": "active",
+      "lastActive": "2 hours ago",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop"
+     },
+     {
+      "id": 2,
+      "name": "Priya Shah",
+      "role": "Frontend Engineer",
+      "status": "in-review",
+      "lastActive": "1 day ago",
+      "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop"
+     },
+     {
+      "id": 3,
+      "name": "Marcus Lee",
+      "role": "Product Manager",
+      "status": "active",
+      "lastActive": "5 hours ago",
+      "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop"
+     },
+     {
+      "id": 4,
+      "name": "Elena Garcia",
+      "role": "UX Researcher",
+      "status": "away",
+      "lastActive": "2 days ago",
+      "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop"
+     },
+     {
+      "id": 5,
+      "name": "Daniel Kim",
+      "role": "DevOps Engineer",
+      "status": "inactive",
+      "lastActive": "1 week ago",
+      "disabledActions": true
+     },
+     {
+      "id": 6,
+      "name": "Sophia Chen",
+      "role": "Data Analyst",
+      "status": "active",
+      "lastActive": "3 hours ago",
+      "expandedContent": "Expanded details for Sophia Chen."
+     }
+    ],
+    "selectable": true,
+    "multiple": true,
+    "showActions": false
+   },
+   "render": null
+  },
+  {
+   "key": "ControlledSelectionSortSearch",
+   "name": "Controlled Selection Sort Search",
+   "description": "Estado controlado: `v-model:selected`, `v-model:sort`, `v-model:search` e `v-model:page` ligados a refs; o estado atual é exibido abaixo da tabela.",
+   "args": {
+    "columns": [
+     {
+      "key": "name",
+      "label": "Name",
+      "sortable": true
+     },
+     {
+      "key": "role",
+      "label": "Role",
+      "sortable": true
+     },
+     {
+      "key": "status",
+      "label": "Status"
+     },
+     {
+      "key": "lastActive",
+      "label": "Last Active"
+     }
+    ],
+    "rows": [
+     {
+      "id": 1,
+      "name": "Alex Carter",
+      "role": "Product Designer",
+      "status": "active",
+      "lastActive": "2 hours ago",
+      "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop"
+     },
+     {
+      "id": 2,
+      "name": "Priya Shah",
+      "role": "Frontend Engineer",
+      "status": "in-review",
+      "lastActive": "1 day ago",
+      "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop"
+     },
+     {
+      "id": 3,
+      "name": "Marcus Lee",
+      "role": "Product Manager",
+      "status": "active",
+      "lastActive": "5 hours ago",
+      "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop"
+     },
+     {
+      "id": 4,
+      "name": "Elena Garcia",
+      "role": "UX Researcher",
+      "status": "away",
+      "lastActive": "2 days ago",
+      "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop"
+     },
+     {
+      "id": 5,
+      "name": "Daniel Kim",
+      "role": "DevOps Engineer",
+      "status": "inactive",
+      "lastActive": "1 week ago",
+      "disabledActions": true
+     },
+     {
+      "id": 6,
+      "name": "Sophia Chen",
+      "role": "Data Analyst",
+      "status": "active",
+      "lastActive": "3 hours ago",
+      "expandedContent": "Expanded details for Sophia Chen."
+     }
+    ],
+    "selectable": true,
+    "multiple": true
+   },
+   "render": {
+    "template": "<div style=\"display:grid;gap:12px\"><VTable v-bind=\"args\" v-model:selected=\"selected\" v-model:sort=\"sort\" v-model:search=\"search\" v-model:page=\"page\" /><code>selected = {{ JSON.stringify(selected) }} · sort = {{ JSON.stringify(sort) }} · search = \"{{ search }}\" · page = {{ page }}</code></div>",
+    "state": {
+     "args": {
+      "columns": [
+       {
+        "key": "name",
+        "label": "Name",
+        "sortable": true
+       },
+       {
+        "key": "role",
+        "label": "Role",
+        "sortable": true
+       },
+       {
+        "key": "status",
+        "label": "Status"
+       },
+       {
+        "key": "lastActive",
+        "label": "Last Active"
+       }
+      ],
+      "rows": [
+       {
+        "id": 1,
+        "name": "Alex Carter",
+        "role": "Product Designer",
+        "status": "active",
+        "lastActive": "2 hours ago",
+        "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop"
+       },
+       {
+        "id": 2,
+        "name": "Priya Shah",
+        "role": "Frontend Engineer",
+        "status": "in-review",
+        "lastActive": "1 day ago",
+        "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop"
+       },
+       {
+        "id": 3,
+        "name": "Marcus Lee",
+        "role": "Product Manager",
+        "status": "active",
+        "lastActive": "5 hours ago",
+        "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop"
+       },
+       {
+        "id": 4,
+        "name": "Elena Garcia",
+        "role": "UX Researcher",
+        "status": "away",
+        "lastActive": "2 days ago",
+        "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop"
+       },
+       {
+        "id": 5,
+        "name": "Daniel Kim",
+        "role": "DevOps Engineer",
+        "status": "inactive",
+        "lastActive": "1 week ago",
+        "disabledActions": true
+       },
+       {
+        "id": 6,
+        "name": "Sophia Chen",
+        "role": "Data Analyst",
+        "status": "active",
+        "lastActive": "3 hours ago",
+        "expandedContent": "Expanded details for Sophia Chen."
+       }
+      ],
+      "selectable": true,
+      "multiple": true
+     },
+     "selected": [
+      1
+     ],
+     "sort": [
+      {
+       "key": "name",
+       "direction": "asc"
+      }
+     ],
+     "search": "",
+     "page": 1
+    },
+    "kinds": {
+     "args": "plain",
+     "selected": "ref",
+     "sort": "ref",
+     "search": "ref",
+     "page": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  }
+ ],
+ "playgroundArgs": {
+  "columns": [
+   {
+    "key": "name",
+    "label": "Name",
+    "sortable": true
+   },
+   {
+    "key": "role",
+    "label": "Role",
+    "sortable": true
+   },
+   {
+    "key": "status",
+    "label": "Status"
+   },
+   {
+    "key": "lastActive",
+    "label": "Last Active"
+   }
+  ],
+  "rows": [
+   {
+    "id": 1,
+    "name": "Alex Carter",
+    "role": "Product Designer",
+    "status": "active",
+    "lastActive": "2 hours ago",
+    "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop"
+   },
+   {
+    "id": 2,
+    "name": "Priya Shah",
+    "role": "Frontend Engineer",
+    "status": "in-review",
+    "lastActive": "1 day ago",
+    "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop"
+   },
+   {
+    "id": 3,
+    "name": "Marcus Lee",
+    "role": "Product Manager",
+    "status": "active",
+    "lastActive": "5 hours ago",
+    "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop"
+   },
+   {
+    "id": 4,
+    "name": "Elena Garcia",
+    "role": "UX Researcher",
+    "status": "away",
+    "lastActive": "2 days ago",
+    "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop"
+   },
+   {
+    "id": 5,
+    "name": "Daniel Kim",
+    "role": "DevOps Engineer",
+    "status": "inactive",
+    "lastActive": "1 week ago",
+    "disabledActions": true
+   },
+   {
+    "id": 6,
+    "name": "Sophia Chen",
+    "role": "Data Analyst",
+    "status": "active",
+    "lastActive": "3 hours ago",
+    "expandedContent": "Expanded details for Sophia Chen."
+   }
+  ],
+  "selectable": true,
+  "multiple": true
+ },
+ "docs": {
+  "accessibility": "- Navegação por teclado (Tab, Shift+Tab, arrows); semântica de tabela (`table/thead/tbody/th/td`); elementos focáveis (headers, rows, checkboxes, actions); colunas ordenáveis anunciam `aria-sort`; seleção com `aria-selected`; contraste WCAG 2.1 AA (4.5:1); loading & empty states anunciados; todas as ações via teclado/tecnologia assistiva."
+ },
+ "libCategory": "table",
+ "navParent": null
+}

@@ -1,0 +1,640 @@
+{
+ "name": "VBadge",
+ "slug": "vbadge",
+ "category": "fundamentos",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/feedback/VBadge/VBadge.vue",
+ "typesFile": "src/components/feedback/VBadge/VBadge.types.ts",
+ "storyFile": "src/components/feedback/VBadge/VBadge.stories.ts",
+ "title": "Badge",
+ "description": "Badge é um rótulo compacto para **status**, contagens e indicadores. Não é um chip de ação.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<VBadge>New</VBadge>\n<VBadge variant=\"success\">Active</VBadge>\n\n<VBadge dot variant=\"success\">Online</VBadge>\n<VBadge dot variant=\"danger\">Offline</VBadge>\n<VBadge dot dotColor=\"#8b5cf6\">Custom</VBadge>\n<VBadge variant=\"primary\" icon=\"crown\">Pro</VBadge>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "size",
+   "type": "VBadgeSize",
+   "expandedType": "VBadgeSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg",
+     "xs"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VBadge/VBadge.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "variant",
+   "type": "VBadgeVariant",
+   "expandedType": "VBadgeVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "outlined",
+     "default",
+     "primary",
+     "neutral",
+     "warning",
+     "danger",
+     "success",
+     "purple",
+     "count",
+     "dot",
+     "subtle"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VBadge/VBadge.types.ts",
+   "default": null
+  },
+  {
+   "name": "count",
+   "type": "string | number",
+   "expandedType": "string | number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VBadge/VBadge.types.ts",
+   "default": null
+  },
+  {
+   "name": "dot",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VBadge/VBadge.types.ts",
+   "default": null
+  },
+  {
+   "name": "dotColor",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Overrides the dot color (any CSS color). Defaults to the badge tone.",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VBadge/VBadge.types.ts",
+   "default": null
+  },
+  {
+   "name": "icon",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VBadge/VBadge.types.ts",
+   "default": null
+  },
+  {
+   "name": "interactive",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VBadge/VBadge.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "removable",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VBadge/VBadge.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "leaving",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VBadge/VBadge.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "selected",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VBadge/VBadge.types.ts",
+   "default": "undefined"
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VBadge/VBadge.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "loading",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VBadge/VBadge.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VBadge/VBadge.types.ts",
+   "default": null
+  },
+  {
+   "name": "removeLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VBadge/VBadge.types.ts",
+   "default": null
+  },
+  {
+   "name": "live",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VBadge/VBadge.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "animate",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Plays the entrance animation on mount. Off by default.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VBadge/VBadge.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "dataTestId",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VBadge/VBadge.types.ts",
+   "default": null
+  },
+  {
+   "name": "removeTestId",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VBadge/VBadge.types.ts",
+   "default": null
+  }
+ ],
+ "events": [
+  {
+   "name": "click",
+   "payload": "MouseEvent",
+   "description": ""
+  },
+  {
+   "name": "select",
+   "payload": "MouseEvent",
+   "description": ""
+  },
+  {
+   "name": "update:selected",
+   "payload": "boolean",
+   "description": ""
+  },
+  {
+   "name": "remove",
+   "payload": "MouseEvent",
+   "description": ""
+  }
+ ],
+ "slots": [
+  {
+   "name": "icon",
+   "props": []
+  },
+  {
+   "name": "default",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "size": "md",
+  "interactive": false,
+  "removable": false,
+  "leaving": false,
+  "disabled": false,
+  "loading": false,
+  "live": false,
+  "animate": false
+ },
+ "hasModel": false,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo. Props: `variant=\"neutral\"`.",
+   "args": {
+    "size": "md",
+    "variant": "neutral"
+   },
+   "render": {
+    "template": "<VBadge v-bind=\"args\">New</VBadge>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "neutral"
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Hero",
+   "name": "Hero",
+   "description": "Variação **Hero**.",
+   "args": {
+    "size": "md",
+    "variant": "neutral"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;align-items:center;gap:12px;flex-wrap:wrap\">\n  <VBadge dataTestId=\"badge-status-new\">New</VBadge>\n  <VBadge dataTestId=\"badge-status-beta\" variant=\"purple\">Beta</VBadge>\n  <VBadge dataTestId=\"badge-status-active\" variant=\"success\">Active</VBadge>\n  <VBadge dataTestId=\"badge-status-warning\" variant=\"warning\">Warning</VBadge>\n  <VBadge dataTestId=\"badge-status-count\" :count=\"12\" />\n  <VBadge dataTestId=\"badge-status-online\" dot>Online</VBadge>\n  <VBadge dataTestId=\"badge-status-pro\" variant=\"primary\" icon=\"crown\">Pro</VBadge>\n</div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Variants",
+   "name": "Variants",
+   "description": "Variação **Variantes**.",
+   "args": {
+    "size": "md",
+    "variant": "neutral"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;align-items:center;gap:12px;flex-wrap:wrap\">\n  <VBadge variant=\"neutral\">Badge</VBadge>\n  <VBadge variant=\"success\">Success</VBadge>\n  <VBadge variant=\"warning\">Warning</VBadge>\n  <VBadge variant=\"danger\">Danger</VBadge>\n  <VBadge :count=\"12\" />\n  <VBadge variant=\"dot\">Online</VBadge>\n  <VBadge variant=\"outlined\">Outlined</VBadge>\n</div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Variação **Tamanhos**.",
+   "args": {
+    "size": "md",
+    "variant": "neutral"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;align-items:center;gap:12px;flex-wrap:wrap\">\n  <VBadge size=\"xs\">XS</VBadge>\n  <VBadge size=\"sm\">SM</VBadge>\n  <VBadge size=\"md\">Medium</VBadge>\n  <VBadge size=\"lg\">Large</VBadge>\n</div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "States",
+   "name": "States",
+   "description": "Variação **Estados**.",
+   "args": {
+    "size": "md",
+    "variant": "neutral"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;align-items:center;gap:12px;flex-wrap:wrap\">\n  <VBadge interactive>Default</VBadge>\n  <VBadge interactive selected>Selected</VBadge>\n</div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Interactive",
+   "name": "Interactive",
+   "description": "Variação **Interativo**. Props: `interactive=true`, `ariaLabel=\"Toggle new status\"`.",
+   "args": {
+    "size": "md",
+    "variant": "neutral",
+    "interactive": true,
+    "ariaLabel": "Toggle new status"
+   },
+   "render": {
+    "template": "<VBadge v-bind=\"args\">New</VBadge>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "neutral",
+      "interactive": true,
+      "ariaLabel": "Toggle new status"
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Removable",
+   "name": "Removable",
+   "description": "Variação **Removable**.",
+   "args": {
+    "size": "md",
+    "variant": "neutral"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;align-items:center;gap:12px;flex-wrap:wrap\">\n  <VBadge removable removeLabel=\"Remove Design\">Design</VBadge>\n  <VBadge removable variant=\"success\" removeLabel=\"Remove Active\">Active</VBadge>\n  <VBadge removable variant=\"warning\" removeLabel=\"Remove Warning\">Warning</VBadge>\n  <VBadge removable variant=\"danger\" removeLabel=\"Remove Critical\">Critical</VBadge>\n</div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Count",
+   "name": "Count",
+   "description": "Variação **Count**. Props: `count=12`.",
+   "args": {
+    "size": "md",
+    "variant": "neutral",
+    "count": 12
+   },
+   "render": null
+  },
+  {
+   "key": "CountOverflow",
+   "name": "Count Overflow",
+   "description": "Contadores 1, 9 e 128 (exibido como \"99+\"). O contador mantém pílula e largura >= altura.",
+   "args": {
+    "size": "md",
+    "variant": "neutral"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;align-items:center;gap:12px;flex-wrap:wrap\">\n  <VBadge :count=\"1\" />\n  <VBadge :count=\"9\" />\n  <VBadge :count=\"128\" />\n</div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Animated",
+   "name": "Animated",
+   "description": "Entrada animada só com `animate=true`. Sem a prop, o badge monta sem animação.",
+   "args": {
+    "size": "md",
+    "variant": "success",
+    "animate": true
+   },
+   "render": {
+    "template": "<VBadge v-bind=\"args\">Live</VBadge>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "success",
+      "animate": true
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Dot",
+   "name": "Dot",
+   "description": "Variação **Ponto**. Props: `dot=true`.",
+   "args": {
+    "size": "md",
+    "variant": "neutral",
+    "dot": true
+   },
+   "render": {
+    "template": "<VBadge v-bind=\"args\">Online</VBadge>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "neutral",
+      "dot": true
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Primary",
+   "name": "Primary",
+   "description": "Variação **Primária**. Props: `variant=\"primary\"`, `icon=\"crown\"`.",
+   "args": {
+    "size": "md",
+    "variant": "primary",
+    "icon": "crown"
+   },
+   "render": null
+  },
+  {
+   "key": "Outlined",
+   "name": "Outlined",
+   "description": "Variação **Outlined**. Props: `variant=\"outlined\"`.",
+   "args": {
+    "size": "md",
+    "variant": "outlined"
+   },
+   "render": null
+  },
+  {
+   "key": "DotTones",
+   "name": "Dot Tones",
+   "description": "Variação **Ponto tons**.",
+   "args": {
+    "size": "md",
+    "variant": "neutral"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-wrap:wrap;gap:12px\">\n  <VBadge dot variant=\"success\">Online</VBadge>\n  <VBadge dot variant=\"danger\">Failed</VBadge>\n  <VBadge dot variant=\"warning\">Pending</VBadge>\n  <VBadge dot variant=\"primary\">Active</VBadge>\n  <VBadge dot variant=\"neutral\">Idle</VBadge>\n  <VBadge dot variant=\"neutral\" dotColor=\"#8b5cf6\">Custom color</VBadge>\n</div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "Variação **Desabilitado**. Props: `disabled=true`.",
+   "args": {
+    "size": "md",
+    "variant": "neutral",
+    "disabled": true
+   },
+   "render": null
+  },
+  {
+   "key": "Loading",
+   "name": "Loading",
+   "description": "Variação **Carregando**. Props: `loading=true`.",
+   "args": {
+    "size": "md",
+    "variant": "neutral",
+    "loading": true
+   },
+   "render": null
+  },
+  {
+   "key": "Live",
+   "name": "Live",
+   "description": "Variação **Live**. Props: `live=true`, `count=3`.",
+   "args": {
+    "size": "md",
+    "variant": "neutral",
+    "live": true,
+    "count": 3
+   },
+   "render": null
+  },
+  {
+   "key": "Leaving",
+   "name": "Leaving",
+   "description": "Variação **Leaving**. Props: `removable=true`, `leaving=true`.",
+   "args": {
+    "size": "md",
+    "variant": "neutral",
+    "removable": true,
+    "leaving": true
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "size": "md",
+  "variant": "neutral",
+  "count": 12
+ },
+ "docs": {
+  "accessibility": "O estado não depende apenas de cor: o label permanece textual, count/dot usam conteúdo semântico, e os estados interativos usam `button`, `aria-pressed`, `aria-disabled`, `aria-busy` e foco visível. Use `ariaLabel` para labels que não estejam completos no slot.",
+  "states": "Badges não-interativos são `span`s e não entram na ordem de tabulação. Com `interactive`, o componente usa um `button` nativo com hover, `:focus-visible`, pressed/selected, disabled e loading.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Enter | `opacity`, `transform: scale()` | `--v-motion-normal` (160ms) | `--v-ease-out` |\n| Hover / pressed | `background-color`, `transform` | `--v-motion-fast` (100ms) | `--v-ease-standard` |\n| Loading | `transform: rotate()` | `--v-motion-spin-duration` | `linear` |\n\n`prefers-reduced-motion: reduce` remove animações e transições não essenciais.",
+  "anatomy": "1. **Container** — a pílula com fundo, borda e estados visuais.\n2. **Label** — o texto do slot padrão.\n3. **Optional leading visual** — ícone, dot de status ou contador.\n\nCada parte relevante expõe um `data-test-id` estável: `badge`, `badge-label`, `badge-icon`, `badge-dot`, `badge-count` e `badge-loader`."
+ },
+ "libCategory": "feedback",
+ "navParent": null
+}

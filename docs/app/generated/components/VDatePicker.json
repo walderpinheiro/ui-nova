@@ -1,0 +1,464 @@
+{
+ "name": "VDatePicker",
+ "slug": "vdatepicker",
+ "category": "selecao",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/form/VDatePicker/VDatePicker.vue",
+ "typesFile": "src/components/form/VDatePicker/VDatePicker.types.ts",
+ "storyFile": "src/components/form/VDatePicker/VDatePicker.stories.ts",
+ "title": "Date Picker",
+ "description": "Date picker flexível para data única ou intervalo, com calendário acessível e presets.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "modelValue",
+   "type": "Date | null",
+   "expandedType": "Date | null",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/form/VDatePicker/VDatePicker.types.ts",
+   "default": "null"
+  },
+  {
+   "name": "range",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VDatePicker/VDatePicker.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "rangeValue",
+   "type": "{ start: Date | null; end: Date | null }",
+   "expandedType": "{ start: Date | null; end: Date | null; }",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/form/VDatePicker/VDatePicker.types.ts",
+   "default": null
+  },
+  {
+   "name": "variant",
+   "type": "VDatePickerVariant",
+   "expandedType": "VDatePickerVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "with-icon",
+     "with-preset",
+     "range"
+    ]
+   },
+   "declaredIn": "src/components/form/VDatePicker/VDatePicker.types.ts",
+   "default": "\"default\"",
+   "defaultValue": "default"
+  },
+  {
+   "name": "size",
+   "type": "VDatePickerSize",
+   "expandedType": "VDatePickerSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/form/VDatePicker/VDatePicker.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VDatePicker/VDatePicker.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "placeholder",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VDatePicker/VDatePicker.types.ts",
+   "default": null
+  },
+  {
+   "name": "label",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VDatePicker/VDatePicker.types.ts",
+   "default": null
+  },
+  {
+   "name": "format",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VDatePicker/VDatePicker.types.ts",
+   "default": null
+  },
+  {
+   "name": "showToday",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VDatePicker/VDatePicker.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "showLeadingIcon",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VDatePicker/VDatePicker.types.ts",
+   "default": null
+  },
+  {
+   "name": "clearable",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VDatePicker/VDatePicker.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "min",
+   "type": "Date",
+   "expandedType": "Date",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/form/VDatePicker/VDatePicker.types.ts",
+   "default": null
+  },
+  {
+   "name": "max",
+   "type": "Date",
+   "expandedType": "Date",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/form/VDatePicker/VDatePicker.types.ts",
+   "default": null
+  },
+  {
+   "name": "disabledDates",
+   "type": "Date[]",
+   "expandedType": "Date[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/form/VDatePicker/VDatePicker.types.ts",
+   "default": null
+  },
+  {
+   "name": "eventDates",
+   "type": "Date[]",
+   "expandedType": "Date[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/form/VDatePicker/VDatePicker.types.ts",
+   "default": null
+  },
+  {
+   "name": "preset",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VDatePicker/VDatePicker.types.ts",
+   "default": null
+  },
+  {
+   "name": "presets",
+   "type": "VDatePickerPreset[]",
+   "expandedType": "VDatePickerPreset[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/form/VDatePicker/VDatePicker.types.ts",
+   "default": null
+  }
+ ],
+ "events": [
+  {
+   "name": "update:modelValue",
+   "payload": "value: Date | null",
+   "description": ""
+  },
+  {
+   "name": "update:rangeValue",
+   "payload": "value: { start: Date | null; end: Date | null }",
+   "description": ""
+  },
+  {
+   "name": "change",
+   "payload": "value: Date | null",
+   "description": ""
+  },
+  {
+   "name": "open-change",
+   "payload": "value: boolean",
+   "description": ""
+  }
+ ],
+ "slots": [],
+ "defaults": {
+  "range": false,
+  "variant": "default",
+  "size": "md",
+  "disabled": false,
+  "showToday": true,
+  "clearable": true
+ },
+ "hasModel": true,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo.",
+   "args": {
+    "size": "md",
+    "placeholder": "Select date"
+   },
+   "render": null
+  },
+  {
+   "key": "WithIcon",
+   "name": "With Icon",
+   "description": "Variação **Com ícone**. Props: `variant=\"with-icon\"`.",
+   "args": {
+    "size": "md",
+    "placeholder": "Select date",
+    "variant": "with-icon",
+    "modelValue": "2026-01-17T03:00:00.000Z"
+   },
+   "render": null
+  },
+  {
+   "key": "WithPreset",
+   "name": "With Preset",
+   "description": "Variação **Com preset**. Props: `variant=\"with-preset\"`, `range=true`.",
+   "args": {
+    "size": "md",
+    "placeholder": "Select date",
+    "variant": "with-preset",
+    "range": true
+   },
+   "render": null
+  },
+  {
+   "key": "Range",
+   "name": "Range",
+   "description": "Variação **Range**. Interativo: o estado é mantido na própria story (`v-model`).",
+   "args": {
+    "size": "md",
+    "placeholder": "Select date"
+   },
+   "render": {
+    "template": "<VDatePicker variant=\"range\" v-model:range-value=\"range\" range />",
+    "state": {
+     "range": {
+      "start": "2026-01-10T03:00:00.000Z",
+      "end": "2026-01-17T03:00:00.000Z"
+     }
+    },
+    "kinds": {
+     "range": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Variação **Tamanhos**.",
+   "args": {
+    "size": "md",
+    "placeholder": "Select date"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-direction:column;gap:16px;\">\n  <VDatePicker size=\"sm\" />\n  <VDatePicker size=\"md\" />\n  <VDatePicker size=\"lg\" />\n</div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "FormatAndToday",
+   "name": "Format And Today",
+   "description": "Variação **Format e Today**. Props: `format=\"DD/MM/YYYY\"`, `showToday=true`, `label=\"Data\"`.",
+   "args": {
+    "size": "md",
+    "placeholder": "Select date",
+    "format": "DD/MM/YYYY",
+    "showToday": true,
+    "label": "Data"
+   },
+   "render": null
+  },
+  {
+   "key": "Clearable",
+   "name": "Clearable",
+   "description": "Variação **Limpável**. Props: `clearable=true`, `label=\"Data\"`.",
+   "args": {
+    "size": "md",
+    "placeholder": "Select date",
+    "clearable": true,
+    "modelValue": "2026-06-15T03:00:00.000Z",
+    "label": "Data"
+   },
+   "render": null
+  },
+  {
+   "key": "LeadingIcon",
+   "name": "Leading Icon",
+   "description": "Variação **Leading ícone**. Props: `showLeadingIcon=true`, `label=\"Data\"`.",
+   "args": {
+    "size": "md",
+    "placeholder": "Select date",
+    "showLeadingIcon": true,
+    "label": "Data"
+   },
+   "render": null
+  },
+  {
+   "key": "MinMaxDisabledEvents",
+   "name": "Min Max Disabled Events",
+   "description": "Variação **Min Max desabilitado Events**. Props: `label=\"Data\"`.",
+   "args": {
+    "size": "md",
+    "placeholder": "Select date",
+    "label": "Data",
+    "min": "2026-06-05T03:00:00.000Z",
+    "max": "2026-06-25T03:00:00.000Z",
+    "disabledDates": [
+     "2026-06-10T03:00:00.000Z",
+     "2026-06-11T03:00:00.000Z"
+    ],
+    "eventDates": [
+     "2026-06-15T03:00:00.000Z",
+     "2026-06-20T03:00:00.000Z"
+    ],
+    "modelValue": "2026-06-15T03:00:00.000Z"
+   },
+   "render": null
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "Variação **Desabilitado**. Props: `disabled=true`, `label=\"Data\"`.",
+   "args": {
+    "size": "md",
+    "placeholder": "Select date",
+    "disabled": true,
+    "label": "Data"
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "size": "md",
+  "placeholder": "Select date"
+ },
+ "docs": {
+  "accessibility": "Lista \"Accessibility — Built with accessibility in mind\" (8 itens):\n- ARIA label and role support.\n- Keyboard navigation (Tab, Arrow keys, Enter, Esc).\n- Visible focus indicator.\n- Screen reader friendly (announces selected date).\n- Proper color contrast.\n- Disabled dates are announced.\n- Supports both single and range selection.\n- Follows WAI-ARIA date picker best practices.\n- Implica `role=\"dialog\"`/`grid` no calendário, dias desabilitados com `aria-disabled`, foco visível no input e nos dias.",
+  "states": "",
+  "motion": "",
+  "anatomy": ""
+ },
+ "libCategory": "form",
+ "navParent": null
+}

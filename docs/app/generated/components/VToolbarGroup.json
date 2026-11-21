@@ -1,0 +1,33 @@
+{
+ "name": "VToolbarGroup",
+ "slug": "vtoolbargroup",
+ "category": "acoes",
+ "parent": "VToolbar",
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/navigation/VToolbar/VToolbarGroup.vue",
+ "typesFile": "src/components/navigation/VToolbar/VToolbar.types.ts",
+ "storyFile": null,
+ "title": "ToolbarGroup",
+ "description": "Agrupa botões da VToolbar (por exemplo um segmento de alinhamento) para que o espaçamento e o foco fiquem consistentes.",
+ "tagline": "",
+ "usageNotes": "O slot default recebe `VToolbarButton` (ou outros controles compactos) e deve viver dentro de um `VToolbar`.",
+ "example": "<script setup lang=\"ts\">\nimport { VToolbar, VToolbarButton, VToolbarGroup } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VToolbar aria-label=\"Formatação\">\n    <VToolbarGroup>\n      <VToolbarButton label=\"N\" />\n      <VToolbarButton label=\"I\" />\n      <VToolbarButton label=\"S\" />\n    </VToolbarGroup>\n  </VToolbar>\n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [],
+ "events": [],
+ "slots": [
+  {
+   "name": "default",
+   "props": []
+  }
+ ],
+ "defaults": {},
+ "hasModel": false,
+ "stories": [],
+ "playgroundArgs": {},
+ "docs": null,
+ "libCategory": "navigation",
+ "navParent": "VToolbar"
+}

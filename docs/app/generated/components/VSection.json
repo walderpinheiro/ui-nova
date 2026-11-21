@@ -1,0 +1,293 @@
+{
+ "name": "VSection",
+ "slug": "vsection",
+ "category": "superficies",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/containment/VSection/VSection.vue",
+ "typesFile": "src/components/containment/VSection/VSection.types.ts",
+ "storyFile": "src/components/containment/VSection/VSection.stories.ts",
+ "title": "VSection",
+ "description": "Contentor flexível para organizar conteúdo relacionado numa secção clara e estruturada. Suporta cabeçalho (ícone, título, descrição), ações, área de conteúdo arbitrária e rodapé opcional.",
+ "tagline": "A flexible container for organizing related content into a clear, structured section.",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "title",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/containment/VSection/VSection.types.ts",
+   "default": null
+  },
+  {
+   "name": "description",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/containment/VSection/VSection.types.ts",
+   "default": null
+  },
+  {
+   "name": "icon",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/containment/VSection/VSection.types.ts",
+   "default": null
+  },
+  {
+   "name": "headingLevel",
+   "type": "VSectionHeadingLevel",
+   "expandedType": "VSectionHeadingLevel",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "2",
+     "3"
+    ]
+   },
+   "declaredIn": "src/components/containment/VSection/VSection.types.ts",
+   "default": "\"2\"",
+   "defaultValue": "2"
+  },
+  {
+   "name": "size",
+   "type": "VSectionSize",
+   "expandedType": "VSectionSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/containment/VSection/VSection.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "variant",
+   "type": "VSectionVariant",
+   "expandedType": "VSectionVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "elevated",
+     "default",
+     "bordered",
+     "borderless",
+     "tinted"
+    ]
+   },
+   "declaredIn": "src/components/containment/VSection/VSection.types.ts",
+   "default": "\"default\"",
+   "defaultValue": "default"
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/containment/VSection/VSection.types.ts",
+   "default": null
+  }
+ ],
+ "events": [],
+ "slots": [
+  {
+   "name": "icon",
+   "props": []
+  },
+  {
+   "name": "title",
+   "props": []
+  },
+  {
+   "name": "description",
+   "props": []
+  },
+  {
+   "name": "header",
+   "props": []
+  },
+  {
+   "name": "actions",
+   "props": []
+  },
+  {
+   "name": "default",
+   "props": []
+  },
+  {
+   "name": "footer",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "headingLevel": "2",
+  "size": "md",
+  "variant": "default"
+ },
+ "hasModel": false,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "title": "Personal Information",
+    "description": "Manage your public profile and personal details."
+   },
+   "render": {
+    "template": "<VSection v-bind=\"args\">\n  <div>Full name · Location · Email · Bio</div>\n</VSection>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "default",
+      "title": "Personal Information",
+      "description": "Manage your public profile and personal details."
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "WithIconAndActions",
+   "name": "With Icon And Actions",
+   "description": "Variação **Com ícone e ações**. Props: `icon=\"user\"`. Slots usados: `#actions`, `#footer`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "title": "Personal Information",
+    "description": "Manage your public profile and personal details.",
+    "icon": "user"
+   },
+   "render": {
+    "template": "<VSection v-bind=\"args\">\n  <template #actions><VButton variant=\"ghost\" size=\"sm\">Edit</VButton></template>\n  <div>Profile fields go here.</div>\n  <template #footer>ⓘ Your profile information is visible to your team members.</template>\n</VSection>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "default",
+      "title": "Personal Information",
+      "description": "Manage your public profile and personal details.",
+      "icon": "user"
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Variants",
+   "name": "Variants",
+   "description": "Variação **Variantes**.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "title": "Personal Information",
+    "description": "Manage your public profile and personal details."
+   },
+   "render": {
+    "template": "<div style=\"display:grid;gap:16px;\">\n  <VSection data-test-id=\"docs-section-variant-default\" title=\"Team\" description=\"Manage team members and permissions.\" variant=\"default\">Default</VSection>\n  <VSection data-test-id=\"docs-section-variant-elevated\" title=\"Settings\" description=\"Adds subtle shadow.\" variant=\"elevated\">Elevated</VSection>\n  <VSection data-test-id=\"docs-section-variant-bordered\" title=\"Documentation\" description=\"Uses a clear border.\" variant=\"bordered\">Bordered</VSection>\n  <VSection data-test-id=\"docs-section-variant-borderless\" title=\"Integrations\" description=\"No border for a cleaner look.\" variant=\"borderless\">Borderless</VSection>\n  <VSection data-test-id=\"docs-section-variant-tinted\" title=\"Upgrade\" description=\"Subtle background tint.\" variant=\"tinted\">Tinted</VSection>\n</div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Variação **Tamanhos**.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "title": "Personal Information",
+    "description": "Manage your public profile and personal details."
+   },
+   "render": {
+    "template": "<div style=\"display:grid;gap:16px;\">\n  <VSection data-test-id=\"docs-section-size-sm\" size=\"sm\" title=\"Small title\" description=\"A compact section.\">Small</VSection>\n  <VSection data-test-id=\"docs-section-size-md\" size=\"md\" title=\"Medium title\" description=\"A balanced section.\">Medium</VSection>\n  <VSection data-test-id=\"docs-section-size-lg\" size=\"lg\" title=\"Large title\" description=\"A spacious section with more room.\">Large</VSection>\n</div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "HeadingLevel3",
+   "name": "Heading Level3",
+   "description": "Variação **Heading Level3**. Props: `headingLevel=\"3\"`, `title=\"Seção com h3\"`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "title": "Seção com h3",
+    "description": "Manage your public profile and personal details.",
+    "headingLevel": "3"
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "size": "md",
+  "variant": "default",
+  "title": "Seção com h3",
+  "description": "Manage your public profile and personal details.",
+  "headingLevel": "3"
+ },
+ "docs": {
+  "accessibility": "- Landmark `<section>` nativo\n- `aria-labelledby` apontando para o heading quando há título\n- Ações internas focáveis por teclado\n- Anel de foco visível em secções `interactive`\n- Contraste WCAG AA para título e descrição",
+  "states": "Default · Hover · Focus-visible (quando `interactive`) · Disabled · Loading",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | background | 150ms | ease-out |\n| Focus | outline | 150ms | ease-out |\n| Elevated | box-shadow | 150ms | ease-out |\n\nRespeitar `prefers-reduced-motion`.",
+  "anatomy": "1. **Icon (optional)** — contentor arredondado à esquerda do título\n2. **Heading** — título semântico (`h2`/`h3`)\n3. **Description** — subtítulo descritivo\n4. **Actions (optional)** — slot para botões/menus à direita\n5. **Content area** — conteúdo principal\n6. **Footer (optional)** — metadados com separador superior"
+ },
+ "libCategory": "containment",
+ "navParent": null
+}

@@ -1,0 +1,50 @@
+{
+ "name": "useReducedMotion",
+ "slug": "usereducedmotion",
+ "category": "composables",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "kind": "module",
+ "source": "src/composables/useReducedMotion.ts",
+ "title": "useReducedMotion",
+ "description": "Ref que acompanha `prefers-reduced-motion: reduce`. Use para desligar ou encurtar animações.",
+ "usageNotes": "O valor só sincroniza no cliente (`onMounted`). `isMotionDisabled(level, reduced)` é um atalho: retorna true quando o nível do componente é `none` ou quando o usuário pediu movimento reduzido.",
+ "example": "<script setup lang=\"ts\">\nimport { useReducedMotion, isMotionDisabled } from 'vueui-nova-kit'\n\nconst reduced = useReducedMotion()\nconst skip = isMotionDisabled('default', reduced.value)\n</script>",
+ "returns": [
+  {
+   "name": "(retorno de useReducedMotion)",
+   "type": "Ref<boolean>",
+   "description": "True quando o sistema pede movimento reduzido."
+  },
+  {
+   "name": "isMotionDisabled",
+   "type": "(level: 'default' | 'expressive' | 'none', reduced: boolean) => boolean",
+   "description": "Combina o nível de motion do componente com a preferência do usuário."
+  }
+ ],
+ "demo": true,
+ "api": [
+  {
+   "kind": "function",
+   "name": "useReducedMotion",
+   "signature": "useReducedMotion()",
+   "description": "Observa a media query prefers-reduced-motion e devolve um Ref<boolean>.",
+   "exported": true
+  },
+  {
+   "kind": "function",
+   "name": "isMotionDisabled",
+   "signature": "isMotionDisabled(level: 'default' | 'expressive' | 'none', reduced: boolean): boolean",
+   "description": "True se o nível for none ou se reduced for true.",
+   "exported": true
+  }
+ ],
+ "props": [],
+ "events": [],
+ "slots": [],
+ "stories": [],
+ "playgroundArgs": {},
+ "libCategory": "motion",
+ "navParent": null
+}

@@ -1,0 +1,53 @@
+{
+ "name": "useWarmTooltipGroup",
+ "slug": "usewarmtooltipgroup",
+ "category": "composables",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "kind": "module",
+ "source": "src/composables/useWarmTooltipGroup.ts",
+ "title": "useWarmTooltipGroup",
+ "description": "Grupo de tooltips “aquecidos”: depois que o primeiro aparece, trocar de item não reaplica o atraso de exibição.",
+ "usageNotes": "Chame `onGroupEnter` ao entrar no grupo e `onGroupLeave` ao sair. `getShowDelay(baseDelay)` devolve 0 enquanto o grupo estiver quente (e o delay normal depois do cooldown). É o que o VTooltip usa internamente em listas densas.",
+ "example": "<script setup lang=\"ts\">\nimport { VButton, VTooltip } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <div style=\"display: flex; gap: 8px\">\n    <VTooltip v-for=\"label in ['Cortar', 'Copiar', 'Colar']\" :key=\"label\" :content=\"label\" warm-group=\"editor\">\n      <VButton size=\"sm\" variant=\"ghost\">{{ label }}</VButton>\n    </VTooltip>\n  </div>\n</template>",
+ "returns": [
+  {
+   "name": "getShowDelay",
+   "type": "(baseDelay?: number) => number",
+   "description": "0 se o grupo está quente; caso contrário o delay base (padrão 400 ms)."
+  },
+  {
+   "name": "onGroupEnter",
+   "type": "() => void",
+   "description": "Marca o grupo como quente."
+  },
+  {
+   "name": "onGroupLeave",
+   "type": "() => void",
+   "description": "Inicia o cooldown que esfria o grupo."
+  },
+  {
+   "name": "isWarm",
+   "type": "() => boolean",
+   "description": "Indica se o atraso ainda deve ser ignorado."
+  }
+ ],
+ "demo": true,
+ "api": [
+  {
+   "kind": "function",
+   "name": "useWarmTooltipGroup",
+   "signature": "useWarmTooltipGroup()",
+   "description": "Compartilha um relógio de “aquecimento” para tooltips vizinhos.",
+   "exported": true
+  }
+ ],
+ "props": [],
+ "events": [],
+ "slots": [],
+ "stories": [],
+ "playgroundArgs": {},
+ "libCategory": "motion",
+ "navParent": null
+}

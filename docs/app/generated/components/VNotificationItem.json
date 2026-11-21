@@ -1,0 +1,323 @@
+{
+ "name": "VNotificationItem",
+ "slug": "vnotificationitem",
+ "category": "feedback",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/feedback/VNotificationItem/VNotificationItem.vue",
+ "typesFile": "src/components/feedback/VNotificationItem/VNotificationItem.types.ts",
+ "storyFile": null,
+ "title": "NotificationItem",
+ "description": "Unidade de notificação com título, resumo, horário e estados (não lida, carregando, desabilitada). Combina com o VNotificationCenter, mas também funciona sozinha em listas e feeds.",
+ "tagline": "A flexible notification item for messages, activity, and system alerts.",
+ "usageNotes": "A variante `avatar` mostra a foto ou as iniciais; `system`, `success` e `actionable` mudam o destaque e as ações. Use `unread` com moderação. Eventos: `click`, `dismiss`, `menu` e `action`.",
+ "example": "<script setup lang=\"ts\">\nimport { VNotificationItem } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VNotificationItem\n    title=\"Sarah Chen mencionou você\"\n    preview=\"Comentou no checklist de lançamento.\"\n    time=\"há 2 min\"\n    unread\n    variant=\"avatar\"\n  />\n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "avatar",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VNotificationItem/VNotificationItem.types.ts",
+   "default": null
+  },
+  {
+   "name": "avatarAlt",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VNotificationItem/VNotificationItem.types.ts",
+   "default": null
+  },
+  {
+   "name": "title",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VNotificationItem/VNotificationItem.types.ts",
+   "default": null
+  },
+  {
+   "name": "preview",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VNotificationItem/VNotificationItem.types.ts",
+   "default": null
+  },
+  {
+   "name": "time",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VNotificationItem/VNotificationItem.types.ts",
+   "default": null
+  },
+  {
+   "name": "unread",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VNotificationItem/VNotificationItem.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "variant",
+   "type": "VNotificationItemVariant",
+   "expandedType": "VNotificationItemVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "success",
+     "avatar",
+     "system",
+     "actionable"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VNotificationItem/VNotificationItem.types.ts",
+   "default": "\"default\"",
+   "defaultValue": "default"
+  },
+  {
+   "name": "size",
+   "type": "VNotificationItemSize",
+   "expandedType": "VNotificationItemSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VNotificationItem/VNotificationItem.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VNotificationItem/VNotificationItem.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "loading",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VNotificationItem/VNotificationItem.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "dismissible",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VNotificationItem/VNotificationItem.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "showMenu",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VNotificationItem/VNotificationItem.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "actions",
+   "type": "VNotificationItemAction[]",
+   "expandedType": "VNotificationItemAction[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/feedback/VNotificationItem/VNotificationItem.types.ts",
+   "default": null
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VNotificationItem/VNotificationItem.types.ts",
+   "default": null
+  },
+  {
+   "name": "dismissLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VNotificationItem/VNotificationItem.types.ts",
+   "default": "\"Dismiss notification\"",
+   "defaultValue": "Dismiss notification"
+  },
+  {
+   "name": "menuLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VNotificationItem/VNotificationItem.types.ts",
+   "default": "\"Notification options\"",
+   "defaultValue": "Notification options"
+  }
+ ],
+ "events": [
+  {
+   "name": "click",
+   "payload": "",
+   "description": ""
+  },
+  {
+   "name": "dismiss",
+   "payload": "",
+   "description": ""
+  },
+  {
+   "name": "menu",
+   "payload": "",
+   "description": ""
+  },
+  {
+   "name": "action",
+   "payload": "key: string",
+   "description": ""
+  },
+  {
+   "name": "update:unread",
+   "payload": "value: boolean",
+   "description": ""
+  }
+ ],
+ "slots": [
+  {
+   "name": "avatar",
+   "props": []
+  },
+  {
+   "name": "title",
+   "props": []
+  },
+  {
+   "name": "time",
+   "props": []
+  },
+  {
+   "name": "preview",
+   "props": []
+  },
+  {
+   "name": "actions",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "unread": false,
+  "variant": "default",
+  "size": "md",
+  "disabled": false,
+  "loading": false,
+  "dismissible": false,
+  "showMenu": true,
+  "dismissLabel": "Dismiss notification",
+  "menuLabel": "Notification options"
+ },
+ "hasModel": false,
+ "stories": [],
+ "playgroundArgs": {
+  "title": "Sarah Chen mencionou você",
+  "preview": "Comentou no checklist de lançamento.",
+  "time": "há 2 min",
+  "unread": true,
+  "variant": "avatar"
+ },
+ "docs": {
+  "accessibility": "1. **ARIA role=\"listitem\"** — cada item com `role=\"listitem\"`.\n2. **Works within role=\"list\"** — lista contentora com `role=\"list\"` (ou `<ul>/<li>` nativos).\n3. **Keyboard navigable actions** — ações inline e `…` atingíveis e operáveis por teclado.\n4. **Visible focus indicators** — foco visível no item e nas ações (estado Focused action).\n5. **Sufficient color contrast** — título, preview e timestamp dentro do mínimo WCAG AA; estado lido/não-lido não depende só da cor (ponto + peso).\n6. **Meaningful alt text for avatars** — `alt=\"Sarah Chen\"` nas fotos; ícones decorativos com `aria-hidden`.\n7. **Supports screen readers** — título + tempo anunciados; mudança lido/não-lido via `aria-live` subtil ou região viva da lista.\n8. **Follows WCAG 2.2 AA** — conforme WCAG 2.2 AA."
+ },
+ "libCategory": "feedback",
+ "navParent": "VNotificationCenter"
+}

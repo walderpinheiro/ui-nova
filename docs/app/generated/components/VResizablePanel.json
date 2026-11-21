@@ -1,0 +1,441 @@
+{
+ "name": "VResizablePanel",
+ "slug": "vresizablepanel",
+ "category": "layout",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/containment/VResizablePanel/VResizablePanel.vue",
+ "typesFile": "src/components/containment/VResizablePanel/VResizablePanel.types.ts",
+ "storyFile": "src/components/containment/VResizablePanel/VResizablePanel.stories.ts",
+ "title": "Resizable Panel",
+ "description": "A flexible, accessible, and performant resizable panel for modern layouts. Resize with mouse, touch, or keyboard; persist via `v-model:size` + `localStorage` (Pro tip).",
+ "tagline": "A flexible, accessible, and performant resizable panel for modern layouts.",
+ "usageNotes": "",
+ "example": "<template>\n  <VResizablePanel\n    v-model:size=\"sidebarWidth\"\n    orientation=\"vertical\"\n    :min=\"200\"\n    :max=\"480\"\n    collapsible\n  >\n    \n  </VResizablePanel>\n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "size",
+   "type": "VResizablePanelSize",
+   "expandedType": "VResizablePanelSize",
+   "required": false,
+   "description": "v-model:size — largura (vertical) ou altura (horizontal) em px, ou preset sm|md|lg.",
+   "deprecated": false,
+   "control": {
+    "kind": "text",
+    "suggestions": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/containment/VResizablePanel/VResizablePanel.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "orientation",
+   "type": "VResizablePanelOrientation",
+   "expandedType": "VResizablePanelOrientation",
+   "required": false,
+   "description": "vertical = sidebar (handle vertical); horizontal = bottom drawer (handle horizontal).",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "vertical",
+     "horizontal"
+    ]
+   },
+   "declaredIn": "src/components/containment/VResizablePanel/VResizablePanel.types.ts",
+   "default": "undefined"
+  },
+  {
+   "name": "min",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "Tamanho mínimo permitido em px (spec §2 parte 4).",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/containment/VResizablePanel/VResizablePanel.types.ts",
+   "default": "0",
+   "defaultValue": 0
+  },
+  {
+   "name": "max",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "Tamanho máximo permitido em px (spec §2 parte 5).",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/containment/VResizablePanel/VResizablePanel.types.ts",
+   "default": "1200",
+   "defaultValue": 1200
+  },
+  {
+   "name": "collapsible",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Exibe o trigger de colapso ‹/› (spec §2 parte 6).",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/containment/VResizablePanel/VResizablePanel.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "variant",
+   "type": "VResizablePanelVariant",
+   "expandedType": "VResizablePanelVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "bottom",
+     "left",
+     "right",
+     "collapsible"
+    ]
+   },
+   "declaredIn": "src/components/containment/VResizablePanel/VResizablePanel.types.ts",
+   "default": "undefined"
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/containment/VResizablePanel/VResizablePanel.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "loading",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/containment/VResizablePanel/VResizablePanel.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/containment/VResizablePanel/VResizablePanel.types.ts",
+   "default": null
+  }
+ ],
+ "events": [
+  {
+   "name": "update:size",
+   "payload": "size: number",
+   "description": ""
+  },
+  {
+   "name": "resize",
+   "payload": "size: number",
+   "description": ""
+  },
+  {
+   "name": "collapse",
+   "payload": "",
+   "description": ""
+  },
+  {
+   "name": "expand",
+   "payload": "",
+   "description": ""
+  }
+ ],
+ "slots": [
+  {
+   "name": "default",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "size": "md",
+  "min": 0,
+  "max": 1200,
+  "collapsible": false,
+  "disabled": false,
+  "loading": false
+ },
+ "hasModel": false,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo.",
+   "args": {
+    "size": "md",
+    "variant": "left",
+    "orientation": "vertical",
+    "min": 200,
+    "max": 480
+   },
+   "render": {
+    "template": "<div style=\"height:320px;width:fit-content;max-width:100%\">\n  <VResizablePanel v-bind=\"args\" style=\"height:100%\">\n    <div style=\"font-weight:600;margin-bottom:12px\">Navigation</div>\n    <div style=\"display:grid;gap:8px;color:var(--v-color-text-muted)\">\n      <div>Home</div>\n      <div>Projects</div>\n      <div>Tasks</div>\n      <div>Settings</div>\n    </div>\n  </VResizablePanel>\n</div>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "left",
+      "orientation": "vertical",
+      "min": 200,
+      "max": 480
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "TwoPanels",
+   "name": "Two Panels",
+   "description": "Variação **Two Panels**.",
+   "args": {
+    "size": "md",
+    "variant": "left",
+    "orientation": "vertical",
+    "min": 200,
+    "max": 480
+   },
+   "render": {
+    "template": "<div\n  style=\"display:flex;align-items:stretch;height:360px;width:100%;max-width:100%;overflow:hidden;border:1px solid var(--v-color-border);border-radius:var(--v-radius-md)\"\n  data-test-id=\"docs-resizable-two-row\"\n>\n  <VResizablePanel\n    data-test-id=\"docs-resizable-two-left\"\n    variant=\"left\"\n    size=\"sm\"\n    style=\"height:100%;flex-shrink:0\"\n  >Left panel</VResizablePanel>\n  <VResizablePanel\n    data-test-id=\"docs-resizable-two-right\"\n    variant=\"right\"\n    size=\"sm\"\n    style=\"height:100%;flex:1;min-width:0\"\n  >Right panel</VResizablePanel>\n</div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Left",
+   "name": "Left",
+   "description": "Variação **Left**. Props: `variant=\"left\"`, `size=320`.",
+   "args": {
+    "size": 320,
+    "variant": "left",
+    "orientation": "vertical",
+    "min": 200,
+    "max": 480
+   },
+   "render": null
+  },
+  {
+   "key": "Right",
+   "name": "Right",
+   "description": "Variação **Right**. Props: `variant=\"right\"`, `size=320`.",
+   "args": {
+    "size": 320,
+    "variant": "right",
+    "orientation": "vertical",
+    "min": 200,
+    "max": 480
+   },
+   "render": null
+  },
+  {
+   "key": "Bottom",
+   "name": "Bottom",
+   "description": "Variação **Bottom**. Props: `variant=\"bottom\"`, `orientation=\"horizontal\"`, `size=240`.",
+   "args": {
+    "size": 240,
+    "variant": "bottom",
+    "orientation": "horizontal",
+    "min": 200,
+    "max": 480
+   },
+   "render": null
+  },
+  {
+   "key": "Collapsible",
+   "name": "Collapsible",
+   "description": "Variação **Recolhível**. Props: `variant=\"collapsible\"`, `collapsible=true`, `size=320`.",
+   "args": {
+    "size": 320,
+    "variant": "collapsible",
+    "orientation": "vertical",
+    "min": 200,
+    "max": 480,
+    "collapsible": true
+   },
+   "render": {
+    "template": "<div style=\"height:320px;width:fit-content;max-width:100%\">\n  <VResizablePanel v-bind=\"args\" style=\"height:100%\">\n    <div style=\"font-weight:600;margin-bottom:12px\">Navigation</div>\n    <div style=\"display:grid;gap:8px;color:var(--v-color-text-muted)\">\n      <div>Home</div>\n      <div>Projects</div>\n      <div>Tasks</div>\n      <div>Settings</div>\n    </div>\n  </VResizablePanel>\n</div>",
+    "state": {
+     "args": {
+      "size": 320,
+      "variant": "collapsible",
+      "orientation": "vertical",
+      "min": 200,
+      "max": 480,
+      "collapsible": true
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "Variação **Desabilitado**. Props: `disabled=true`.",
+   "args": {
+    "size": "md",
+    "variant": "left",
+    "orientation": "vertical",
+    "min": 200,
+    "max": 480,
+    "disabled": true
+   },
+   "render": null
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Variação **Tamanhos**.",
+   "args": {
+    "size": "md",
+    "variant": "left",
+    "orientation": "vertical",
+    "min": 200,
+    "max": 480
+   },
+   "render": {
+    "template": "<div style=\"display:flex;gap:12px;align-items:stretch\" data-test-id=\"docs-resizable-size-row\"><VResizablePanel data-test-id=\"docs-resizable-size-240\" size=\"sm\">Small 240</VResizablePanel><VResizablePanel data-test-id=\"docs-resizable-size-320\" size=\"md\">Medium 320</VResizablePanel><VResizablePanel data-test-id=\"docs-resizable-size-480\" size=\"lg\">Large 480</VResizablePanel></div>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "left",
+      "orientation": "vertical",
+      "min": 200,
+      "max": 480
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Variants",
+   "name": "Variants",
+   "description": "Variação **Variantes**.",
+   "args": {
+    "size": "md",
+    "variant": "left",
+    "orientation": "vertical",
+    "min": 200,
+    "max": 480
+   },
+   "render": {
+    "template": "<div style=\"display:flex;gap:12px;align-items:stretch\"><VResizablePanel data-test-id=\"docs-resizable-variant-left\" variant=\"left\" size=\"sm\">Left</VResizablePanel><VResizablePanel data-test-id=\"docs-resizable-variant-right\" variant=\"right\" size=\"sm\">Right</VResizablePanel><VResizablePanel data-test-id=\"docs-resizable-variant-bottom\" variant=\"bottom\" orientation=\"horizontal\" size=\"sm\">Bottom</VResizablePanel><VResizablePanel data-test-id=\"docs-resizable-variant-collapsible\" variant=\"collapsible\" collapsible size=\"sm\">Collapsible</VResizablePanel></div>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "left",
+      "orientation": "vertical",
+      "min": 200,
+      "max": 480
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Loading",
+   "name": "Loading",
+   "description": "Variação **Carregando**. Props: `loading=true`.",
+   "args": {
+    "size": "md",
+    "variant": "left",
+    "orientation": "vertical",
+    "min": 200,
+    "max": 480,
+    "loading": true
+   },
+   "render": null
+  },
+  {
+   "key": "States",
+   "name": "States",
+   "description": "Variação **Estados**.",
+   "args": {
+    "size": "md",
+    "variant": "left",
+    "orientation": "vertical",
+    "min": 200,
+    "max": 480
+   },
+   "render": {
+    "template": "<div style=\"display:flex;gap:12px;align-items:stretch;flex-wrap:wrap;min-height:280px\">\n  <VResizablePanel data-test-id=\"docs-resizable-state-default\" size=\"sm\">Default</VResizablePanel>\n  <VResizablePanel data-test-id=\"docs-resizable-state-hover\" size=\"sm\" class=\"v-resizable-panel--state-hover\">Hover</VResizablePanel>\n  <VResizablePanel data-test-id=\"docs-resizable-state-focus\" size=\"sm\" class=\"v-resizable-panel--state-focus\">Focus</VResizablePanel>\n  <VResizablePanel data-test-id=\"docs-resizable-state-dragging\" size=\"sm\" class=\"v-resizable-panel--state-dragging\">Dragging</VResizablePanel>\n  <VResizablePanel data-test-id=\"docs-resizable-state-collapsed\" variant=\"collapsible\" collapsible size=\"sm\" class=\"v-resizable-panel--collapsed\">Collapsed</VResizablePanel>\n  <VResizablePanel data-test-id=\"docs-resizable-state-disabled\" size=\"sm\" disabled>Disabled</VResizablePanel>\n</div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  }
+ ],
+ "playgroundArgs": {
+  "size": 320,
+  "variant": "left",
+  "orientation": "vertical",
+  "min": 200,
+  "max": 480
+ },
+ "docs": {
+  "accessibility": "Handle `role=\"separator\"` with `tabindex=\"0\"`, `aria-orientation`, `aria-valuemin/max/now` + `aria-valuetext`; polite `aria-live` region (`v-resizable-panel-live`); collapse trigger with `aria-expanded`; keyboard arrows/Home/End/Enter; `:focus-visible` ring; reduced motion honored.",
+  "states": "Default · Hover handle · Focus handle (`:focus-visible` ring) · Dragging · Collapsed · Disabled.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Resize (programmatic/collapse) | width/height | 160ms | out |\n| Drag (continuous) | width/height direct, `transition: none` | — | — |\n| Hover/Focus | background/outline | 100ms | standard |\n\nRespeitar `prefers-reduced-motion`.",
+  "anatomy": ""
+ },
+ "libCategory": "containment",
+ "navParent": null
+}

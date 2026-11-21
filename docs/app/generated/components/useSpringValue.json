@@ -1,0 +1,48 @@
+{
+ "name": "useSpringValue",
+ "slug": "usespringvalue",
+ "category": "composables",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "kind": "module",
+ "source": "src/composables/useSpringValue.ts",
+ "title": "useSpringValue",
+ "description": "Anima um número até o alvo com uma mola amortecida (`springStep`). Respeita `useReducedMotion` e pode pular a transição com `immediate`.",
+ "usageNotes": "Passe um `Ref<number>` como alvo. O retorno `value` é o número interpolado; `jump` vai ao valor sem animar; `start` retoma o loop. Ajuste `stiffness` (padrão 180) e `damping` (18) se precisar de outra curva.",
+ "example": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { useSpringValue, VButton } from 'vueui-nova-kit'\n\nconst target = ref(24)\nconst { value } = useSpringValue(target)\n</script>\n\n<template>\n  <VButton @click=\"target = target === 24 ? 80 : 24\">Alternar</VButton>\n  <div :style=\"{ width: value + '%' }\" />\n</template>",
+ "returns": [
+  {
+   "name": "value",
+   "type": "Ref<number>",
+   "description": "Valor interpolado da mola."
+  },
+  {
+   "name": "jump",
+   "type": "(next: number) => void",
+   "description": "Define o valor imediatamente, cancelando o frame em curso."
+  },
+  {
+   "name": "start",
+   "type": "() => void",
+   "description": "Reinicia a animação em direção ao alvo atual."
+  }
+ ],
+ "demo": true,
+ "api": [
+  {
+   "kind": "function",
+   "name": "useSpringValue",
+   "signature": "useSpringValue(target: Ref<number>, options: { stiffness?: number; damping?: number; immediate?: boolean } = {})",
+   "description": "Observa um Ref alvo e anima um valor com mola, pulando a transição se o movimento reduzido estiver ativo.",
+   "exported": true
+  }
+ ],
+ "props": [],
+ "events": [],
+ "slots": [],
+ "stories": [],
+ "playgroundArgs": {},
+ "libCategory": "motion",
+ "navParent": null
+}

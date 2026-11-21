@@ -1,0 +1,72 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as MotionStories from './Motion.stories';
+
+<Meta of={MotionStories} />
+
+# Motion
+
+**Categoria:** Foundations
+
+Durações (`--v-motion-*`), curvas (`--v-ease-*`) e tokens de estado (`--v-state-press-scale`, opacidades disabled/loading). Respeita `prefers-reduced-motion` via override automático em `:root`.
+
+## 1. Classes funcionais
+
+<Canvas of={MotionStories.FunctionalClasses} />
+
+## 2. Exemplos visuais
+
+<Canvas of={MotionStories.Examples} />
+
+## 3. Como customizar
+
+<Canvas of={MotionStories.Customize} />
+
+## 4. Tokens (busca)
+
+<Canvas of={MotionStories.TokenCatalogStory} />
+
+## 5. MotionMicro
+
+Micro-interações são transições curtas de feedback (press, hover, foco, estado) e ritmos de stagger que acompanham um elemento. Todos os tokens abaixo são declarados em `src/tokens/_tokens.scss` e expostos como `--v-motion-*`. Use-os no lugar de valores literais de duração.
+
+| Token CSS | Valor padrão | Uso típico | Exemplos no repo |
+|---|---|---|---|
+| `--v-motion-fast` | 100ms | Hover, troca de cor, transição de thumb e de borda | `VCard`, `VSlider`, `VSplitView` |
+| `--v-motion-card-hover` | 150ms | Elevação de card no hover | `VCard` |
+| `--v-motion-press` | 80ms | Resposta ao pressionar (`:active`) | `VSegmentedControl`, `VPromptBar` |
+| `--v-motion-normal` | 160ms | Transição de estado padrão, settle de layout | `VTable`, `VBarChart`, `VSplitView` |
+| `--v-motion-slow` | 300ms | Transições amplas e de maior área | Zerado no reduced motion (sem uso direto verificado nos componentes) |
+| `--v-motion-feedback` | 160ms | Confirmação de ação (sucesso, erro) | Token declarado; sem uso direto nos componentes hoje |
+| `--v-motion-emphasis` | 420ms | Animação de destaque em loop curto | `VSlider` (wake bars) |
+| `--v-motion-ambient` | 1600ms | Animação ambiente contínua (pulso, brilho) | `VCard`, `VAudioRecorder`, `VMasonryGrid` |
+| `--v-motion-stagger-tight` | 40ms | Atraso entre itens de um grupo compacto | `VSlider` (barras do wake) |
+| `--v-motion-stagger-normal` | 60ms | Atraso entre itens de um grupo maior | `VThoughtLine` |
+| `--v-ease-out` | `cubic-bezier(0, 0, 0.2, 1)` | Entrada e assentamento | Maioria das micro-interações |
+| `--v-ease-standard` | `cubic-bezier(0.2, 0.8, 0.2, 1)` | Transições de tamanho e posição | `VSplitView` |
+
+Regras de uso:
+
+- Micro-interações animam apenas `transform` e `opacity`. Animar `width`, `height` ou `top` é exceção e deve ter justificativa.
+- Durante gesto direto (arraste), não animar. A resposta é 1:1 ao ponteiro e a transição só entra ao soltar.
+- Stagger usa `animation-delay` com `index * token`, sem somar durações no código.
+- Não crie um novo valor de duração para uma micro-interação. Escolha o token mais próximo.
+
+### Reduced motion
+
+Quando o usuário ativa `prefers-reduced-motion: reduce`, o mixin `v-motion-reduced` em `src/tokens/_tokens.scss` redefine os tokens em `:root`, `[data-theme]`, `.v-theme-dark` e `.v-theme-light`:
+
+| Token | Com reduced motion |
+|---|---|
+| `--v-motion-fast`, `--v-motion-card-hover`, `--v-motion-normal`, `--v-motion-press`, `--v-motion-slow` | `0ms` |
+| `--v-motion-feedback`, `--v-motion-emphasis`, `--v-motion-ambient` | `0ms` |
+| `--v-motion-stagger-tight`, `--v-motion-stagger-normal` | `0ms` |
+| `--v-motion-spring-duration` | `0ms` |
+| `--v-motion-spin-duration` | Mantém `--v-motion-ambient` (o spinner gira devagar em vez de parar) |
+
+Efeitos práticos:
+
+- Transições e animações que usam esses tokens passam a acontecer de forma instantânea. A mudança de estado continua, sem movimento.
+- Animações em loop (`--v-motion-ambient`, `--v-motion-emphasis`) ficam paradas quando o componente também define `animation: none` no bloco `@media (prefers-reduced-motion: reduce)`. Esse é o caso de `VSlider` (wake bars).
+- O spinner é a única exceção: ele continua girando, mais devagar, para indicar atividade.
+
+Para componentes novos, siga o mesmo padrão: use os tokens e inclua um bloco `@media (prefers-reduced-motion: reduce)` que zere `transition` e `animation` quando o movimento não for essencial.

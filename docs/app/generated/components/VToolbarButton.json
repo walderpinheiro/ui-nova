@@ -1,0 +1,150 @@
+{
+ "name": "VToolbarButton",
+ "slug": "vtoolbarbutton",
+ "category": "acoes",
+ "parent": "VToolbar",
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/navigation/VToolbar/VToolbarButton.vue",
+ "typesFile": "src/components/navigation/VToolbar/VToolbar.types.ts",
+ "storyFile": null,
+ "title": "ToolbarButton",
+ "description": "Botão da VToolbar: ícone, rótulo ou os dois, com variante, estado ativo e menu opcional. Pense nele como a ação de uma barra de produtividade, não como um VButton genérico.",
+ "tagline": "",
+ "usageNotes": "Coloque-o dentro de um `VToolbar` (ou de um `VToolbarGroup`). Se for só ícone, informe `ariaLabel`. `menu` abre um menu de ações a partir do botão.",
+ "example": "<script setup lang=\"ts\">\nimport { VToolbar, VToolbarButton } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VToolbar aria-label=\"Ações do editor\">\n    <VToolbarButton label=\"Arquivo\" />\n    <VToolbarButton label=\"Editar\" />\n  </VToolbar>\n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "icon",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VToolbar/VToolbar.types.ts",
+   "default": null
+  },
+  {
+   "name": "label",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VToolbar/VToolbar.types.ts",
+   "default": null
+  },
+  {
+   "name": "variant",
+   "type": "VToolbarButtonVariant",
+   "expandedType": "VToolbarButtonVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "primary",
+     "toggle"
+    ]
+   },
+   "declaredIn": "src/components/navigation/VToolbar/VToolbar.types.ts",
+   "default": "\"default\"",
+   "defaultValue": "default"
+  },
+  {
+   "name": "active",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VToolbar/VToolbar.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VToolbar/VToolbar.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "menu",
+   "type": "VToolbarMenuItem[]",
+   "expandedType": "VToolbarMenuItem[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/navigation/VToolbar/VToolbar.types.ts",
+   "default": null
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VToolbar/VToolbar.types.ts",
+   "default": null
+  }
+ ],
+ "events": [
+  {
+   "name": "click",
+   "payload": "event: MouseEvent",
+   "description": ""
+  },
+  {
+   "name": "select",
+   "payload": "value: string",
+   "description": ""
+  },
+  {
+   "name": "open-change",
+   "payload": "open: boolean",
+   "description": ""
+  }
+ ],
+ "slots": [],
+ "defaults": {
+  "variant": "default",
+  "active": false,
+  "disabled": false
+ },
+ "hasModel": false,
+ "stories": [],
+ "playgroundArgs": {
+  "label": "Arquivo"
+ },
+ "docs": null,
+ "libCategory": "navigation",
+ "navParent": "VToolbar"
+}

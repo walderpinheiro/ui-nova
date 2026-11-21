@@ -1,0 +1,397 @@
+{
+ "name": "VToast",
+ "slug": "vtoast",
+ "category": "feedback",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/feedback/VToast/VToast.vue",
+ "typesFile": "src/components/feedback/VToast/VToast.types.ts",
+ "storyFile": "src/components/feedback/VToast/VToast.stories.ts",
+ "title": "Toast",
+ "description": "Mensagem transitória de feedback (transient feedback message) que informa ação, evento de sistema ou atualização de status de forma breve e não intrusiva. Aparece temporariamente, mantém o usuário informado e desaparece automaticamente. Promessa hero: \"Deliver feedback without interruption.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "message",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VToast/VToast.types.ts",
+   "default": null
+  },
+  {
+   "name": "variant",
+   "type": "VToastVariant",
+   "expandedType": "VToastVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "warning",
+     "success",
+     "error",
+     "info",
+     "loading"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VToast/VToast.types.ts",
+   "default": "\"info\"",
+   "defaultValue": "info"
+  },
+  {
+   "name": "size",
+   "type": "VToastSize",
+   "expandedType": "VToastSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VToast/VToast.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "duration",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/feedback/VToast/VToast.types.ts",
+   "default": "5000",
+   "defaultValue": 5000
+  },
+  {
+   "name": "closable",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VToast/VToast.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "showProgress",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VToast/VToast.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "loading",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VToast/VToast.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VToast/VToast.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "dismissLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VToast/VToast.types.ts",
+   "default": null
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VToast/VToast.types.ts",
+   "default": null
+  },
+  {
+   "name": "modelValue",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VToast/VToast.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "motion",
+   "type": "VMotionLevel",
+   "expandedType": "VMotionLevel",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "expressive",
+     "none"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VToast/VToast.types.ts",
+   "default": "V_MOTION_DEFAULT (\"expressive\")",
+   "defaultValue": "expressive"
+  }
+ ],
+ "events": [
+  {
+   "name": "update:modelValue",
+   "payload": "value: boolean",
+   "description": ""
+  },
+  {
+   "name": "close",
+   "payload": "",
+   "description": ""
+  }
+ ],
+ "slots": [
+  {
+   "name": "icon",
+   "props": []
+  },
+  {
+   "name": "default",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "variant": "info",
+  "size": "md",
+  "duration": 5000,
+  "closable": true,
+  "showProgress": true,
+  "loading": false,
+  "disabled": false,
+  "modelValue": true,
+  "motion": "expressive"
+ },
+ "hasModel": true,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo.",
+   "args": {
+    "message": "New updates are available.",
+    "size": "md",
+    "variant": "info",
+    "duration": 5000
+   },
+   "render": null
+  },
+  {
+   "key": "Success",
+   "name": "Success",
+   "description": "Variação **Sucesso**. Props: `variant=\"success\"`, `message=\"Project saved successfully.\"`.",
+   "args": {
+    "message": "Project saved successfully.",
+    "size": "md",
+    "variant": "success",
+    "duration": 5000
+   },
+   "render": null
+  },
+  {
+   "key": "Warning",
+   "name": "Warning",
+   "description": "Variação **Aviso**. Props: `variant=\"warning\"`, `message=\"Connection is unstable.\"`.",
+   "args": {
+    "message": "Connection is unstable.",
+    "size": "md",
+    "variant": "warning",
+    "duration": 5000
+   },
+   "render": null
+  },
+  {
+   "key": "Error",
+   "name": "Error",
+   "description": "Variação **Erro**. Props: `variant=\"error\"`, `message=\"Failed to upload file.\"`.",
+   "args": {
+    "message": "Failed to upload file.",
+    "size": "md",
+    "variant": "error",
+    "duration": 5000
+   },
+   "render": null
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Variação **Tamanhos**.",
+   "args": {
+    "message": "New updates are available.",
+    "size": "md",
+    "variant": "info",
+    "duration": 5000
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-direction:column;gap:12px;max-width:420px;\">\n  <VToast size=\"sm\" variant=\"success\" message=\"Saved successfully.\" :duration=\"0\" />\n  <VToast size=\"md\" variant=\"success\" message=\"Saved successfully.\" :duration=\"0\" />\n  <VToast size=\"lg\" variant=\"success\" message=\"Saved successfully.\" :duration=\"0\" />\n</div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Loading",
+   "name": "Loading",
+   "description": "Variação **Carregando**. Props: `variant=\"loading\"`, `message=\"Enviando arquivo…\"`, `duration=0`.",
+   "args": {
+    "message": "Enviando arquivo…",
+    "size": "md",
+    "variant": "loading",
+    "duration": 0
+   },
+   "render": null
+  },
+  {
+   "key": "WithoutProgressNotClosable",
+   "name": "Without Progress Not Closable",
+   "description": "Variação **Sem Progress Not Closable**. Props: `showProgress=false`, `closable=false`, `message=\"Toast fixo, sem barra e sem…\"`, `duration=0`.",
+   "args": {
+    "message": "Toast fixo, sem barra e sem botão de fechar.",
+    "size": "md",
+    "variant": "info",
+    "duration": 0,
+    "showProgress": false,
+    "closable": false
+   },
+   "render": null
+  },
+  {
+   "key": "Stack",
+   "name": "Stack (useVToastQueue)",
+   "description": "Fila de toasts com `VToastStack` + `useVToastQueue()`. O stack é teleportado para o `body`; escolha `placement` entre os seis cantos/centros.",
+   "args": {
+    "message": "New updates are available.",
+    "size": "md",
+    "variant": "info",
+    "duration": 5000
+   },
+   "render": {
+    "template": "<div style=\"display:flex;gap:8px;flex-wrap:wrap;align-items:center;\">\n      <VToastStack ref=\"stack\" :placement=\"placement\" />\n      <VButton variant=\"primary\" @click=\"push\">Adicionar toast</VButton>\n      <VButton variant=\"outline\" @click=\"clear\">Limpar</VButton>\n      <select v-model=\"placement\"><option v-for=\"p in placements\" :key=\"p\" :value=\"p\">{{ p }}</option></select>\n    </div>",
+    "state": {
+     "stack": null,
+     "placement": "top-right",
+     "placements": [
+      "top-right",
+      "top-left",
+      "top-center",
+      "bottom-right",
+      "bottom-left",
+      "bottom-center"
+     ]
+    },
+    "kinds": {
+     "stack": "ref",
+     "placement": "ref",
+     "placements": "plain",
+     "push": "plain",
+     "clear": "plain"
+    },
+    "fns": {
+     "push": "() => stack.value?.push({ message: `Notifica\\xE7\\xE3o #${++n}`, variant: variants[n % 4], duration: 4e3 })",
+     "clear": "() => stack.value?.clear()"
+    },
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "Variação **Desabilitado**. Props: `disabled=true`, `duration=0`.",
+   "args": {
+    "message": "New updates are available.",
+    "size": "md",
+    "variant": "info",
+    "duration": 0,
+    "disabled": true
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "message": "New updates are available.",
+  "size": "md",
+  "variant": "info",
+  "duration": 5000
+ },
+ "docs": {
+  "accessibility": "Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.",
+  "states": "Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | background/transform | 100ms | standard |\n| Focus | outline/box-shadow | 100ms | standard |\n| Enter/Exit | opacity/transform | 160ms | standard |\n\nRespeitar `prefers-reduced-motion`.",
+  "anatomy": ""
+ },
+ "libCategory": "feedback",
+ "navParent": null
+}

@@ -1,0 +1,433 @@
+{
+ "name": "VBottomUtilityBar",
+ "slug": "vbottomutilitybar",
+ "category": "navegacao",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/navigation/VBottomUtilityBar/VBottomUtilityBar.vue",
+ "typesFile": "src/components/navigation/VBottomUtilityBar/VBottomUtilityBar.types.ts",
+ "storyFile": "src/components/navigation/VBottomUtilityBar/VBottomUtilityBar.stories.ts",
+ "title": "Bottom Utility Bar",
+ "description": "Componente VueUI Nova para **bottom utility bar**, seguindo tokens semânticos e Light Mode como referência principal.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VBottomUtilityBar/VBottomUtilityBar.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "loading",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VBottomUtilityBar/VBottomUtilityBar.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "size",
+   "type": "VBottomUtilityBarSize",
+   "expandedType": "VBottomUtilityBarSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/navigation/VBottomUtilityBar/VBottomUtilityBar.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "variant",
+   "type": "VBottomUtilityBarVariant",
+   "expandedType": "VBottomUtilityBarVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "primary",
+     "subtle"
+    ]
+   },
+   "declaredIn": "src/components/navigation/VBottomUtilityBar/VBottomUtilityBar.types.ts",
+   "default": "\"default\"",
+   "defaultValue": "default"
+  },
+  {
+   "name": "fixed",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VBottomUtilityBar/VBottomUtilityBar.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "safeArea",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VBottomUtilityBar/VBottomUtilityBar.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "bordered",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VBottomUtilityBar/VBottomUtilityBar.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VBottomUtilityBar/VBottomUtilityBar.types.ts",
+   "default": null
+  }
+ ],
+ "events": [],
+ "slots": [
+  {
+   "name": "status",
+   "props": []
+  },
+  {
+   "name": "default",
+   "props": []
+  },
+  {
+   "name": "actions",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "disabled": false,
+  "loading": false,
+  "size": "md",
+  "variant": "default",
+  "fixed": true,
+  "safeArea": true,
+  "bordered": true
+ },
+ "hasModel": false,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo. Slots usados: `#status`, `#actions`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "fixed": false,
+    "safeArea": true,
+    "bordered": true,
+    "ariaLabel": "Editor utility bar"
+   },
+   "render": {
+    "template": "<VBottomUtilityBar v-bind=\"args\">\n  <template #status>3 items selected</template>\n  <span>Draft saved · 2 min ago</span>\n  <template #actions>\n    <VButton variant=\"outline\" size=\"sm\">Cancel</VButton>\n    <VButton variant=\"primary\" size=\"sm\">Save</VButton>\n  </template>\n</VBottomUtilityBar>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "default",
+      "fixed": false,
+      "safeArea": true,
+      "bordered": true,
+      "ariaLabel": "Editor utility bar"
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "StatusOnly",
+   "name": "Status Only",
+   "description": "Variação **Status somente**. Slots usados: `#status`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "fixed": false,
+    "safeArea": true,
+    "bordered": true,
+    "ariaLabel": "Editor utility bar"
+   },
+   "render": {
+    "template": "<VBottomUtilityBar v-bind=\"args\">\n  <template #status>Syncing changes…</template>\n</VBottomUtilityBar>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "default",
+      "fixed": false,
+      "safeArea": true,
+      "bordered": true,
+      "ariaLabel": "Editor utility bar"
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "ActionsOnly",
+   "name": "Actions Only",
+   "description": "Variação **Ações somente**. Slots usados: `#actions`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "fixed": false,
+    "safeArea": true,
+    "bordered": true,
+    "ariaLabel": "Editor utility bar"
+   },
+   "render": {
+    "template": "<VBottomUtilityBar v-bind=\"args\">\n  <span>Continue editing your document</span>\n  <template #actions>\n    <VButton variant=\"ghost\" size=\"sm\">Undo</VButton>\n    <VButton variant=\"ghost\" size=\"sm\">Redo</VButton>\n  </template>\n</VBottomUtilityBar>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "default",
+      "fixed": false,
+      "safeArea": true,
+      "bordered": true,
+      "ariaLabel": "Editor utility bar"
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Primary",
+   "name": "Primary",
+   "description": "Variação **Primária**. Props: `variant=\"primary\"`. Slots usados: `#actions`.",
+   "args": {
+    "size": "md",
+    "variant": "primary",
+    "fixed": false,
+    "safeArea": true,
+    "bordered": true,
+    "ariaLabel": "Editor utility bar"
+   },
+   "render": {
+    "template": "<VBottomUtilityBar v-bind=\"args\">\n  <span>Ready to publish</span>\n  <template #actions>\n    <VButton variant=\"ghost\" size=\"sm\">Preview</VButton>\n    <VButton variant=\"inverse\" size=\"sm\">Publish</VButton>\n  </template>\n</VBottomUtilityBar>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "primary",
+      "fixed": false,
+      "safeArea": true,
+      "bordered": true,
+      "ariaLabel": "Editor utility bar"
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "FixedPreview",
+   "name": "Fixed Preview",
+   "description": "Variação **Fixed Preview**. Props: `fixed=true`. Slots usados: `#status`, `#actions`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "fixed": true,
+    "safeArea": true,
+    "bordered": true,
+    "ariaLabel": "Editor utility bar"
+   },
+   "render": {
+    "template": "<div style=\"position:relative;height:180px;border:1px dashed var(--v-color-border);border-radius:12px;overflow:hidden;\">\n  <div style=\"padding:24px;color:var(--v-color-text-muted);\">Scrollable content area…</div>\n  <VBottomUtilityBar v-bind=\"args\">\n    <template #status>Fixed bar</template>\n    <span>Bottom utility actions</span>\n    <template #actions><VButton variant=\"ghost\" size=\"sm\">Action</VButton></template>\n  </VBottomUtilityBar>\n</div>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "default",
+      "fixed": true,
+      "safeArea": true,
+      "bordered": true,
+      "ariaLabel": "Editor utility bar"
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "Variação **Desabilitado**. Props: `disabled=true`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "fixed": false,
+    "safeArea": true,
+    "bordered": true,
+    "ariaLabel": "Editor utility bar",
+    "disabled": true
+   },
+   "render": {
+    "template": "<VBottomUtilityBar v-bind=\"args\">\n  <span>Disabled utility bar</span>\n</VBottomUtilityBar>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "default",
+      "fixed": false,
+      "safeArea": true,
+      "bordered": true,
+      "ariaLabel": "Editor utility bar",
+      "disabled": true
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Loading",
+   "name": "Loading",
+   "description": "Variação **Carregando**. Props: `loading=true`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "fixed": false,
+    "safeArea": true,
+    "bordered": true,
+    "ariaLabel": "Editor utility bar",
+    "loading": true
+   },
+   "render": {
+    "template": "<VBottomUtilityBar v-bind=\"args\">\n  <span>Loading utility bar</span>\n</VBottomUtilityBar>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "default",
+      "fixed": false,
+      "safeArea": true,
+      "bordered": true,
+      "ariaLabel": "Editor utility bar",
+      "loading": true
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Variação **Tamanhos**.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "fixed": false,
+    "safeArea": true,
+    "bordered": true,
+    "ariaLabel": "Editor utility bar"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-direction:column;gap:12px;\">\n  <VBottomUtilityBar size=\"sm\"><span>Small bar</span></VBottomUtilityBar>\n  <VBottomUtilityBar size=\"md\"><span>Medium bar</span></VBottomUtilityBar>\n  <VBottomUtilityBar size=\"lg\"><span>Large bar</span></VBottomUtilityBar>\n</div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  }
+ ],
+ "playgroundArgs": {
+  "size": "md",
+  "variant": "default",
+  "fixed": false,
+  "safeArea": true,
+  "bordered": true,
+  "ariaLabel": "Editor utility bar"
+ },
+ "docs": {
+  "accessibility": "Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.",
+  "states": "Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | background/transform | 100ms | standard |\n| Focus | outline/box-shadow | 100ms | standard |\n| Enter/Exit | opacity/transform | 160ms | standard |\n\nRespeitar `prefers-reduced-motion`.",
+  "anatomy": ""
+ },
+ "libCategory": "navigation",
+ "navParent": null
+}

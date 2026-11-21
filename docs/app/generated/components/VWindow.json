@@ -1,0 +1,648 @@
+{
+ "name": "VWindow",
+ "slug": "vwindow",
+ "category": "superficies",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/containment/VWindow/VWindow.vue",
+ "typesFile": "src/components/containment/VWindow/VWindow.types.ts",
+ "storyFile": "src/components/containment/VWindow/VWindow.stories.ts",
+ "title": "Window",
+ "description": "Desktop-like application container (spec `DESIGN-SPEC.md`): titlebar com semáforo macOS + app icon + título + ações, sidebar Overview/Notes/Tasks/Assets/Settings, content area, resize handle e backdrop no modal.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<Window v-model:open=\"open\" title=\"Project Notes\" :width=\"960\" :height=\"640\">\n  <template #default>\n    <p class=\"text-slate-600\">Your content goes here.</p>\n  </template>\n</Window>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "title",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/containment/VWindow/VWindow.types.ts",
+   "default": null
+  },
+  {
+   "name": "modelValue",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/containment/VWindow/VWindow.types.ts",
+   "default": "undefined"
+  },
+  {
+   "name": "open",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/containment/VWindow/VWindow.types.ts",
+   "default": "undefined"
+  },
+  {
+   "name": "size",
+   "type": "VWindowSize",
+   "expandedType": "VWindowSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/containment/VWindow/VWindow.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "variant",
+   "type": "VWindowVariant",
+   "expandedType": "VWindowVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "minimal",
+     "borderless",
+     "modal"
+    ]
+   },
+   "declaredIn": "src/components/containment/VWindow/VWindow.types.ts",
+   "default": "\"default\"",
+   "defaultValue": "default"
+  },
+  {
+   "name": "active",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/containment/VWindow/VWindow.types.ts",
+   "default": "undefined"
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/containment/VWindow/VWindow.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "loading",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/containment/VWindow/VWindow.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "resizable",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/containment/VWindow/VWindow.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "showActions",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/containment/VWindow/VWindow.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "showTrafficLights",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/containment/VWindow/VWindow.types.ts",
+   "default": "undefined"
+  },
+  {
+   "name": "showAppIcon",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/containment/VWindow/VWindow.types.ts",
+   "default": "undefined"
+  },
+  {
+   "name": "showMinimize",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/containment/VWindow/VWindow.types.ts",
+   "default": "undefined"
+  },
+  {
+   "name": "showSidebar",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/containment/VWindow/VWindow.types.ts",
+   "default": "undefined"
+  },
+  {
+   "name": "width",
+   "type": "number | string",
+   "expandedType": "string | number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/containment/VWindow/VWindow.types.ts",
+   "default": null
+  },
+  {
+   "name": "height",
+   "type": "number | string",
+   "expandedType": "string | number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/containment/VWindow/VWindow.types.ts",
+   "default": null
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/containment/VWindow/VWindow.types.ts",
+   "default": null
+  }
+ ],
+ "events": [
+  {
+   "name": "update:modelValue",
+   "payload": "value: boolean",
+   "description": ""
+  },
+  {
+   "name": "close",
+   "payload": "",
+   "description": ""
+  },
+  {
+   "name": "minimize",
+   "payload": "",
+   "description": ""
+  },
+  {
+   "name": "maximize",
+   "payload": "",
+   "description": ""
+  },
+  {
+   "name": "resize",
+   "payload": "direction: string",
+   "description": ""
+  }
+ ],
+ "slots": [
+  {
+   "name": "icon",
+   "props": []
+  },
+  {
+   "name": "title",
+   "props": []
+  },
+  {
+   "name": "sidebar",
+   "props": []
+  },
+  {
+   "name": "default",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "size": "md",
+  "variant": "default",
+  "disabled": false,
+  "loading": false,
+  "resizable": false,
+  "showActions": true
+ },
+ "hasModel": true,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "title": "Project Notes",
+    "active": true,
+    "resizable": true,
+    "width": 960,
+    "height": 640
+   },
+   "render": null
+  },
+  {
+   "key": "ProjectNotes",
+   "name": "Project Notes",
+   "description": "Variação **Project Notes**. Props: `title=\"Project Notes\"`, `active=true`, `resizable=true`, `width=960`, `height=640`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "title": "Project Notes",
+    "active": true,
+    "resizable": true,
+    "width": 960,
+    "height": 640
+   },
+   "render": null
+  },
+  {
+   "key": "Minimal",
+   "name": "Minimal",
+   "description": "Variação **Minimal**. Props: `variant=\"minimal\"`.",
+   "args": {
+    "size": "md",
+    "variant": "minimal",
+    "title": "Project Notes",
+    "active": true,
+    "resizable": true,
+    "width": 960,
+    "height": 640
+   },
+   "render": null
+  },
+  {
+   "key": "Borderless",
+   "name": "Borderless",
+   "description": "Variação **Borderless**. Props: `variant=\"borderless\"`.",
+   "args": {
+    "size": "md",
+    "variant": "borderless",
+    "title": "Project Notes",
+    "active": true,
+    "resizable": true,
+    "width": 960,
+    "height": 640
+   },
+   "render": null
+  },
+  {
+   "key": "Modal",
+   "name": "Modal",
+   "description": "Variação **Modal**. Props: `variant=\"modal\"`.",
+   "args": {
+    "size": "md",
+    "variant": "modal",
+    "title": "Project Notes",
+    "active": true,
+    "resizable": true,
+    "width": 960,
+    "height": 640
+   },
+   "render": null
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Variação **Tamanhos**.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "title": "Project Notes",
+    "active": true,
+    "resizable": true,
+    "width": 960,
+    "height": 640
+   },
+   "render": {
+    "template": "<div style=\"display: grid; gap: 16px;\">\n  <VWindow v-bind=\"args\" size=\"sm\" title=\"Small — 640 × 480\" :width=\"640\" :height=\"480\" />\n  <VWindow v-bind=\"args\" size=\"md\" title=\"Medium (default) — 960 × 640\" :width=\"960\" :height=\"640\" />\n  <VWindow v-bind=\"args\" size=\"lg\" title=\"Large — 1280 × 800\" :width=\"1280\" :height=\"800\" />\n</div>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "default",
+      "title": "Project Notes",
+      "active": true,
+      "resizable": true,
+      "width": 960,
+      "height": 640
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Active",
+   "name": "Active",
+   "description": "Variação **Ativo**. Props: `active=true`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "title": "Project Notes",
+    "active": true,
+    "resizable": true,
+    "width": 960,
+    "height": 640
+   },
+   "render": null
+  },
+  {
+   "key": "Inactive",
+   "name": "Inactive",
+   "description": "Variação **Inactive**. Props: `active=false`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "title": "Project Notes",
+    "active": false,
+    "resizable": true,
+    "width": 960,
+    "height": 640
+   },
+   "render": null
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "Variação **Desabilitado**. Props: `disabled=true`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "title": "Project Notes",
+    "active": true,
+    "resizable": true,
+    "width": 960,
+    "height": 640,
+    "disabled": true
+   },
+   "render": null
+  },
+  {
+   "key": "Loading",
+   "name": "Loading",
+   "description": "Variação **Carregando**. Props: `loading=true`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "title": "Project Notes",
+    "active": true,
+    "resizable": true,
+    "width": 960,
+    "height": 640,
+    "loading": true
+   },
+   "render": null
+  },
+  {
+   "key": "WithSidebar",
+   "name": "With Sidebar",
+   "description": "Variação **Com Sidebar**. Props: `title=\"Project Notes\"`, `active=true`, `resizable=true`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "title": "Project Notes",
+    "active": true,
+    "resizable": true,
+    "width": 960,
+    "height": 640
+   },
+   "render": null
+  },
+  {
+   "key": "ModalDismiss",
+   "name": "Modal Dismiss",
+   "description": "Variação **Modal Dismiss**. Props: `variant=\"modal\"`, `title=\"Project Notes\"`.",
+   "args": {
+    "size": "md",
+    "variant": "modal",
+    "title": "Project Notes",
+    "active": true,
+    "resizable": true,
+    "width": 960,
+    "height": 640
+   },
+   "render": null
+  },
+  {
+   "key": "NoActions",
+   "name": "No Actions",
+   "description": "Variação **Sem ações**. Props: `showActions=false`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "title": "Project Notes",
+    "active": true,
+    "resizable": true,
+    "width": 960,
+    "height": 640,
+    "showActions": false
+   },
+   "render": null
+  },
+  {
+   "key": "NoTrafficLights",
+   "name": "No Traffic Lights",
+   "description": "Variação **Sem Traffic Lights**. Props: `showTrafficLights=false`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "title": "Project Notes",
+    "active": true,
+    "resizable": true,
+    "width": 960,
+    "height": 640,
+    "showTrafficLights": false
+   },
+   "render": null
+  },
+  {
+   "key": "NoAppIcon",
+   "name": "No App Icon",
+   "description": "Variação **Sem App ícone**. Props: `showAppIcon=false`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "title": "Project Notes",
+    "active": true,
+    "resizable": true,
+    "width": 960,
+    "height": 640,
+    "showAppIcon": false
+   },
+   "render": null
+  },
+  {
+   "key": "NoMinimize",
+   "name": "No Minimize",
+   "description": "Variação **Sem Minimize**. Props: `showMinimize=false`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "title": "Project Notes",
+    "active": true,
+    "resizable": true,
+    "width": 960,
+    "height": 640,
+    "showMinimize": false
+   },
+   "render": null
+  },
+  {
+   "key": "NoSidebar",
+   "name": "No Sidebar",
+   "description": "Variação **Sem Sidebar**. Props: `showSidebar=false`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "title": "Project Notes",
+    "active": true,
+    "resizable": true,
+    "width": 960,
+    "height": 640,
+    "showSidebar": false
+   },
+   "render": null
+  },
+  {
+   "key": "ControlledOpen",
+   "name": "Controlled Open",
+   "description": "Visibilidade controlada com `v-model`: o botão fechar da janela atualiza o `ref`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "title": "Project Notes",
+    "active": true,
+    "resizable": true,
+    "width": 960,
+    "height": 640
+   },
+   "render": {
+    "template": "<div style=\"display:grid;gap:12px\"><VWindow v-bind=\"args\" v-model=\"open\">Conteúdo da janela</VWindow><VButton variant=\"outline\" @click=\"open = true\">Reabrir (open = {{ open }})</VButton></div>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "default",
+      "title": "Project Notes",
+      "active": true,
+      "resizable": true,
+      "width": 960,
+      "height": 640
+     },
+     "open": true
+    },
+    "kinds": {
+     "args": "plain",
+     "open": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  }
+ ],
+ "playgroundArgs": {
+  "size": "md",
+  "variant": "default",
+  "title": "Project Notes",
+  "active": true,
+  "resizable": true,
+  "width": 960,
+  "height": 640
+ },
+ "docs": {
+  "accessibility": "`role=\"dialog\"` + `aria-modal` no modal (senão `role=\"region\"`), título/label acessível, Tab percorre controles, Esc fecha, setas redimensionam, foco visível, focus trap no modal com retorno ao trigger, estrutura screen-reader friendly.",
+  "states": "Default · Active/Inactive · Hover · Focus-visible · Pressed · Disabled · Loading · Modal com backdrop.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | background/transform | 100ms | standard |\n| Focus | outline/box-shadow | 100ms | standard |\n| Open (scale 0.98→1 + fade) | opacity/transform | 160ms | out |\n| Close | opacity/transform | 100ms | in |\n\nRespeitar `prefers-reduced-motion` (abertura vira fade simples ou nada).",
+  "anatomy": ""
+ },
+ "libCategory": "containment",
+ "navParent": null
+}

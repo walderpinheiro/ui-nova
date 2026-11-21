@@ -1,0 +1,488 @@
+{
+ "name": "VNumberInput",
+ "slug": "vnumberinput",
+ "category": "formularios",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/form/VNumberInput/VNumberInput.vue",
+ "typesFile": "src/components/form/VNumberInput/VNumberInput.types.ts",
+ "storyFile": "src/components/form/VNumberInput/VNumberInput.stories.ts",
+ "title": "Number Input",
+ "description": "Campo numérico com stepper, prefixo/sufixo e validação min/max.",
+ "tagline": "A numeric input component with step controls and validation.",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "modelValue",
+   "type": "number | null",
+   "expandedType": "number | null",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/form/VNumberInput/VNumberInput.types.ts",
+   "default": "null"
+  },
+  {
+   "name": "label",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VNumberInput/VNumberInput.types.ts",
+   "default": null
+  },
+  {
+   "name": "helperText",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VNumberInput/VNumberInput.types.ts",
+   "default": null
+  },
+  {
+   "name": "errorMessage",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VNumberInput/VNumberInput.types.ts",
+   "default": null
+  },
+  {
+   "name": "placeholder",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VNumberInput/VNumberInput.types.ts",
+   "default": null
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VNumberInput/VNumberInput.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "readonly",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VNumberInput/VNumberInput.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "required",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VNumberInput/VNumberInput.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "size",
+   "type": "VNumberInputSize",
+   "expandedType": "VNumberInputSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/form/VNumberInput/VNumberInput.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "min",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/form/VNumberInput/VNumberInput.types.ts",
+   "default": null
+  },
+  {
+   "name": "max",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/form/VNumberInput/VNumberInput.types.ts",
+   "default": null
+  },
+  {
+   "name": "step",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/form/VNumberInput/VNumberInput.types.ts",
+   "default": "1",
+   "defaultValue": 1
+  },
+  {
+   "name": "prefix",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VNumberInput/VNumberInput.types.ts",
+   "default": null
+  },
+  {
+   "name": "suffix",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VNumberInput/VNumberInput.types.ts",
+   "default": null
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VNumberInput/VNumberInput.types.ts",
+   "default": null
+  },
+  {
+   "name": "id",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VNumberInput/VNumberInput.types.ts",
+   "default": null
+  },
+  {
+   "name": "motion",
+   "type": "VMotionLevel",
+   "expandedType": "VMotionLevel",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "expressive",
+     "none"
+    ]
+   },
+   "declaredIn": "src/components/form/VNumberInput/VNumberInput.types.ts",
+   "default": "V_MOTION_DEFAULT (\"expressive\")",
+   "defaultValue": "expressive"
+  },
+  {
+   "name": "interaction",
+   "type": "VNumberInputInteraction",
+   "expandedType": "VNumberInputInteraction",
+   "required": false,
+   "description": "Scrub Field: drag horizontally to change value.",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "scrub"
+    ]
+   },
+   "declaredIn": "src/components/form/VNumberInput/VNumberInput.types.ts",
+   "default": "\"scrub\"",
+   "defaultValue": "scrub"
+  }
+ ],
+ "events": [
+  {
+   "name": "update:modelValue",
+   "payload": "value: number | null",
+   "description": ""
+  },
+  {
+   "name": "focus",
+   "payload": "payload: FocusEvent",
+   "description": ""
+  },
+  {
+   "name": "blur",
+   "payload": "payload: FocusEvent",
+   "description": ""
+  },
+  {
+   "name": "increment",
+   "payload": "",
+   "description": ""
+  },
+  {
+   "name": "decrement",
+   "payload": "",
+   "description": ""
+  }
+ ],
+ "slots": [],
+ "defaults": {
+  "disabled": false,
+  "readonly": false,
+  "required": false,
+  "size": "md",
+  "step": 1,
+  "motion": "expressive",
+  "interaction": "scrub"
+ },
+ "hasModel": true,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo. Props: `label=\"Quantity\"`, `modelValue=42`.",
+   "args": {
+    "size": "md",
+    "label": "Quantity",
+    "modelValue": 42
+   },
+   "render": null
+  },
+  {
+   "key": "Currency",
+   "name": "Currency",
+   "description": "Variação **Currency**. Props: `label=\"Price\"`, `modelValue=99`, `prefix=\"$\"`, `placeholder=\"0.00\"`, `helperText=\"Base product price\"`.",
+   "args": {
+    "size": "md",
+    "label": "Price",
+    "modelValue": 99,
+    "prefix": "$",
+    "placeholder": "0.00",
+    "helperText": "Base product price"
+   },
+   "render": null
+  },
+  {
+   "key": "Percentage",
+   "name": "Percentage",
+   "description": "Variação **Percentage**. Props: `label=\"Discount\"`, `modelValue=25`, `suffix=\"%\"`, `helperText=\"Applied at checkout\"`.",
+   "args": {
+    "size": "md",
+    "label": "Discount",
+    "modelValue": 25,
+    "suffix": "%",
+    "helperText": "Applied at checkout"
+   },
+   "render": null
+  },
+  {
+   "key": "MinMax",
+   "name": "Min Max",
+   "description": "Variação **Min Max**. Props: `label=\"Inventory\"`, `modelValue=10`, `min=0`, `max=1000`, `helperText=\"Minimum of 0, maximum of 10…\"`.",
+   "args": {
+    "size": "md",
+    "label": "Inventory",
+    "modelValue": 10,
+    "min": 0,
+    "max": 1000,
+    "helperText": "Minimum of 0, maximum of 1000"
+   },
+   "render": null
+  },
+  {
+   "key": "Error",
+   "name": "Error",
+   "description": "Variação **Erro**. Props: `label=\"Discount\"`, `min=0`, `errorMessage=\"Must be ≥ 0\"`.",
+   "args": {
+    "size": "md",
+    "label": "Discount",
+    "modelValue": -1,
+    "min": 0,
+    "errorMessage": "Must be ≥ 0"
+   },
+   "render": null
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "Variação **Desabilitado**. Props: `label=\"Quantity\"`, `modelValue=42`, `disabled=true`.",
+   "args": {
+    "size": "md",
+    "label": "Quantity",
+    "modelValue": 42,
+    "disabled": true
+   },
+   "render": null
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Variação **Tamanhos**.",
+   "args": {
+    "size": "md",
+    "label": "Quantity",
+    "modelValue": 42
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-direction:column;gap:16px;max-width:320px\">\n  <VNumberInput size=\"sm\" label=\"Small\" :model-value=\"12\" />\n  <VNumberInput size=\"md\" label=\"Medium\" :model-value=\"42\" />\n  <VNumberInput size=\"lg\" label=\"Large\" :model-value=\"100\" />\n</div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "ProductPricing",
+   "name": "Product Pricing",
+   "description": "Variação **Product Pricing**. Interativo: o estado é mantido na própria story (`v-model`).",
+   "args": {
+    "size": "md",
+    "label": "Quantity",
+    "modelValue": 42
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-direction:column;gap:16px;max-width:320px\">\n  <VNumberInput v-model=\"price\" label=\"Price\" prefix=\"$\" helper-text=\"Base product price\" :min=\"0\" />\n  <VNumberInput v-model=\"discount\" label=\"Discount\" suffix=\"%\" helper-text=\"Applied at checkout\" :min=\"0\" :max=\"100\" />\n  <VNumberInput v-model=\"inventory\" label=\"Inventory\" helper-text=\"Units in stock\" :min=\"0\" />\n</div>",
+    "state": {
+     "price": 29.99,
+     "discount": 10,
+     "inventory": 100
+    },
+    "kinds": {
+     "price": "ref",
+     "discount": "ref",
+     "inventory": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "ReadonlyRequired",
+   "name": "Readonly Required",
+   "description": "Variação **Somente leitura obrigatório**. Props: `label=\"Quantidade\"`, `modelValue=5`, `readonly=true`, `required=true`.",
+   "args": {
+    "size": "md",
+    "label": "Quantidade",
+    "modelValue": 5,
+    "readonly": true,
+    "required": true
+   },
+   "render": null
+  },
+  {
+   "key": "Step",
+   "name": "Step",
+   "description": "Variação **Step**. Props: `label=\"Passo de 5\"`, `modelValue=10`, `step=5`, `min=0`, `max=100`.",
+   "args": {
+    "size": "md",
+    "label": "Passo de 5",
+    "modelValue": 10,
+    "step": 5,
+    "min": 0,
+    "max": 100
+   },
+   "render": null
+  },
+  {
+   "key": "ScrubInteraction",
+   "name": "Scrub Interaction",
+   "description": "Variação **Scrub Interaction**. Props: `label=\"Arraste para alterar\"`, `modelValue=50`, `interaction=\"scrub\"`.",
+   "args": {
+    "size": "md",
+    "label": "Arraste para alterar",
+    "modelValue": 50,
+    "interaction": "scrub"
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "size": "md",
+  "label": "Quantity",
+  "modelValue": 42
+ },
+ "docs": {
+  "accessibility": "1. **Keyboard support (ArrowUp / ArrowDown)** — ajustar valor sem rato; stepper focável e operável por teclado.\n2. **Proper labels and aria attributes** — `label` associado (`for`), `aria-label`/`aria-describedby` para prefixo/sufixo e ajuda.\n3. **Validation errors announced to screen readers** — erro (`Must be ≥ 0`) via `aria-live`/`role=\"alert\"`, com `aria-invalid=\"true\"`.\n4. **Sufficient target size (minimum 44x44px)** — botões do stepper com área de acerto mínima.\n5. **Supports min, max, step constraints** — expostos como atributos `min`/`max`/`step` e `aria-valuemin`/`aria-valuemax`/`aria-valuenow` (semântica `spinbutton`).\n6. **Compatible with screen readers** — valor e limites anunciados; prefixo/sufixo não poluem a leitura.\n7. **Clear focus indication** — anel de foco sempre visível via `:focus-visible`, nunca removido sem substituto.",
+  "states": "Default · Hover · Focus · Pressed stepper · Invalid · Disabled.",
+  "motion": "Step feedback scale 100ms · hover/focus 100ms ease-out.",
+  "anatomy": ""
+ },
+ "libCategory": "form",
+ "navParent": null
+}

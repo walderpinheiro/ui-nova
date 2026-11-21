@@ -1,0 +1,164 @@
+{
+ "name": "VKbd",
+ "slug": "vkbd",
+ "category": "fundamentos",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/primitives/VKbd/VKbd.vue",
+ "typesFile": "src/components/primitives/VKbd/VKbd.types.ts",
+ "storyFile": "src/components/primitives/VKbd/VKbd.stories.ts",
+ "title": "Kbd",
+ "description": "`VKbd` mostra um atalho de teclado (`Ctrl+K`, `⌘ K`, `Esc`). É apenas informativo: não dispara nada.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "keys",
+   "type": "string | string[]",
+   "expandedType": "string | string[]",
+   "required": false,
+   "description": "Tecla única, combo em string (`'Ctrl+K'`) ou lista (`['⌘', 'K']`). Usa o slot default quando vazio.",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/primitives/VKbd/VKbd.types.ts",
+   "default": "undefined"
+  },
+  {
+   "name": "size",
+   "type": "VKbdSize",
+   "expandedType": "VKbdSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md"
+    ]
+   },
+   "declaredIn": "src/components/primitives/VKbd/VKbd.types.ts",
+   "default": "\"sm\"",
+   "defaultValue": "sm"
+  },
+  {
+   "name": "dataTestId",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/primitives/VKbd/VKbd.types.ts",
+   "default": "undefined"
+  }
+ ],
+ "events": [],
+ "slots": [
+  {
+   "name": "default",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "size": "sm"
+ },
+ "hasModel": false,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Uma tecla única ou um combo em string com `+`.",
+   "args": {
+    "keys": "Ctrl+K",
+    "size": "sm"
+   },
+   "render": {
+    "template": "<VKbd v-bind=\"args\" />",
+    "state": {
+     "args": {
+      "keys": "Ctrl+K",
+      "size": "sm"
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Combo",
+   "name": "Combo",
+   "description": "Variação **Combo**. Aceita string (`Ctrl+K`) ou lista (`[\"⌘\", \"K\"]`).",
+   "args": {
+    "keys": "Ctrl+K",
+    "size": "sm"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;align-items:center;gap:16px;flex-wrap:wrap\">\n  <VKbd keys=\"Ctrl+K\" />\n  <VKbd :keys=\"['⌘', 'K']\" />\n  <VKbd keys=\"Shift+Alt+P\" />\n</div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Variação **Tamanhos**. `sm` = 20px, `md` = 24px.",
+   "args": {
+    "keys": "Ctrl+K",
+    "size": "sm"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;align-items:center;gap:16px\">\n  <VKbd keys=\"Ctrl+K\" size=\"sm\" />\n  <VKbd keys=\"Ctrl+K\" size=\"md\" />\n</div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "InContext",
+   "name": "In Context",
+   "description": "Variação **No contexto**. Uso inline dentro de um texto.",
+   "args": {
+    "keys": "Ctrl+K",
+    "size": "sm"
+   },
+   "render": {
+    "template": "<p style=\"font-size:14px;line-height:1.6;color:var(--v-color-text);max-width:420px;margin:0\">\n  Pressione <VKbd keys=\"Ctrl+K\" /> para abrir a busca, ou <VKbd keys=\"Esc\" /> para fechar.\n</p>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  }
+ ],
+ "playgroundArgs": {
+  "keys": "Ctrl+K",
+  "size": "sm"
+ },
+ "docs": {
+  "accessibility": "",
+  "states": "",
+  "motion": "",
+  "anatomy": ""
+ },
+ "libCategory": "primitives",
+ "navParent": null
+}

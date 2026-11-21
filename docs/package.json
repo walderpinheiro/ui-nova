@@ -1,0 +1,28 @@
+{
+  "name": "ui-nova-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "gen:meta": "UI_NOVA_PATH=.. node scripts/gen-meta.mjs && node scripts/gen-a2ui.mjs",
+    "dev": "npm run gen:meta && nuxt dev --port 3100",
+    "build": "npm run gen:meta && npm run build:a2ui && nuxt build",
+    "generate": "npm run gen:meta && nuxt generate",
+    "preview": "nuxt preview",
+    "shots": "node scripts/shots.mjs",
+    "audit:docs": "node scripts/audit-docs.mjs",
+    "sync:a2ui": "node scripts/sync-a2ui.mjs",
+    "build:a2ui": "npm --prefix ../a2ui/packages/a2ui run build"
+  },
+  "dependencies": {
+    "@iconify-icons/keyline-icons": "^2.0.22",
+    "@vueui-nova/a2ui": "file:../a2ui/packages/a2ui",
+    "nuxt": "^4.2.0",
+    "vue": "^3.5.0",
+    "vue-router": "^4.5.0",
+    "vueui-nova-kit": "file:.."
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.0"
+  }
+}

@@ -1,0 +1,702 @@
+{
+ "name": "VCanvasGrid",
+ "slug": "vcanvasgrid",
+ "category": "layout",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/grid/VCanvasGrid/VCanvasGrid.vue",
+ "typesFile": "src/components/grid/VCanvasGrid/VCanvasGrid.types.ts",
+ "storyFile": "src/components/grid/VCanvasGrid/VCanvasGrid.stories.ts",
+ "title": "CanvasGrid",
+ "description": "`VCanvasGrid` é o workspace infinito com grade de encaixe para editores e construtores visuais. Pan (modo mão, Espaço + arrastar, botão do meio ou setas com o canvas focado), zoom (Ctrl + roda, Ctrl +/−/0 ou os botões; `v-model:zoom`), objetos (`v-model:objects`) com seleção, 8 alças, encaixe na grade e nos vizinhos com guias, barra flutuante (comentar, duplicar, excluir) e minimapa clicável.",
+ "tagline": "Workspace infinito com grade de encaixe, pan, zoom e minimapa para editores e construtores visuais.",
+ "usageNotes": "Dê ao canvas uma altura (`height`) e ligue `v-model:objects` e `v-model:selected`. Com o canvas focado, as setas movem a vista e Ctrl +/−/0 controlam o zoom; Ctrl + roda (ou pinça) dá zoom no cursor, e a roda sem modificador continua rolando a página. Espaço + arrastar, o botão do meio ou o modo mão movem a vista. Com um objeto focado, setas deslocam 1px (Shift: um passo da grade), Enter seleciona, Delete exclui e Esc devolve o foco ao canvas. O slot `object` desenha o conteúdo de cada bloco.",
+ "example": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { VCanvasGrid, type VCanvasGridObject } from 'vueui-nova-kit'\n\nconst objects = ref<VCanvasGridObject[]>([\n  { id: 'header', label: 'Cabeçalho', x: 48, y: 32, w: 320, h: 64 },\n  { id: 'card', label: 'Card', x: 48, y: 128, w: 160, h: 144 },\n])\nconst selected = ref<string | null>(null)\nconst zoom = ref(1)\n</script>\n\n<template>\n  <VCanvasGrid\n    v-model:objects=\"objects\"\n    v-model:selected=\"selected\"\n    v-model:zoom=\"zoom\"\n    variant=\"dots\"\n    :height=\"420\"\n    aria-label=\"Quadro do editor\"\n    @comment=\"({ id }) => abrirComentarios(id)\"\n  />\n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "objects",
+   "type": "VCanvasGridObject[]",
+   "expandedType": "VSnapObject[]",
+   "required": false,
+   "description": "Objetos do canvas (`v-model:objects`), em coordenadas do mundo (px com zoom 100%).",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/grid/VCanvasGrid/VCanvasGrid.types.ts",
+   "default": null
+  },
+  {
+   "name": "variant",
+   "type": "VCanvasGridVariant",
+   "expandedType": "VCanvasGridVariant",
+   "required": false,
+   "description": "Estilo da grade: `lines`, `dots`, `dense` (linhas menores + maiores) ou `presentation` (espaçamento amplo).",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "dots",
+     "dense",
+     "lines",
+     "presentation"
+    ]
+   },
+   "declaredIn": "src/components/grid/VCanvasGrid/VCanvasGrid.types.ts",
+   "default": "\"lines\"",
+   "defaultValue": "lines"
+  },
+  {
+   "name": "size",
+   "type": "VCanvasGridSize",
+   "expandedType": "VCanvasGridSize",
+   "required": false,
+   "description": "Densidade: `compact` 8px, `default` 16px, `wide` 32px.",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "compact",
+     "wide"
+    ]
+   },
+   "declaredIn": "src/components/grid/VCanvasGrid/VCanvasGrid.types.ts",
+   "default": "\"default\"",
+   "defaultValue": "default"
+  },
+  {
+   "name": "gridSize",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "Passo da grade em px. Sobrepõe `size`.",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/grid/VCanvasGrid/VCanvasGrid.types.ts",
+   "default": null
+  },
+  {
+   "name": "snap",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Encaixe na grade e nos objetos ao arrastar.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VCanvasGrid/VCanvasGrid.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "showControls",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Mostra os controles de zoom, mão (pan) e tela cheia.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VCanvasGrid/VCanvasGrid.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "showMinimap",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Mostra o minimapa de navegação.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VCanvasGrid/VCanvasGrid.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "showToolbar",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Mostra a barra flutuante de ações do objeto selecionado.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VCanvasGrid/VCanvasGrid.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "zoom",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "Zoom (`v-model:zoom`). 1 = 100%.",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/grid/VCanvasGrid/VCanvasGrid.types.ts",
+   "default": null
+  },
+  {
+   "name": "minZoom",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/grid/VCanvasGrid/VCanvasGrid.types.ts",
+   "default": "0.25",
+   "defaultValue": 0.25
+  },
+  {
+   "name": "maxZoom",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/grid/VCanvasGrid/VCanvasGrid.types.ts",
+   "default": "4",
+   "defaultValue": 4
+  },
+  {
+   "name": "pan",
+   "type": "VCanvasGridPan",
+   "expandedType": "VCanvasGridPan",
+   "required": false,
+   "description": "Deslocamento da vista em px de tela (`v-model:pan`).",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/grid/VCanvasGrid/VCanvasGrid.types.ts",
+   "default": null
+  },
+  {
+   "name": "selected",
+   "type": "string | null",
+   "expandedType": "string | null",
+   "required": false,
+   "description": "ID do objeto selecionado (`v-model:selected`).",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/grid/VCanvasGrid/VCanvasGrid.types.ts",
+   "default": "null"
+  },
+  {
+   "name": "height",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "Altura do canvas (px).",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/grid/VCanvasGrid/VCanvasGrid.types.ts",
+   "default": "360",
+   "defaultValue": 360
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Desativa pan, zoom e edição.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VCanvasGrid/VCanvasGrid.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Nome acessível do canvas.",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/grid/VCanvasGrid/VCanvasGrid.types.ts",
+   "default": null
+  }
+ ],
+ "events": [
+  {
+   "name": "update:objects",
+   "payload": "objects: VCanvasGridObject[]",
+   "description": ""
+  },
+  {
+   "name": "update:selected",
+   "payload": "id: string | null",
+   "description": ""
+  },
+  {
+   "name": "update:zoom",
+   "payload": "zoom: number",
+   "description": ""
+  },
+  {
+   "name": "update:pan",
+   "payload": "pan: VCanvasGridPan",
+   "description": ""
+  },
+  {
+   "name": "comment",
+   "payload": "payload: { id: string }",
+   "description": "Botão de comentário da barra do objeto."
+  },
+  {
+   "name": "change",
+   "payload": "payload: { object: VCanvasGridObject; kind: 'move' | 'resize' | 'nudge' | 'duplicate' | 'delete' }",
+   "description": "Objeto movido ou redimensionado."
+  }
+ ],
+ "slots": [
+  {
+   "name": "object",
+   "props": [
+    "object",
+    "selected"
+   ]
+  }
+ ],
+ "defaults": {
+  "variant": "lines",
+  "size": "default",
+  "snap": true,
+  "showControls": true,
+  "showMinimap": true,
+  "showToolbar": true,
+  "minZoom": 0.25,
+  "maxZoom": 4,
+  "height": 360,
+  "disabled": false
+ },
+ "hasModel": false,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Canvas com quatro blocos. Arraste para mover (encaixa a cada 16px), selecione para ver as alças e a barra de ações, use os controles de zoom e o minimapa. Com o canvas focado, as setas movem a vista; com um bloco focado, as setas o deslocam 1px (Shift: um passo da grade) e Delete o exclui.",
+   "args": {
+    "variant": "lines",
+    "size": "default",
+    "snap": true,
+    "showControls": true,
+    "showMinimap": true,
+    "showToolbar": true,
+    "height": 380,
+    "disabled": false
+   },
+   "render": {
+    "template": "<VCanvasGrid v-bind=\"args\" v-model:objects=\"objects\" v-model:selected=\"selected\" v-model:zoom=\"zoom\" v-model:pan=\"pan\" aria-label=\"Quadro do editor\" />",
+    "state": {
+     "args": {
+      "variant": "lines",
+      "size": "default",
+      "snap": true,
+      "showControls": true,
+      "showMinimap": true,
+      "showToolbar": true,
+      "height": 380,
+      "disabled": false
+     },
+     "objects": [
+      {
+       "id": "header",
+       "label": "Cabeçalho",
+       "x": 48,
+       "y": 32,
+       "w": 320,
+       "h": 64
+      },
+      {
+       "id": "hero",
+       "label": "Hero",
+       "x": 48,
+       "y": 128,
+       "w": 208,
+       "h": 144
+      },
+      {
+       "id": "card",
+       "label": "Card",
+       "x": 288,
+       "y": 128,
+       "w": 160,
+       "h": 144
+      },
+      {
+       "id": "footer",
+       "label": "Rodapé (travado)",
+       "x": 48,
+       "y": 304,
+       "w": 400,
+       "h": 48,
+       "disabled": true
+      }
+     ],
+     "selected": "card",
+     "zoom": 1,
+     "pan": {
+      "x": 0,
+      "y": 0
+     }
+    },
+    "kinds": {
+     "args": "plain",
+     "objects": "ref",
+     "selected": "ref",
+     "zoom": "ref",
+     "pan": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "InContext",
+   "name": "In Context",
+   "description": "Construtor de páginas: o slot `object` desenha cada bloco com conteúdo próprio, e um painel externo mostra zoom, posição da vista e o objeto selecionado (tudo via `v-model`). Comentários disparam o evento `comment`.",
+   "args": {
+    "variant": "lines",
+    "size": "default",
+    "snap": true,
+    "showControls": true,
+    "showMinimap": true,
+    "showToolbar": true,
+    "height": 380,
+    "disabled": false
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-direction:column;gap:10px\">\n  <VCanvasGrid variant=\"dots\" v-model:objects=\"objects\" v-model:selected=\"selected\" v-model:zoom=\"zoom\" v-model:pan=\"pan\" :height=\"420\" aria-label=\"Construtor de páginas\" @comment=\"comments.push($event.id)\">\n    <template #object=\"{ object, selected: isSel }\">\n      <div style=\"display:flex;flex-direction:column;gap:6px;width:100%;height:100%;pointer-events:none\">\n        <strong style=\"font-size:12px\">{{ object.label }}</strong>\n        <span v-for=\"n in Math.max(1, Math.floor(object.h / 40))\" :key=\"n\" :style=\"'height:6px;border-radius:3px;background:var(--v-color-surface-muted);width:' + (90 - n * 12) + '%'\" />\n        <span v-if=\"isSel\" style=\"margin-top:auto;font-size:11px;color:var(--v-color-primary-text)\">{{ object.w }} × {{ object.h }}</span>\n      </div>\n    </template>\n  </VCanvasGrid>\n  <p style=\"margin:0;font-size:13px;color:var(--v-color-text-muted)\">Zoom {{ Math.round(zoom * 100) }}% · vista ({{ pan.x }}, {{ pan.y }}) · selecionado: {{ selected ?? 'nenhum' }} · comentários: {{ comments.length }}</p>\n</div>",
+    "state": {
+     "objects": [
+      {
+       "id": "header",
+       "label": "Cabeçalho",
+       "x": 48,
+       "y": 32,
+       "w": 320,
+       "h": 64
+      },
+      {
+       "id": "hero",
+       "label": "Hero",
+       "x": 48,
+       "y": 128,
+       "w": 208,
+       "h": 144
+      },
+      {
+       "id": "card",
+       "label": "Card",
+       "x": 288,
+       "y": 128,
+       "w": 160,
+       "h": 144
+      },
+      {
+       "id": "footer",
+       "label": "Rodapé (travado)",
+       "x": 48,
+       "y": 304,
+       "w": 400,
+       "h": 48,
+       "disabled": true
+      }
+     ],
+     "selected": "hero",
+     "zoom": 1,
+     "pan": {
+      "x": 16,
+      "y": 8
+     },
+     "comments": []
+    },
+    "kinds": {
+     "objects": "ref",
+     "selected": "ref",
+     "zoom": "ref",
+     "pan": "ref",
+     "comments": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Variants",
+   "name": "Variants",
+   "description": "**lines** (linhas sólidas), **dots** (pontos discretos), **dense** (linhas menores + maiores a cada 4 passos, para precisão) e **presentation** (espaçamento amplo para visão geral).",
+   "args": {
+    "variant": "lines",
+    "size": "default",
+    "snap": true,
+    "showControls": true,
+    "showMinimap": true,
+    "showToolbar": true,
+    "height": 380,
+    "disabled": false
+   },
+   "render": null,
+   "renderError": "estado não serializável: sets"
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Densidade: `compact` (8px), `default` (16px, padrão) e `wide` (32px). O passo define o encaixe e o salto de Shift + setas.",
+   "args": {
+    "variant": "lines",
+    "size": "default",
+    "snap": true,
+    "showControls": true,
+    "showMinimap": true,
+    "showToolbar": true,
+    "height": 380,
+    "disabled": false
+   },
+   "render": null,
+   "renderError": "estado não serializável: sets"
+  },
+  {
+   "key": "States",
+   "name": "States",
+   "description": "Estados: **ocioso**, **hover** (contorno tracejado), **selecionando** (caixa com alças), **encaixando** (guias durante o arrasto), **foco** (anel de foco no objeto ou no canvas) e **desativado** (`disabled`: sem pan, zoom nem edição).",
+   "args": {
+    "variant": "lines",
+    "size": "default",
+    "snap": true,
+    "showControls": true,
+    "showMinimap": true,
+    "showToolbar": true,
+    "height": 380,
+    "disabled": false
+   },
+   "render": {
+    "template": "<div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px\">\n  <div data-test-id=\"docs-canvasgrid-state-selecting\"><p style=\"margin:0 0 6px;font-size:12px;color:var(--v-color-text-muted)\">selecionando</p>\n    <VCanvasGrid :height=\"220\" :show-minimap=\"false\" v-model:objects=\"objects\" v-model:selected=\"selected\" aria-label=\"Selecionando\" /></div>\n  <div data-test-id=\"docs-canvasgrid-state-disabled\"><p style=\"margin:0 0 6px;font-size:12px;color:var(--v-color-text-muted)\">desativado</p>\n    <VCanvasGrid :height=\"220\" :show-minimap=\"false\" :objects=\"off\" disabled aria-label=\"Desativado\" /></div>\n</div>",
+    "state": {
+     "objects": [
+      {
+       "id": "a",
+       "label": "A",
+       "x": 32,
+       "y": 32,
+       "w": 96,
+       "h": 64
+      },
+      {
+       "id": "b",
+       "label": "B",
+       "x": 160,
+       "y": 64,
+       "w": 80,
+       "h": 80
+      }
+     ],
+     "selected": "b",
+     "off": [
+      {
+       "id": "a",
+       "label": "A",
+       "x": 32,
+       "y": 32,
+       "w": 96,
+       "h": 64
+      },
+      {
+       "id": "b",
+       "label": "B",
+       "x": 160,
+       "y": 64,
+       "w": 80,
+       "h": 80
+      }
+     ]
+    },
+    "kinds": {
+     "objects": "ref",
+     "selected": "ref",
+     "off": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Zoomed",
+   "name": "Zoomed",
+   "description": "Zoom inicial de 150% (`zoom`).",
+   "args": {
+    "variant": "lines",
+    "size": "default",
+    "snap": true,
+    "showControls": true,
+    "showMinimap": true,
+    "showToolbar": true,
+    "height": 380,
+    "disabled": false,
+    "zoom": 1.5,
+    "objects": [
+     {
+      "id": "header",
+      "label": "Cabeçalho",
+      "x": 48,
+      "y": 32,
+      "w": 320,
+      "h": 64
+     },
+     {
+      "id": "hero",
+      "label": "Hero",
+      "x": 48,
+      "y": 128,
+      "w": 208,
+      "h": 144
+     },
+     {
+      "id": "card",
+      "label": "Card",
+      "x": 288,
+      "y": 128,
+      "w": 160,
+      "h": 144
+     },
+     {
+      "id": "footer",
+      "label": "Rodapé (travado)",
+      "x": 48,
+      "y": 304,
+      "w": 400,
+      "h": 48,
+      "disabled": true
+     }
+    ]
+   },
+   "render": null
+  },
+  {
+   "key": "WithoutControls",
+   "name": "Without Controls",
+   "description": "Sem controles nem minimapa: zoom e pan só pelo teclado, roda e gestos.",
+   "args": {
+    "variant": "lines",
+    "size": "default",
+    "snap": true,
+    "showControls": false,
+    "showMinimap": false,
+    "showToolbar": true,
+    "height": 380,
+    "disabled": false,
+    "objects": [
+     {
+      "id": "header",
+      "label": "Cabeçalho",
+      "x": 48,
+      "y": 32,
+      "w": 320,
+      "h": 64
+     },
+     {
+      "id": "hero",
+      "label": "Hero",
+      "x": 48,
+      "y": 128,
+      "w": 208,
+      "h": 144
+     },
+     {
+      "id": "card",
+      "label": "Card",
+      "x": 288,
+      "y": 128,
+      "w": 160,
+      "h": 144
+     },
+     {
+      "id": "footer",
+      "label": "Rodapé (travado)",
+      "x": 48,
+      "y": 304,
+      "w": 400,
+      "h": 48,
+      "disabled": true
+     }
+    ]
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "objects": [
+   {
+    "id": "header",
+    "label": "Cabeçalho",
+    "x": 48,
+    "y": 32,
+    "w": 320,
+    "h": 64
+   },
+   {
+    "id": "card",
+    "label": "Card",
+    "x": 48,
+    "y": 128,
+    "w": 160,
+    "h": 144
+   },
+   {
+    "id": "chart",
+    "label": "Gráfico",
+    "x": 240,
+    "y": 128,
+    "w": 208,
+    "h": 144
+   }
+  ],
+  "selected": "card",
+  "variant": "lines",
+  "size": "default",
+  "snap": true,
+  "showControls": true,
+  "showMinimap": true,
+  "showToolbar": true,
+  "height": 380,
+  "disabled": false
+ },
+ "docs": {
+  "accessibility": "Checklist literal (\"Accessibility — Built with accessibility in mind\"):\n\n- Keyboard panning (arrow keys).\n- Keyboard zoom (Ctrl + / Ctrl −).\n- Screen reader friendly labels.\n- Sufficient color contrast.\n- Supports reduced motion.\n- Clear focus indicators.\n- ARIA labels for controls.\n- Works in both light and dark mode."
+ },
+ "libCategory": "grid",
+ "navParent": null
+}

@@ -1,0 +1,291 @@
+{
+ "name": "VToolbar",
+ "slug": "vtoolbar",
+ "category": "acoes",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/navigation/VToolbar/VToolbar.vue",
+ "typesFile": "src/components/navigation/VToolbar/VToolbar.types.ts",
+ "storyFile": "src/components/navigation/VToolbar/VToolbar.stories.ts",
+ "title": "VToolbar",
+ "description": "Barra de ações compacta para fluxos de produtividade — agrupa ícones, divisórias, spacer e ação primária (Save) conforme o pôster VueUI Nova.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VToolbar/VToolbar.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "loading",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VToolbar/VToolbar.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "size",
+   "type": "VToolbarSize",
+   "expandedType": "VToolbarSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/navigation/VToolbar/VToolbar.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "variant",
+   "type": "VToolbarVariant",
+   "expandedType": "VToolbarVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "compact",
+     "floating",
+     "editor",
+     "segmented"
+    ]
+   },
+   "declaredIn": "src/components/navigation/VToolbar/VToolbar.types.ts",
+   "default": "\"default\"",
+   "defaultValue": "default"
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VToolbar/VToolbar.types.ts",
+   "default": null
+  }
+ ],
+ "events": [],
+ "slots": [
+  {
+   "name": "default",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "disabled": false,
+  "loading": false,
+  "size": "md",
+  "variant": "default"
+ },
+ "hasModel": false,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "ariaLabel": "Document actions"
+   },
+   "render": {
+    "template": "<VToolbar v-bind=\"args\">\n  <VToolbarGroup aria-label=\"File actions\">\n    <VToolbarButton icon=\"plus\" aria-label=\"New\" />\n    <VToolbarButton icon=\"folder\" aria-label=\"Open\" />\n    <VToolbarButton icon=\"delete\" aria-label=\"Delete\" />\n  </VToolbarGroup>\n  <VToolbarDivider />\n  <VToolbarButton icon=\"undo\" aria-label=\"Undo\" />\n  <VToolbarButton icon=\"redo\" aria-label=\"Redo\" />\n  <VToolbarSpacer />\n  <VToolbarButton variant=\"primary\" icon=\"save\" label=\"Save\" />\n  <VToolbarButton icon=\"more-h\" aria-label=\"More actions\" :menu=\"overflowMenu\" />\n</VToolbar>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "default",
+      "ariaLabel": "Document actions"
+     },
+     "overflowMenu": [
+      {
+       "value": "share",
+       "label": "Share",
+       "icon": "share"
+      },
+      {
+       "value": "download",
+       "label": "Download",
+       "icon": "download"
+      },
+      {
+       "value": "duplicate",
+       "label": "Duplicate",
+       "icon": "duplicate"
+      },
+      {
+       "value": "move-to",
+       "label": "Move to…",
+       "icon": "move-to"
+      }
+     ]
+    },
+    "kinds": {
+     "args": "plain",
+     "overflowMenu": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Variants",
+   "name": "Variants",
+   "description": "Variação **Variantes**.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "ariaLabel": "Document actions"
+   },
+   "render": {
+    "template": "<div style=\"display:grid;gap:16px;\">\n  <VToolbar data-test-id=\"docs-toolbar-variant-default\" aria-label=\"Default toolbar\">\n    <VToolbarGroup><VToolbarButton icon=\"plus\" aria-label=\"New\" /><VToolbarButton icon=\"folder\" aria-label=\"Open\" /></VToolbarGroup>\n    <VToolbarDivider />\n    <VToolbarButton icon=\"undo\" aria-label=\"Undo\" />\n    <VToolbarSpacer />\n    <VToolbarButton variant=\"primary\" icon=\"save\" label=\"Save\" />\n  </VToolbar>\n  <VToolbar variant=\"compact\" data-test-id=\"docs-toolbar-variant-compact\" aria-label=\"Compact toolbar\">\n    <VToolbarButton icon=\"bold\" variant=\"toggle\" aria-label=\"Bold\" />\n    <VToolbarButton icon=\"italic\" variant=\"toggle\" aria-label=\"Italic\" />\n    <VToolbarButton icon=\"link\" aria-label=\"Link\" />\n  </VToolbar>\n  <VToolbar variant=\"floating\" data-test-id=\"docs-toolbar-variant-floating\" aria-label=\"Floating toolbar\">\n    <VToolbarButton icon=\"link\" aria-label=\"Link\" />\n    <VToolbarButton icon=\"image\" variant=\"toggle\" active aria-label=\"Image\" />\n    <VToolbarButton icon=\"duplicate\" aria-label=\"Duplicate\" />\n  </VToolbar>\n  <VToolbar variant=\"editor\" data-test-id=\"docs-toolbar-variant-editor\" aria-label=\"Editor toolbar\">\n    <VToolbarButton icon=\"bold\" variant=\"toggle\" aria-label=\"Bold\" />\n    <VToolbarButton icon=\"italic\" variant=\"toggle\" aria-label=\"Italic\" />\n    <VToolbarButton icon=\"underline\" variant=\"toggle\" aria-label=\"Underline\" />\n    <VToolbarDivider />\n    <VToolbarButton icon=\"list\" aria-label=\"List\" />\n  </VToolbar>\n</div>",
+    "state": {
+     "overflowMenu": [
+      {
+       "value": "share",
+       "label": "Share",
+       "icon": "share"
+      },
+      {
+       "value": "download",
+       "label": "Download",
+       "icon": "download"
+      },
+      {
+       "value": "duplicate",
+       "label": "Duplicate",
+       "icon": "duplicate"
+      },
+      {
+       "value": "move-to",
+       "label": "Move to…",
+       "icon": "move-to"
+      }
+     ]
+    },
+    "kinds": {
+     "overflowMenu": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Variação **Tamanhos**.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "ariaLabel": "Document actions"
+   },
+   "render": {
+    "template": "<div style=\"display:grid;gap:16px;\">\n  <VToolbar size=\"sm\" aria-label=\"Small toolbar\"><VToolbarButton icon=\"save\" aria-label=\"Save\" /><VToolbarSpacer /><VToolbarButton variant=\"primary\" icon=\"save\" label=\"Save\" /></VToolbar>\n  <VToolbar size=\"md\" aria-label=\"Medium toolbar\"><VToolbarButton icon=\"save\" aria-label=\"Save\" /><VToolbarSpacer /><VToolbarButton variant=\"primary\" icon=\"save\" label=\"Save\" /></VToolbar>\n  <VToolbar size=\"lg\" aria-label=\"Large toolbar\"><VToolbarButton icon=\"save\" aria-label=\"Save\" /><VToolbarSpacer /><VToolbarButton variant=\"primary\" icon=\"save\" label=\"Save\" /></VToolbar>\n</div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Segmented",
+   "name": "Segmented",
+   "description": "Variação **Segmented**. Props: `variant=\"segmented\"`, `ariaLabel=\"Canvas tools\"`.",
+   "args": {
+    "size": "md",
+    "variant": "segmented",
+    "ariaLabel": "Canvas tools"
+   },
+   "render": {
+    "template": "<div style=\"padding:32px;background:var(--v-color-neutral-100);border-radius:16px;\">\n  <VToolbar v-bind=\"args\">\n    <VToolbarGroup aria-label=\"Pointer tools\">\n      <VToolbarButton icon=\"select\" variant=\"toggle\" active aria-label=\"Select\" />\n      <VToolbarButton icon=\"pan\" variant=\"toggle\" aria-label=\"Pan\" />\n      <VToolbarButton icon=\"zoom\" variant=\"toggle\" aria-label=\"Zoom\" />\n    </VToolbarGroup>\n    <VToolbarDivider />\n    <VToolbarGroup aria-label=\"History\">\n      <VToolbarButton icon=\"undo\" aria-label=\"Undo\" />\n      <VToolbarButton icon=\"redo\" aria-label=\"Redo\" />\n    </VToolbarGroup>\n    <VToolbarDivider />\n    <VToolbarGroup aria-label=\"Insert\">\n      <VToolbarButton icon=\"plus\" aria-label=\"Add node\" />\n      <VToolbarButton icon=\"scan\" aria-label=\"Frame selection\" />\n    </VToolbarGroup>\n  </VToolbar>\n</div>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "segmented",
+      "ariaLabel": "Canvas tools"
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "Variação **Desabilitado**. Props: `disabled=true`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "ariaLabel": "Document actions",
+    "disabled": true
+   },
+   "render": null
+  },
+  {
+   "key": "Loading",
+   "name": "Loading",
+   "description": "Variação **Carregando**. Props: `loading=true`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "ariaLabel": "Document actions",
+    "loading": true
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "size": "md",
+  "variant": "default",
+  "ariaLabel": "Document actions",
+  "disabled": true
+ },
+ "docs": {
+  "accessibility": "- Icon buttons têm `aria-labels` descritivos / nomes acessíveis.\n- Navegação por teclado (Tab, Arrow keys; Nav: + Enter, Space).\n- Indicadores de foco visíveis; grupos/divisórias anunciados adequadamente; funciona com screen readers (roles + labels; Nav: layouts horizontal e vertical, responsivo e contextual).\n- Contraste suficiente; suporta ações icon-only e icon+label; segue WAI-ARIA.",
+  "states": "Default · Hover (fade + slide-up 120ms) · Focus-visible · Pressed (scale 0.98, 100ms) · Active/toggle · Disabled · Loading no container.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | background/transform | 120ms | out |\n| Press | transform | 100ms | standard |\n| Focus | outline | 120ms | out |\n\nRespeitar `prefers-reduced-motion`.",
+  "anatomy": "Container (`VToolbar`) → Group (`VToolbarGroup`) → Icon actions (`VToolbarButton`) → Divider (`VToolbarDivider`) → Spacer (`VToolbarSpacer`) → Primary action → Overflow menu (`VToolbarButton` + `:menu`)."
+ },
+ "libCategory": "navigation",
+ "navParent": null
+}

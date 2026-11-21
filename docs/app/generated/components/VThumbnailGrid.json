@@ -1,0 +1,776 @@
+{
+ "name": "VThumbnailGrid",
+ "slug": "vthumbnailgrid",
+ "category": "layout",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/grid/VThumbnailGrid/VThumbnailGrid.vue",
+ "typesFile": "src/components/grid/VThumbnailGrid/VThumbnailGrid.types.ts",
+ "storyFile": "src/components/grid/VThumbnailGrid/VThumbnailGrid.stories.ts",
+ "title": "ThumbnailGrid",
+ "description": "`VThumbnailGrid` é a grade responsiva de miniaturas para mídia, arquivos e galerias. Cada item traz pré-visualização (imagem com lazy-load e fade-in, capa de vídeo ou ícone do tipo de arquivo), rótulo e metadado.",
+ "tagline": "Grade responsiva de miniaturas para mídia, arquivos e galerias, com seleção e ações rápidas.",
+ "usageNotes": "Passe `items` com `id`, `label` e `meta`; imagens e capas de vídeo usam `src` (com lazy-load e fade-in) e arquivos mostram o ícone pela extensão. Sem seleção, ativar uma miniatura emite `open`; com `selection=\"single\"` ou `\"multiple\"` (ou `variant=\"selectable\"`), o `v-model` guarda os ids e cada mudança é anunciada. `actions` mostra ver, baixar e mais no hover e no foco, como botões irmãos da miniatura. Setas, Home e End navegam (roving tabindex).",
+ "example": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { VThumbnailGrid, type VThumbnailItem } from 'vueui-nova-kit'\n\nconst items: VThumbnailItem[] = [\n  { id: 'montanhas', label: 'montanhas.jpg', meta: '2,4 MB · há 2 dias', src: '/img/montanhas.jpg', alt: 'Montanhas' },\n  { id: 'guia', label: 'guia-da-marca.pdf', meta: '4,2 MB · há 5 dias' },\n]\nconst selected = ref<string[]>([])\n</script>\n\n<template>\n  <VThumbnailGrid\n    v-model=\"selected\"\n    :items=\"items\"\n    selection=\"multiple\"\n    actions\n    aria-label=\"Arquivos do projeto\"\n    @action=\"({ item, action }) => executar(action, item)\"\n  />\n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "items",
+   "type": "VThumbnailItem[]",
+   "expandedType": "VThumbnailItem[]",
+   "required": false,
+   "description": "Miniaturas exibidas na grade.",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/grid/VThumbnailGrid/VThumbnailGrid.types.ts",
+   "default": null
+  },
+  {
+   "name": "size",
+   "type": "VThumbnailGridSize",
+   "expandedType": "VThumbnailGridSize",
+   "required": false,
+   "description": "Tamanho da miniatura: `sm` 64px, `md` 96px, `lg` 128px (largura mínima da coluna proporcional).",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/grid/VThumbnailGrid/VThumbnailGrid.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "variant",
+   "type": "VThumbnailGridVariant",
+   "expandedType": "VThumbnailGridVariant",
+   "required": false,
+   "description": "Layout: `gallery` (fotos), `files` (ícones de documento), `selectable` (seleção múltipla) ou `compact` (grade densa sem legenda visível).",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "compact",
+     "files",
+     "gallery",
+     "selectable"
+    ]
+   },
+   "declaredIn": "src/components/grid/VThumbnailGrid/VThumbnailGrid.types.ts",
+   "default": "\"gallery\"",
+   "defaultValue": "gallery"
+  },
+  {
+   "name": "selection",
+   "type": "VThumbnailGridSelection",
+   "expandedType": "VThumbnailGridSelection",
+   "required": false,
+   "description": "Modo de seleção. `variant=\"selectable\"` usa `multiple` quando omitido.",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "none",
+     "single",
+     "multiple"
+    ]
+   },
+   "declaredIn": "src/components/grid/VThumbnailGrid/VThumbnailGrid.types.ts",
+   "default": null
+  },
+  {
+   "name": "modelValue",
+   "type": "string[]",
+   "expandedType": "string[]",
+   "required": false,
+   "description": "IDs selecionados (`v-model`).",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/grid/VThumbnailGrid/VThumbnailGrid.types.ts",
+   "default": null
+  },
+  {
+   "name": "actions",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Mostra as ações rápidas no hover/foco (ver, baixar, mais).",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VThumbnailGrid/VThumbnailGrid.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "emptyLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Texto exibido quando não há itens.",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/grid/VThumbnailGrid/VThumbnailGrid.types.ts",
+   "default": "\"Nenhum arquivo por aqui.\"",
+   "defaultValue": "Nenhum arquivo por aqui."
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Nome acessível da grade.",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/grid/VThumbnailGrid/VThumbnailGrid.types.ts",
+   "default": null
+  }
+ ],
+ "events": [
+  {
+   "name": "update:modelValue",
+   "payload": "ids: string[]",
+   "description": ""
+  },
+  {
+   "name": "open",
+   "payload": "item: VThumbnailItem",
+   "description": "Miniatura ativada (Enter, Espaço ou clique) quando não há seleção."
+  },
+  {
+   "name": "action",
+   "payload": "payload: { item: VThumbnailItem; action: VThumbnailAction }",
+   "description": "Ação rápida do overlay."
+  }
+ ],
+ "slots": [
+  {
+   "name": "preview",
+   "props": [
+    "item"
+   ]
+  },
+  {
+   "name": "empty",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "size": "md",
+  "variant": "gallery",
+  "actions": false,
+  "emptyLabel": "Nenhum arquivo por aqui."
+ },
+ "hasModel": true,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Biblioteca de mídia com imagens, um PDF e um vídeo. Passe o mouse (ou foque com Tab) para ver as ações rápidas.",
+   "args": {
+    "items": [
+     {
+      "id": "mountains",
+      "label": "montanhas.jpg",
+      "meta": "2,4 MB · há 2 dias",
+      "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(210%2070%25%2062%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(250%2065%25%2038%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M0%20150%20L60%2080%20L95%20115%20L135%2060%20L200%20150%20Z%22%20fill%3D%22rgba(255%2C255%2C255%2C0.55)%22%2F%3E%3C%2Fsvg%3E",
+      "alt": "Montanhas ao amanhecer"
+     },
+     {
+      "id": "beach",
+      "label": "praia.jpg",
+      "meta": "1,8 MB · há 3 dias",
+      "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(190%2070%25%2062%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(230%2065%25%2038%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M0%20120%20Q50%2095%20100%20120%20T200%20120%20V200%20H0%20Z%22%20fill%3D%22rgba(255%2C255%2C255%2C0.45)%22%2F%3E%3C%2Fsvg%3E",
+      "alt": "Praia com ondas"
+     },
+     {
+      "id": "brand-guide",
+      "label": "guia-da-marca.pdf",
+      "meta": "4,2 MB · há 5 dias",
+      "fileType": "pdf"
+     },
+     {
+      "id": "product-demo",
+      "label": "demo-do-produto.mp4",
+      "meta": "12,4 MB · há 1 semana",
+      "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(280%2070%25%2062%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(320%2065%25%2038%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22url(%23g)%22%2F%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%2260%22%20r%3D%2228%22%20fill%3D%22rgba(255%2C255%2C255%2C0.7)%22%2F%3E%3Cpath%20d%3D%22M0%20160%20Q100%20110%20200%20160%20Z%22%20fill%3D%22rgba(255%2C255%2C255%2C0.4)%22%2F%3E%3C%2Fsvg%3E",
+      "kind": "video",
+      "alt": "Capa do vídeo de demonstração"
+     },
+     {
+      "id": "plant",
+      "label": "planta.jpg",
+      "meta": "1,1 MB · há 1 semana",
+      "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(120%2070%25%2062%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(160%2065%25%2038%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M0%20150%20L60%2080%20L95%20115%20L135%2060%20L200%20150%20Z%22%20fill%3D%22rgba(255%2C255%2C255%2C0.55)%22%2F%3E%3C%2Fsvg%3E",
+      "alt": "Planta em vaso"
+     }
+    ],
+    "size": "md",
+    "variant": "gallery",
+    "actions": true,
+    "ariaLabel": "Biblioteca de mídia"
+   },
+   "render": null
+  },
+  {
+   "key": "InContext",
+   "name": "In Context",
+   "description": "Biblioteca de arquivos do projeto: filtros por tipo, botão de upload e seleção múltipla com contador.",
+   "args": {
+    "items": [
+     {
+      "id": "mountains",
+      "label": "montanhas.jpg",
+      "meta": "2,4 MB · há 2 dias",
+      "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(210%2070%25%2062%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(250%2065%25%2038%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M0%20150%20L60%2080%20L95%20115%20L135%2060%20L200%20150%20Z%22%20fill%3D%22rgba(255%2C255%2C255%2C0.55)%22%2F%3E%3C%2Fsvg%3E",
+      "alt": "Montanhas ao amanhecer"
+     },
+     {
+      "id": "beach",
+      "label": "praia.jpg",
+      "meta": "1,8 MB · há 3 dias",
+      "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(190%2070%25%2062%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(230%2065%25%2038%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M0%20120%20Q50%2095%20100%20120%20T200%20120%20V200%20H0%20Z%22%20fill%3D%22rgba(255%2C255%2C255%2C0.45)%22%2F%3E%3C%2Fsvg%3E",
+      "alt": "Praia com ondas"
+     },
+     {
+      "id": "brand-guide",
+      "label": "guia-da-marca.pdf",
+      "meta": "4,2 MB · há 5 dias",
+      "fileType": "pdf"
+     },
+     {
+      "id": "product-demo",
+      "label": "demo-do-produto.mp4",
+      "meta": "12,4 MB · há 1 semana",
+      "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(280%2070%25%2062%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(320%2065%25%2038%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22url(%23g)%22%2F%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%2260%22%20r%3D%2228%22%20fill%3D%22rgba(255%2C255%2C255%2C0.7)%22%2F%3E%3Cpath%20d%3D%22M0%20160%20Q100%20110%20200%20160%20Z%22%20fill%3D%22rgba(255%2C255%2C255%2C0.4)%22%2F%3E%3C%2Fsvg%3E",
+      "kind": "video",
+      "alt": "Capa do vídeo de demonstração"
+     },
+     {
+      "id": "plant",
+      "label": "planta.jpg",
+      "meta": "1,1 MB · há 1 semana",
+      "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(120%2070%25%2062%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(160%2065%25%2038%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M0%20150%20L60%2080%20L95%20115%20L135%2060%20L200%20150%20Z%22%20fill%3D%22rgba(255%2C255%2C255%2C0.55)%22%2F%3E%3C%2Fsvg%3E",
+      "alt": "Planta em vaso"
+     }
+    ],
+    "size": "md",
+    "variant": "gallery",
+    "actions": true,
+    "ariaLabel": "Biblioteca de mídia"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-direction:column;gap:12px\">\n  <div style=\"display:flex;flex-wrap:wrap;gap:8px;align-items:center\">\n    <VButton v-for=\"f in filters\" :key=\"f.id\" size=\"sm\" :variant=\"filter === f.id ? 'primary' : 'secondary'\" :aria-pressed=\"String(filter === f.id)\" @click=\"filter = f.id\">{{ f.label }}</VButton>\n    <span style=\"margin-left:auto;font-size:13px;color:var(--v-color-text-muted)\">{{ selected.length }} selecionado(s)</span>\n    <VButton size=\"sm\" data-test-id=\"v-thumbnail-upload\" aria-label=\"Enviar arquivo\" @click=\"upload\">+ Enviar</VButton>\n  </div>\n  <VThumbnailGrid :items=\"visible()\" selection=\"multiple\" v-model=\"selected\" actions aria-label=\"Arquivos do projeto\" />\n</div>",
+    "state": {
+     "filter": "all",
+     "filters": [
+      {
+       "id": "all",
+       "label": "Todos"
+      },
+      {
+       "id": "image",
+       "label": "Imagens"
+      },
+      {
+       "id": "video",
+       "label": "Vídeos"
+      },
+      {
+       "id": "file",
+       "label": "Documentos"
+      }
+     ],
+     "selected": []
+    },
+    "kinds": {
+     "filter": "ref",
+     "filters": "plain",
+     "selected": "ref",
+     "visible": "plain",
+     "upload": "plain"
+    },
+    "fns": {
+     "visible": "() => items.value.filter((i) => filter.value === \"all\" || (i.kind ?? (i.src ? \"image\" : \"file\")) === filter.value)",
+     "upload": "() => items.value.push({ id: \"novo-\" + n, label: `novo-${n++}.jpg`, meta: \"enviando\\u2026\", loading: true })"
+    },
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Variants",
+   "name": "Variants",
+   "description": "**gallery** (fotos), **files** (ícones coloridos por tipo: PDF, DOC, XLS, PPT), **selectable** (seleção múltipla com anel e ✓) e **compact** (grade densa; a legenda fica só para leitores de tela).",
+   "args": {
+    "items": [
+     {
+      "id": "mountains",
+      "label": "montanhas.jpg",
+      "meta": "2,4 MB · há 2 dias",
+      "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(210%2070%25%2062%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(250%2065%25%2038%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M0%20150%20L60%2080%20L95%20115%20L135%2060%20L200%20150%20Z%22%20fill%3D%22rgba(255%2C255%2C255%2C0.55)%22%2F%3E%3C%2Fsvg%3E",
+      "alt": "Montanhas ao amanhecer"
+     },
+     {
+      "id": "beach",
+      "label": "praia.jpg",
+      "meta": "1,8 MB · há 3 dias",
+      "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(190%2070%25%2062%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(230%2065%25%2038%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M0%20120%20Q50%2095%20100%20120%20T200%20120%20V200%20H0%20Z%22%20fill%3D%22rgba(255%2C255%2C255%2C0.45)%22%2F%3E%3C%2Fsvg%3E",
+      "alt": "Praia com ondas"
+     },
+     {
+      "id": "brand-guide",
+      "label": "guia-da-marca.pdf",
+      "meta": "4,2 MB · há 5 dias",
+      "fileType": "pdf"
+     },
+     {
+      "id": "product-demo",
+      "label": "demo-do-produto.mp4",
+      "meta": "12,4 MB · há 1 semana",
+      "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(280%2070%25%2062%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(320%2065%25%2038%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22url(%23g)%22%2F%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%2260%22%20r%3D%2228%22%20fill%3D%22rgba(255%2C255%2C255%2C0.7)%22%2F%3E%3Cpath%20d%3D%22M0%20160%20Q100%20110%20200%20160%20Z%22%20fill%3D%22rgba(255%2C255%2C255%2C0.4)%22%2F%3E%3C%2Fsvg%3E",
+      "kind": "video",
+      "alt": "Capa do vídeo de demonstração"
+     },
+     {
+      "id": "plant",
+      "label": "planta.jpg",
+      "meta": "1,1 MB · há 1 semana",
+      "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(120%2070%25%2062%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(160%2065%25%2038%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M0%20150%20L60%2080%20L95%20115%20L135%2060%20L200%20150%20Z%22%20fill%3D%22rgba(255%2C255%2C255%2C0.55)%22%2F%3E%3C%2Fsvg%3E",
+      "alt": "Planta em vaso"
+     }
+    ],
+    "size": "md",
+    "variant": "gallery",
+    "actions": true,
+    "ariaLabel": "Biblioteca de mídia"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-direction:column;gap:24px\">\n  <div data-test-id=\"docs-thumbnail-grid-variant-gallery\"><p style=\"margin:0 0 8px;font-size:12px;color:var(--v-color-text-muted)\">gallery</p><VThumbnailGrid :items=\"media.filter(m => m.src).slice(0, 4)\" aria-label=\"Galeria\" /></div>\n  <div data-test-id=\"docs-thumbnail-grid-variant-files\"><p style=\"margin:0 0 8px;font-size:12px;color:var(--v-color-text-muted)\">files</p><VThumbnailGrid variant=\"files\" :items=\"files\" aria-label=\"Arquivos\" /></div>\n  <div data-test-id=\"docs-thumbnail-grid-variant-selectable\"><p style=\"margin:0 0 8px;font-size:12px;color:var(--v-color-text-muted)\">selectable</p><VThumbnailGrid variant=\"selectable\" v-model=\"picked\" :items=\"media.filter(m => m.src).slice(0, 4)\" aria-label=\"Seleção\" /></div>\n  <div data-test-id=\"docs-thumbnail-grid-variant-compact\"><p style=\"margin:0 0 8px;font-size:12px;color:var(--v-color-text-muted)\">compact</p><VThumbnailGrid variant=\"compact\" size=\"sm\" :items=\"media.filter(m => m.src)\" aria-label=\"Compacta\" /></div>\n</div>",
+    "state": {
+     "media": [
+      {
+       "id": "mountains",
+       "label": "montanhas.jpg",
+       "meta": "2,4 MB · há 2 dias",
+       "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(210%2070%25%2062%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(250%2065%25%2038%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M0%20150%20L60%2080%20L95%20115%20L135%2060%20L200%20150%20Z%22%20fill%3D%22rgba(255%2C255%2C255%2C0.55)%22%2F%3E%3C%2Fsvg%3E",
+       "alt": "Montanhas ao amanhecer"
+      },
+      {
+       "id": "beach",
+       "label": "praia.jpg",
+       "meta": "1,8 MB · há 3 dias",
+       "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(190%2070%25%2062%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(230%2065%25%2038%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M0%20120%20Q50%2095%20100%20120%20T200%20120%20V200%20H0%20Z%22%20fill%3D%22rgba(255%2C255%2C255%2C0.45)%22%2F%3E%3C%2Fsvg%3E",
+       "alt": "Praia com ondas"
+      },
+      {
+       "id": "brand-guide",
+       "label": "guia-da-marca.pdf",
+       "meta": "4,2 MB · há 5 dias",
+       "fileType": "pdf"
+      },
+      {
+       "id": "product-demo",
+       "label": "demo-do-produto.mp4",
+       "meta": "12,4 MB · há 1 semana",
+       "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(280%2070%25%2062%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(320%2065%25%2038%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22url(%23g)%22%2F%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%2260%22%20r%3D%2228%22%20fill%3D%22rgba(255%2C255%2C255%2C0.7)%22%2F%3E%3Cpath%20d%3D%22M0%20160%20Q100%20110%20200%20160%20Z%22%20fill%3D%22rgba(255%2C255%2C255%2C0.4)%22%2F%3E%3C%2Fsvg%3E",
+       "kind": "video",
+       "alt": "Capa do vídeo de demonstração"
+      },
+      {
+       "id": "plant",
+       "label": "planta.jpg",
+       "meta": "1,1 MB · há 1 semana",
+       "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(120%2070%25%2062%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(160%2065%25%2038%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M0%20150%20L60%2080%20L95%20115%20L135%2060%20L200%20150%20Z%22%20fill%3D%22rgba(255%2C255%2C255%2C0.55)%22%2F%3E%3C%2Fsvg%3E",
+       "alt": "Planta em vaso"
+      }
+     ],
+     "files": [
+      {
+       "id": "report",
+       "label": "relatorio.pdf",
+       "meta": "4,2 MB"
+      },
+      {
+       "id": "proposal",
+       "label": "proposta.docx",
+       "meta": "820 KB"
+      },
+      {
+       "id": "budget",
+       "label": "orcamento.xlsx",
+       "meta": "1,3 MB"
+      },
+      {
+       "id": "deck",
+       "label": "apresentacao.pptx",
+       "meta": "9,8 MB"
+      }
+     ],
+     "picked": [
+      "mountains"
+     ]
+    },
+    "kinds": {
+     "media": "plain",
+     "files": "plain",
+     "picked": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Tamanhos: `sm` (64px), `md` (96px, padrão) e `lg` (128px). A coluna cresce para preencher a linha e nunca passa da largura do container.",
+   "args": {
+    "items": [
+     {
+      "id": "mountains",
+      "label": "montanhas.jpg",
+      "meta": "2,4 MB · há 2 dias",
+      "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(210%2070%25%2062%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(250%2065%25%2038%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M0%20150%20L60%2080%20L95%20115%20L135%2060%20L200%20150%20Z%22%20fill%3D%22rgba(255%2C255%2C255%2C0.55)%22%2F%3E%3C%2Fsvg%3E",
+      "alt": "Montanhas ao amanhecer"
+     },
+     {
+      "id": "beach",
+      "label": "praia.jpg",
+      "meta": "1,8 MB · há 3 dias",
+      "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(190%2070%25%2062%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(230%2065%25%2038%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M0%20120%20Q50%2095%20100%20120%20T200%20120%20V200%20H0%20Z%22%20fill%3D%22rgba(255%2C255%2C255%2C0.45)%22%2F%3E%3C%2Fsvg%3E",
+      "alt": "Praia com ondas"
+     },
+     {
+      "id": "brand-guide",
+      "label": "guia-da-marca.pdf",
+      "meta": "4,2 MB · há 5 dias",
+      "fileType": "pdf"
+     },
+     {
+      "id": "product-demo",
+      "label": "demo-do-produto.mp4",
+      "meta": "12,4 MB · há 1 semana",
+      "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(280%2070%25%2062%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(320%2065%25%2038%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22url(%23g)%22%2F%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%2260%22%20r%3D%2228%22%20fill%3D%22rgba(255%2C255%2C255%2C0.7)%22%2F%3E%3Cpath%20d%3D%22M0%20160%20Q100%20110%20200%20160%20Z%22%20fill%3D%22rgba(255%2C255%2C255%2C0.4)%22%2F%3E%3C%2Fsvg%3E",
+      "kind": "video",
+      "alt": "Capa do vídeo de demonstração"
+     },
+     {
+      "id": "plant",
+      "label": "planta.jpg",
+      "meta": "1,1 MB · há 1 semana",
+      "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(120%2070%25%2062%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(160%2065%25%2038%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M0%20150%20L60%2080%20L95%20115%20L135%2060%20L200%20150%20Z%22%20fill%3D%22rgba(255%2C255%2C255%2C0.55)%22%2F%3E%3C%2Fsvg%3E",
+      "alt": "Planta em vaso"
+     }
+    ],
+    "size": "md",
+    "variant": "gallery",
+    "actions": true,
+    "ariaLabel": "Biblioteca de mídia"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-direction:column;gap:24px\">\n  <div v-for=\"s in sizes\" :key=\"s\" :data-test-id=\"'docs-thumbnail-grid-size-' + s\">\n    <p style=\"margin:0 0 8px;font-size:12px;color:var(--v-color-text-muted)\">{{ s }}</p>\n    <VThumbnailGrid :size=\"s\" :items=\"items\" :aria-label=\"'Tamanho ' + s\" />\n  </div>\n</div>",
+    "state": {
+     "items": [
+      {
+       "id": "mountains",
+       "label": "montanhas.jpg",
+       "meta": "2,4 MB · há 2 dias",
+       "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(210%2070%25%2062%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(250%2065%25%2038%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M0%20150%20L60%2080%20L95%20115%20L135%2060%20L200%20150%20Z%22%20fill%3D%22rgba(255%2C255%2C255%2C0.55)%22%2F%3E%3C%2Fsvg%3E",
+       "alt": "Montanhas ao amanhecer"
+      },
+      {
+       "id": "beach",
+       "label": "praia.jpg",
+       "meta": "1,8 MB · há 3 dias",
+       "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(190%2070%25%2062%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(230%2065%25%2038%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M0%20120%20Q50%2095%20100%20120%20T200%20120%20V200%20H0%20Z%22%20fill%3D%22rgba(255%2C255%2C255%2C0.45)%22%2F%3E%3C%2Fsvg%3E",
+       "alt": "Praia com ondas"
+      },
+      {
+       "id": "brand-guide",
+       "label": "guia-da-marca.pdf",
+       "meta": "4,2 MB · há 5 dias",
+       "fileType": "pdf"
+      }
+     ],
+     "sizes": [
+      "sm",
+      "md",
+      "lg"
+     ]
+    },
+    "kinds": {
+     "items": "plain",
+     "sizes": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "States",
+   "name": "States",
+   "description": "Estados por item: **padrão**, **hover** com ações rápidas, **selecionado** (anel, ✓ e `aria-pressed`), **carregando** (esqueleto com shimmer e `aria-busy`) e **desativado**.",
+   "args": {
+    "items": [
+     {
+      "id": "mountains",
+      "label": "montanhas.jpg",
+      "meta": "2,4 MB · há 2 dias",
+      "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(210%2070%25%2062%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(250%2065%25%2038%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M0%20150%20L60%2080%20L95%20115%20L135%2060%20L200%20150%20Z%22%20fill%3D%22rgba(255%2C255%2C255%2C0.55)%22%2F%3E%3C%2Fsvg%3E",
+      "alt": "Montanhas ao amanhecer"
+     },
+     {
+      "id": "beach",
+      "label": "praia.jpg",
+      "meta": "1,8 MB · há 3 dias",
+      "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(190%2070%25%2062%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(230%2065%25%2038%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M0%20120%20Q50%2095%20100%20120%20T200%20120%20V200%20H0%20Z%22%20fill%3D%22rgba(255%2C255%2C255%2C0.45)%22%2F%3E%3C%2Fsvg%3E",
+      "alt": "Praia com ondas"
+     },
+     {
+      "id": "brand-guide",
+      "label": "guia-da-marca.pdf",
+      "meta": "4,2 MB · há 5 dias",
+      "fileType": "pdf"
+     },
+     {
+      "id": "product-demo",
+      "label": "demo-do-produto.mp4",
+      "meta": "12,4 MB · há 1 semana",
+      "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(280%2070%25%2062%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(320%2065%25%2038%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22url(%23g)%22%2F%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%2260%22%20r%3D%2228%22%20fill%3D%22rgba(255%2C255%2C255%2C0.7)%22%2F%3E%3Cpath%20d%3D%22M0%20160%20Q100%20110%20200%20160%20Z%22%20fill%3D%22rgba(255%2C255%2C255%2C0.4)%22%2F%3E%3C%2Fsvg%3E",
+      "kind": "video",
+      "alt": "Capa do vídeo de demonstração"
+     },
+     {
+      "id": "plant",
+      "label": "planta.jpg",
+      "meta": "1,1 MB · há 1 semana",
+      "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(120%2070%25%2062%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(160%2065%25%2038%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M0%20150%20L60%2080%20L95%20115%20L135%2060%20L200%20150%20Z%22%20fill%3D%22rgba(255%2C255%2C255%2C0.55)%22%2F%3E%3C%2Fsvg%3E",
+      "alt": "Planta em vaso"
+     }
+    ],
+    "size": "md",
+    "variant": "gallery",
+    "actions": true,
+    "ariaLabel": "Biblioteca de mídia"
+   },
+   "render": {
+    "template": "<VThumbnailGrid data-test-id=\"docs-thumbnail-grid-states\" :items=\"items\" selection=\"multiple\" v-model=\"sel\" actions aria-label=\"Estados\" />",
+    "state": {
+     "items": [
+      {
+       "id": "default",
+       "label": "padrao.jpg",
+       "meta": "2,4 MB",
+       "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(210%2070%25%2062%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(250%2065%25%2038%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M0%20150%20L60%2080%20L95%20115%20L135%2060%20L200%20150%20Z%22%20fill%3D%22rgba(255%2C255%2C255%2C0.55)%22%2F%3E%3C%2Fsvg%3E",
+       "alt": "Montanhas"
+      },
+      {
+       "id": "hover",
+       "label": "hover.jpg",
+       "meta": "passe o mouse",
+       "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(160%2070%25%2062%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(200%2065%25%2038%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M0%20120%20Q50%2095%20100%20120%20T200%20120%20V200%20H0%20Z%22%20fill%3D%22rgba(255%2C255%2C255%2C0.45)%22%2F%3E%3C%2Fsvg%3E",
+       "alt": "Ondas"
+      },
+      {
+       "id": "selected",
+       "label": "selecionado.jpg",
+       "meta": "1,8 MB",
+       "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(30%2070%25%2062%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(70%2065%25%2038%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22url(%23g)%22%2F%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%2260%22%20r%3D%2228%22%20fill%3D%22rgba(255%2C255%2C255%2C0.7)%22%2F%3E%3Cpath%20d%3D%22M0%20160%20Q100%20110%20200%20160%20Z%22%20fill%3D%22rgba(255%2C255%2C255%2C0.4)%22%2F%3E%3C%2Fsvg%3E",
+       "alt": "Pôr do sol"
+      },
+      {
+       "id": "loading",
+       "label": "carregando.jpg",
+       "meta": "enviando…",
+       "loading": true
+      },
+      {
+       "id": "disabled",
+       "label": "desativado.jpg",
+       "meta": "indisponível",
+       "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(260%2070%25%2062%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(300%2065%25%2038%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M0%20150%20L60%2080%20L95%20115%20L135%2060%20L200%20150%20Z%22%20fill%3D%22rgba(255%2C255%2C255%2C0.55)%22%2F%3E%3C%2Fsvg%3E",
+       "alt": "Montanhas roxas",
+       "disabled": true
+      }
+     ],
+     "sel": [
+      "selected"
+     ]
+    },
+    "kinds": {
+     "items": "plain",
+     "sel": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "SingleSelection",
+   "name": "Single Selection",
+   "description": "Seleção **simples** (`selection=\"single\"`): escolher outra miniatura troca a seleção.",
+   "args": {
+    "items": [
+     {
+      "id": "mountains",
+      "label": "montanhas.jpg",
+      "meta": "2,4 MB · há 2 dias",
+      "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(210%2070%25%2062%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(250%2065%25%2038%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M0%20150%20L60%2080%20L95%20115%20L135%2060%20L200%20150%20Z%22%20fill%3D%22rgba(255%2C255%2C255%2C0.55)%22%2F%3E%3C%2Fsvg%3E",
+      "alt": "Montanhas ao amanhecer"
+     },
+     {
+      "id": "beach",
+      "label": "praia.jpg",
+      "meta": "1,8 MB · há 3 dias",
+      "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(190%2070%25%2062%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(230%2065%25%2038%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M0%20120%20Q50%2095%20100%20120%20T200%20120%20V200%20H0%20Z%22%20fill%3D%22rgba(255%2C255%2C255%2C0.45)%22%2F%3E%3C%2Fsvg%3E",
+      "alt": "Praia com ondas"
+     },
+     {
+      "id": "brand-guide",
+      "label": "guia-da-marca.pdf",
+      "meta": "4,2 MB · há 5 dias",
+      "fileType": "pdf"
+     },
+     {
+      "id": "product-demo",
+      "label": "demo-do-produto.mp4",
+      "meta": "12,4 MB · há 1 semana",
+      "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(280%2070%25%2062%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(320%2065%25%2038%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22url(%23g)%22%2F%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%2260%22%20r%3D%2228%22%20fill%3D%22rgba(255%2C255%2C255%2C0.7)%22%2F%3E%3Cpath%20d%3D%22M0%20160%20Q100%20110%20200%20160%20Z%22%20fill%3D%22rgba(255%2C255%2C255%2C0.4)%22%2F%3E%3C%2Fsvg%3E",
+      "kind": "video",
+      "alt": "Capa do vídeo de demonstração"
+     },
+     {
+      "id": "plant",
+      "label": "planta.jpg",
+      "meta": "1,1 MB · há 1 semana",
+      "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(120%2070%25%2062%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(160%2065%25%2038%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M0%20150%20L60%2080%20L95%20115%20L135%2060%20L200%20150%20Z%22%20fill%3D%22rgba(255%2C255%2C255%2C0.55)%22%2F%3E%3C%2Fsvg%3E",
+      "alt": "Planta em vaso"
+     }
+    ],
+    "size": "md",
+    "variant": "gallery",
+    "actions": false,
+    "ariaLabel": "Biblioteca de mídia",
+    "selection": "single",
+    "modelValue": [
+     "beach"
+    ]
+   },
+   "render": null
+  },
+  {
+   "key": "Files",
+   "name": "Files",
+   "description": "Variante **files** com ícone e cor por extensão.",
+   "args": {
+    "items": [
+     {
+      "id": "report",
+      "label": "relatorio.pdf",
+      "meta": "4,2 MB"
+     },
+     {
+      "id": "proposal",
+      "label": "proposta.docx",
+      "meta": "820 KB"
+     },
+     {
+      "id": "budget",
+      "label": "orcamento.xlsx",
+      "meta": "1,3 MB"
+     },
+     {
+      "id": "deck",
+      "label": "apresentacao.pptx",
+      "meta": "9,8 MB"
+     }
+    ],
+    "size": "md",
+    "variant": "files",
+    "actions": false,
+    "ariaLabel": "Biblioteca de mídia"
+   },
+   "render": null
+  },
+  {
+   "key": "Empty",
+   "name": "Empty",
+   "description": "Sem itens: mostra `emptyLabel` (ou o slot `empty`).",
+   "args": {
+    "items": [],
+    "size": "md",
+    "variant": "gallery",
+    "actions": true,
+    "ariaLabel": "Biblioteca de mídia",
+    "emptyLabel": "Nenhum arquivo nesta pasta."
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "items": [
+   {
+    "id": "mountains",
+    "label": "montanhas.jpg",
+    "meta": "2,4 MB · há 2 dias",
+    "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(210%2070%25%2062%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(250%2065%25%2038%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M0%20150%20L60%2080%20L95%20115%20L135%2060%20L200%20150%20Z%22%20fill%3D%22rgba(255%2C255%2C255%2C0.55)%22%2F%3E%3C%2Fsvg%3E",
+    "alt": "Montanhas ao amanhecer"
+   },
+   {
+    "id": "beach",
+    "label": "praia.jpg",
+    "meta": "1,8 MB · há 3 dias",
+    "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(190%2070%25%2062%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(230%2065%25%2038%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M0%20120%20Q50%2095%20100%20120%20T200%20120%20V200%20H0%20Z%22%20fill%3D%22rgba(255%2C255%2C255%2C0.45)%22%2F%3E%3C%2Fsvg%3E",
+    "alt": "Praia com ondas"
+   },
+   {
+    "id": "brand-guide",
+    "label": "guia-da-marca.pdf",
+    "meta": "4,2 MB · há 5 dias",
+    "fileType": "pdf"
+   },
+   {
+    "id": "product-demo",
+    "label": "demo-do-produto.mp4",
+    "meta": "12,4 MB · há 1 semana",
+    "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(280%2070%25%2062%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(320%2065%25%2038%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22url(%23g)%22%2F%3E%3Ccircle%20cx%3D%22140%22%20cy%3D%2260%22%20r%3D%2228%22%20fill%3D%22rgba(255%2C255%2C255%2C0.7)%22%2F%3E%3Cpath%20d%3D%22M0%20160%20Q100%20110%20200%20160%20Z%22%20fill%3D%22rgba(255%2C255%2C255%2C0.4)%22%2F%3E%3C%2Fsvg%3E",
+    "kind": "video",
+    "alt": "Capa do vídeo de demonstração"
+   },
+   {
+    "id": "plant",
+    "label": "planta.jpg",
+    "meta": "1,1 MB · há 1 semana",
+    "src": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20200%20200%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22hsl(120%2070%25%2062%25)%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22hsl(160%2065%25%2038%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%22200%22%20height%3D%22200%22%20fill%3D%22url(%23g)%22%2F%3E%3Cpath%20d%3D%22M0%20150%20L60%2080%20L95%20115%20L135%2060%20L200%20150%20Z%22%20fill%3D%22rgba(255%2C255%2C255%2C0.55)%22%2F%3E%3C%2Fsvg%3E",
+    "alt": "Planta em vaso"
+   }
+  ],
+  "size": "md",
+  "variant": "gallery",
+  "actions": true,
+  "ariaLabel": "Biblioteca de mídia"
+ },
+ "docs": {
+  "accessibility": "1. **Keyboard navigation (Tab, Arrow keys)** — navegação sequencial e por setas (roving tabindex) entre miniaturas.\n2. **Visible focus ring** — anel de foco visível via `:focus-visible`.\n3. **Descriptive alt text for images** — `alt` descritivo (ex.: nome do ficheiro/conteúdo).\n4. **ARIA labels for interactive actions** — `aria-label` em view/download/more, play de vídeo e Upload.\n5. **Supports screen reader announcements** — selecção e carregamento anunciados via `aria-live`.\n6. **Clear selection state semantics** — `aria-selected` / `aria-checked` reflectem o estado Selected.\n7. **Sufficient color contrast** — label `#1F2937` e meta `#6B7280` com contraste suficiente.\n8. **Works with dynamic content and lazy loading** — conteúdo dinâmico e lazy-load acessíveis (sem perda de foco/semântica)."
+ },
+ "libCategory": "grid",
+ "navParent": null
+}

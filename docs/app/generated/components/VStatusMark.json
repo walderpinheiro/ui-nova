@@ -1,0 +1,192 @@
+{
+ "name": "VStatusMark",
+ "slug": "vstatusmark",
+ "category": "feedback",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/feedback/VStatusMark/VStatusMark.vue",
+ "typesFile": "src/components/feedback/VStatusMark/VStatusMark.types.ts",
+ "storyFile": "src/components/feedback/VStatusMark/VStatusMark.stories.ts",
+ "title": "StatusMark",
+ "description": "Marcador compacto de status de uma tarefa/execução (ocioso, em andamento, sucesso, erro) com `role=\"status\"`.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<VStatusMark state=\"success\" label=\"Concluído\" />",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "state",
+   "type": "VStatusMarkState",
+   "expandedType": "VStatusMarkState",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "success",
+     "error",
+     "idle",
+     "running"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VStatusMark/VStatusMark.types.ts",
+   "default": "\"idle\"",
+   "defaultValue": "idle"
+  },
+  {
+   "name": "size",
+   "type": "VStatusMarkSize",
+   "expandedType": "VStatusMarkSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VStatusMark/VStatusMark.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "label",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VStatusMark/VStatusMark.types.ts",
+   "default": null
+  },
+  {
+   "name": "motion",
+   "type": "VMotionLevel",
+   "expandedType": "VMotionLevel",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "expressive",
+     "none"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VStatusMark/VStatusMark.types.ts",
+   "default": "V_MOTION_DEFAULT (\"expressive\")",
+   "defaultValue": "expressive"
+  }
+ ],
+ "events": [],
+ "slots": [],
+ "defaults": {
+  "state": "idle",
+  "size": "md",
+  "motion": "expressive"
+ },
+ "hasModel": false,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo.",
+   "args": {
+    "state": "running",
+    "size": "md",
+    "label": "Executando"
+   },
+   "render": null
+  },
+  {
+   "key": "Idle",
+   "name": "Idle",
+   "description": "Variação **Idle**. Props: `state=\"idle\"`, `label=\"Aguardando\"`.",
+   "args": {
+    "state": "idle",
+    "size": "md",
+    "label": "Aguardando"
+   },
+   "render": null
+  },
+  {
+   "key": "Running",
+   "name": "Running",
+   "description": "Variação **Running**. Props: `state=\"running\"`, `label=\"Executando\"`.",
+   "args": {
+    "state": "running",
+    "size": "md",
+    "label": "Executando"
+   },
+   "render": null
+  },
+  {
+   "key": "Success",
+   "name": "Success",
+   "description": "Variação **Sucesso**. Props: `state=\"success\"`, `label=\"Concluído\"`.",
+   "args": {
+    "state": "success",
+    "size": "md",
+    "label": "Concluído"
+   },
+   "render": null
+  },
+  {
+   "key": "Error",
+   "name": "Error",
+   "description": "Variação **Erro**. Props: `state=\"error\"`, `label=\"Falhou\"`.",
+   "args": {
+    "state": "error",
+    "size": "md",
+    "label": "Falhou"
+   },
+   "render": null
+  },
+  {
+   "key": "WithoutLabel",
+   "name": "Without Label",
+   "description": "Variação **Sem rótulo**. Props: `state=\"success\"`.",
+   "args": {
+    "state": "success",
+    "size": "md"
+   },
+   "render": null
+  },
+  {
+   "key": "AllStatesAndSizes",
+   "name": "All States And Sizes",
+   "description": "Variação **Todos estados e tamanhos**.",
+   "args": {
+    "state": "running",
+    "size": "md",
+    "label": "Executando"
+   },
+   "render": {
+    "template": "<div style=\"display:grid;gap:12px;\">\n      <div v-for=\"size in ['sm','md','lg']\" :key=\"size\" style=\"display:flex;gap:20px;align-items:center;\">\n        <VStatusMark v-for=\"s in ['idle','running','success','error']\" :key=\"s\" :state=\"s\" :size=\"size\" :label=\"s\" />\n      </div></div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  }
+ ],
+ "playgroundArgs": {
+  "state": "running",
+  "size": "md",
+  "label": "Executando"
+ },
+ "docs": null,
+ "libCategory": "feedback",
+ "navParent": null
+}

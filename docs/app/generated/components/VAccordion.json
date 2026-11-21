@@ -1,0 +1,656 @@
+{
+ "name": "VAccordion",
+ "slug": "vaccordion",
+ "category": "superficies",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/feedback/VAccordion/VAccordion.vue",
+ "typesFile": "src/components/feedback/VAccordion/VAccordion.types.ts",
+ "storyFile": "src/components/feedback/VAccordion/VAccordion.stories.ts",
+ "title": "Accordion",
+ "description": "Progressive disclosure for FAQs, settings panels, and any content that benefits from a clear, compact hierarchy.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n\n\nconst open = ref<string | null>('pricing')\n</script>\n\n<template>\n  <VAccordion v-model=\"open\" aria-label=\"FAQ\">\n    <VAccordionItem id=\"pricing\" title=\"How does pricing work?\">\n      <p>We offer a free plan for individuals and a Pro plan for teams.</p>\n    </VAccordionItem>\n  </VAccordion>\n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "modelValue",
+   "type": "VAccordionModelValue",
+   "expandedType": "VAccordionModelValue",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/feedback/VAccordion/VAccordion.types.ts",
+   "default": null
+  },
+  {
+   "name": "multiple",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VAccordion/VAccordion.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "size",
+   "type": "VAccordionSize",
+   "expandedType": "VAccordionSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VAccordion/VAccordion.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "variant",
+   "type": "VAccordionVariant",
+   "expandedType": "VAccordionVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "bordered",
+     "divided",
+     "leading-icon"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VAccordion/VAccordion.types.ts",
+   "default": "\"default\"",
+   "defaultValue": "default"
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VAccordion/VAccordion.types.ts",
+   "default": null
+  },
+  {
+   "name": "attached",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Remove o espaçamento entre itens e compartilha a borda (modo empilhado).",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VAccordion/VAccordion.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Desabilita todos os itens do grupo.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VAccordion/VAccordion.types.ts",
+   "default": "false",
+   "defaultValue": false
+  }
+ ],
+ "events": [
+  {
+   "name": "update:modelValue",
+   "payload": "value: VAccordionModelValue",
+   "description": ""
+  },
+  {
+   "name": "open-change",
+   "payload": "value: VAccordionModelValue",
+   "description": ""
+  }
+ ],
+ "slots": [
+  {
+   "name": "default",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "multiple": false,
+  "size": "md",
+  "variant": "default",
+  "attached": false,
+  "disabled": false
+ },
+ "hasModel": true,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "multiple": false,
+    "attached": false,
+    "disabled": false
+   },
+   "render": {
+    "template": "<VAccordion v-bind=\"args\" v-model=\"open\" aria-label=\"Frequently asked questions\">\n  <VAccordionItem v-for=\"item in faqItems\" :key=\"item.id\" :id=\"item.id\" :title=\"item.title\">\n    <p>{{ item.body }}</p>\n    <div v-if=\"item.id === 'pricing'\" class=\"v-accordion__actions\">\n      <VButton size=\"sm\" data-test-id=\"accordion-button-learn-more\">Learn more ›</VButton>\n      <VButton size=\"sm\" variant=\"outline\" data-test-id=\"accordion-button-view-pricing\">View pricing</VButton>\n    </div>\n  </VAccordionItem>\n</VAccordion>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "default",
+      "multiple": false,
+      "attached": false,
+      "disabled": false
+     },
+     "open": "pricing",
+     "faqItems": [
+      {
+       "id": "what-is",
+       "title": "What is VueUI Nova?",
+       "body": "VueUI Nova is a modern UI library for Vue 3, designed for speed and clarity."
+      },
+      {
+       "id": "pricing",
+       "title": "How does pricing work?",
+       "body": "VueUI Nova is open source and free for personal use. We also offer a Pro plan with advanced components, team collaboration, and priority support."
+      },
+      {
+       "id": "commercial",
+       "title": "Can I use it in commercial projects?",
+       "body": "Yes. Use VueUI Nova in commercial projects under the project license."
+      },
+      {
+       "id": "help",
+       "title": "Where can I get help?",
+       "body": "Read the documentation or open an issue in the project repository."
+      }
+     ]
+    },
+    "kinds": {
+     "args": "plain",
+     "open": "ref",
+     "faqItems": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Variants",
+   "name": "Variants",
+   "description": "Variação **Variantes**. Slots usados: `#icon`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "multiple": false,
+    "attached": false,
+    "disabled": false
+   },
+   "render": {
+    "template": "<div class=\"grid gap-6\">\n  <VAccordion v-bind=\"args\" variant=\"default\" aria-label=\"Default variant\">\n    <VAccordionItem id=\"general\" title=\"General\">General settings</VAccordionItem>\n    <VAccordionItem id=\"account\" title=\"Account\">Account settings</VAccordionItem>\n  </VAccordion>\n  <VAccordion v-bind=\"args\" variant=\"divided\" aria-label=\"Divided variant\">\n    <VAccordionItem id=\"profile\" title=\"Profile\">Profile details</VAccordionItem>\n    <VAccordionItem id=\"notifications\" title=\"Notifications\">Notification preferences</VAccordionItem>\n  </VAccordion>\n  <VAccordion v-bind=\"args\" variant=\"bordered\" aria-label=\"Bordered variant\">\n    <VAccordionItem id=\"appearance\" title=\"Appearance\">Appearance settings</VAccordionItem>\n    <VAccordionItem id=\"integrations\" title=\"Integrations\">Integration settings</VAccordionItem>\n  </VAccordion>\n  <VAccordion v-bind=\"args\" variant=\"leading-icon\" aria-label=\"Leading icon variant\">\n    <VAccordionItem id=\"settings\" title=\"Settings\"><template #icon>⚙</template>Manage settings</VAccordionItem>\n    <VAccordionItem id=\"members\" title=\"Members\"><template #icon>♙</template>Manage members</VAccordionItem>\n  </VAccordion>\n</div>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "default",
+      "multiple": false,
+      "attached": false,
+      "disabled": false
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Variação **Tamanhos**.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "multiple": false,
+    "attached": false,
+    "disabled": false
+   },
+   "render": {
+    "template": "<div class=\"grid gap-4\">\n  <VAccordion v-bind=\"args\" size=\"sm\" aria-label=\"Small accordion\"><VAccordionItem title=\"Small\">Compact density</VAccordionItem></VAccordion>\n  <VAccordion v-bind=\"args\" size=\"md\" aria-label=\"Medium accordion\"><VAccordionItem title=\"Medium (default)\">Default density</VAccordionItem></VAccordion>\n  <VAccordion v-bind=\"args\" size=\"lg\" aria-label=\"Large accordion\"><VAccordionItem title=\"Large\">Spacious density</VAccordionItem></VAccordion>\n</div>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "default",
+      "multiple": false,
+      "attached": false,
+      "disabled": false
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "States",
+   "name": "States",
+   "description": "Variação **Estados**.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "multiple": false,
+    "attached": false,
+    "disabled": false
+   },
+   "render": {
+    "template": "<div class=\"grid gap-3\">\n  <VAccordion v-bind=\"args\" aria-label=\"Collapsed\"><VAccordionItem id=\"collapsed\" title=\"Collapsed\">Content</VAccordionItem></VAccordion>\n  <VAccordion v-bind=\"args\" model-value=\"expanded\" aria-label=\"Expanded\"><VAccordionItem id=\"expanded\" title=\"Expanded\">Content</VAccordionItem></VAccordion>\n</div>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "default",
+      "multiple": false,
+      "attached": false,
+      "disabled": false
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Multiple",
+   "name": "Multiple",
+   "description": "Variação **Múltiplo**.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "multiple": false,
+    "attached": false,
+    "disabled": false
+   },
+   "render": {
+    "template": "<VAccordion v-bind=\"args\" v-model=\"open\" aria-label=\"Frequently asked questions\">\n  <VAccordionItem v-for=\"item in faqItems\" :key=\"item.id\" :id=\"item.id\" :title=\"item.title\">\n    <p>{{ item.body }}</p>\n    <div v-if=\"item.id === 'pricing'\" class=\"v-accordion__actions\">\n      <VButton size=\"sm\" data-test-id=\"accordion-button-learn-more\">Learn more ›</VButton>\n      <VButton size=\"sm\" variant=\"outline\" data-test-id=\"accordion-button-view-pricing\">View pricing</VButton>\n    </div>\n  </VAccordionItem>\n</VAccordion>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "default",
+      "multiple": true,
+      "attached": false,
+      "disabled": false
+     },
+     "open": [
+      "pricing",
+      "help"
+     ],
+     "faqItems": [
+      {
+       "id": "what-is",
+       "title": "What is VueUI Nova?",
+       "body": "VueUI Nova is a modern UI library for Vue 3, designed for speed and clarity."
+      },
+      {
+       "id": "pricing",
+       "title": "How does pricing work?",
+       "body": "VueUI Nova is open source and free for personal use. We also offer a Pro plan with advanced components, team collaboration, and priority support."
+      },
+      {
+       "id": "commercial",
+       "title": "Can I use it in commercial projects?",
+       "body": "Yes. Use VueUI Nova in commercial projects under the project license."
+      },
+      {
+       "id": "help",
+       "title": "Where can I get help?",
+       "body": "Read the documentation or open an issue in the project repository."
+      }
+     ]
+    },
+    "kinds": {
+     "args": "plain",
+     "open": "ref",
+     "faqItems": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Attached",
+   "name": "Attached",
+   "description": "Variação **Attached**. Itens coladas com uma única linha de 1px entre elas; cantos arredondados apenas nas pontas.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "multiple": false,
+    "attached": true,
+    "disabled": false
+   },
+   "render": {
+    "template": "<VAccordion v-bind=\"args\" v-model=\"open\" aria-label=\"Frequently asked questions\">\n  <VAccordionItem v-for=\"item in faqItems\" :key=\"item.id\" :id=\"item.id\" :title=\"item.title\">\n    <p>{{ item.body }}</p>\n    <div v-if=\"item.id === 'pricing'\" class=\"v-accordion__actions\">\n      <VButton size=\"sm\" data-test-id=\"accordion-button-learn-more\">Learn more ›</VButton>\n      <VButton size=\"sm\" variant=\"outline\" data-test-id=\"accordion-button-view-pricing\">View pricing</VButton>\n    </div>\n  </VAccordionItem>\n</VAccordion>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "default",
+      "multiple": false,
+      "attached": true,
+      "disabled": false
+     },
+     "open": "pricing",
+     "faqItems": [
+      {
+       "id": "what-is",
+       "title": "What is VueUI Nova?",
+       "body": "VueUI Nova is a modern UI library for Vue 3, designed for speed and clarity."
+      },
+      {
+       "id": "pricing",
+       "title": "How does pricing work?",
+       "body": "VueUI Nova is open source and free for personal use. We also offer a Pro plan with advanced components, team collaboration, and priority support."
+      },
+      {
+       "id": "commercial",
+       "title": "Can I use it in commercial projects?",
+       "body": "Yes. Use VueUI Nova in commercial projects under the project license."
+      },
+      {
+       "id": "help",
+       "title": "Where can I get help?",
+       "body": "Read the documentation or open an issue in the project repository."
+      }
+     ]
+    },
+    "kinds": {
+     "args": "plain",
+     "open": "ref",
+     "faqItems": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "AttachedSizes",
+   "name": "Attached Sizes",
+   "description": "Variação **Attached · Tamanhos**. O modo empilhado mantém a mesma densidade de `sm`, `md` e `lg`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "multiple": false,
+    "attached": true,
+    "disabled": false
+   },
+   "render": {
+    "template": "<div class=\"grid gap-4\">\n  <VAccordion v-bind=\"args\" size=\"sm\" aria-label=\"Small attached accordion\"><VAccordionItem id=\"a-sm-1\" title=\"Small one\">Compact density</VAccordionItem><VAccordionItem id=\"a-sm-2\" title=\"Small two\">Compact density</VAccordionItem></VAccordion>\n  <VAccordion v-bind=\"args\" size=\"md\" aria-label=\"Medium attached accordion\"><VAccordionItem id=\"a-md-1\" title=\"Medium one\">Default density</VAccordionItem><VAccordionItem id=\"a-md-2\" title=\"Medium two\">Default density</VAccordionItem></VAccordion>\n  <VAccordion v-bind=\"args\" size=\"lg\" aria-label=\"Large attached accordion\"><VAccordionItem id=\"a-lg-1\" title=\"Large one\">Spacious density</VAccordionItem><VAccordionItem id=\"a-lg-2\" title=\"Large two\">Spacious density</VAccordionItem></VAccordion>\n</div>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "default",
+      "multiple": false,
+      "attached": true,
+      "disabled": false
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "AttachedMultiple",
+   "name": "Attached Multiple",
+   "description": "Variação **Attached · Múltiplo**. Vários itens podem permanecer abertos dentro do bloco empilhado.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "multiple": false,
+    "attached": true,
+    "disabled": false
+   },
+   "render": {
+    "template": "<VAccordion v-bind=\"args\" v-model=\"open\" aria-label=\"Frequently asked questions\">\n  <VAccordionItem v-for=\"item in faqItems\" :key=\"item.id\" :id=\"item.id\" :title=\"item.title\">\n    <p>{{ item.body }}</p>\n    <div v-if=\"item.id === 'pricing'\" class=\"v-accordion__actions\">\n      <VButton size=\"sm\" data-test-id=\"accordion-button-learn-more\">Learn more ›</VButton>\n      <VButton size=\"sm\" variant=\"outline\" data-test-id=\"accordion-button-view-pricing\">View pricing</VButton>\n    </div>\n  </VAccordionItem>\n</VAccordion>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "default",
+      "multiple": true,
+      "attached": true,
+      "disabled": false
+     },
+     "open": [
+      "pricing",
+      "help"
+     ],
+     "faqItems": [
+      {
+       "id": "what-is",
+       "title": "What is VueUI Nova?",
+       "body": "VueUI Nova is a modern UI library for Vue 3, designed for speed and clarity."
+      },
+      {
+       "id": "pricing",
+       "title": "How does pricing work?",
+       "body": "VueUI Nova is open source and free for personal use. We also offer a Pro plan with advanced components, team collaboration, and priority support."
+      },
+      {
+       "id": "commercial",
+       "title": "Can I use it in commercial projects?",
+       "body": "Yes. Use VueUI Nova in commercial projects under the project license."
+      },
+      {
+       "id": "help",
+       "title": "Where can I get help?",
+       "body": "Read the documentation or open an issue in the project repository."
+      }
+     ]
+    },
+    "kinds": {
+     "args": "plain",
+     "open": "ref",
+     "faqItems": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "AttachedWithVariants",
+   "name": "Attached With Variants",
+   "description": "Variação **Attached · Variantes**. O modo empilhado combinado com cada variante visual.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "multiple": false,
+    "attached": true,
+    "disabled": false
+   },
+   "render": {
+    "template": "<div class=\"grid gap-6\">\n  <VAccordion v-bind=\"args\" variant=\"default\" aria-label=\"Default attached variant\">\n    <VAccordionItem id=\"att-general\" title=\"General\">General settings</VAccordionItem>\n    <VAccordionItem id=\"att-account\" title=\"Account\">Account settings</VAccordionItem>\n  </VAccordion>\n  <VAccordion v-bind=\"args\" variant=\"divided\" aria-label=\"Divided attached variant\">\n    <VAccordionItem id=\"att-profile\" title=\"Profile\">Profile details</VAccordionItem>\n    <VAccordionItem id=\"att-notifications\" title=\"Notifications\">Notification preferences</VAccordionItem>\n  </VAccordion>\n  <VAccordion v-bind=\"args\" variant=\"bordered\" aria-label=\"Bordered attached variant\">\n    <VAccordionItem id=\"att-appearance\" title=\"Appearance\">Appearance settings</VAccordionItem>\n    <VAccordionItem id=\"att-integrations\" title=\"Integrations\">Integration settings</VAccordionItem>\n  </VAccordion>\n  <VAccordion v-bind=\"args\" variant=\"leading-icon\" aria-label=\"Leading icon attached variant\">\n    <VAccordionItem id=\"att-settings\" title=\"Settings\"><template #icon>⚙</template>Manage settings</VAccordionItem>\n    <VAccordionItem id=\"att-members\" title=\"Members\"><template #icon>♙</template>Manage members</VAccordionItem>\n  </VAccordion>\n</div>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "default",
+      "multiple": false,
+      "attached": true,
+      "disabled": false
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "AttachedDark",
+   "name": "Attached Dark",
+   "description": "Variação **Attached · Escuro**. Mesmo modo empilhado com `data-theme=\"dark\"` aplicado via global `theme`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "multiple": false,
+    "attached": true,
+    "disabled": false
+   },
+   "render": {
+    "template": "<VAccordion v-bind=\"args\" v-model=\"open\" aria-label=\"Frequently asked questions\">\n  <VAccordionItem v-for=\"item in faqItems\" :key=\"item.id\" :id=\"item.id\" :title=\"item.title\">\n    <p>{{ item.body }}</p>\n    <div v-if=\"item.id === 'pricing'\" class=\"v-accordion__actions\">\n      <VButton size=\"sm\" data-test-id=\"accordion-button-learn-more\">Learn more ›</VButton>\n      <VButton size=\"sm\" variant=\"outline\" data-test-id=\"accordion-button-view-pricing\">View pricing</VButton>\n    </div>\n  </VAccordionItem>\n</VAccordion>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "default",
+      "multiple": false,
+      "attached": true,
+      "disabled": false
+     },
+     "open": "pricing",
+     "faqItems": [
+      {
+       "id": "what-is",
+       "title": "What is VueUI Nova?",
+       "body": "VueUI Nova is a modern UI library for Vue 3, designed for speed and clarity."
+      },
+      {
+       "id": "pricing",
+       "title": "How does pricing work?",
+       "body": "VueUI Nova is open source and free for personal use. We also offer a Pro plan with advanced components, team collaboration, and priority support."
+      },
+      {
+       "id": "commercial",
+       "title": "Can I use it in commercial projects?",
+       "body": "Yes. Use VueUI Nova in commercial projects under the project license."
+      },
+      {
+       "id": "help",
+       "title": "Where can I get help?",
+       "body": "Read the documentation or open an issue in the project repository."
+      }
+     ]
+    },
+    "kinds": {
+     "args": "plain",
+     "open": "ref",
+     "faqItems": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "Variação **Desabilitado**. Todos os gatilhos do grupo ficam inativos (`aria-disabled`).",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "multiple": false,
+    "attached": false,
+    "disabled": true
+   },
+   "render": {
+    "template": "<VAccordion v-bind=\"args\" v-model=\"open\" aria-label=\"Frequently asked questions\">\n  <VAccordionItem v-for=\"item in faqItems\" :key=\"item.id\" :id=\"item.id\" :title=\"item.title\">\n    <p>{{ item.body }}</p>\n    <div v-if=\"item.id === 'pricing'\" class=\"v-accordion__actions\">\n      <VButton size=\"sm\" data-test-id=\"accordion-button-learn-more\">Learn more ›</VButton>\n      <VButton size=\"sm\" variant=\"outline\" data-test-id=\"accordion-button-view-pricing\">View pricing</VButton>\n    </div>\n  </VAccordionItem>\n</VAccordion>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "default",
+      "multiple": false,
+      "attached": false,
+      "disabled": true
+     },
+     "open": "pricing",
+     "faqItems": [
+      {
+       "id": "what-is",
+       "title": "What is VueUI Nova?",
+       "body": "VueUI Nova is a modern UI library for Vue 3, designed for speed and clarity."
+      },
+      {
+       "id": "pricing",
+       "title": "How does pricing work?",
+       "body": "VueUI Nova is open source and free for personal use. We also offer a Pro plan with advanced components, team collaboration, and priority support."
+      },
+      {
+       "id": "commercial",
+       "title": "Can I use it in commercial projects?",
+       "body": "Yes. Use VueUI Nova in commercial projects under the project license."
+      },
+      {
+       "id": "help",
+       "title": "Where can I get help?",
+       "body": "Read the documentation or open an issue in the project repository."
+      }
+     ]
+    },
+    "kinds": {
+     "args": "plain",
+     "open": "ref",
+     "faqItems": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  }
+ ],
+ "playgroundArgs": {
+  "size": "md",
+  "variant": "default",
+  "multiple": false,
+  "attached": false,
+  "disabled": false
+ },
+ "docs": {
+  "accessibility": "Triggers are native buttons with `aria-expanded`, `aria-controls`, and a visible `:focus-visible` ring. Panels use `role=\"region\"` and `aria-labelledby`. `Enter` and `Space` use native button activation; Arrow Up/Down/Left/Right, Home, and End move focus between enabled triggers. Disabled triggers are removed from the tab order by native `disabled` semantics.",
+  "states": "",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover/pressed | background/color | `--v-motion-fast` | `--v-ease-out` |\n| Focus-visible | outline | `--v-motion-fast` | `--v-ease-out` |\n| Expand/collapse | grid rows/opacity | `--v-motion-normal` | `--v-ease-out` |\n| Indicator | transform | `--v-motion-fast` | `--v-ease-standard` |\n\nThe panel uses a grid-row transition so content pushes the following item instead of floating over it. `prefers-reduced-motion: reduce` disables all accordion transitions.",
+  "anatomy": "Each item is composed of a full-width trigger, an optional leading visual, a title, a trailing indicator, and a region panel. The trigger and panel are linked with `aria-controls` and `aria-labelledby`."
+ },
+ "libCategory": "feedback",
+ "navParent": null
+}

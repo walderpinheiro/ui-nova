@@ -1,0 +1,185 @@
+{
+ "name": "VDateTile",
+ "slug": "vdatetile",
+ "category": "dados",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/data/VDateTile/VDateTile.vue",
+ "typesFile": "src/components/data/VDateTile/VDateTile.types.ts",
+ "storyFile": "src/components/data/VDateTile/VDateTile.stories.ts",
+ "title": "DateTile",
+ "description": "Mini-calendário \"SEP 29\" para prazos em listas. Renderiza `<time datetime>` com rótulo acessível por extenso.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<VDateTile date=\"2026-09-29\" tone=\"danger\" />",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "date",
+   "type": "Date | string | number",
+   "expandedType": "string | number | Date",
+   "required": false,
+   "description": "Date to display. ISO strings (`2026-09-29`) are parsed as local dates.",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/data/VDateTile/VDateTile.types.ts",
+   "default": null
+  },
+  {
+   "name": "month",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Overrides the month line (e.g. \"Sep\").",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/data/VDateTile/VDateTile.types.ts",
+   "default": null
+  },
+  {
+   "name": "day",
+   "type": "string | number",
+   "expandedType": "string | number",
+   "required": false,
+   "description": "Overrides the day line (e.g. \"29\").",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/data/VDateTile/VDateTile.types.ts",
+   "default": null
+  },
+  {
+   "name": "locale",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "BCP-47 locale for the month abbreviation.",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/data/VDateTile/VDateTile.types.ts",
+   "default": null
+  },
+  {
+   "name": "size",
+   "type": "VDateTileSize",
+   "expandedType": "VDateTileSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/data/VDateTile/VDateTile.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "tone",
+   "type": "VDateTileTone",
+   "expandedType": "VDateTileTone",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "primary",
+     "neutral",
+     "warning",
+     "danger"
+    ]
+   },
+   "declaredIn": "src/components/data/VDateTile/VDateTile.types.ts",
+   "default": "\"neutral\"",
+   "defaultValue": "neutral"
+  },
+  {
+   "name": "dataTestId",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/data/VDateTile/VDateTile.types.ts",
+   "default": null
+  }
+ ],
+ "events": [],
+ "slots": [],
+ "defaults": {
+  "size": "md",
+  "tone": "neutral"
+ },
+ "hasModel": false,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**.",
+   "args": {
+    "date": "2026-09-29",
+    "size": "md",
+    "tone": "neutral",
+    "locale": "en-US"
+   },
+   "render": null
+  },
+  {
+   "key": "Tones",
+   "name": "Tones",
+   "description": "Variação **Tons e tamanhos**.",
+   "args": {
+    "date": "2026-09-29",
+    "size": "md",
+    "tone": "neutral",
+    "locale": "en-US"
+   },
+   "render": {
+    "template": "<div style=\"display:grid;gap:12px;\">\n      <div v-for=\"size in ['sm','md','lg']\" :key=\"size\" style=\"display:flex;gap:12px;align-items:center;\">\n        <VDateTile v-for=\"tone in ['neutral','primary','warning','danger']\" :key=\"tone\" date=\"2026-10-01\" :size=\"size\" :tone=\"tone\" />\n      </div></div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Localized",
+   "name": "Localized",
+   "description": "Variação **pt-BR**. Props: `locale=\"pt-BR\"`.",
+   "args": {
+    "date": "2026-10-03",
+    "size": "md",
+    "tone": "neutral",
+    "locale": "pt-BR"
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "date": "2026-09-29",
+  "size": "md",
+  "tone": "neutral",
+  "locale": "en-US"
+ },
+ "docs": null,
+ "libCategory": "data",
+ "navParent": null
+}

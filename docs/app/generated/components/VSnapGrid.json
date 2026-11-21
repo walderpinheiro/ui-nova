@@ -1,0 +1,693 @@
+{
+ "name": "VSnapGrid",
+ "slug": "vsnapgrid",
+ "category": "layout",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/grid/VSnapGrid/VSnapGrid.vue",
+ "typesFile": "src/components/grid/VSnapGrid/VSnapGrid.types.ts",
+ "storyFile": "src/components/grid/VSnapGrid/VSnapGrid.stories.ts",
+ "title": "SnapGrid",
+ "description": "`VSnapGrid` é o canvas de construção com grade de encaixe para editores, builders e áreas de arrastar e soltar. Objetos (`v-model:objects`) são arrastados com atração magnética à grade e às bordas/centros dos vizinhos (com guias de alinhamento), redimensionados pelas 8 alças e movidos pelo teclado (setas: 1px; Shift + setas: um passo da grade).",
+ "tagline": "Canvas de construção com grade de encaixe, guias de alinhamento e réguas para editores e builders.",
+ "usageNotes": "Ligue `v-model:objects` (posições em px) e `v-model:selected`. Arrastar encaixa na grade e nas bordas/centros dos vizinhos, com guias tracejadas e um rótulo de posição; as 8 alças redimensionam com encaixe. Pelo teclado: Tab chega aos objetos, Enter seleciona, setas deslocam 1px e Shift + setas um passo da grade; cada mudança é anunciada num `aria-live`. Objetos com `disabled` ficam travados. O canvas rola por dentro quando os objetos passam da largura, sem estourar a página.",
+ "example": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { VSnapGrid, type VSnapGridObject } from 'vueui-nova-kit'\n\nconst objects = ref<VSnapGridObject[]>([\n  { id: 'hero', label: 'Hero', x: 24, y: 24, w: 216, h: 96 },\n  { id: 'card', label: 'Card', x: 24, y: 144, w: 192, h: 120 },\n])\nconst selected = ref<string | null>('card')\n</script>\n\n<template>\n  <VSnapGrid\n    v-model:objects=\"objects\"\n    v-model:selected=\"selected\"\n    variant=\"rulers\"\n    size=\"medium\"\n    :height=\"340\"\n    aria-label=\"Canvas do editor\"\n  />\n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "objects",
+   "type": "VSnapGridObject[]",
+   "expandedType": "VSnapObject[]",
+   "required": false,
+   "description": "Objetos posicionados no canvas (`v-model:objects`), em px.",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/grid/VSnapGrid/VSnapGrid.types.ts",
+   "default": null
+  },
+  {
+   "name": "variant",
+   "type": "VSnapGridVariant",
+   "expandedType": "VSnapGridVariant",
+   "required": false,
+   "description": "Estilo da grade: `visible`, `subtle`, `magnetic` (só pontos de encaixe) ou `rulers` (grade com réguas).",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "subtle",
+     "visible",
+     "magnetic",
+     "rulers"
+    ]
+   },
+   "declaredIn": "src/components/grid/VSnapGrid/VSnapGrid.types.ts",
+   "default": "\"visible\"",
+   "defaultValue": "visible"
+  },
+  {
+   "name": "size",
+   "type": "VSnapGridSize",
+   "expandedType": "VSnapGridSize",
+   "required": false,
+   "description": "Densidade: `fine` 8px, `medium` 24px, `coarse` 48px.",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "medium",
+     "fine",
+     "coarse"
+    ]
+   },
+   "declaredIn": "src/components/grid/VSnapGrid/VSnapGrid.types.ts",
+   "default": "\"medium\"",
+   "defaultValue": "medium"
+  },
+  {
+   "name": "gridSize",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "Passo da grade em px. Sobrepõe `size`.",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/grid/VSnapGrid/VSnapGrid.types.ts",
+   "default": null
+  },
+  {
+   "name": "snap",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Encaixe magnético na grade.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VSnapGrid/VSnapGrid.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "snapToObjects",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Encaixe nas bordas e centros de outros objetos.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VSnapGrid/VSnapGrid.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "showGuides",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Mostra as guias de alinhamento durante o arrasto.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VSnapGrid/VSnapGrid.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "showRulers",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Mostra as réguas (sempre ligadas em `variant=\"rulers\"`).",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VSnapGrid/VSnapGrid.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "hideGrid",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Esconde a grade (o encaixe continua valendo).",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VSnapGrid/VSnapGrid.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "threshold",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "Distância de atração das guias (px).",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/grid/VSnapGrid/VSnapGrid.types.ts",
+   "default": "6",
+   "defaultValue": 6
+  },
+  {
+   "name": "height",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "Altura do canvas (px).",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/grid/VSnapGrid/VSnapGrid.types.ts",
+   "default": "320",
+   "defaultValue": 320
+  },
+  {
+   "name": "selected",
+   "type": "string | null",
+   "expandedType": "string | null",
+   "required": false,
+   "description": "ID do objeto selecionado (`v-model:selected`).",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/grid/VSnapGrid/VSnapGrid.types.ts",
+   "default": "null"
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Desativa toda a interação.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VSnapGrid/VSnapGrid.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Nome acessível do canvas.",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/grid/VSnapGrid/VSnapGrid.types.ts",
+   "default": "\"Canvas com grade de encaixe\"",
+   "defaultValue": "Canvas com grade de encaixe"
+  }
+ ],
+ "events": [
+  {
+   "name": "update:objects",
+   "payload": "objects: VSnapGridObject[]",
+   "description": ""
+  },
+  {
+   "name": "update:selected",
+   "payload": "id: string | null",
+   "description": ""
+  },
+  {
+   "name": "move",
+   "payload": "payload: { id: string; x: number; y: number }",
+   "description": "Objeto movido (arrasto ou setas)."
+  },
+  {
+   "name": "resize",
+   "payload": "payload: { id: string; w: number; h: number }",
+   "description": "Objeto redimensionado pelas alças."
+  }
+ ],
+ "slots": [
+  {
+   "name": "object",
+   "props": [
+    "object",
+    "selected"
+   ]
+  }
+ ],
+ "defaults": {
+  "variant": "visible",
+  "size": "medium",
+  "snap": true,
+  "snapToObjects": true,
+  "showGuides": true,
+  "showRulers": false,
+  "hideGrid": false,
+  "threshold": 6,
+  "height": 320,
+  "disabled": false,
+  "ariaLabel": "Canvas com grade de encaixe"
+ },
+ "hasModel": false,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Arraste os blocos: eles encaixam na grade de 24px e se alinham aos vizinhos (guias tracejadas). Clique para selecionar e use as alças para redimensionar; o bloco \"Texto\" está travado.",
+   "args": {
+    "variant": "visible",
+    "size": "medium",
+    "snap": true,
+    "snapToObjects": true,
+    "showGuides": true,
+    "showRulers": false,
+    "height": 320,
+    "disabled": false
+   },
+   "render": {
+    "template": "<VSnapGrid v-bind=\"args\" v-model:objects=\"objects\" v-model:selected=\"selected\" aria-label=\"Canvas do editor\" />",
+    "state": {
+     "args": {
+      "variant": "visible",
+      "size": "medium",
+      "snap": true,
+      "snapToObjects": true,
+      "showGuides": true,
+      "showRulers": false,
+      "height": 320,
+      "disabled": false
+     },
+     "objects": [
+      {
+       "id": "hero-section",
+       "label": "Hero",
+       "x": 24,
+       "y": 24,
+       "w": 216,
+       "h": 96
+      },
+      {
+       "id": "image",
+       "label": "Imagem",
+       "x": 264,
+       "y": 24,
+       "w": 144,
+       "h": 96
+      },
+      {
+       "id": "card",
+       "label": "Card do produto",
+       "x": 24,
+       "y": 144,
+       "w": 192,
+       "h": 120
+      },
+      {
+       "id": "button",
+       "label": "Botão",
+       "x": 240,
+       "y": 168,
+       "w": 120,
+       "h": 48
+      },
+      {
+       "id": "text",
+       "label": "Texto (travado)",
+       "x": 384,
+       "y": 168,
+       "w": 120,
+       "h": 48,
+       "disabled": true
+      }
+     ],
+     "selected": "card"
+    },
+    "kinds": {
+     "args": "plain",
+     "objects": "ref",
+     "selected": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "InContext",
+   "name": "In Context",
+   "description": "Editor completo: painel de camadas (selecionar pelo nome), canvas com réguas e painel de grade com densidade e interruptores (grade, réguas, guias, encaixe magnético e encaixe em objetos).",
+   "args": {
+    "variant": "visible",
+    "size": "medium",
+    "snap": true,
+    "snapToObjects": true,
+    "showGuides": true,
+    "showRulers": false,
+    "height": 320,
+    "disabled": false
+   },
+   "render": {
+    "template": "<div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;align-items:start\">\n  <nav aria-label=\"Camadas\" data-test-id=\"v-snap-grid-layers\" style=\"border:1px solid var(--v-color-border);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:2px\">\n    <strong style=\"font-size:13px;padding:4px 8px\">Camadas</strong>\n    <button v-for=\"o in objects\" :key=\"o.id\" type=\"button\" :aria-pressed=\"String(selected === o.id)\" @click=\"selected = o.id\"\n      :style=\"'text-align:left;border:0;border-radius:8px;padding:6px 8px;font:inherit;font-size:13px;cursor:pointer;color:var(--v-color-text);background:' + (selected === o.id ? 'color-mix(in srgb, var(--v-color-primary) 16%, transparent)' : 'transparent')\">{{ o.label }}</button>\n  </nav>\n  <div style=\"grid-column:span 2;min-width:0\">\n    <VSnapGrid variant=\"rulers\" :show-rulers=\"rulers\" :hide-grid=\"!showGrid\" :size=\"size\" :snap=\"magnetic\" :snap-to-objects=\"toObjects\" :show-guides=\"guides\" v-model:objects=\"objects\" v-model:selected=\"selected\" :height=\"340\" aria-label=\"Canvas do editor\" />\n  </div>\n  <section aria-label=\"Grade\" style=\"border:1px solid var(--v-color-border);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;font-size:13px\">\n    <strong>Grade</strong>\n    <VSegmentedControl v-model=\"size\" aria-label=\"Densidade\" :options=\"[{ value: 'fine', label: '8px' }, { value: 'medium', label: '24px' }, { value: 'coarse', label: '48px' }]\" />\n    <VSwitch v-model=\"showGrid\" label=\"Mostrar grade\" data-test-id=\"v-snap-grid-panel-grid-toggle\" />\n    <VSwitch v-model=\"rulers\" label=\"Réguas\" data-test-id=\"v-snap-grid-panel-show-rulers\" />\n    <VSwitch v-model=\"guides\" label=\"Guias\" data-test-id=\"v-snap-grid-panel-show-guides\" />\n    <VSwitch v-model=\"magnetic\" label=\"Encaixe magnético\" data-test-id=\"v-snap-grid-panel-magnetic-snapping\" />\n    <VSwitch v-model=\"toObjects\" label=\"Encaixar em objetos\" data-test-id=\"v-snap-grid-panel-snap-objects\" />\n  </section>\n</div>",
+    "state": {
+     "objects": [
+      {
+       "id": "hero-section",
+       "label": "Hero",
+       "x": 24,
+       "y": 24,
+       "w": 216,
+       "h": 96
+      },
+      {
+       "id": "image",
+       "label": "Imagem",
+       "x": 264,
+       "y": 24,
+       "w": 144,
+       "h": 96
+      },
+      {
+       "id": "card",
+       "label": "Card do produto",
+       "x": 24,
+       "y": 144,
+       "w": 192,
+       "h": 120
+      },
+      {
+       "id": "button",
+       "label": "Botão",
+       "x": 240,
+       "y": 168,
+       "w": 120,
+       "h": 48
+      },
+      {
+       "id": "text",
+       "label": "Texto (travado)",
+       "x": 384,
+       "y": 168,
+       "w": 120,
+       "h": 48,
+       "disabled": true
+      }
+     ],
+     "selected": "card",
+     "size": "medium",
+     "showGrid": true,
+     "rulers": true,
+     "guides": true,
+     "magnetic": true,
+     "toObjects": true
+    },
+    "kinds": {
+     "objects": "ref",
+     "selected": "ref",
+     "size": "ref",
+     "showGrid": "ref",
+     "rulers": "ref",
+     "guides": "ref",
+     "magnetic": "ref",
+     "toObjects": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Variants",
+   "name": "Variants",
+   "description": "**visible** (pontos e linhas), **subtle** (linhas quase invisíveis), **magnetic** (só pontos de encaixe) e **rulers** (grade com réguas numeradas).",
+   "args": {
+    "variant": "visible",
+    "size": "medium",
+    "snap": true,
+    "snapToObjects": true,
+    "showGuides": true,
+    "showRulers": false,
+    "height": 320,
+    "disabled": false
+   },
+   "render": null,
+   "renderError": "estado não serializável: sets"
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Densidade da grade: `fine` (8px), `medium` (24px, padrão) e `coarse` (48px). O passo também define o salto de Shift + setas.",
+   "args": {
+    "variant": "visible",
+    "size": "medium",
+    "snap": true,
+    "snapToObjects": true,
+    "showGuides": true,
+    "showRulers": false,
+    "height": 320,
+    "disabled": false
+   },
+   "render": null,
+   "renderError": "estado não serializável: sets"
+  },
+  {
+   "key": "States",
+   "name": "States",
+   "description": "Estados dos objetos: **padrão**, **hover** (contorno), **selecionado** (contorno sólido e 8 alças), **encaixando** (contorno tracejado e guias durante o arrasto) e **desativado** (tracejado e dessaturado, sem arrastar nem selecionar).",
+   "args": {
+    "variant": "visible",
+    "size": "medium",
+    "snap": true,
+    "snapToObjects": true,
+    "showGuides": true,
+    "showRulers": false,
+    "height": 320,
+    "disabled": false
+   },
+   "render": {
+    "template": "<VSnapGrid data-test-id=\"docs-snap-grid-states\" v-model:objects=\"objects\" v-model:selected=\"selected\" :height=\"180\" aria-label=\"Estados\" />",
+    "state": {
+     "objects": [
+      {
+       "id": "default",
+       "label": "Padrão",
+       "x": 24,
+       "y": 48,
+       "w": 96,
+       "h": 72
+      },
+      {
+       "id": "hover",
+       "label": "Hover",
+       "x": 144,
+       "y": 48,
+       "w": 96,
+       "h": 72
+      },
+      {
+       "id": "selected",
+       "label": "Selecionado",
+       "x": 264,
+       "y": 48,
+       "w": 120,
+       "h": 72
+      },
+      {
+       "id": "disabled",
+       "label": "Desativado",
+       "x": 408,
+       "y": 48,
+       "w": 120,
+       "h": 72,
+       "disabled": true
+      }
+     ],
+     "selected": "selected"
+    },
+    "kinds": {
+     "objects": "ref",
+     "selected": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Rulers",
+   "name": "Rulers",
+   "description": "Variante **rulers**: réguas sincronizadas com a rolagem do canvas.",
+   "args": {
+    "variant": "rulers",
+    "size": "medium",
+    "snap": true,
+    "snapToObjects": true,
+    "showGuides": true,
+    "showRulers": false,
+    "height": 320,
+    "disabled": false,
+    "objects": [
+     {
+      "id": "hero-section",
+      "label": "Hero",
+      "x": 24,
+      "y": 24,
+      "w": 216,
+      "h": 96
+     },
+     {
+      "id": "image",
+      "label": "Imagem",
+      "x": 264,
+      "y": 24,
+      "w": 144,
+      "h": 96
+     },
+     {
+      "id": "card",
+      "label": "Card do produto",
+      "x": 24,
+      "y": 144,
+      "w": 192,
+      "h": 120
+     },
+     {
+      "id": "button",
+      "label": "Botão",
+      "x": 240,
+      "y": 168,
+      "w": 120,
+      "h": 48
+     },
+     {
+      "id": "text",
+      "label": "Texto (travado)",
+      "x": 384,
+      "y": 168,
+      "w": 120,
+      "h": 48,
+      "disabled": true
+     }
+    ]
+   },
+   "render": null
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "`disabled` trava o canvas inteiro.",
+   "args": {
+    "variant": "visible",
+    "size": "medium",
+    "snap": true,
+    "snapToObjects": true,
+    "showGuides": true,
+    "showRulers": false,
+    "height": 320,
+    "disabled": true,
+    "objects": [
+     {
+      "id": "hero-section",
+      "label": "Hero",
+      "x": 24,
+      "y": 24,
+      "w": 216,
+      "h": 96
+     },
+     {
+      "id": "image",
+      "label": "Imagem",
+      "x": 264,
+      "y": 24,
+      "w": 144,
+      "h": 96
+     },
+     {
+      "id": "card",
+      "label": "Card do produto",
+      "x": 24,
+      "y": 144,
+      "w": 192,
+      "h": 120
+     },
+     {
+      "id": "button",
+      "label": "Botão",
+      "x": 240,
+      "y": 168,
+      "w": 120,
+      "h": 48
+     },
+     {
+      "id": "text",
+      "label": "Texto (travado)",
+      "x": 384,
+      "y": 168,
+      "w": 120,
+      "h": 48,
+      "disabled": true
+     }
+    ]
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "objects": [
+   {
+    "id": "hero",
+    "label": "Hero",
+    "x": 24,
+    "y": 24,
+    "w": 216,
+    "h": 96
+   },
+   {
+    "id": "card",
+    "label": "Card",
+    "x": 24,
+    "y": 144,
+    "w": 192,
+    "h": 120
+   },
+   {
+    "id": "cta",
+    "label": "CTA",
+    "x": 264,
+    "y": 48,
+    "w": 144,
+    "h": 48
+   }
+  ],
+  "selected": "card",
+  "variant": "visible",
+  "size": "medium",
+  "snap": true,
+  "snapToObjects": true,
+  "showGuides": true,
+  "showRulers": false,
+  "height": 320,
+  "disabled": false
+ },
+ "docs": {
+  "accessibility": "1. **Keyboard accessible (arrow key nudge)** — mover objectos com setas; canvas focável.\n2. **Visible focus indicators** — foco visível em objectos, handles e controlos do painel Grid.\n3. **ARIA labels for canvas region** — `role=\"application\"`/`region` + `aria-label` do canvas e das réguas.\n4. **Screen reader friendly descriptions** — descrições textuais da posição (\"x: 400 y: 120\") e do snapping.\n5. **Sufficient color contrast for grid and guides** — grelha `#E5E7EB`/guias `#06B6D4`/selecção `#3B82F6` com contraste suficiente.\n6. **Does not rely on color alone** — snapping/selecção também com forma (tracejado, handles, mira), não só cor.\n7. **Works with zoom up to 200%** — utilizável com zoom até 200%.\n8. (Implícito do painel) Controlos nativos: `toggle`, `select` (Size/Style) e `checkbox` (rulers/guides/snapping) com labels."
+ },
+ "libCategory": "grid",
+ "navParent": null
+}

@@ -1,0 +1,110 @@
+{
+ "name": "VAccordionItem",
+ "slug": "vaccordionitem",
+ "category": "superficies",
+ "parent": "VAccordion",
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/feedback/VAccordion/VAccordionItem.vue",
+ "typesFile": "src/components/feedback/VAccordion/VAccordion.types.ts",
+ "storyFile": null,
+ "title": "AccordionItem",
+ "description": "Item de um VAccordion: o gatilho mostra o título e o slot default é o corpo que se expande. Precisa viver dentro de um VAccordion — o contexto do pai controla o que está aberto.",
+ "tagline": "",
+ "usageNotes": "Identifique o item com `id` ou `value` para o `v-model` do acordeão. O slot `title` substitui o texto da prop `title`; o slot `icon` aparece na variante `leading-icon` do pai.",
+ "example": "<script setup lang=\"ts\">\nimport { VAccordion, VAccordionItem } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VAccordion aria-label=\"Perguntas frequentes\">\n    <VAccordionItem id=\"what\" title=\"O que é a Nova UI?\">\n      Biblioteca de componentes Vue 3 com temas, motion e acessibilidade.\n    </VAccordionItem>\n  </VAccordion>\n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "id",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Stable DOM/test slug. It also becomes the value when `value` is omitted.",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VAccordion/VAccordion.types.ts",
+   "default": null
+  },
+  {
+   "name": "value",
+   "type": "VAccordionValue",
+   "expandedType": "VAccordionValue",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VAccordion/VAccordion.types.ts",
+   "default": null
+  },
+  {
+   "name": "title",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VAccordion/VAccordion.types.ts",
+   "default": null
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VAccordion/VAccordion.types.ts",
+   "default": null
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Impede abrir/fechar o item (aria-disabled).",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VAccordion/VAccordion.types.ts",
+   "default": null
+  }
+ ],
+ "events": [],
+ "slots": [
+  {
+   "name": "icon",
+   "props": []
+  },
+  {
+   "name": "title",
+   "props": []
+  },
+  {
+   "name": "default",
+   "props": []
+  }
+ ],
+ "defaults": {},
+ "hasModel": false,
+ "stories": [],
+ "playgroundArgs": {
+  "id": "prefs",
+  "title": "Preferências"
+ },
+ "docs": null,
+ "libCategory": "feedback",
+ "navParent": "VAccordion"
+}

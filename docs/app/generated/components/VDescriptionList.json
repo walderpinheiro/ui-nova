@@ -1,0 +1,337 @@
+{
+ "name": "VDescriptionList",
+ "slug": "vdescriptionlist",
+ "category": "dados",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/data/VDescriptionList/VDescriptionList.vue",
+ "typesFile": "src/components/data/VDescriptionList/VDescriptionList.types.ts",
+ "storyFile": "src/components/data/VDescriptionList/VDescriptionList.stories.ts",
+ "title": "DescriptionList",
+ "description": "Lista de descrição (`<dl>`) para metadados e detalhamentos com total. Slots `value-{key}` ou `value` permitem badges/links no valor.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<VDescriptionList :items=\"items\" :total=\"{ label: 'Claimed', value: '$1,840' }\" dividers />",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "items",
+   "type": "VDescriptionItem[]",
+   "expandedType": "VDescriptionItem[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/data/VDescriptionList/VDescriptionList.types.ts",
+   "default": null
+  },
+  {
+   "name": "layout",
+   "type": "VDescriptionListLayout",
+   "expandedType": "VDescriptionListLayout",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "inline",
+     "stacked",
+     "grid"
+    ]
+   },
+   "declaredIn": "src/components/data/VDescriptionList/VDescriptionList.types.ts",
+   "default": "\"inline\"",
+   "defaultValue": "inline"
+  },
+  {
+   "name": "size",
+   "type": "VDescriptionListSize",
+   "expandedType": "VDescriptionListSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md"
+    ]
+   },
+   "declaredIn": "src/components/data/VDescriptionList/VDescriptionList.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "dividers",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Hairline between rows.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/data/VDescriptionList/VDescriptionList.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "total",
+   "type": "{ label: string; value: string | number }",
+   "expandedType": "{ label: string; value: string | number; }",
+   "required": false,
+   "description": "Emphasized summary row rendered after the items (e.g. \"Claimed · $1,840\").",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/data/VDescriptionList/VDescriptionList.types.ts",
+   "default": null
+  },
+  {
+   "name": "columns",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "Grid layout column count.",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/data/VDescriptionList/VDescriptionList.types.ts",
+   "default": "2",
+   "defaultValue": 2
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/data/VDescriptionList/VDescriptionList.types.ts",
+   "default": null
+  },
+  {
+   "name": "dataTestId",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/data/VDescriptionList/VDescriptionList.types.ts",
+   "default": null
+  }
+ ],
+ "events": [],
+ "slots": [
+  {
+   "name": "[`value-${row.key}`]",
+   "props": [
+    "item"
+   ]
+  },
+  {
+   "name": "value",
+   "props": [
+    "item"
+   ]
+  }
+ ],
+ "defaults": {
+  "layout": "inline",
+  "size": "md",
+  "dividers": false,
+  "columns": 2
+ },
+ "hasModel": false,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão** (bloco Submission).",
+   "args": {
+    "items": [
+     {
+      "label": "Confirmation",
+      "value": "CW-7730418"
+     },
+     {
+      "label": "Submitted by",
+      "value": "Nizam, today 9:14 AM"
+     },
+     {
+      "label": "Portal account",
+      "value": "Carrier dealer 4471"
+     }
+    ],
+    "layout": "inline",
+    "size": "sm",
+    "dividers": false
+   },
+   "render": null
+  },
+  {
+   "key": "BreakdownWithTotal",
+   "name": "Breakdown With Total",
+   "description": "Variação **Detalhamento com total** (Recovery breakdown): `hint`, `dividers`, `total`.",
+   "args": {
+    "items": [
+     {
+      "label": "Replacement compressor",
+      "hint": "Part credit · 10-year parts warranty",
+      "value": "$1,140"
+     },
+     {
+      "label": "Labor",
+      "hint": "4.5 h at $88 · extended labor plan",
+      "value": "$396"
+     },
+     {
+      "label": "Refrigerant R-410A",
+      "hint": "6 lb recovered and recharged",
+      "value": "$186"
+     },
+     {
+      "label": "Diagnostic allowance",
+      "hint": "Flat rate",
+      "value": "$65"
+     },
+     {
+      "label": "Freight",
+      "hint": "Part shipping",
+      "value": "$53"
+     }
+    ],
+    "layout": "inline",
+    "size": "md",
+    "dividers": true,
+    "total": {
+     "label": "Claimed",
+     "value": "$1,840"
+    }
+   },
+   "render": null
+  },
+  {
+   "key": "Grid",
+   "name": "Grid",
+   "description": "Variação **Grade** com slot de valor customizado.",
+   "args": {
+    "items": [
+     {
+      "key": "status",
+      "label": "Status",
+      "value": "Submitted"
+     },
+     {
+      "key": "owner",
+      "label": "Owner",
+      "value": "Marcus Reed"
+     },
+     {
+      "key": "serial",
+      "label": "Serial",
+      "value": "3819A44218"
+     }
+    ],
+    "layout": "grid",
+    "size": "sm",
+    "dividers": false,
+    "columns": 3
+   },
+   "render": {
+    "template": "<VDescriptionList v-bind=\"args\">\n      <template #value-status=\"{ item }\"><VBadge size=\"sm\" variant=\"primary\" dot>{{ item.value }}</VBadge></template>\n    </VDescriptionList>",
+    "state": {
+     "args": {
+      "items": [
+       {
+        "key": "status",
+        "label": "Status",
+        "value": "Submitted"
+       },
+       {
+        "key": "owner",
+        "label": "Owner",
+        "value": "Marcus Reed"
+       },
+       {
+        "key": "serial",
+        "label": "Serial",
+        "value": "3819A44218"
+       }
+      ],
+      "layout": "grid",
+      "size": "sm",
+      "dividers": false,
+      "columns": 3
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Stacked",
+   "name": "Stacked",
+   "description": "Variação **Empilhada**.",
+   "args": {
+    "items": [
+     {
+      "label": "Confirmation",
+      "value": "CW-7730418"
+     },
+     {
+      "label": "Submitted by",
+      "value": "Nizam, today 9:14 AM"
+     },
+     {
+      "label": "Portal account",
+      "value": "Carrier dealer 4471"
+     }
+    ],
+    "layout": "stacked",
+    "size": "sm",
+    "dividers": false
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "items": [
+   {
+    "label": "Confirmation",
+    "value": "CW-7730418"
+   },
+   {
+    "label": "Submitted by",
+    "value": "Nizam, today 9:14 AM"
+   },
+   {
+    "label": "Portal account",
+    "value": "Carrier dealer 4471"
+   }
+  ],
+  "layout": "inline",
+  "size": "sm",
+  "dividers": false
+ },
+ "docs": null,
+ "libCategory": "data",
+ "navParent": null
+}

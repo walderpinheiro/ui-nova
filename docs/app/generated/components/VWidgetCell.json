@@ -1,0 +1,924 @@
+{
+ "name": "VWidgetCell",
+ "slug": "vwidgetcell",
+ "category": "layout",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/grid/VWidgetCell/VWidgetCell.vue",
+ "typesFile": "src/components/grid/VWidgetCell/VWidgetCell.types.ts",
+ "storyFile": "src/components/grid/VWidgetCell/VWidgetCell.stories.ts",
+ "title": "WidgetCell",
+ "description": "`VWidgetCell` é a célula unitária do dashboard: envolve qualquer conteúdo (KPI, gráfico, lista, CTA) com cabeçalho (ícone, título, subtítulo, grip, menu … e fechar ×), área de conteúdo e rodapé (link e metadado).",
+ "tagline": "Célula de dashboard para KPIs, gráficos, listas e chamadas, com cabeçalho, rodapé e estados.",
+ "usageNotes": "Escolha `variant` pelo conteúdo: `stat` (`value`, `delta`, `deltaCaption`), `chart` (gráfico no slot padrão), `list` (`items`), `action` (`description` + `actionLabel` → `action`) e `placeholder` (o tile inteiro vira botão e emite `add`). Dentro de grades, use `stretch` para ocupar a célula. `menu`, `closable` e `draggable` mostram os controles do cabeçalho; `selectable` adiciona um botão de seleção com `aria-pressed`; `loading` aplica spinner, shimmer e `aria-busy`.",
+ "example": "<script setup lang=\"ts\">\nimport { VCardGrid, VWidgetCell } from 'vueui-nova-kit'\nimport wallet from '@iconify-icons/keyline-icons/wallet'\n</script>\n\n<template>\n  <VCardGrid :min-card-width=\"260\" :gap=\"4\" aria-label=\"Dashboard\">\n    <VWidgetCell\n      stretch\n      title=\"Receita total\"\n      subtitle=\"Este mês\"\n      :icon=\"wallet\"\n      value=\"R$ 24.780\"\n      delta=\"+12%\"\n      delta-caption=\"vs. mês passado\"\n      footer-label=\"Ver detalhes\"\n      updated-label=\"Atualizado há 2 min\"\n      menu\n    />\n    <VWidgetCell stretch variant=\"placeholder\" action-label=\"Adicionar widget\" @add=\"abrirSeletor\" />\n  </VCardGrid>\n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "title",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Título do cabeçalho (nome acessível da célula).",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/grid/VWidgetCell/VWidgetCell.types.ts",
+   "default": null
+  },
+  {
+   "name": "subtitle",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Subtítulo sob o título (ex.: \"Este mês\").",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/grid/VWidgetCell/VWidgetCell.types.ts",
+   "default": null
+  },
+  {
+   "name": "icon",
+   "type": "IconifyIcon",
+   "expandedType": "IconifyIcon",
+   "required": false,
+   "description": "Ícone do cabeçalho, num tile tingido.",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/grid/VWidgetCell/VWidgetCell.types.ts",
+   "default": null
+  },
+  {
+   "name": "variant",
+   "type": "VWidgetCellVariant",
+   "expandedType": "VWidgetCellVariant",
+   "required": false,
+   "description": "Conteúdo: `stat` (KPI), `chart` (mini gráfico no slot), `list` (lista compacta), `action` (CTA) ou `placeholder` (estado vazio de builders).",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "chart",
+     "stat",
+     "list",
+     "action",
+     "placeholder"
+    ]
+   },
+   "declaredIn": "src/components/grid/VWidgetCell/VWidgetCell.types.ts",
+   "default": "\"stat\"",
+   "defaultValue": "stat"
+  },
+  {
+   "name": "size",
+   "type": "VWidgetCellSize",
+   "expandedType": "VWidgetCellSize",
+   "required": false,
+   "description": "Tamanho de referência: `small` 280×180, `medium` 320×220, `large` 360×280, `wide` 560×220.",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "wide",
+     "medium",
+     "small",
+     "large"
+    ]
+   },
+   "declaredIn": "src/components/grid/VWidgetCell/VWidgetCell.types.ts",
+   "default": "\"medium\"",
+   "defaultValue": "medium"
+  },
+  {
+   "name": "stretch",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Ocupa toda a largura da célula do grid em vez da largura de referência.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VWidgetCell/VWidgetCell.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "value",
+   "type": "string | number",
+   "expandedType": "string | number",
+   "required": false,
+   "description": "Valor do KPI (`variant=\"stat\"`).",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/grid/VWidgetCell/VWidgetCell.types.ts",
+   "default": null
+  },
+  {
+   "name": "delta",
+   "type": "string | number",
+   "expandedType": "string | number",
+   "required": false,
+   "description": "Variação do KPI, ex.: `+12%`. A tendência é inferida do sinal quando `trend` é omitido.",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/grid/VWidgetCell/VWidgetCell.types.ts",
+   "default": null
+  },
+  {
+   "name": "trend",
+   "type": "VWidgetCellTrend",
+   "expandedType": "VWidgetCellTrend",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "neutral",
+     "up",
+     "down"
+    ]
+   },
+   "declaredIn": "src/components/grid/VWidgetCell/VWidgetCell.types.ts",
+   "default": null
+  },
+  {
+   "name": "deltaCaption",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Texto após a variação (ex.: \"vs. mês passado\").",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/grid/VWidgetCell/VWidgetCell.types.ts",
+   "default": null
+  },
+  {
+   "name": "items",
+   "type": "VWidgetCellListItem[]",
+   "expandedType": "VWidgetCellListItem[]",
+   "required": false,
+   "description": "Itens da lista (`variant=\"list\"`).",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/grid/VWidgetCell/VWidgetCell.types.ts",
+   "default": null
+  },
+  {
+   "name": "description",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Descrição da chamada (`variant=\"action\"` e `placeholder`).",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/grid/VWidgetCell/VWidgetCell.types.ts",
+   "default": null
+  },
+  {
+   "name": "actionLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Rótulo do botão de ação (`action`) ou do tile de adicionar (`placeholder`).",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/grid/VWidgetCell/VWidgetCell.types.ts",
+   "default": null
+  },
+  {
+   "name": "footerLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Texto do link do rodapé (ex.: \"Ver detalhes\").",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/grid/VWidgetCell/VWidgetCell.types.ts",
+   "default": null
+  },
+  {
+   "name": "footerHref",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Destino do link do rodapé. Sem `href`, o link vira botão e emite `footer`.",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/grid/VWidgetCell/VWidgetCell.types.ts",
+   "default": null
+  },
+  {
+   "name": "updatedLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Metadado do rodapé (ex.: \"Atualizado há 2 min\").",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/grid/VWidgetCell/VWidgetCell.types.ts",
+   "default": null
+  },
+  {
+   "name": "draggable",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Mostra o grip de arrastar (para builders).",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VWidgetCell/VWidgetCell.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "menu",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Mostra o botão de mais ações (…).",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VWidgetCell/VWidgetCell.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "closable",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Mostra o botão de fechar (×).",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VWidgetCell/VWidgetCell.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "selectable",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Permite selecionar a célula (clique na superfície ou botão de seleção com `aria-pressed`).",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VWidgetCell/VWidgetCell.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "selected",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Estado selecionado (`v-model:selected`).",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VWidgetCell/VWidgetCell.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "loading",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Carregando novos dados: spinner, shimmer e `aria-busy`.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VWidgetCell/VWidgetCell.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Desativa a célula.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VWidgetCell/VWidgetCell.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Nome acessível quando não há título.",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/grid/VWidgetCell/VWidgetCell.types.ts",
+   "default": null
+  }
+ ],
+ "events": [
+  {
+   "name": "update:selected",
+   "payload": "selected: boolean",
+   "description": ""
+  },
+  {
+   "name": "menu",
+   "payload": "event: MouseEvent",
+   "description": "Botão de mais ações (…)."
+  },
+  {
+   "name": "close",
+   "payload": "",
+   "description": "Botão de fechar (×)."
+  },
+  {
+   "name": "action",
+   "payload": "",
+   "description": "Botão de ação (`variant=\"action\"`)."
+  },
+  {
+   "name": "add",
+   "payload": "",
+   "description": "Tile de adicionar (`variant=\"placeholder\"`)."
+  },
+  {
+   "name": "footer",
+   "payload": "",
+   "description": "Link do rodapé sem `footerHref`."
+  }
+ ],
+ "slots": [
+  {
+   "name": "header",
+   "props": []
+  },
+  {
+   "name": "actions",
+   "props": []
+  },
+  {
+   "name": "default",
+   "props": []
+  },
+  {
+   "name": "footer",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "variant": "stat",
+  "size": "medium",
+  "stretch": false,
+  "draggable": false,
+  "menu": false,
+  "closable": false,
+  "selectable": false,
+  "selected": false,
+  "loading": false,
+  "disabled": false
+ },
+ "hasModel": false,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Célula **stat** com ícone, KPI, variação e rodapé. Use **Controls** para trocar `variant`, `size` e os estados.",
+   "args": {
+    "title": "Receita total",
+    "subtitle": "Este mês",
+    "variant": "stat",
+    "size": "medium",
+    "value": "R$ 24.780",
+    "delta": "+12%",
+    "deltaCaption": "vs. mês passado",
+    "footerLabel": "Ver detalhes",
+    "updatedLabel": "Atualizado há 2 min",
+    "menu": true,
+    "selectable": false,
+    "loading": false,
+    "disabled": false
+   },
+   "render": {
+    "template": "<VWidgetCell v-bind=\"args\" :icon=\"walletIcon\" />",
+    "state": {
+     "args": {
+      "title": "Receita total",
+      "subtitle": "Este mês",
+      "variant": "stat",
+      "size": "medium",
+      "value": "R$ 24.780",
+      "delta": "+12%",
+      "deltaCaption": "vs. mês passado",
+      "footerLabel": "Ver detalhes",
+      "updatedLabel": "Atualizado há 2 min",
+      "menu": true,
+      "selectable": false,
+      "loading": false,
+      "disabled": false
+     },
+     "walletIcon": {
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M5 3L15 3C16.6569 3 18 4.3431 18 6L18 7C19.6569 7 21 8.3431 21 10L21 18C21 19.6569 19.6569 21 18 21L6 21C4.3431 21 3 19.6569 3 18L3 5C3 3.8954 3.8954 3 5 3ZM3 5C3 6.1046 3.8954 7 5 7L18 7M21 12L18 12C16.8954 12 16 12.8954 16 14C16 15.1046 16.8954 16 18 16L21 16\"/>"
+     }
+    },
+    "kinds": {
+     "args": "plain",
+     "walletIcon": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {
+     "walletIcon": "wallet"
+    }
+   }
+  },
+  {
+   "key": "InContext",
+   "name": "In Context",
+   "description": "Quatro células num `VCardGrid` com `stretch`: receita (KPI + barras), usuários ativos, atividade recente (lista com avatares) e uma chamada para convidar a equipe com botão de fechar.",
+   "args": {
+    "title": "Receita total",
+    "subtitle": "Este mês",
+    "variant": "stat",
+    "size": "medium",
+    "value": "R$ 24.780",
+    "delta": "+12%",
+    "deltaCaption": "vs. mês passado",
+    "footerLabel": "Ver detalhes",
+    "updatedLabel": "Atualizado há 2 min",
+    "menu": true,
+    "selectable": false,
+    "loading": false,
+    "disabled": false
+   },
+   "render": {
+    "template": "<VCardGrid :min-card-width=\"260\" :gap=\"4\" aria-label=\"Dashboard\">\n  <VWidgetCell stretch size=\"small\" title=\"Receita total\" subtitle=\"Este mês\" :icon=\"walletIcon\" value=\"R$ 24.780\" delta=\"+12%\" menu>\n    <VBarChart :data=\"sales\" :height=\"56\" aria-label=\"Receita por dia\" />\n  </VWidgetCell>\n  <VWidgetCell stretch size=\"small\" title=\"Usuários ativos\" subtitle=\"Agora\" :icon=\"usersIcon\" value=\"2.419\" delta=\"+8%\" delta-caption=\"nas últimas 24 h\" menu footer-label=\"Ver detalhes\" />\n  <VWidgetCell stretch size=\"small\" variant=\"list\" title=\"Atividade recente\" :icon=\"clockIcon\" menu>\n    <ul style=\"list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px\">\n      <li v-for=\"a in activity\" :key=\"a.who\" style=\"display:flex;align-items:center;gap:8px;font-size:13px\">\n        <VAvatar :initials=\"a.initials\" size=\"sm\" :alt=\"a.who\" />\n        <span style=\"flex:1;min-width:0\"><strong>{{ a.who }}</strong> <span style=\"color:var(--v-color-text-muted)\">{{ a.what }}</span></span>\n        <span style=\"color:var(--v-color-text-muted);font-size:12px\">{{ a.when }}</span>\n      </li>\n    </ul>\n  </VWidgetCell>\n  <VWidgetCell stretch size=\"small\" variant=\"action\" title=\"Trabalhe em equipe\" :icon=\"sparklesIcon\" description=\"Convide a equipe e produza mais juntos.\" action-label=\"Convidar equipe\" closable />\n</VCardGrid>",
+    "state": {
+     "walletIcon": {
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M5 3L15 3C16.6569 3 18 4.3431 18 6L18 7C19.6569 7 21 8.3431 21 10L21 18C21 19.6569 19.6569 21 18 21L6 21C4.3431 21 3 19.6569 3 18L3 5C3 3.8954 3.8954 3 5 3ZM3 5C3 6.1046 3.8954 7 5 7L18 7M21 12L18 12C16.8954 12 16 12.8954 16 14C16 15.1046 16.8954 16 18 16L21 16\"/>"
+     },
+     "usersIcon": {
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M8 14H10C13.3137 14 16 16.6863 16 20C16 20.5523 15.5523 21 15 21H3C2.44772 21 2 20.5523 2 20C2 16.6863 4.68629 14 8 14ZM9 4C10.6569 4 12 5.34315 12 7C12 8.65685 10.6569 10 9 10C7.34315 10 6 8.65685 6 7C6 5.34315 7.34315 4 9 4ZM16 4C17.6569 4 19 5.34315 19 7C19 8.65685 17.6569 10 16 10M18.3333 14.4713C20.554 15.409 22 17.589 22 20C22 20.5523 21.5523 21 21 21\"/>"
+     },
+     "clockIcon": {
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 6L12 12L17 12M12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2Z\"/>"
+     },
+     "sparklesIcon": {
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M15.4651 9.1794L16.7409 12.4141C16.8933 12.8006 17.1994 13.1067 17.5859 13.2591L20.8206 14.5349C21.0117 14.6102 21.1372 14.7947 21.1372 15C21.1372 15.2053 21.0117 15.3898 20.8206 15.4651L17.5859 16.7409C17.1994 16.8933 16.8933 17.1994 16.7409 17.5859L15.4651 20.8206C15.3898 21.0117 15.2053 21.1372 15 21.1372C14.7947 21.1372 14.6102 21.0117 14.5349 20.8206L13.2591 17.5859C13.1067 17.1994 12.8006 16.8933 12.4141 16.7409L9.1794 15.4651C8.9883 15.3898 8.8628 15.2053 8.8628 15C8.8628 14.7947 8.9883 14.6102 9.1794 14.5349L12.4141 13.2591C12.8006 13.1067 13.1067 12.8006 13.2591 12.4141L14.5349 9.1794C14.6102 8.9883 14.7947 8.8628 15 8.8628C15.2053 8.8628 15.3898 8.9883 15.4651 9.1794ZM6.7151 3.1794L7.2131 4.4419C7.3655 4.8285 7.6715 5.1345 8.0581 5.2869L9.3206 5.7849C9.5117 5.8602 9.6372 6.0447 9.6372 6.25C9.6372 6.4553 9.5117 6.6398 9.3206 6.7151L8.0581 7.2131C7.6715 7.3655 7.3655 7.6715 7.2131 8.0581L6.7151 9.3206C6.6398 9.5117 6.4553 9.6372 6.25 9.6372C6.0447 9.6372 5.8602 9.5117 5.7849 9.3206L5.2869 8.0581C5.1345 7.6715 4.8285 7.3655 4.4419 7.2131L3.1794 6.7151C2.9883 6.6398 2.8628 6.4553 2.8628 6.25C2.8628 6.0447 2.9883 5.8602 3.1794 5.7849L4.4419 5.2869C4.8285 5.1345 5.1345 4.8285 5.2869 4.4419L5.7849 3.1794C5.8602 2.9883 6.0447 2.8628 6.25 2.8628C6.4553 2.8628 6.6398 2.9883 6.7151 3.1794Z\"/>"
+     },
+     "sales": [
+      {
+       "label": "Seg",
+       "value": 32
+      },
+      {
+       "label": "Ter",
+       "value": 45
+      },
+      {
+       "label": "Qua",
+       "value": 38
+      },
+      {
+       "label": "Qui",
+       "value": 56
+      },
+      {
+       "label": "Sex",
+       "value": 61
+      },
+      {
+       "label": "Sáb",
+       "value": 40
+      },
+      {
+       "label": "Dom",
+       "value": 28
+      }
+     ],
+     "activity": [
+      {
+       "who": "Olivia Chen",
+       "initials": "OC",
+       "what": "Atualizou as configurações",
+       "when": "2 min"
+      },
+      {
+       "who": "Marco Diaz",
+       "initials": "MD",
+       "what": "Adicionou um membro",
+       "when": "12 min"
+      },
+      {
+       "who": "Priya Shah",
+       "initials": "PS",
+       "what": "Concluiu um marco",
+       "when": "1 h"
+      }
+     ]
+    },
+    "kinds": {
+     "walletIcon": "plain",
+     "usersIcon": "plain",
+     "clockIcon": "plain",
+     "sparklesIcon": "plain",
+     "sales": "plain",
+     "activity": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {
+     "walletIcon": "wallet",
+     "usersIcon": "users",
+     "clockIcon": "clock",
+     "sparklesIcon": "sparkles"
+    }
+   }
+  },
+  {
+   "key": "Variants",
+   "name": "Variants",
+   "description": "As cinco variantes: **stat** (KPI e métrica), **chart** (mini gráfico no slot padrão), **list** (lista compacta via `items`), **action** (chamada com botão) e **placeholder** (estado vazio de builders; o tile inteiro é um botão que emite `add`).",
+   "args": {
+    "title": "Receita total",
+    "subtitle": "Este mês",
+    "variant": "stat",
+    "size": "medium",
+    "value": "R$ 24.780",
+    "delta": "+12%",
+    "deltaCaption": "vs. mês passado",
+    "footerLabel": "Ver detalhes",
+    "updatedLabel": "Atualizado há 2 min",
+    "menu": true,
+    "selectable": false,
+    "loading": false,
+    "disabled": false
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-wrap:wrap;gap:16px\">\n  <VWidgetCell data-test-id=\"docs-widget-cell-variant-stat-card\" size=\"small\" title=\"Pedidos\" :icon=\"walletIcon\" value=\"1.284\" delta=\"+12%\" />\n  <VWidgetCell data-test-id=\"docs-widget-cell-variant-chart-cell\" size=\"small\" variant=\"chart\" title=\"Vendas\" subtitle=\"Esta semana\" :icon=\"chartIcon\">\n    <VBarChart :data=\"sales\" :height=\"80\" aria-label=\"Vendas por dia\" />\n  </VWidgetCell>\n  <VWidgetCell data-test-id=\"docs-widget-cell-variant-list-cell\" size=\"small\" variant=\"list\" title=\"Produtos mais vendidos\" :icon=\"sparklesIcon\" :items=\"products\" />\n  <VWidgetCell data-test-id=\"docs-widget-cell-variant-action-cell\" size=\"small\" variant=\"action\" title=\"Compartilhar relatório\" :icon=\"sendIcon\" description=\"Envie este dashboard para a equipe.\" action-label=\"Compartilhar\" />\n  <VWidgetCell data-test-id=\"docs-widget-cell-variant-placeholder-cell\" size=\"small\" variant=\"placeholder\" action-label=\"Adicionar widget\" description=\"Escolha um widget para começar.\" />\n</div>",
+    "state": {
+     "walletIcon": {
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M5 3L15 3C16.6569 3 18 4.3431 18 6L18 7C19.6569 7 21 8.3431 21 10L21 18C21 19.6569 19.6569 21 18 21L6 21C4.3431 21 3 19.6569 3 18L3 5C3 3.8954 3.8954 3 5 3ZM3 5C3 6.1046 3.8954 7 5 7L18 7M21 12L18 12C16.8954 12 16 12.8954 16 14C16 15.1046 16.8954 16 18 16L21 16\"/>"
+     },
+     "chartIcon": {
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M3 3L3 19C3 20.1046 3.8954 21 5 21L21 21M7 7L16 7M7 12L13 12M7 17L19 17\"/>"
+     },
+     "sendIcon": {
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M2.7164 7.7054L22 2L16.2946 21.2836C16.0554 22.0918 14.985 22.2598 14.5098 21.5637L9.9303 14.8559C9.7195 14.5471 9.4529 14.2805 9.1441 14.0697L2.4363 9.4902C1.7402 9.015 1.9082 7.9446 2.7164 7.7054ZM9.6113 14.3887L22 2\"/>"
+     },
+     "sparklesIcon": {
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M15.4651 9.1794L16.7409 12.4141C16.8933 12.8006 17.1994 13.1067 17.5859 13.2591L20.8206 14.5349C21.0117 14.6102 21.1372 14.7947 21.1372 15C21.1372 15.2053 21.0117 15.3898 20.8206 15.4651L17.5859 16.7409C17.1994 16.8933 16.8933 17.1994 16.7409 17.5859L15.4651 20.8206C15.3898 21.0117 15.2053 21.1372 15 21.1372C14.7947 21.1372 14.6102 21.0117 14.5349 20.8206L13.2591 17.5859C13.1067 17.1994 12.8006 16.8933 12.4141 16.7409L9.1794 15.4651C8.9883 15.3898 8.8628 15.2053 8.8628 15C8.8628 14.7947 8.9883 14.6102 9.1794 14.5349L12.4141 13.2591C12.8006 13.1067 13.1067 12.8006 13.2591 12.4141L14.5349 9.1794C14.6102 8.9883 14.7947 8.8628 15 8.8628C15.2053 8.8628 15.3898 8.9883 15.4651 9.1794ZM6.7151 3.1794L7.2131 4.4419C7.3655 4.8285 7.6715 5.1345 8.0581 5.2869L9.3206 5.7849C9.5117 5.8602 9.6372 6.0447 9.6372 6.25C9.6372 6.4553 9.5117 6.6398 9.3206 6.7151L8.0581 7.2131C7.6715 7.3655 7.3655 7.6715 7.2131 8.0581L6.7151 9.3206C6.6398 9.5117 6.4553 9.6372 6.25 9.6372C6.0447 9.6372 5.8602 9.5117 5.7849 9.3206L5.2869 8.0581C5.1345 7.6715 4.8285 7.3655 4.4419 7.2131L3.1794 6.7151C2.9883 6.6398 2.8628 6.4553 2.8628 6.25C2.8628 6.0447 2.9883 5.8602 3.1794 5.7849L4.4419 5.2869C4.8285 5.1345 5.1345 4.8285 5.2869 4.4419L5.7849 3.1794C5.8602 2.9883 6.0447 2.8628 6.25 2.8628C6.4553 2.8628 6.6398 2.9883 6.7151 3.1794Z\"/>"
+     },
+     "sales": [
+      {
+       "label": "Seg",
+       "value": 32
+      },
+      {
+       "label": "Ter",
+       "value": 45
+      },
+      {
+       "label": "Qua",
+       "value": 38
+      },
+      {
+       "label": "Qui",
+       "value": 56
+      },
+      {
+       "label": "Sex",
+       "value": 61
+      },
+      {
+       "label": "Sáb",
+       "value": 40
+      },
+      {
+       "label": "Dom",
+       "value": 28
+      }
+     ],
+     "products": [
+      {
+       "label": "VueUI Pro",
+       "value": 482
+      },
+      {
+       "label": "Nova Icons",
+       "value": 320
+      },
+      {
+       "label": "UI Templates",
+       "value": 287
+      }
+     ]
+    },
+    "kinds": {
+     "walletIcon": "plain",
+     "chartIcon": "plain",
+     "sendIcon": "plain",
+     "sparklesIcon": "plain",
+     "sales": "plain",
+     "products": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {
+     "walletIcon": "wallet",
+     "chartIcon": "chart-bar",
+     "sendIcon": "send",
+     "sparklesIcon": "sparkles"
+    }
+   }
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Tamanhos de referência: `small` (280×180), `medium` (320×220, padrão), `large` (360×280) e `wide` (560×220). A largura nunca passa de 100% do container.",
+   "args": {
+    "title": "Receita total",
+    "subtitle": "Este mês",
+    "variant": "stat",
+    "size": "medium",
+    "value": "R$ 24.780",
+    "delta": "+12%",
+    "deltaCaption": "vs. mês passado",
+    "footerLabel": "Ver detalhes",
+    "updatedLabel": "Atualizado há 2 min",
+    "menu": true,
+    "selectable": false,
+    "loading": false,
+    "disabled": false
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start\">\n  <VWidgetCell v-for=\"s in sizes\" :key=\"s\" :data-test-id=\"'docs-widget-cell-size-' + s\" :size=\"s\" :title=\"s\" :icon=\"walletIcon\" value=\"R$ 24.780\" delta=\"+12%\" />\n</div>",
+    "state": {
+     "walletIcon": {
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M5 3L15 3C16.6569 3 18 4.3431 18 6L18 7C19.6569 7 21 8.3431 21 10L21 18C21 19.6569 19.6569 21 18 21L6 21C4.3431 21 3 19.6569 3 18L3 5C3 3.8954 3.8954 3 5 3ZM3 5C3 6.1046 3.8954 7 5 7L18 7M21 12L18 12C16.8954 12 16 12.8954 16 14C16 15.1046 16.8954 16 18 16L21 16\"/>"
+     },
+     "sizes": [
+      "small",
+      "medium",
+      "large",
+      "wide"
+     ]
+    },
+    "kinds": {
+     "walletIcon": "plain",
+     "sizes": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {
+     "walletIcon": "wallet"
+    }
+   }
+  },
+  {
+   "key": "States",
+   "name": "States",
+   "description": "Estados: **padrão**, **hover** (elevação sutil), **foco** (anel no `:focus-within`), **selecionada** (`selectable` + `v-model:selected`; clique na superfície ou use o botão ✓ com `aria-pressed`), **carregando** (spinner, shimmer e `aria-busy`) e **desativada**.",
+   "args": {
+    "title": "Receita total",
+    "subtitle": "Este mês",
+    "variant": "stat",
+    "size": "medium",
+    "value": "R$ 24.780",
+    "delta": "+12%",
+    "deltaCaption": "vs. mês passado",
+    "footerLabel": "Ver detalhes",
+    "updatedLabel": "Atualizado há 2 min",
+    "menu": true,
+    "selectable": false,
+    "loading": false,
+    "disabled": false
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-wrap:wrap;gap:16px\">\n  <VWidgetCell data-test-id=\"docs-widget-cell-state-default\" size=\"small\" title=\"Padrão\" :icon=\"walletIcon\" value=\"1.284\" />\n  <VWidgetCell data-test-id=\"docs-widget-cell-state-hover\" size=\"small\" title=\"Selecionável\" :icon=\"walletIcon\" value=\"1.284\" selectable v-model:selected=\"other\" />\n  <VWidgetCell data-test-id=\"docs-widget-cell-state-selected\" size=\"small\" title=\"Selecionada\" :icon=\"walletIcon\" value=\"1.284\" selectable v-model:selected=\"selected\" />\n  <VWidgetCell data-test-id=\"docs-widget-cell-state-loading\" size=\"small\" title=\"Carregando\" :icon=\"walletIcon\" value=\"1.284\" loading />\n  <VWidgetCell data-test-id=\"docs-widget-cell-state-disabled\" size=\"small\" title=\"Desativada\" :icon=\"walletIcon\" value=\"1.284\" disabled />\n</div>",
+    "state": {
+     "walletIcon": {
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M5 3L15 3C16.6569 3 18 4.3431 18 6L18 7C19.6569 7 21 8.3431 21 10L21 18C21 19.6569 19.6569 21 18 21L6 21C4.3431 21 3 19.6569 3 18L3 5C3 3.8954 3.8954 3 5 3ZM3 5C3 6.1046 3.8954 7 5 7L18 7M21 12L18 12C16.8954 12 16 12.8954 16 14C16 15.1046 16.8954 16 18 16L21 16\"/>"
+     },
+     "selected": true,
+     "other": false
+    },
+    "kinds": {
+     "walletIcon": "plain",
+     "selected": "ref",
+     "other": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {
+     "walletIcon": "wallet"
+    }
+   }
+  },
+  {
+   "key": "Builder",
+   "name": "Builder",
+   "description": "Modo builder: `draggable` mostra o grip, `menu` o botão …, `closable` o ×. Fechar remove a célula da lista; o placeholder adiciona uma nova.",
+   "args": {
+    "title": "Receita total",
+    "subtitle": "Este mês",
+    "variant": "stat",
+    "size": "medium",
+    "value": "R$ 24.780",
+    "delta": "+12%",
+    "deltaCaption": "vs. mês passado",
+    "footerLabel": "Ver detalhes",
+    "updatedLabel": "Atualizado há 2 min",
+    "menu": true,
+    "selectable": false,
+    "loading": false,
+    "disabled": false
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-wrap:wrap;gap:16px\">\n  <VWidgetCell v-for=\"c in cells\" :key=\"c.id\" size=\"small\" :title=\"c.title\" :icon=\"walletIcon\" value=\"R$ 9.120\" draggable menu closable @close=\"remove(c.id)\" />\n  <VWidgetCell size=\"small\" variant=\"placeholder\" action-label=\"Adicionar widget\" description=\"Escolha um widget para começar.\" @add=\"add\" />\n</div>",
+    "state": {
+     "cells": [
+      {
+       "id": 1,
+       "title": "Receita"
+      },
+      {
+       "id": 2,
+       "title": "Pedidos"
+      }
+     ],
+     "walletIcon": {
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M5 3L15 3C16.6569 3 18 4.3431 18 6L18 7C19.6569 7 21 8.3431 21 10L21 18C21 19.6569 19.6569 21 18 21L6 21C4.3431 21 3 19.6569 3 18L3 5C3 3.8954 3.8954 3 5 3ZM3 5C3 6.1046 3.8954 7 5 7L18 7M21 12L18 12C16.8954 12 16 12.8954 16 14C16 15.1046 16.8954 16 18 16L21 16\"/>"
+     }
+    },
+    "kinds": {
+     "cells": "ref",
+     "add": "plain",
+     "remove": "plain",
+     "walletIcon": "plain"
+    },
+    "fns": {
+     "add": "() => cells.value.push({ id: next, title: \"Widget \" + next++ })",
+     "remove": "(id) => cells.value = cells.value.filter((c) => c.id !== id)"
+    },
+    "aliases": {},
+    "icons": {
+     "walletIcon": "wallet"
+    }
+   }
+  },
+  {
+   "key": "ListCell",
+   "name": "List Cell",
+   "description": "Variante **list** com `items`.",
+   "args": {
+    "title": "Produtos mais vendidos",
+    "variant": "list",
+    "size": "medium",
+    "delta": "+12%",
+    "deltaCaption": "vs. mês passado",
+    "footerLabel": "Ver detalhes",
+    "updatedLabel": "Atualizado há 2 min",
+    "menu": true,
+    "selectable": false,
+    "loading": false,
+    "disabled": false,
+    "items": [
+     {
+      "label": "VueUI Pro",
+      "value": 482
+     },
+     {
+      "label": "Nova Icons",
+      "value": 320
+     },
+     {
+      "label": "UI Templates",
+      "value": 287
+     }
+    ]
+   },
+   "render": null
+  },
+  {
+   "key": "Loading",
+   "name": "Loading",
+   "description": "Estado **loading**: spinner e shimmer sobre o conteúdo, com `aria-busy`.",
+   "args": {
+    "title": "Receita total",
+    "subtitle": "Este mês",
+    "variant": "stat",
+    "size": "medium",
+    "value": "R$ 24.780",
+    "delta": "+12%",
+    "deltaCaption": "vs. mês passado",
+    "footerLabel": "Ver detalhes",
+    "updatedLabel": "Atualizado há 2 min",
+    "menu": true,
+    "selectable": false,
+    "loading": true,
+    "disabled": false
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "title": "Produtos mais vendidos",
+  "subtitle": "Este mês",
+  "variant": "list",
+  "size": "medium",
+  "value": "R$ 24.780",
+  "delta": "+12%",
+  "deltaCaption": "vs. mês passado",
+  "footerLabel": "Ver detalhes",
+  "updatedLabel": "Atualizado há 2 min",
+  "menu": true,
+  "selectable": false,
+  "loading": false,
+  "disabled": false,
+  "items": [
+   {
+    "label": "VueUI Pro",
+    "value": 482
+   },
+   {
+    "label": "Nova Icons",
+    "value": 320
+   },
+   {
+    "label": "UI Templates",
+    "value": 287
+   }
+  ]
+ },
+ "docs": {
+  "accessibility": "1. **Semantic container (section / article)** — usar `<section>`/`<article>` com heading para a célula.\n2. **Keyboard accessible (Tab, Enter, Space)** — foco e activação por teclado de célula e acções.\n3. **Clear focus indicator** — anel de foco visível via `:focus-visible`.\n4. **Aria labels for interactive actions** — `aria-label` em `…`, `×`, Share, Invite team, View details.\n5. **Supports drag and drop (ARIA)** — drag handle com semântica ARIA de DnD + alternativa por teclado.\n6. **Sufficient color contrast** — texto, deltas e metas com contraste suficiente.\n7. **Works with screen readers** — ordem header → conteúdo → footer anunciada correctamente.\n8. **Responsive and readable content** — conteúdo legível e responsivo em qualquer tamanho (Small–Wide)."
+ },
+ "libCategory": "grid",
+ "navParent": null
+}

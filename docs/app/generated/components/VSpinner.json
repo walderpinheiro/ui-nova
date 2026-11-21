@@ -1,0 +1,415 @@
+{
+ "name": "VSpinner",
+ "slug": "vspinner",
+ "category": "feedback",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/feedback/VSpinner/VSpinner.vue",
+ "typesFile": "src/components/feedback/VSpinner/VSpinner.types.ts",
+ "storyFile": "src/components/feedback/VSpinner/VSpinner.stories.ts",
+ "title": "Spinner",
+ "description": "Indicador de carregamento flexível para comunicar progresso e estados de espera: confirma processamento em botões (\"Creating project…\"), sobreposições (\"Loading your project… This may take a few seconds.\") e conteúdo inline (listas, tabelas, secções). Pro tip: emparelhar sempre o spinner com um rótulo descritivo (prop `label` ou texto visualmente escondido) para melhor acessibilidade.",
+ "tagline": "A flexible loading indicator for communicating progress and waiting states.",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "variant",
+   "type": "VSpinnerVariant",
+   "expandedType": "VSpinnerVariant",
+   "required": false,
+   "description": "Visual style of the indicator.",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "inline",
+     "circular",
+     "dots",
+     "ring",
+     "lattice"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VSpinner/VSpinner.types.ts",
+   "default": "\"circular\"",
+   "defaultValue": "circular"
+  },
+  {
+   "name": "color",
+   "type": "VSpinnerColor",
+   "expandedType": "VSpinnerColor",
+   "required": false,
+   "description": "Indicator color treatment.",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "primary"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VSpinner/VSpinner.types.ts",
+   "default": "\"primary\"",
+   "defaultValue": "primary"
+  },
+  {
+   "name": "inheritColor",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Uses `currentColor` so the spinner follows the surrounding text (buttons, items).",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VSpinner/VSpinner.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "size",
+   "type": "VSpinnerSize",
+   "expandedType": "VSpinnerSize",
+   "required": false,
+   "description": "Diameter of the spinner.",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg",
+     "xl",
+     "xs"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VSpinner/VSpinner.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "label",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Visible loading text. Quando vazio (`\"\"`), o texto acessível do fallback\n(\"Loading\") continua sendo anunciado via `role=\"status\"`.",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VSpinner/VSpinner.types.ts",
+   "default": "\"Loading\"",
+   "defaultValue": "Loading"
+  },
+  {
+   "name": "decorative",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "`true` quando o contexto já anuncia o carregamento (ex.: texto visível ou\n`aria-busy` no container). Oculta o spinner da árvore de acessibilidade\n(`aria-hidden=\"true\"`, sem `role`). Default `false`.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VSpinner/VSpinner.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Optional override for the accessible name.",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VSpinner/VSpinner.types.ts",
+   "default": null
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Freezes animation and marks the control unavailable.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VSpinner/VSpinner.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "loading",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Exposes a busy state for async contexts.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VSpinner/VSpinner.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "paused",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Pauses animation while keeping the indicator visible.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VSpinner/VSpinner.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "latticeSize",
+   "type": "3 | 4",
+   "expandedType": "3 | 4",
+   "required": false,
+   "description": "Lattice Loader: grid dimension (3 or 4).",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     3,
+     4
+    ]
+   },
+   "declaredIn": "src/components/feedback/VSpinner/VSpinner.types.ts",
+   "default": "3",
+   "defaultValue": 3
+  },
+  {
+   "name": "verb",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Lattice Loader: status verb beside the grid.",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VSpinner/VSpinner.types.ts",
+   "default": null
+  },
+  {
+   "name": "resolved",
+   "type": "'success' | 'error' | null",
+   "expandedType": "\"success\" | \"error\" | null",
+   "required": false,
+   "description": "Lattice Loader: resolved state.",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "success",
+     "error"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VSpinner/VSpinner.types.ts",
+   "default": "null"
+  }
+ ],
+ "events": [],
+ "slots": [
+  {
+   "name": "default",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "variant": "circular",
+  "color": "primary",
+  "inheritColor": false,
+  "size": "md",
+  "label": "Loading",
+  "decorative": false,
+  "disabled": false,
+  "loading": true,
+  "paused": false,
+  "latticeSize": 3
+ },
+ "hasModel": false,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo. Props: `color=\"default\"`.",
+   "args": {
+    "size": "md",
+    "variant": "circular",
+    "color": "default",
+    "label": "Loading"
+   },
+   "render": null
+  },
+  {
+   "key": "Primary",
+   "name": "Primary",
+   "description": "Variação **Primária**. Props: `color=\"primary\"`.",
+   "args": {
+    "size": "md",
+    "variant": "circular",
+    "color": "primary",
+    "label": "Loading"
+   },
+   "render": null
+  },
+  {
+   "key": "Dots",
+   "name": "Dots",
+   "description": "Variação **Dots**. Props: `variant=\"dots\"`.",
+   "args": {
+    "size": "md",
+    "variant": "dots",
+    "color": "primary",
+    "label": "Loading"
+   },
+   "render": null
+  },
+  {
+   "key": "Ring",
+   "name": "Ring",
+   "description": "Variação **Ring**. Props: `variant=\"ring\"`.",
+   "args": {
+    "size": "md",
+    "variant": "ring",
+    "color": "primary",
+    "label": "Loading"
+   },
+   "render": null
+  },
+  {
+   "key": "Inline",
+   "name": "Inline",
+   "description": "Variação **Inline**. Props: `variant=\"inline\"`, `size=\"sm\"`, `label=\"Loading data…\"`.",
+   "args": {
+    "size": "sm",
+    "variant": "inline",
+    "color": "primary",
+    "label": "Loading data…"
+   },
+   "render": null
+  },
+  {
+   "key": "Decorative",
+   "name": "Decorative",
+   "description": "Variação **Decorativo**. Props: `decorative=true`. Usar quando o contexto já anuncia o carregamento (texto visível ou `aria-busy`): o spinner vira `aria-hidden=\"true\"` sem `role`.",
+   "args": {
+    "size": "md",
+    "variant": "circular",
+    "color": "primary",
+    "label": "Loading",
+    "decorative": true
+   },
+   "render": null
+  },
+  {
+   "key": "EmptyLabel",
+   "name": "Empty Label",
+   "description": "Variação **Label vazio**. Props: `label=\"\"`. O spinner continua anunciado via `role=\"status\"` com o texto acessível padrão (\"Loading\") em texto visualmente oculto.",
+   "args": {
+    "size": "md",
+    "variant": "circular",
+    "color": "primary",
+    "label": ""
+   },
+   "render": null
+  },
+  {
+   "key": "Paused",
+   "name": "Paused",
+   "description": "Variação **Paused**. Props: `paused=true`.",
+   "args": {
+    "size": "md",
+    "variant": "circular",
+    "color": "primary",
+    "label": "Loading",
+    "paused": true
+   },
+   "render": null
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "Variação **Desabilitado**. Props: `disabled=true`.",
+   "args": {
+    "size": "md",
+    "variant": "circular",
+    "color": "primary",
+    "label": "Loading",
+    "disabled": true
+   },
+   "render": null
+  },
+  {
+   "key": "Loading",
+   "name": "Loading",
+   "description": "Variação **Carregando**. Props: `loading=true`.",
+   "args": {
+    "size": "md",
+    "variant": "circular",
+    "color": "primary",
+    "label": "Loading",
+    "loading": true
+   },
+   "render": null
+  },
+  {
+   "key": "LatticeResolvedSuccess",
+   "name": "Lattice Resolved Success",
+   "description": "Variação **Lattice Resolved sucesso**. Props: `variant=\"lattice\"`, `latticeSize=4`, `verb=\"Pensando\"`, `resolved=\"success\"`.",
+   "args": {
+    "size": "md",
+    "variant": "lattice",
+    "color": "primary",
+    "label": "Loading",
+    "latticeSize": 4,
+    "verb": "Pensando",
+    "resolved": "success"
+   },
+   "render": null
+  },
+  {
+   "key": "LatticeResolvedError",
+   "name": "Lattice Resolved Error",
+   "description": "Variação **Lattice Resolved erro**. Props: `variant=\"lattice\"`, `latticeSize=3`, `verb=\"Falhou\"`, `resolved=\"error\"`.",
+   "args": {
+    "size": "md",
+    "variant": "lattice",
+    "color": "primary",
+    "label": "Loading",
+    "latticeSize": 3,
+    "verb": "Falhou",
+    "resolved": "error"
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "size": "md",
+  "variant": "circular",
+  "color": "default",
+  "label": "Loading"
+ },
+ "docs": {
+  "accessibility": "Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.",
+  "states": "Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | background/transform | 100ms | standard |\n| Focus | outline/box-shadow | 100ms | standard |\n| Enter/Exit | opacity/transform | 160ms | standard |\n\nRespeitar `prefers-reduced-motion`.",
+  "anatomy": ""
+ },
+ "libCategory": "feedback",
+ "navParent": null
+}

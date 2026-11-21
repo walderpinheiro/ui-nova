@@ -1,0 +1,22 @@
+[
+  {
+    "version": "1.0",
+    "action": {
+      "name": "integracao.pedirRemocao",
+      "surfaceId": "integracoes-c21",
+      "sourceComponentId": "item_remover",
+      "timestamp": "2026-11-15T15:02:41.090Z",
+      "context": { "id": "jira", "nome": "Jira" }
+    }
+  },
+  {
+    "version": "1.0",
+    "action": {
+      "name": "integracao.remover",
+      "surfaceId": "integracoes-c21",
+      "sourceComponentId": "confirmar",
+      "timestamp": "2026-11-15T15:02:47.318Z",
+      "context": { "id": "jira" }
+    }
+  }
+]

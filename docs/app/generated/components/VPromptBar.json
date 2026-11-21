@@ -1,0 +1,363 @@
+{
+ "name": "VPromptBar",
+ "slug": "vpromptbar",
+ "category": "ia",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/form/VPromptBar/VPromptBar.vue",
+ "typesFile": "src/components/form/VPromptBar/VPromptBar.types.ts",
+ "storyFile": "src/components/form/VPromptBar/VPromptBar.stories.ts",
+ "title": "Prompt Bar",
+ "description": "Barra de prompt para superfícies de IA com anexo, dictation (Voice Pill) e ação send/stop.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "modelValue",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VPromptBar/VPromptBar.types.ts",
+   "default": "\"\"",
+   "defaultValue": ""
+  },
+  {
+   "name": "busy",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VPromptBar/VPromptBar.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "placeholder",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VPromptBar/VPromptBar.types.ts",
+   "default": "\"Ask anything…\"",
+   "defaultValue": "Ask anything…"
+  },
+  {
+   "name": "motion",
+   "type": "VMotionLevel",
+   "expandedType": "VMotionLevel",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "expressive",
+     "none"
+    ]
+   },
+   "declaredIn": "src/components/form/VPromptBar/VPromptBar.types.ts",
+   "default": "V_MOTION_DEFAULT (\"expressive\")",
+   "defaultValue": "expressive"
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VPromptBar/VPromptBar.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "loading",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Envio em andamento: botão enviar mostra spinner, input fica aria-busy e o envio é bloqueado.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VPromptBar/VPromptBar.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "sendLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VPromptBar/VPromptBar.types.ts",
+   "default": null
+  },
+  {
+   "name": "stopLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VPromptBar/VPromptBar.types.ts",
+   "default": null
+  },
+  {
+   "name": "attachLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VPromptBar/VPromptBar.types.ts",
+   "default": null
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VPromptBar/VPromptBar.types.ts",
+   "default": null
+  },
+  {
+   "name": "dictation",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Voice Pill: show dictation mic control (on by default).",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VPromptBar/VPromptBar.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "dictationLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VPromptBar/VPromptBar.types.ts",
+   "default": null
+  },
+  {
+   "name": "dictationLang",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "BCP-47 language for speech recognition.",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VPromptBar/VPromptBar.types.ts",
+   "default": null
+  }
+ ],
+ "events": [
+  {
+   "name": "update:modelValue",
+   "payload": "value: string",
+   "description": ""
+  },
+  {
+   "name": "send",
+   "payload": "",
+   "description": ""
+  },
+  {
+   "name": "stop",
+   "payload": "",
+   "description": ""
+  },
+  {
+   "name": "dictation-start",
+   "payload": "",
+   "description": ""
+  },
+  {
+   "name": "dictation-stop",
+   "payload": "",
+   "description": ""
+  },
+  {
+   "name": "dictation-error",
+   "payload": "message: string",
+   "description": ""
+  }
+ ],
+ "slots": [
+  {
+   "name": "attachment",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "modelValue": "",
+  "busy": false,
+  "placeholder": "Ask anything…",
+  "motion": "expressive",
+  "disabled": false,
+  "loading": false,
+  "dictation": true
+ },
+ "hasModel": true,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo. Interativo: o estado é mantido na própria story (`v-model`).",
+   "args": {},
+   "render": {
+    "template": "<VPromptBar v-model=\"prompt\" placeholder=\"Ask anything…\" />",
+    "state": {
+     "prompt": ""
+    },
+    "kinds": {
+     "prompt": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "WithDictation",
+   "name": "With Dictation",
+   "description": "Variação **Com Dictation**. Interativo: o estado é mantido na própria story (`v-model`).",
+   "args": {},
+   "render": {
+    "template": "<div style=\"display:flex;flex-direction:column;gap:8px;width:100%\">\n  <VPromptBar\n    v-model=\"prompt\"\n    dictation\n    dictation-lang=\"pt-BR\"\n    placeholder=\"Toque no microfone e fale…\"\n    @dictation-error=\"lastError = $event\"\n  />\n  <p style=\"margin:0;font-size:12px;color:var(--v-color-text-muted)\">\n    Transcrição: {{ prompt || '—' }}\n  </p>\n  <p v-if=\"lastError\" style=\"margin:0;font-size:12px;color:var(--v-color-error-strong)\">\n    Erro: {{ lastError }}\n  </p>\n</div>",
+    "state": {
+     "prompt": "",
+     "lastError": ""
+    },
+    "kinds": {
+     "prompt": "ref",
+     "lastError": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Busy",
+   "name": "Busy",
+   "description": "Variação **Busy**. Interativo: o estado é mantido na própria story (`v-model`).",
+   "args": {},
+   "render": {
+    "template": "<VPromptBar v-model=\"prompt\" busy placeholder=\"Ask anything…\" />",
+    "state": {
+     "prompt": "Summarize the latest release notes"
+    },
+    "kinds": {
+     "prompt": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "Variação **Desabilitado**. Interativo: o estado é mantido na própria story (`v-model`).",
+   "args": {},
+   "render": {
+    "template": "<VPromptBar v-model=\"prompt\" disabled />",
+    "state": {
+     "prompt": "Disabled prompt"
+    },
+    "kinds": {
+     "prompt": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "WithoutDictation",
+   "name": "Without Dictation",
+   "description": "Variação **Sem Dictation**. Interativo: o estado é mantido na própria story (`v-model`).",
+   "args": {},
+   "render": {
+    "template": "<VPromptBar v-model=\"prompt\" :dictation=\"false\" placeholder=\"Text only…\" />",
+    "state": {
+     "prompt": ""
+    },
+    "kinds": {
+     "prompt": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "NoDictation",
+   "name": "No Dictation",
+   "description": "Variação **Sem Dictation**. Props: `dictation=false`.",
+   "args": {
+    "dictation": false
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "dictation": false
+ },
+ "docs": {
+  "accessibility": "Textarea com `aria-label`, botões com labels dedicados, `aria-pressed` no mic, `aria-busy` quando ocupado.",
+  "states": "Idle · Ready to send · Busy (stop) · Dictation recording · Disabled.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Voice expand | min-width/background | spring | ease-spring |\n| Busy morph | border-radius/scale | spring | ease-spring |\n| EQ bars | scaleY | 600ms | ease-in-out |\n\nRespeitar `prefers-reduced-motion`.",
+  "anatomy": ""
+ },
+ "libCategory": "form",
+ "navParent": null
+}

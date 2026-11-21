@@ -1,0 +1,418 @@
+{
+ "name": "VTag",
+ "slug": "vtag",
+ "category": "fundamentos",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/primitives/VTag/VTag.vue",
+ "typesFile": "src/components/primitives/VTag/VTag.types.ts",
+ "storyFile": "src/components/primitives/VTag/VTag.stories.ts",
+ "title": "Tag",
+ "description": "`VTag` é o chip de **ação** (e de token acionável). Use para disparar uma ação compacta, filtrar, ou representar um atributo que o usuário pode remover.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "size",
+   "type": "VTagSize",
+   "expandedType": "VTagSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/primitives/VTag/VTag.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "variant",
+   "type": "VTagVariant",
+   "expandedType": "VTagVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "outline",
+     "soft",
+     "overlay"
+    ]
+   },
+   "declaredIn": "src/components/primitives/VTag/VTag.types.ts",
+   "default": "\"default\"",
+   "defaultValue": "default"
+  },
+  {
+   "name": "interactive",
+   "type": "boolean | null",
+   "expandedType": "boolean | null",
+   "required": false,
+   "description": "Action tag: native button. Omit for auto — true unless `removable`.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/primitives/VTag/VTag.types.ts",
+   "default": "null"
+  },
+  {
+   "name": "selected",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/primitives/VTag/VTag.types.ts",
+   "default": null
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/primitives/VTag/VTag.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "removable",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/primitives/VTag/VTag.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "leaving",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/primitives/VTag/VTag.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/primitives/VTag/VTag.types.ts",
+   "default": null
+  },
+  {
+   "name": "removeLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/primitives/VTag/VTag.types.ts",
+   "default": null
+  },
+  {
+   "name": "dataTestId",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/primitives/VTag/VTag.types.ts",
+   "default": null
+  },
+  {
+   "name": "removeTestId",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/primitives/VTag/VTag.types.ts",
+   "default": null
+  }
+ ],
+ "events": [
+  {
+   "name": "click",
+   "payload": "event: MouseEvent",
+   "description": ""
+  },
+  {
+   "name": "remove",
+   "payload": "event: MouseEvent",
+   "description": ""
+  }
+ ],
+ "slots": [
+  {
+   "name": "icon",
+   "props": []
+  },
+  {
+   "name": "default",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "size": "md",
+  "variant": "default",
+  "disabled": false,
+  "removable": false,
+  "leaving": false
+ },
+ "hasModel": false,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo.",
+   "args": {
+    "size": "md",
+    "variant": "default"
+   },
+   "render": {
+    "template": "<VTag v-bind=\"args\">Filter</VTag>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "default"
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Action",
+   "name": "Action",
+   "description": "Variação **Action**. Slots usados: `#icon`.",
+   "args": {
+    "size": "md",
+    "variant": "default"
+   },
+   "render": {
+    "template": "<VTag>\n  <template #icon><VIcon :icon=\"V_TAG_PLUS_ICON\" size=\"sm\" /></template>\n  Add Goals\n</VTag>",
+    "state": {
+     "V_TAG_PLUS_ICON": {
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M5 12H19M11.995 19.005V5.005\"/>"
+     }
+    },
+    "kinds": {
+     "V_TAG_PLUS_ICON": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Variants",
+   "name": "Variants",
+   "description": "Variação **Variantes**. Slots usados: `#icon`.",
+   "args": {
+    "size": "md",
+    "variant": "default"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;align-items:center;gap:12px;flex-wrap:wrap\">\n  <VTag variant=\"default\">\n    <template #icon><VIcon :icon=\"V_TAG_PLUS_ICON\" size=\"sm\" /></template>\n    Add Goals\n  </VTag>\n  <VTag variant=\"outline\">Filter</VTag>\n  <VTag variant=\"overlay\" :interactive=\"false\">Product</VTag>\n  <VTag variant=\"soft\" removable>Design</VTag>\n</div>",
+    "state": {
+     "V_TAG_PLUS_ICON": {
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M5 12H19M11.995 19.005V5.005\"/>"
+     }
+    },
+    "kinds": {
+     "V_TAG_PLUS_ICON": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Variação **Tamanhos**.",
+   "args": {
+    "size": "md",
+    "variant": "default"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;align-items:center;gap:12px\">\n  <VTag size=\"sm\">Small</VTag>\n  <VTag size=\"md\">Medium</VTag>\n  <VTag size=\"lg\">Large</VTag>\n</div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "LongLabel",
+   "name": "Long Label",
+   "description": "Variação **Texto longo**. O rótulo é truncado e a forma continua em pílula.",
+   "args": {
+    "size": "md",
+    "variant": "default"
+   },
+   "render": {
+    "template": "<div style=\"max-width:220px\"><VTag removable variant=\"soft\">Quarterly revenue goals for the enterprise segment</VTag></div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Removable",
+   "name": "Removable",
+   "description": "Variação **Removable**.",
+   "args": {
+    "size": "md",
+    "variant": "default"
+   },
+   "render": {
+    "template": "<VTag removable variant=\"soft\">Design</VTag>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Overlay",
+   "name": "Overlay",
+   "description": "Variação **Overlay**.",
+   "args": {
+    "size": "md",
+    "variant": "default"
+   },
+   "render": {
+    "template": "<VTag variant=\"overlay\" :interactive=\"false\">Product</VTag>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Selected",
+   "name": "Selected",
+   "description": "Variação **Selected**. Props: `selected=true`, `interactive=true`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "selected": true,
+    "interactive": true
+   },
+   "render": {
+    "template": "<VTag v-bind=\"args\">Selected</VTag>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "default",
+      "selected": true,
+      "interactive": true
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "VsBadge",
+   "name": "Tag vs Badge",
+   "description": "Variação **Vs badge**. Slots usados: `#icon`.",
+   "args": {
+    "size": "md",
+    "variant": "default"
+   },
+   "render": {
+    "template": "<div style=\"display:grid;gap:16px\">\n  <div>\n    <div style=\"font-size:12px;color:var(--v-color-text-muted);margin-bottom:8px\">Tag — ação / token</div>\n    <div style=\"display:flex;gap:8px;flex-wrap:wrap;align-items:center\">\n      <VTag>\n        <template #icon><VIcon :icon=\"V_TAG_PLUS_ICON\" size=\"sm\" /></template>\n        Add Goals\n      </VTag>\n      <VTag variant=\"overlay\" :interactive=\"false\">Product</VTag>\n      <VTag variant=\"soft\" removable>Design</VTag>\n    </div>\n  </div>\n  <div>\n    <div style=\"font-size:12px;color:var(--v-color-text-muted);margin-bottom:8px\">Badge — status / contagem</div>\n    <div style=\"display:flex;gap:8px;flex-wrap:wrap;align-items:center\">\n      <VBadge variant=\"success\" size=\"sm\" icon=\"check\">Ready</VBadge>\n      <VBadge variant=\"success\" size=\"sm\">Completed</VBadge>\n      <VBadge :count=\"12\" />\n      <VBadge variant=\"primary\" icon=\"crown\">Pro</VBadge>\n    </div>\n  </div>\n</div>",
+    "state": {
+     "V_TAG_PLUS_ICON": {
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M5 12H19M11.995 19.005V5.005\"/>"
+     }
+    },
+    "kinds": {
+     "V_TAG_PLUS_ICON": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  }
+ ],
+ "playgroundArgs": {
+  "size": "md",
+  "variant": "default"
+ },
+ "docs": {
+  "accessibility": "",
+  "states": "",
+  "motion": "",
+  "anatomy": "Root (`button` quando `interactive`, `span` quando só `removable` ou overlay estática) → optional `#icon` → label → optional remove.\n\nData-test-ids: `v-tag`, `v-tag-icon`, `v-tag-label`, `v-tag-remove`.\n\nVariantes: `default` (ação), `outline`, `overlay` (sobre mídia), `soft` (token em campo)."
+ },
+ "libCategory": "primitives",
+ "navParent": null
+}

@@ -1,0 +1,460 @@
+{
+ "name": "VMasonryGrid",
+ "slug": "vmasonrygrid",
+ "category": "layout",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/grid/VMasonryGrid/VMasonryGrid.vue",
+ "typesFile": "src/components/grid/VMasonryGrid/VMasonryGrid.types.ts",
+ "storyFile": "src/components/grid/VMasonryGrid/VMasonryGrid.stories.ts",
+ "title": "MasonryGrid",
+ "description": "Layout de conteúdo de altura variável (\"masonry\"): organiza itens de alturas diferentes em colunas responsivas, sem espaços mortos (\"gapless\"), com fluxo visual natural. Ideal para galerias, feeds de artigos, portfólios e qualquer conteúdo onde alturas flexíveis criam uma navegação mais natural, estilo \"magazine-like\".",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\nimport { VMasonryGrid } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VMasonryGrid cols=3 gap=6 loading />\n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "cols",
+   "type": "VGridCols",
+   "expandedType": "VGridCols",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/grid/VMasonryGrid/VMasonryGrid.types.ts",
+   "default": "3",
+   "defaultValue": 3
+  },
+  {
+   "name": "gap",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/grid/VMasonryGrid/VMasonryGrid.types.ts",
+   "default": "6",
+   "defaultValue": 6
+  },
+  {
+   "name": "variant",
+   "type": "VMasonryGridVariant",
+   "expandedType": "VMasonryGridVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "image-first",
+     "content-first",
+     "mixed-media",
+     "magazine"
+    ]
+   },
+   "declaredIn": "src/components/grid/VMasonryGrid/VMasonryGrid.types.ts",
+   "default": "\"default\"",
+   "defaultValue": "default"
+  },
+  {
+   "name": "loading",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VMasonryGrid/VMasonryGrid.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "empty",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VMasonryGrid/VMasonryGrid.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/grid/VMasonryGrid/VMasonryGrid.types.ts",
+   "default": null
+  }
+ ],
+ "events": [],
+ "slots": [
+  {
+   "name": "default",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "cols": 3,
+  "gap": 6,
+  "variant": "default",
+  "loading": false,
+  "empty": false
+ },
+ "hasModel": false,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo. Slots usados: `#media`.",
+   "args": {
+    "cols": 3,
+    "gap": 6
+   },
+   "render": {
+    "template": "<VMasonryGrid v-bind=\"args\">\n  <VMasonryItem\n    v-for=\"item in items\"\n    :key=\"item.id\"\n    :id=\"item.id\"\n    :title=\"item.title\"\n    :category=\"item.category\"\n    :likes=\"item.likes\"\n  >\n    <template #media>\n      <div :style=\"{ height: item.h + 'px', background: 'linear-gradient(135deg,var(--v-color-primary-200),var(--v-color-info-soft))' }\" />\n    </template>\n  </VMasonryItem>\n</VMasonryGrid>",
+    "state": {
+     "args": {
+      "cols": 3,
+      "gap": 6
+     },
+     "items": [
+      {
+       "id": "mountains",
+       "title": "Serene mountains",
+       "category": "Nature",
+       "likes": 342,
+       "h": 220
+      },
+      {
+       "id": "mind",
+       "title": "A calmer mind",
+       "category": "Lifestyle",
+       "likes": 128,
+       "h": 120
+      },
+      {
+       "id": "village",
+       "title": "Coastal village",
+       "category": "Travel",
+       "likes": 521,
+       "h": 160
+      },
+      {
+       "id": "canyon",
+       "title": "Into the canyon",
+       "category": "Adventure",
+       "likes": 299,
+       "h": 240
+      },
+      {
+       "id": "workspace",
+       "title": "Minimal workspace",
+       "category": "Design",
+       "likes": 416,
+       "h": 160
+      },
+      {
+       "id": "cat",
+       "title": "Curious friend",
+       "category": "Animals",
+       "likes": 312,
+       "h": 160
+      }
+     ]
+    },
+    "kinds": {
+     "args": "plain",
+     "items": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "TwoColumns",
+   "name": "Two Columns",
+   "description": "Variação **Two Columns**. Props: `cols=2`.",
+   "args": {
+    "cols": 2,
+    "gap": 6
+   },
+   "render": {
+    "template": "<VMasonryGrid v-bind=\"args\">\n  <VMasonryItem\n    v-for=\"item in items\"\n    :key=\"item.id\"\n    :id=\"item.id\"\n    :title=\"item.title\"\n    :category=\"item.category\"\n    :likes=\"item.likes\"\n  >\n    <template #media>\n      <div :style=\"{ height: item.h + 'px', background: 'linear-gradient(135deg,var(--v-color-primary-200),var(--v-color-info-soft))' }\" />\n    </template>\n  </VMasonryItem>\n</VMasonryGrid>",
+    "state": {
+     "args": {
+      "cols": 2,
+      "gap": 6
+     },
+     "items": [
+      {
+       "id": "mountains",
+       "title": "Serene mountains",
+       "category": "Nature",
+       "likes": 342,
+       "h": 220
+      },
+      {
+       "id": "mind",
+       "title": "A calmer mind",
+       "category": "Lifestyle",
+       "likes": 128,
+       "h": 120
+      },
+      {
+       "id": "village",
+       "title": "Coastal village",
+       "category": "Travel",
+       "likes": 521,
+       "h": 160
+      },
+      {
+       "id": "canyon",
+       "title": "Into the canyon",
+       "category": "Adventure",
+       "likes": 299,
+       "h": 240
+      },
+      {
+       "id": "workspace",
+       "title": "Minimal workspace",
+       "category": "Design",
+       "likes": 416,
+       "h": 160
+      },
+      {
+       "id": "cat",
+       "title": "Curious friend",
+       "category": "Animals",
+       "likes": 312,
+       "h": 160
+      }
+     ]
+    },
+    "kinds": {
+     "args": "plain",
+     "items": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "ResponsiveCols",
+   "name": "Responsive Cols",
+   "description": "Variação **Responsive Cols**. Props: `gap=6`.",
+   "args": {
+    "cols": {
+     "xs": 2,
+     "md": 3,
+     "lg": 4
+    },
+    "gap": 6
+   },
+   "render": {
+    "template": "<VMasonryGrid v-bind=\"args\">\n  <VMasonryItem\n    v-for=\"item in items\"\n    :key=\"item.id\"\n    :id=\"item.id\"\n    :title=\"item.title\"\n    :category=\"item.category\"\n    :likes=\"item.likes\"\n  >\n    <template #media>\n      <div :style=\"{ height: item.h + 'px', background: 'linear-gradient(135deg,var(--v-color-primary-200),var(--v-color-info-soft))' }\" />\n    </template>\n  </VMasonryItem>\n</VMasonryGrid>",
+    "state": {
+     "args": {
+      "cols": {
+       "xs": 2,
+       "md": 3,
+       "lg": 4
+      },
+      "gap": 6
+     },
+     "items": [
+      {
+       "id": "mountains",
+       "title": "Serene mountains",
+       "category": "Nature",
+       "likes": 342,
+       "h": 220
+      },
+      {
+       "id": "mind",
+       "title": "A calmer mind",
+       "category": "Lifestyle",
+       "likes": 128,
+       "h": 120
+      },
+      {
+       "id": "village",
+       "title": "Coastal village",
+       "category": "Travel",
+       "likes": 521,
+       "h": 160
+      },
+      {
+       "id": "canyon",
+       "title": "Into the canyon",
+       "category": "Adventure",
+       "likes": 299,
+       "h": 240
+      },
+      {
+       "id": "workspace",
+       "title": "Minimal workspace",
+       "category": "Design",
+       "likes": 416,
+       "h": 160
+      },
+      {
+       "id": "cat",
+       "title": "Curious friend",
+       "category": "Animals",
+       "likes": 312,
+       "h": 160
+      }
+     ]
+    },
+    "kinds": {
+     "args": "plain",
+     "items": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Loading",
+   "name": "Loading",
+   "description": "Variação **Carregando**. Props: `loading=true`.",
+   "args": {
+    "cols": 3,
+    "gap": 6,
+    "loading": true
+   },
+   "render": null
+  },
+  {
+   "key": "Empty",
+   "name": "Empty",
+   "description": "Variação **Vazio**. Props: `empty=true`.",
+   "args": {
+    "cols": 3,
+    "gap": 6,
+    "empty": true
+   },
+   "render": null
+  },
+  {
+   "key": "SelectedTile",
+   "name": "Selected Tile",
+   "description": "Variação **Selected Tile**. Slots usados: `#media`.",
+   "args": {
+    "cols": 3,
+    "gap": 6
+   },
+   "render": {
+    "template": "<VMasonryGrid :cols=\"3\" :gap=\"6\">\n  <VMasonryItem id=\"selected\" title=\"Selected item\" category=\"Demo\" :selected=\"true\" :likes=\"42\">\n    <template #media><div style=\"height:140px;background:var(--v-color-primary-100)\" /></template>\n  </VMasonryItem>\n  <VMasonryItem v-for=\"item in items.slice(1,4)\" :key=\"item.id\" v-bind=\"item\">\n    <template #media><div :style=\"{ height: item.h + 'px', background: 'var(--v-color-surface-muted)' }\" /></template>\n  </VMasonryItem>\n</VMasonryGrid>",
+    "state": {
+     "items": [
+      {
+       "id": "mountains",
+       "title": "Serene mountains",
+       "category": "Nature",
+       "likes": 342,
+       "h": 220
+      },
+      {
+       "id": "mind",
+       "title": "A calmer mind",
+       "category": "Lifestyle",
+       "likes": 128,
+       "h": 120
+      },
+      {
+       "id": "village",
+       "title": "Coastal village",
+       "category": "Travel",
+       "likes": 521,
+       "h": 160
+      },
+      {
+       "id": "canyon",
+       "title": "Into the canyon",
+       "category": "Adventure",
+       "likes": 299,
+       "h": 240
+      },
+      {
+       "id": "workspace",
+       "title": "Minimal workspace",
+       "category": "Design",
+       "likes": 416,
+       "h": 160
+      },
+      {
+       "id": "cat",
+       "title": "Curious friend",
+       "category": "Animals",
+       "likes": 312,
+       "h": 160
+      }
+     ]
+    },
+    "kinds": {
+     "items": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "VariantMagazine",
+   "name": "Variant Magazine",
+   "description": "Variação **Variante Magazine**. Props: `variant=\"magazine\"`.",
+   "args": {
+    "cols": 3,
+    "gap": 6,
+    "variant": "magazine"
+   },
+   "render": null
+  },
+  {
+   "key": "VariantImageFirst",
+   "name": "Variant Image First",
+   "description": "Variação **Variante imagem First**. Props: `variant=\"image-first\"`.",
+   "args": {
+    "cols": 3,
+    "gap": 6,
+    "variant": "image-first"
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "cols": 3,
+  "gap": 6,
+  "loading": true
+ },
+ "docs": {
+  "accessibility": "Checklist do pôster (7 itens):\n\n- Suporta navegação por teclado (Tab, Arrow keys).\n- Alt text significativo para imagens (`:alt=\"item.title\"`).\n- Funciona com leitores de tela.\n- Mantém ordem lógica do documento (DOM = ordem de leitura, não ordem visual).\n- Indicadores de foco nos itens interativos.\n- ARIA roles e labels.\n- Responsivo e independente de conteúdo.\n- Implicação: tiles focáveis com `tabindex`/role adequada, `aria-label`\n  descritivo, foco nunca removido via CSS, respeitar `prefers-reduced-motion`."
+ },
+ "libCategory": "grid",
+ "navParent": null
+}

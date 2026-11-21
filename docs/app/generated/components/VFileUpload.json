@@ -1,0 +1,411 @@
+{
+ "name": "VFileUpload",
+ "slug": "vfileupload",
+ "category": "formularios",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/form/VFileUpload/VFileUpload.vue",
+ "typesFile": "src/components/form/VFileUpload/VFileUpload.types.ts",
+ "storyFile": "src/components/form/VFileUpload/VFileUpload.stories.ts",
+ "title": "File Upload",
+ "description": "Upload de arquivos com dropzone, validação, progresso e lista de arquivos.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "modelValue",
+   "type": "File[]",
+   "expandedType": "File[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/form/VFileUpload/VFileUpload.types.ts",
+   "default": "[]",
+   "defaultValue": []
+  },
+  {
+   "name": "variant",
+   "type": "VFileUploadVariant",
+   "expandedType": "VFileUploadVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "compact",
+     "button",
+     "dropzone",
+     "image"
+    ]
+   },
+   "declaredIn": "src/components/form/VFileUpload/VFileUpload.types.ts",
+   "default": "\"dropzone\"",
+   "defaultValue": "dropzone"
+  },
+  {
+   "name": "size",
+   "type": "VFileUploadSize",
+   "expandedType": "VFileUploadSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/form/VFileUpload/VFileUpload.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "accept",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VFileUpload/VFileUpload.types.ts",
+   "default": null
+  },
+  {
+   "name": "multiple",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VFileUpload/VFileUpload.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VFileUpload/VFileUpload.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "maxSize",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/form/VFileUpload/VFileUpload.types.ts",
+   "default": null
+  },
+  {
+   "name": "helperText",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VFileUpload/VFileUpload.types.ts",
+   "default": null
+  },
+  {
+   "name": "label",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VFileUpload/VFileUpload.types.ts",
+   "default": null
+  },
+  {
+   "name": "buttonLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VFileUpload/VFileUpload.types.ts",
+   "default": null
+  },
+  {
+   "name": "dropzoneTitle",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VFileUpload/VFileUpload.types.ts",
+   "default": null
+  },
+  {
+   "name": "dropzoneHint",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VFileUpload/VFileUpload.types.ts",
+   "default": null
+  },
+  {
+   "name": "autoUpload",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VFileUpload/VFileUpload.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "simulateUpload",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VFileUpload/VFileUpload.types.ts",
+   "default": "true",
+   "defaultValue": true
+  }
+ ],
+ "events": [
+  {
+   "name": "update:modelValue",
+   "payload": "value: File[]",
+   "description": ""
+  },
+  {
+   "name": "change",
+   "payload": "value: File[]",
+   "description": ""
+  },
+  {
+   "name": "upload",
+   "payload": "item: import('./VFileUpload.types').VFileUploadFile",
+   "description": ""
+  },
+  {
+   "name": "error",
+   "payload": "payload: { file: File; message: string }",
+   "description": ""
+  },
+  {
+   "name": "remove",
+   "payload": "file: File",
+   "description": ""
+  }
+ ],
+ "slots": [
+  {
+   "name": "icon",
+   "props": []
+  },
+  {
+   "name": "default",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "modelValue": [],
+  "variant": "dropzone",
+  "size": "md",
+  "multiple": true,
+  "disabled": false,
+  "autoUpload": true,
+  "simulateUpload": true
+ },
+ "hasModel": true,
+ "stories": [
+  {
+   "key": "Dropzone",
+   "name": "Dropzone",
+   "description": "Variação **Dropzone**. Props: `variant=\"dropzone\"`.",
+   "args": {
+    "size": "md",
+    "multiple": true,
+    "accept": "image/*,.pdf",
+    "maxSize": 10485760,
+    "variant": "dropzone"
+   },
+   "render": null
+  },
+  {
+   "key": "ButtonTrigger",
+   "name": "Button Trigger",
+   "description": "Variação **Button Trigger**. Props: `variant=\"button\"`.",
+   "args": {
+    "size": "md",
+    "multiple": true,
+    "accept": "image/*,.pdf",
+    "maxSize": 10485760,
+    "variant": "button"
+   },
+   "render": null
+  },
+  {
+   "key": "CompactList",
+   "name": "Compact List",
+   "description": "Variação **Compact List**. Interativo: o estado é mantido na própria story (`v-model`).",
+   "args": {
+    "size": "md",
+    "multiple": true,
+    "accept": "image/*,.pdf",
+    "maxSize": 10485760
+   },
+   "render": {
+    "template": "<VFileUpload v-model=\"files\" variant=\"compact\" :multiple=\"false\" />",
+    "state": {
+     "files": []
+    },
+    "kinds": {
+     "files": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "ImageUpload",
+   "name": "Image Upload",
+   "description": "Variação **Imagem Upload**. Props: `variant=\"image\"`, `accept=\"image/*\"`, `multiple=true`.",
+   "args": {
+    "size": "md",
+    "multiple": true,
+    "accept": "image/*",
+    "maxSize": 10485760,
+    "variant": "image"
+   },
+   "render": null
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Variação **Tamanhos**.",
+   "args": {
+    "size": "md",
+    "multiple": true,
+    "accept": "image/*,.pdf",
+    "maxSize": 10485760
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-direction:column;gap:16px;\">\n  <VFileUpload variant=\"button\" size=\"sm\" />\n  <VFileUpload variant=\"button\" size=\"md\" />\n  <VFileUpload variant=\"button\" size=\"lg\" />\n</div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "Variação **Desabilitado**. Props: `disabled=true`.",
+   "args": {
+    "size": "md",
+    "multiple": true,
+    "accept": "image/*,.pdf",
+    "maxSize": 10485760,
+    "disabled": true
+   },
+   "render": null
+  },
+  {
+   "key": "CustomTexts",
+   "name": "Custom Texts",
+   "description": "Variação **Personalizado Texts**. Props: `variant=\"dropzone\"`, `label=\"Anexos\"`, `helperText=\"PNG ou PDF até 5 MB\"`, `dropzoneTitle=\"Solte seus arquivos aqui\"`, `dropzoneHint=\"ou clique para escolher\"`.",
+   "args": {
+    "size": "md",
+    "multiple": true,
+    "accept": "image/*,.pdf",
+    "maxSize": 10485760,
+    "variant": "dropzone",
+    "label": "Anexos",
+    "helperText": "PNG ou PDF até 5 MB",
+    "dropzoneTitle": "Solte seus arquivos aqui",
+    "dropzoneHint": "ou clique para escolher",
+    "buttonLabel": "Escolher arquivos"
+   },
+   "render": null
+  },
+  {
+   "key": "AutoUploadSimulated",
+   "name": "Auto Upload Simulated",
+   "description": "Variação **Auto Upload Simulated**. Props: `variant=\"dropzone\"`, `autoUpload=true`, `simulateUpload=true`, `multiple=true`.",
+   "args": {
+    "size": "md",
+    "multiple": true,
+    "accept": "image/*,.pdf",
+    "maxSize": 10485760,
+    "variant": "dropzone",
+    "autoUpload": true,
+    "simulateUpload": true
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "size": "md",
+  "multiple": true,
+  "accept": "image/*,.pdf",
+  "maxSize": 10485760,
+  "variant": "dropzone"
+ },
+ "docs": {
+  "accessibility": "Lista \"Accessibility — Built with accessibility in mind\" (6 itens):\n- ARIA compliant (`aria-labels`, `aria-describedby`).\n- Keyboard navigation (Tab, Enter, Space).\n- Screen reader friendly.\n- Clear error messages.\n- Focus visible.\n- Supports multiple files and status announcements.\n- Erros com ícone + texto explícito (\"File type not supported\"), nunca só cor; foco visível na dropzone/botão.",
+  "states": "",
+  "motion": "",
+  "anatomy": ""
+ },
+ "libCategory": "form",
+ "navParent": null
+}

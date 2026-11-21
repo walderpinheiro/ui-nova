@@ -1,0 +1,426 @@
+{
+ "name": "VSplitView",
+ "slug": "vsplitview",
+ "category": "layout",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/containment/VSplitView/VSplitView.vue",
+ "typesFile": "src/components/containment/VSplitView/VSplitView.types.ts",
+ "storyFile": "src/components/containment/VSplitView/VSplitView.stories.ts",
+ "title": "Split View",
+ "description": "Workspace multi-pane ajustavel (2-3 panes: sidebar, conteudo, inspector) com divisores arrastaveis, seguindo tokens semânticos e Light Mode como referência principal.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "sizes",
+   "type": "VSplitViewSizeValue[]",
+   "expandedType": "VSplitViewSizeValue[]",
+   "required": false,
+   "description": "Pane sizes. Numbers > 24 are px, numbers <= 24 are flex units, strings accept px/%/fr.",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/containment/VSplitView/VSplitView.types.ts",
+   "default": null
+  },
+  {
+   "name": "orientation",
+   "type": "VSplitViewOrientation",
+   "expandedType": "VSplitViewOrientation",
+   "required": false,
+   "description": "vertical = panes lado a lado (divisor vertical). horizontal = panes empilhados.",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "vertical",
+     "horizontal"
+    ]
+   },
+   "declaredIn": "src/components/containment/VSplitView/VSplitView.types.ts",
+   "default": "\"vertical\"",
+   "defaultValue": "vertical"
+  },
+  {
+   "name": "mode",
+   "type": "VSplitViewMode",
+   "expandedType": "VSplitViewMode",
+   "required": false,
+   "description": "fixed = sem resize; resizable = arrastar; collapsible = resizable + recolher. Default resizable.",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "collapsible",
+     "fixed",
+     "resizable"
+    ]
+   },
+   "declaredIn": "src/components/containment/VSplitView/VSplitView.types.ts",
+   "default": "\"resizable\"",
+   "defaultValue": "resizable"
+  },
+  {
+   "name": "collapsible",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Mostra controle de recolher no divisor. Opt-in, default false.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/containment/VSplitView/VSplitView.types.ts",
+   "default": null
+  },
+  {
+   "name": "persistKey",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Chave de persistencia: salva/restaura sizes em localStorage (Pro tip spec §2/§5).",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/containment/VSplitView/VSplitView.types.ts",
+   "default": null
+  },
+  {
+   "name": "defaultSize",
+   "type": "number | string",
+   "expandedType": "string | number",
+   "required": false,
+   "description": "Tamanho inicial(px) usado como referencia para panes flexiveis.",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/containment/VSplitView/VSplitView.types.ts",
+   "default": "280",
+   "defaultValue": 280
+  },
+  {
+   "name": "minSize",
+   "type": "number | string",
+   "expandedType": "string | number",
+   "required": false,
+   "description": "Tamanho minimo(px) por pane.",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/containment/VSplitView/VSplitView.types.ts",
+   "default": "200",
+   "defaultValue": 200
+  },
+  {
+   "name": "maxSize",
+   "type": "number | string",
+   "expandedType": "string | number",
+   "required": false,
+   "description": "Tamanho maximo(px) por pane.",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/containment/VSplitView/VSplitView.types.ts",
+   "default": "600",
+   "defaultValue": 600
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/containment/VSplitView/VSplitView.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/containment/VSplitView/VSplitView.types.ts",
+   "default": null
+  }
+ ],
+ "events": [
+  {
+   "name": "update:sizes",
+   "payload": "sizes: VSplitViewSizeValue[]",
+   "description": ""
+  },
+  {
+   "name": "resize",
+   "payload": "sizes: VSplitViewSizeValue[]",
+   "description": ""
+  },
+  {
+   "name": "collapse",
+   "payload": "index: number",
+   "description": ""
+  },
+  {
+   "name": "expand",
+   "payload": "index: number",
+   "description": ""
+  }
+ ],
+ "slots": [
+  {
+   "name": "pane-1",
+   "props": []
+  },
+  {
+   "name": "start",
+   "props": []
+  },
+  {
+   "name": "pane-2",
+   "props": []
+  },
+  {
+   "name": "default",
+   "props": []
+  },
+  {
+   "name": "pane-3",
+   "props": []
+  },
+  {
+   "name": "end",
+   "props": []
+  },
+  {
+   "name": "[`pane-${index}`]",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "orientation": "vertical",
+  "mode": "resizable",
+  "defaultSize": 280,
+  "minSize": 200,
+  "maxSize": 600,
+  "disabled": false
+ },
+ "hasModel": false,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo.",
+   "args": {
+    "orientation": "vertical",
+    "mode": "resizable",
+    "collapsible": false,
+    "sizes": [
+     280,
+     1,
+     320
+    ],
+    "minSize": 200,
+    "maxSize": 600
+   },
+   "render": null
+  },
+  {
+   "key": "TwoPanes",
+   "name": "Two Panes",
+   "description": "Variação **Two Panes**.",
+   "args": {
+    "orientation": "vertical",
+    "mode": "resizable",
+    "collapsible": false,
+    "sizes": [
+     280,
+     1
+    ],
+    "minSize": 200,
+    "maxSize": 600
+   },
+   "render": null
+  },
+  {
+   "key": "ThreePanes",
+   "name": "Three Panes",
+   "description": "Variação **Three Panes**.",
+   "args": {
+    "orientation": "vertical",
+    "mode": "resizable",
+    "collapsible": false,
+    "sizes": [
+     280,
+     1,
+     320
+    ],
+    "minSize": 200,
+    "maxSize": 600
+   },
+   "render": null
+  },
+  {
+   "key": "Horizontal",
+   "name": "Horizontal",
+   "description": "Variação **Horizontal**. Props: `orientation=\"horizontal\"`.",
+   "args": {
+    "orientation": "horizontal",
+    "mode": "resizable",
+    "collapsible": false,
+    "sizes": [
+     1,
+     1
+    ],
+    "minSize": 200,
+    "maxSize": 600
+   },
+   "render": null
+  },
+  {
+   "key": "Fixed",
+   "name": "Fixed",
+   "description": "Variação **Fixed**. Props: `mode=\"fixed\"`, `collapsible=false`.",
+   "args": {
+    "orientation": "vertical",
+    "mode": "fixed",
+    "collapsible": false,
+    "sizes": [
+     280,
+     1
+    ],
+    "minSize": 200,
+    "maxSize": 600
+   },
+   "render": null
+  },
+  {
+   "key": "Resizable",
+   "name": "Resizable",
+   "description": "Variação **Resizable**. Props: `mode=\"resizable\"`.",
+   "args": {
+    "orientation": "vertical",
+    "mode": "resizable",
+    "collapsible": false,
+    "sizes": [
+     280,
+     1
+    ],
+    "minSize": 200,
+    "maxSize": 600
+   },
+   "render": null
+  },
+  {
+   "key": "Collapsible",
+   "name": "Collapsible",
+   "description": "Variação **Recolhível**. Props: `mode=\"collapsible\"`, `collapsible=true`.",
+   "args": {
+    "orientation": "vertical",
+    "mode": "collapsible",
+    "collapsible": true,
+    "sizes": [
+     280,
+     1,
+     320
+    ],
+    "minSize": 200,
+    "maxSize": 600
+   },
+   "render": null
+  },
+  {
+   "key": "Persisted",
+   "name": "Persisted",
+   "description": "Variação **Persisted**. Props: `persistKey=\"ide-layout\"`.",
+   "args": {
+    "orientation": "vertical",
+    "mode": "resizable",
+    "collapsible": false,
+    "sizes": [
+     280,
+     1,
+     320
+    ],
+    "minSize": 200,
+    "maxSize": 600,
+    "persistKey": "ide-layout"
+   },
+   "render": null
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "Variação **Desabilitado**. Props: `disabled=true`.",
+   "args": {
+    "orientation": "vertical",
+    "mode": "resizable",
+    "collapsible": false,
+    "sizes": [
+     280,
+     1,
+     320
+    ],
+    "minSize": 200,
+    "maxSize": 600,
+    "disabled": true
+   },
+   "render": null
+  },
+  {
+   "key": "DefaultSize",
+   "name": "Default Size",
+   "description": "Variação **Padrão tamanho**. Props: `defaultSize=320`.",
+   "args": {
+    "orientation": "vertical",
+    "mode": "resizable",
+    "collapsible": false,
+    "sizes": [
+     1,
+     1
+    ],
+    "minSize": 200,
+    "maxSize": 600,
+    "defaultSize": 320
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "orientation": "vertical",
+  "mode": "resizable",
+  "collapsible": false,
+  "sizes": [
+   280,
+   1,
+   320
+  ],
+  "minSize": 200,
+  "maxSize": 600
+ },
+ "docs": {
+  "accessibility": "Divisores `role=\"separator\"` focaveis com `aria-orientation`, `aria-valuemin/max/now` e label \"Redimensionar paineis N e N+1\"; teclado: vertical Left/Right e horizontal Up/Down ajustam 24px, Home/End vao a min/max, Enter/Space recolhe; `aria-expanded=\"false\"` quando colapsado; `persist-key=\"ide-layout\"` salva/restaura sizes via localStorage; panes `role=\"group\"` com label \"Pane N de M\"; ordem logica de tab entre panes; contraste para divisores/handles; `aria-disabled` quando fixo/desabilitado. Segue WAI-ARIA (separator).",
+  "states": "Default (divisor `border`) · Hover (highlight `primary`) · Dragging (ativo `primary`) · Collapsed (pane em tamanho minimo `space-12`) · Disabled (opacidade `state-disabled-opacity`, sem interacao).",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover divisor/handle | background/opacity | 100ms | standard |\n| Drag/resize | grid-template | 120ms | standard |\n| Collapse/expand | grid-template | 120ms | standard |\n| Focus | outline/box-shadow | 100ms | standard |\n\nRespeitar `prefers-reduced-motion`.",
+  "anatomy": ""
+ },
+ "libCategory": "containment",
+ "navParent": null
+}

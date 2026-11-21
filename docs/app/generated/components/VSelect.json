@@ -1,0 +1,795 @@
+{
+ "name": "VSelect",
+ "slug": "vselect",
+ "category": "selecao",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/form/VSelect/VSelect.vue",
+ "typesFile": "src/components/form/VSelect/VSelect.types.ts",
+ "storyFile": "src/components/form/VSelect/VSelect.stories.ts",
+ "title": "Select",
+ "description": "Campo de seleção single-choice com label, placeholder, ícone opcional, validação e menu suspenso acessível.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "modelValue",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VSelect/VSelect.types.ts",
+   "default": "\"\"",
+   "defaultValue": ""
+  },
+  {
+   "name": "options",
+   "type": "VSelectOption[]",
+   "expandedType": "VSelectOption[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/form/VSelect/VSelect.types.ts",
+   "default": null
+  },
+  {
+   "name": "label",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VSelect/VSelect.types.ts",
+   "default": null
+  },
+  {
+   "name": "placeholder",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VSelect/VSelect.types.ts",
+   "default": "\"Select option\"",
+   "defaultValue": "Select option"
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VSelect/VSelect.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "errorMessage",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VSelect/VSelect.types.ts",
+   "default": null
+  },
+  {
+   "name": "leadingIcon",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VSelect/VSelect.types.ts",
+   "default": null
+  },
+  {
+   "name": "size",
+   "type": "VSelectSize",
+   "expandedType": "VSelectSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/form/VSelect/VSelect.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "clearable",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VSelect/VSelect.types.ts",
+   "default": null
+  },
+  {
+   "name": "clearValue",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VSelect/VSelect.types.ts",
+   "default": null
+  },
+  {
+   "name": "id",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VSelect/VSelect.types.ts",
+   "default": null
+  },
+  {
+   "name": "motion",
+   "type": "VMotionLevel",
+   "expandedType": "VMotionLevel",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "expressive",
+     "none"
+    ]
+   },
+   "declaredIn": "src/components/form/VSelect/VSelect.types.ts",
+   "default": "V_MOTION_DEFAULT (\"expressive\")",
+   "defaultValue": "expressive"
+  },
+  {
+   "name": "teleport",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Renderiza o painel em document.body (fixed + flip). Default true.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VSelect/VSelect.types.ts",
+   "default": "true",
+   "defaultValue": true
+  }
+ ],
+ "events": [
+  {
+   "name": "update:modelValue",
+   "payload": "value: string",
+   "description": ""
+  },
+  {
+   "name": "open-change",
+   "payload": "value: boolean",
+   "description": ""
+  },
+  {
+   "name": "change",
+   "payload": "value: string",
+   "description": ""
+  },
+  {
+   "name": "clear",
+   "payload": "",
+   "description": ""
+  }
+ ],
+ "slots": [
+  {
+   "name": "leading-icon",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "modelValue": "",
+  "placeholder": "Select option",
+  "disabled": false,
+  "size": "md",
+  "motion": "expressive",
+  "teleport": true
+ },
+ "hasModel": true,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo. Props: `modelValue=\"product\"`, `label=\"Product\"`.",
+   "args": {
+    "size": "md",
+    "label": "Product",
+    "placeholder": "Select option",
+    "options": [
+     {
+      "value": "product",
+      "label": "Product"
+     },
+     {
+      "value": "marketing",
+      "label": "Marketing"
+     },
+     {
+      "value": "development",
+      "label": "Development"
+     },
+     {
+      "value": "design",
+      "label": "Design"
+     },
+     {
+      "value": "human-resources",
+      "label": "Human Resources"
+     }
+    ],
+    "modelValue": "product"
+   },
+   "render": null
+  },
+  {
+   "key": "WithIcon",
+   "name": "With Icon",
+   "description": "Variação **Com ícone**. Props: `label=\"Category\"`, `placeholder=\"All categories\"`, `leadingIcon=\"layers\"`.",
+   "args": {
+    "size": "md",
+    "label": "Category",
+    "placeholder": "All categories",
+    "options": [
+     {
+      "value": "product",
+      "label": "Product"
+     },
+     {
+      "value": "marketing",
+      "label": "Marketing"
+     },
+     {
+      "value": "development",
+      "label": "Development"
+     },
+     {
+      "value": "design",
+      "label": "Design"
+     },
+     {
+      "value": "human-resources",
+      "label": "Human Resources"
+     }
+    ],
+    "leadingIcon": "layers"
+   },
+   "render": null
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Variação **Tamanhos**.",
+   "args": {
+    "size": "md",
+    "label": "Product",
+    "placeholder": "Select option",
+    "options": [
+     {
+      "value": "product",
+      "label": "Product"
+     },
+     {
+      "value": "marketing",
+      "label": "Marketing"
+     },
+     {
+      "value": "development",
+      "label": "Development"
+     },
+     {
+      "value": "design",
+      "label": "Design"
+     },
+     {
+      "value": "human-resources",
+      "label": "Human Resources"
+     }
+    ]
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-direction:column;gap:16px;max-width:420px\">\n  <VSelect size=\"sm\" label=\"Small\" model-value=\"product\" />\n  <VSelect size=\"md\" label=\"Medium\" model-value=\"product\" />\n  <VSelect size=\"lg\" label=\"Large\" model-value=\"product\" />\n</div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Error",
+   "name": "Error",
+   "description": "Variação **Erro**. Props: `label=\"Product\"`, `modelValue=\"product\"`, `errorMessage=\"Please choose a valid optio…\"`.",
+   "args": {
+    "size": "md",
+    "label": "Product",
+    "placeholder": "Select option",
+    "options": [
+     {
+      "value": "product",
+      "label": "Product"
+     },
+     {
+      "value": "marketing",
+      "label": "Marketing"
+     },
+     {
+      "value": "development",
+      "label": "Development"
+     },
+     {
+      "value": "design",
+      "label": "Design"
+     },
+     {
+      "value": "human-resources",
+      "label": "Human Resources"
+     }
+    ],
+    "modelValue": "product",
+    "errorMessage": "Please choose a valid option."
+   },
+   "render": null
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "Variação **Desabilitado**. Props: `label=\"Product\"`, `modelValue=\"product\"`, `disabled=true`.",
+   "args": {
+    "size": "md",
+    "label": "Product",
+    "placeholder": "Select option",
+    "options": [
+     {
+      "value": "product",
+      "label": "Product"
+     },
+     {
+      "value": "marketing",
+      "label": "Marketing"
+     },
+     {
+      "value": "development",
+      "label": "Development"
+     },
+     {
+      "value": "design",
+      "label": "Design"
+     },
+     {
+      "value": "human-resources",
+      "label": "Human Resources"
+     }
+    ],
+    "modelValue": "product",
+    "disabled": true
+   },
+   "render": null
+  },
+  {
+   "key": "Open",
+   "name": "Open",
+   "description": "Variação **Aberto**. Interativo: o estado é mantido na própria story (`v-model`). Inclui interação automatizada (`play`).",
+   "args": {
+    "size": "md",
+    "label": "Product",
+    "placeholder": "Select option",
+    "options": [
+     {
+      "value": "product",
+      "label": "Product"
+     },
+     {
+      "value": "marketing",
+      "label": "Marketing"
+     },
+     {
+      "value": "development",
+      "label": "Development"
+     },
+     {
+      "value": "design",
+      "label": "Design"
+     },
+     {
+      "value": "human-resources",
+      "label": "Human Resources"
+     }
+    ]
+   },
+   "render": {
+    "template": "<VSelect\n  v-model=\"value\"\n  label=\"Product\"\n  :options=\"options\"\n  @open-change=\"open = $event\"\n/>",
+    "state": {
+     "value": "product",
+     "open": true,
+     "options": [
+      {
+       "value": "product",
+       "label": "Product"
+      },
+      {
+       "value": "marketing",
+       "label": "Marketing"
+      },
+      {
+       "value": "development",
+       "label": "Development"
+      },
+      {
+       "value": "design",
+       "label": "Design"
+      },
+      {
+       "value": "human-resources",
+       "label": "Human Resources"
+      }
+     ]
+    },
+    "kinds": {
+     "value": "ref",
+     "open": "ref",
+     "options": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Clearable",
+   "name": "Clearable",
+   "description": "Variação **Limpável**. Interativo: permite selecionar e limpar a seleção com o botão de limpeza (`clearable`).",
+   "args": {
+    "size": "md",
+    "label": "Product",
+    "placeholder": "Select option",
+    "options": [
+     {
+      "value": "product",
+      "label": "Product"
+     },
+     {
+      "value": "marketing",
+      "label": "Marketing"
+     },
+     {
+      "value": "development",
+      "label": "Development"
+     },
+     {
+      "value": "design",
+      "label": "Design"
+     },
+     {
+      "value": "human-resources",
+      "label": "Human Resources"
+     }
+    ]
+   },
+   "render": {
+    "template": "<VSelect\n  v-model=\"value\"\n  label=\"Product\"\n  :options=\"options\"\n  clearable\n/>",
+    "state": {
+     "value": "product",
+     "options": [
+      {
+       "value": "product",
+       "label": "Product"
+      },
+      {
+       "value": "marketing",
+       "label": "Marketing"
+      },
+      {
+       "value": "development",
+       "label": "Development"
+      },
+      {
+       "value": "design",
+       "label": "Design"
+      },
+      {
+       "value": "human-resources",
+       "label": "Human Resources"
+      }
+     ]
+    },
+    "kinds": {
+     "value": "ref",
+     "options": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "InsideOverflowHidden",
+   "name": "Inside Overflow Hidden",
+   "description": "Variação **Dentro de container com overflow hidden**. O container tem 160px de altura e `overflow: hidden`; o painel aberto deve aparecer inteiro, fora do container. Interativo (`play` abre o painel).",
+   "args": {
+    "size": "md",
+    "label": "Product",
+    "placeholder": "Select option",
+    "options": [
+     {
+      "value": "product",
+      "label": "Product"
+     },
+     {
+      "value": "marketing",
+      "label": "Marketing"
+     },
+     {
+      "value": "development",
+      "label": "Development"
+     },
+     {
+      "value": "design",
+      "label": "Design"
+     },
+     {
+      "value": "human-resources",
+      "label": "Human Resources"
+     }
+    ]
+   },
+   "render": {
+    "template": "<div data-test-id=\"overflow-hidden-container\" style=\"height:160px;overflow:hidden;padding:8px;border:1px dashed var(--v-color-border);border-radius:8px;box-sizing:border-box;\">\n  <VSelect v-model=\"value\" label=\"Product\" :options=\"options\" />\n</div>",
+    "state": {
+     "value": "product",
+     "options": [
+      {
+       "value": "product",
+       "label": "Product"
+      },
+      {
+       "value": "marketing",
+       "label": "Marketing"
+      },
+      {
+       "value": "development",
+       "label": "Development"
+      },
+      {
+       "value": "design",
+       "label": "Design"
+      },
+      {
+       "value": "human-resources",
+       "label": "Human Resources"
+      }
+     ]
+    },
+    "kinds": {
+     "value": "ref",
+     "options": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "NearViewportBottom",
+   "name": "Near Viewport Bottom",
+   "description": "Variação **Perto da borda inferior**. O campo fica no fim de uma área de 100vh; sem espaço abaixo, o painel inverte para cima (`data-placement=\"top-start\"`). Interativo (`play` abre o painel).",
+   "args": {
+    "size": "md",
+    "label": "Product",
+    "placeholder": "Select option",
+    "options": [
+     {
+      "value": "product",
+      "label": "Product"
+     },
+     {
+      "value": "marketing",
+      "label": "Marketing"
+     },
+     {
+      "value": "development",
+      "label": "Development"
+     },
+     {
+      "value": "design",
+      "label": "Design"
+     },
+     {
+      "value": "human-resources",
+      "label": "Human Resources"
+     }
+    ]
+   },
+   "render": {
+    "template": "<div data-test-id=\"near-bottom-container\" style=\"height:100vh;display:flex;flex-direction:column;justify-content:flex-end;\">\n  <VSelect v-model=\"value\" label=\"Product\" :options=\"options\" />\n</div>",
+    "state": {
+     "value": "product",
+     "options": [
+      {
+       "value": "product",
+       "label": "Product"
+      },
+      {
+       "value": "marketing",
+       "label": "Marketing"
+      },
+      {
+       "value": "development",
+       "label": "Development"
+      },
+      {
+       "value": "design",
+       "label": "Design"
+      },
+      {
+       "value": "human-resources",
+       "label": "Human Resources"
+      }
+     ]
+    },
+    "kinds": {
+     "value": "ref",
+     "options": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "InScrollContainer",
+   "name": "In Scroll Container",
+   "description": "Variação **Em container com scroll**. O campo fica no meio de uma área rolável de 200px. Ao abrir e rolar o container, o painel acompanha o trigger. Interativo (`play` abre o painel).",
+   "args": {
+    "size": "md",
+    "label": "Product",
+    "placeholder": "Select option",
+    "options": [
+     {
+      "value": "product",
+      "label": "Product"
+     },
+     {
+      "value": "marketing",
+      "label": "Marketing"
+     },
+     {
+      "value": "development",
+      "label": "Development"
+     },
+     {
+      "value": "design",
+      "label": "Design"
+     },
+     {
+      "value": "human-resources",
+      "label": "Human Resources"
+     }
+    ]
+   },
+   "render": {
+    "template": "<div data-test-id=\"scroll-container\" style=\"height:200px;overflow:auto;padding:8px;box-sizing:border-box;border:1px solid var(--v-color-border);border-radius:8px;\">\n  <div style=\"height:240px;\"></div>\n  <VSelect v-model=\"value\" label=\"Product\" :options=\"options\" />\n  <div style=\"height:240px;\"></div>\n</div>",
+    "state": {
+     "value": "product",
+     "options": [
+      {
+       "value": "product",
+       "label": "Product"
+      },
+      {
+       "value": "marketing",
+       "label": "Marketing"
+      },
+      {
+       "value": "development",
+       "label": "Development"
+      },
+      {
+       "value": "design",
+       "label": "Design"
+      },
+      {
+       "value": "human-resources",
+       "label": "Human Resources"
+      }
+     ]
+    },
+    "kinds": {
+     "value": "ref",
+     "options": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  }
+ ],
+ "playgroundArgs": {
+  "size": "md",
+  "label": "Product",
+  "placeholder": "Select option",
+  "options": [
+   {
+    "value": "product",
+    "label": "Product"
+   },
+   {
+    "value": "marketing",
+    "label": "Marketing"
+   },
+   {
+    "value": "development",
+    "label": "Development"
+   },
+   {
+    "value": "design",
+    "label": "Design"
+   },
+   {
+    "value": "human-resources",
+    "label": "Human Resources"
+   }
+  ],
+  "modelValue": "product"
+ },
+ "docs": {
+  "accessibility": "Combobox/listbox com `aria-expanded`, `aria-controls`, `aria-selected`, `aria-invalid` e `aria-describedby` para erros. Teclado: Tab, ↑/↓, Enter, Esc. Label via `for`/`id` ou `aria-label`.",
+  "states": "Default · Hover · Focus · Open · Selected · Error · Disabled.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | border-color/background | 120ms | ease-out |\n| Focus ring | box-shadow/transform | 120ms | ease-out |\n| Open | chevron rotate + panel fade/slide | 160ms | standard |\n| Option hover | background | 100ms | ease-out |\n| Check reveal | opacity/transform | 120ms | ease-out |\n\nRespeitar `prefers-reduced-motion`.",
+  "anatomy": ""
+ },
+ "libCategory": "form",
+ "navParent": null
+}

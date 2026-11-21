@@ -1,0 +1,148 @@
+{
+ "name": "VAutoLayoutGridItem",
+ "slug": "vautolayoutgriditem",
+ "category": "layout",
+ "parent": "VAutoLayoutGrid",
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/grid/VAutoLayoutGrid/VAutoLayoutGridItem.vue",
+ "typesFile": "src/components/grid/VAutoLayoutGrid/VAutoLayoutGrid.types.ts",
+ "storyFile": null,
+ "title": "AutoLayoutGridItem",
+ "description": "Célula da VAutoLayoutGrid. Declara `colSpan` e `rowSpan` quando precisa ocupar mais de uma trilha; o pai decide quantas colunas cabem conforme `minItemWidth`.",
+ "tagline": "",
+ "usageNotes": "Renderize os itens como filhos da grade. Com `interactive`, a célula pode ser selecionada; `disabled` e `dragging` descrevem estados visuais.",
+ "example": "<script setup lang=\"ts\">\nimport { VAutoLayoutGrid, VAutoLayoutGridItem, VCard } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VAutoLayoutGrid :min-item-width=\"220\" behavior=\"auto-fit\">\n    <VAutoLayoutGridItem id=\"alpha\" :interactive=\"false\">\n      <VCard title=\"Projeto Alpha\">Sprint atual</VCard>\n    </VAutoLayoutGridItem>\n    <VAutoLayoutGridItem id=\"beta\" :interactive=\"false\">\n      <VCard title=\"Projeto Beta\">Em revisão</VCard>\n    </VAutoLayoutGridItem>\n  </VAutoLayoutGrid>\n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "id",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/grid/VAutoLayoutGrid/VAutoLayoutGrid.types.ts",
+   "default": null
+  },
+  {
+   "name": "selected",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VAutoLayoutGrid/VAutoLayoutGrid.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VAutoLayoutGrid/VAutoLayoutGrid.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "dragging",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VAutoLayoutGrid/VAutoLayoutGrid.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "interactive",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VAutoLayoutGrid/VAutoLayoutGrid.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "colSpan",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "Quantas colunas o item ocupa (>= 1).",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/grid/VAutoLayoutGrid/VAutoLayoutGrid.types.ts",
+   "default": null
+  },
+  {
+   "name": "rowSpan",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "Quantas linhas o item ocupa (>= 1).",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/grid/VAutoLayoutGrid/VAutoLayoutGrid.types.ts",
+   "default": null
+  }
+ ],
+ "events": [
+  {
+   "name": "click",
+   "payload": "event: MouseEvent | KeyboardEvent",
+   "description": ""
+  },
+  {
+   "name": "select",
+   "payload": "selected: boolean",
+   "description": ""
+  }
+ ],
+ "slots": [
+  {
+   "name": "default",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "selected": false,
+  "disabled": false,
+  "dragging": false,
+  "interactive": true
+ },
+ "hasModel": false,
+ "stories": [],
+ "playgroundArgs": {
+  "id": "proj-1",
+  "interactive": false
+ },
+ "docs": null,
+ "libCategory": "grid",
+ "navParent": "VAutoLayoutGrid"
+}

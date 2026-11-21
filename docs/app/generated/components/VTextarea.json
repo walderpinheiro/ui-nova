@@ -1,0 +1,499 @@
+{
+ "name": "VTextarea",
+ "slug": "vtextarea",
+ "category": "formularios",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/form/VTextarea/VTextarea.vue",
+ "typesFile": "src/components/form/VTextarea/VTextarea.types.ts",
+ "storyFile": "src/components/form/VTextarea/VTextarea.stories.ts",
+ "title": "Textarea",
+ "description": "Campo multilinha com auto-resize, contador de caracteres, helper e erro.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "modelValue",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VTextarea/VTextarea.types.ts",
+   "default": "\"\"",
+   "defaultValue": ""
+  },
+  {
+   "name": "label",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VTextarea/VTextarea.types.ts",
+   "default": null
+  },
+  {
+   "name": "helperText",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VTextarea/VTextarea.types.ts",
+   "default": null
+  },
+  {
+   "name": "errorMessage",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VTextarea/VTextarea.types.ts",
+   "default": null
+  },
+  {
+   "name": "placeholder",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VTextarea/VTextarea.types.ts",
+   "default": null
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VTextarea/VTextarea.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "readonly",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VTextarea/VTextarea.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "required",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VTextarea/VTextarea.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "size",
+   "type": "VTextareaSize",
+   "expandedType": "VTextareaSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/form/VTextarea/VTextarea.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "counter",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/form/VTextarea/VTextarea.types.ts",
+   "default": null
+  },
+  {
+   "name": "autoResize",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VTextarea/VTextarea.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "rows",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/form/VTextarea/VTextarea.types.ts",
+   "default": "undefined"
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VTextarea/VTextarea.types.ts",
+   "default": null
+  },
+  {
+   "name": "id",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VTextarea/VTextarea.types.ts",
+   "default": null
+  },
+  {
+   "name": "spellcheck",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VTextarea/VTextarea.types.ts",
+   "default": null
+  },
+  {
+   "name": "resize",
+   "type": "'none' | 'both' | 'horizontal' | 'vertical'",
+   "expandedType": "\"none\" | \"vertical\" | \"horizontal\" | \"both\"",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "none",
+     "vertical",
+     "horizontal",
+     "both"
+    ]
+   },
+   "declaredIn": "src/components/form/VTextarea/VTextarea.types.ts",
+   "default": "\"vertical\"",
+   "defaultValue": "vertical"
+  }
+ ],
+ "events": [
+  {
+   "name": "update:modelValue",
+   "payload": "value: string",
+   "description": ""
+  },
+  {
+   "name": "focus",
+   "payload": "payload: FocusEvent",
+   "description": ""
+  },
+  {
+   "name": "blur",
+   "payload": "payload: FocusEvent",
+   "description": ""
+  }
+ ],
+ "slots": [],
+ "defaults": {
+  "modelValue": "",
+  "disabled": false,
+  "readonly": false,
+  "required": false,
+  "size": "md",
+  "autoResize": false,
+  "resize": "vertical"
+ },
+ "hasModel": true,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo. Props: `label=\"Your message\"`, `placeholder=\"Enter your text...\"`.",
+   "args": {
+    "size": "md",
+    "placeholder": "Enter your text...",
+    "label": "Your message",
+    "helperText": "We usually reply within one business day."
+   },
+   "render": null
+  },
+  {
+   "key": "AutoResize",
+   "name": "Auto Resize",
+   "description": "Variação **Auto Resize**. Interativo: o estado é mantido na própria story (`v-model`).",
+   "args": {
+    "size": "md",
+    "placeholder": "Enter your text...",
+    "label": "Your message"
+   },
+   "render": {
+    "template": "<VTextarea\n  v-model=\"message\"\n  label=\"Notes or feedback\"\n  placeholder=\"Share your thoughts...\"\n  :auto-resize=\"true\"\n  helper-text=\"Use auto-resize for a better writing experience.\"\n/>",
+    "state": {
+     "message": "This textarea grows automatically as you type..."
+    },
+    "kinds": {
+     "message": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "WithCounter",
+   "name": "With Counter",
+   "description": "Character counter with helper text; the count updates as you type.",
+   "args": {
+    "size": "md",
+    "placeholder": "Write a short bio...",
+    "label": "Short bio",
+    "counter": 160,
+    "helperText": "Shown on your public profile."
+   },
+   "render": {
+    "template": "<VTextarea v-bind=\"args\" v-model=\"bio\" />",
+    "state": {
+     "args": {
+      "size": "md",
+      "placeholder": "Write a short bio...",
+      "label": "Short bio",
+      "counter": 160,
+      "helperText": "Shown on your public profile."
+     },
+     "bio": "Product designer based in Lisbon. I care about accessible, well-crafted interfaces."
+    },
+    "kinds": {
+     "args": "plain",
+     "bio": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "OverLimit",
+   "name": "Over Limit",
+   "description": "Counter turns to the error color when the limit is exceeded.",
+   "args": {
+    "size": "md",
+    "placeholder": "Enter your text...",
+    "label": "Tagline",
+    "counter": 40,
+    "errorMessage": "Tagline must be 40 characters or fewer."
+   },
+   "render": {
+    "template": "<VTextarea v-bind=\"args\" v-model=\"text\" />",
+    "state": {
+     "args": {
+      "size": "md",
+      "placeholder": "Enter your text...",
+      "label": "Tagline",
+      "counter": 40,
+      "errorMessage": "Tagline must be 40 characters or fewer."
+     },
+     "text": "This text is intentionally longer than the allowed limit for this field."
+    },
+    "kinds": {
+     "args": "plain",
+     "text": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Error",
+   "name": "Error",
+   "description": "Required field with a validation message.",
+   "args": {
+    "size": "md",
+    "placeholder": "Share your thoughts...",
+    "label": "Your message",
+    "errorMessage": "Please enter a message.",
+    "required": true
+   },
+   "render": null
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "Variação **Desabilitado**. Props: `label=\"Your message\"`, `placeholder=\"Your message...\"`, `disabled=true`.",
+   "args": {
+    "size": "md",
+    "placeholder": "Enter your text...",
+    "label": "Your message",
+    "modelValue": "Comments are closed for this thread.",
+    "helperText": "You no longer have permission to edit this field.",
+    "disabled": true
+   },
+   "render": null
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Variação **Tamanhos**.",
+   "args": {
+    "size": "md",
+    "placeholder": "Enter your text...",
+    "label": "Your message"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-direction:column;gap:16px;max-width:420px\">\n  <VTextarea size=\"sm\" label=\"Small\" placeholder=\"Your message...\" />\n  <VTextarea size=\"md\" label=\"Medium\" placeholder=\"Your message...\" />\n  <VTextarea size=\"lg\" label=\"Large\" placeholder=\"Your message...\" />\n</div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Readonly",
+   "name": "Readonly",
+   "description": "Variação **Somente leitura**. Props: `label=\"Read only\"`, `modelValue=\"Read only content.\"`, `readonly=true`.",
+   "args": {
+    "size": "md",
+    "placeholder": "Enter your text...",
+    "label": "Read only",
+    "modelValue": "Read only content.",
+    "readonly": true
+   },
+   "render": null
+  },
+  {
+   "key": "RowsRequired",
+   "name": "Rows Required",
+   "description": "Variação **Rows obrigatório**. Props: `rows=6`, `required=true`, `label=\"Descrição\"`.",
+   "args": {
+    "size": "md",
+    "placeholder": "Enter your text...",
+    "label": "Descrição",
+    "rows": 6,
+    "required": true
+   },
+   "render": null
+  },
+  {
+   "key": "FeedbackForm",
+   "name": "Feedback Form",
+   "description": "Realistic usage: required field with helper, counter and auto-resize.",
+   "args": {
+    "size": "md",
+    "placeholder": "Enter your text...",
+    "label": "Your message"
+   },
+   "render": {
+    "template": "<VTextarea\n  v-model=\"feedback\"\n  label=\"What could we improve?\"\n  placeholder=\"Describe your experience...\"\n  helper-text=\"Be as specific as you like.\"\n  :counter=\"300\"\n  :auto-resize=\"true\"\n  :rows=\"3\"\n  required\n/>",
+    "state": {
+     "feedback": ""
+    },
+    "kinds": {
+     "feedback": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Resize",
+   "name": "Resize",
+   "description": "Resize behavior: none, vertical (default) and auto-resize.",
+   "args": {
+    "size": "md",
+    "placeholder": "Enter your text...",
+    "label": "Your message"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-direction:column;gap:16px\">\n  <VTextarea label=\"No resize\" resize=\"none\" placeholder=\"Fixed size\" />\n  <VTextarea label=\"Vertical\" resize=\"vertical\" placeholder=\"Drag the corner\" />\n  <VTextarea label=\"Auto resize\" :auto-resize=\"true\" placeholder=\"Grows as you type\" />\n</div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  }
+ ],
+ "playgroundArgs": {
+  "size": "md",
+  "placeholder": "Enter your text...",
+  "label": "Your message",
+  "helperText": "We usually reply within one business day."
+ },
+ "docs": {
+  "accessibility": "Checklist literal (\"Accessibility — Built with accessibility in mind\"):\n\n- ARIA compliant (aria-labelledby, aria-describedby).\n- Keyboard navigation (Tab, Shift+Tab).\n- Screen reader friendly.\n- Proper error announcement.\n- Resizable via keyboard.\n- Supports required and read-only states.",
+  "states": "Empty · Hover · Focus · Typing · Filled · Invalid · Disabled · Read-only.",
+  "motion": "Auto-resize com transição suave de altura; hover/focus em 100ms ease-out.",
+  "anatomy": ""
+ },
+ "libCategory": "form",
+ "navParent": null
+}

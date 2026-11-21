@@ -1,0 +1,363 @@
+{
+ "name": "VEmptyState",
+ "slug": "vemptystate",
+ "category": "feedback",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/feedback/VEmptyState/VEmptyState.vue",
+ "typesFile": "src/components/feedback/VEmptyState/VEmptyState.types.ts",
+ "storyFile": "src/components/feedback/VEmptyState/VEmptyState.stories.ts",
+ "title": "Empty State",
+ "description": "Estado vazio amigável para quando não há nada para mostrar: transforma momentos vazios em próximos passos úteis com ilustração, título, descrição e ação. Cobre cenários comuns (sem projetos, sem resultados, sem ficheiros, sem notificações, onboarding de criação).",
+ "tagline": "A flexible empty state component for when there's nothing to show.",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "title",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VEmptyState/VEmptyState.types.ts",
+   "default": null
+  },
+  {
+   "name": "description",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VEmptyState/VEmptyState.types.ts",
+   "default": null
+  },
+  {
+   "name": "action",
+   "type": "VEmptyStateAction",
+   "expandedType": "VEmptyStateAction",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/feedback/VEmptyState/VEmptyState.types.ts",
+   "default": null
+  },
+  {
+   "name": "size",
+   "type": "VEmptyStateSize",
+   "expandedType": "VEmptyStateSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VEmptyState/VEmptyState.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "variant",
+   "type": "VEmptyStateVariant",
+   "expandedType": "VEmptyStateVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "results",
+     "files",
+     "notifications",
+     "create"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VEmptyState/VEmptyState.types.ts",
+   "default": "\"default\"",
+   "defaultValue": "default"
+  },
+  {
+   "name": "compact",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VEmptyState/VEmptyState.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "showIllustration",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VEmptyState/VEmptyState.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VEmptyState/VEmptyState.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "loading",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VEmptyState/VEmptyState.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VEmptyState/VEmptyState.types.ts",
+   "default": null
+  },
+  {
+   "name": "headingLevel",
+   "type": "2 | 3 | 4",
+   "expandedType": "2 | 3 | 4",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     2,
+     3,
+     4
+    ]
+   },
+   "declaredIn": "src/components/feedback/VEmptyState/VEmptyState.types.ts",
+   "default": "2",
+   "defaultValue": 2
+  }
+ ],
+ "events": [
+  {
+   "name": "action",
+   "payload": "",
+   "description": ""
+  }
+ ],
+ "slots": [
+  {
+   "name": "illustration",
+   "props": []
+  },
+  {
+   "name": "icon",
+   "props": []
+  },
+  {
+   "name": "title",
+   "props": []
+  },
+  {
+   "name": "description",
+   "props": []
+  },
+  {
+   "name": "action",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "size": "md",
+  "variant": "default",
+  "compact": false,
+  "showIllustration": true,
+  "disabled": false,
+  "loading": false,
+  "headingLevel": 2
+ },
+ "hasModel": false,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "title": "No projects yet",
+    "description": "Get started by creating your first project.",
+    "action": {
+     "label": "Create project",
+     "icon": "plus"
+    }
+   },
+   "render": null
+  },
+  {
+   "key": "NoResults",
+   "name": "No Results",
+   "description": "Variação **Sem Results**. Props: `variant=\"results\"`.",
+   "args": {
+    "size": "md",
+    "variant": "results",
+    "title": "No projects yet",
+    "description": "Get started by creating your first project.",
+    "action": {
+     "label": "Create project",
+     "icon": "plus"
+    }
+   },
+   "render": null
+  },
+  {
+   "key": "Compact",
+   "name": "Compact",
+   "description": "Variação **Compact**. Props: `compact=true`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "title": "No projects yet",
+    "description": "Get started by creating your first project.",
+    "action": {
+     "label": "Create project",
+     "icon": "plus"
+    },
+    "compact": true
+   },
+   "render": null
+  },
+  {
+   "key": "NoIllustration",
+   "name": "No Illustration",
+   "description": "Variação **Sem Illustration**. Props: `showIllustration=false`, `title=\"Sem ilustração\"`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "title": "Sem ilustração",
+    "description": "Get started by creating your first project.",
+    "action": {
+     "label": "Create project",
+     "icon": "plus"
+    },
+    "showIllustration": false
+   },
+   "render": null
+  },
+  {
+   "key": "HeadingLevel4",
+   "name": "Heading Level4",
+   "description": "Variação **Heading Level4**. Props: `headingLevel=4`, `title=\"Título como h4\"`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "title": "Título como h4",
+    "description": "Get started by creating your first project.",
+    "action": {
+     "label": "Create project",
+     "icon": "plus"
+    },
+    "headingLevel": 4
+   },
+   "render": null
+  },
+  {
+   "key": "Loading",
+   "name": "Loading",
+   "description": "Variação **Carregando**. Props: `loading=true`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "title": "No projects yet",
+    "description": "Get started by creating your first project.",
+    "action": {
+     "label": "Create project",
+     "icon": "plus"
+    },
+    "loading": true
+   },
+   "render": null
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "Variação **Desabilitado**. Props: `disabled=true`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "title": "No projects yet",
+    "description": "Get started by creating your first project.",
+    "action": {
+     "label": "Create project",
+     "icon": "plus"
+    },
+    "disabled": true
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "size": "md",
+  "variant": "default",
+  "title": "No projects yet",
+  "description": "Get started by creating your first project.",
+  "action": {
+   "label": "Create project",
+   "icon": "plus"
+  }
+ },
+ "docs": {
+  "accessibility": "Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.",
+  "states": "Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | background/transform | 100ms | standard |\n| Focus | outline/box-shadow | 100ms | standard |\n| Enter/Exit | opacity/transform | 160ms | standard |\n\nRespeitar `prefers-reduced-motion`.",
+  "anatomy": ""
+ },
+ "libCategory": "feedback",
+ "navParent": null
+}

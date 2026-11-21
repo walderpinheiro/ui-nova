@@ -1,0 +1,183 @@
+.v-appshell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--v-color-bg);
+  color: var(--v-color-text);
+  font-family: var(--v-font-family-sans);
+  font-size: var(--v-font-size-text-medium);
+  line-height: var(--v-line-height-text-medium, 1.43);
+
+  // Barra superior é um VTopBar (sticky, borda e fundo vêm dele); o shell só posiciona a marca e as ações.
+  &__topbar {
+    z-index: 20;
+  }
+
+  &__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--v-space-2);
+    font-size: var(--v-font-size-text-medium);
+    font-weight: var(--v-font-weight-semibold);
+    white-space: nowrap;
+  }
+
+  // Campo de busca e avatar vêm de VSearchField/VAvatar; o wrapper só controla largura.
+  &__search {
+    flex: 1 1 auto;
+    display: flex;
+    max-width: var(--v-appshell-search-max-width);
+    margin: 0 auto;
+  }
+
+  &__topbar-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--v-space-2);
+    margin-left: auto;
+  }
+
+  &__body {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  &__sidebar {
+    flex: 0 0 var(--v-appshell-sidebar-width, 240px);
+    width: var(--v-appshell-sidebar-width, 240px);
+    background: transparent;
+    transition:
+      width var(--v-motion-slow) var(--v-ease-out),
+      flex-basis var(--v-motion-slow) var(--v-ease-out);
+    overflow: hidden;
+  }
+
+  &--sidebar-collapsed &__sidebar {
+    --v-appshell-sidebar-width: var(--v-appshell-sidebar-width-collapsed);
+  }
+
+  &__sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--v-space-1);
+    padding: var(--v-space-3);
+  }
+
+  &__main {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: var(--v-space-2) var(--v-space-3) var(--v-space-3) 0;
+    padding: var(--v-space-6);
+    overflow: auto;
+    background: var(--v-color-surface);
+    border: var(--v-border-width) solid var(--v-color-border);
+    border-radius: var(--v-radius-xl, var(--v-radius-lg));
+    box-shadow: var(--v-shadow-sm);
+  }
+
+  &__utility {
+    flex: 0 0 var(--v-appshell-rail-width);
+    width: var(--v-appshell-rail-width);
+    background: transparent;
+    padding: var(--v-space-4);
+    overflow: auto;
+    transition: transform var(--v-motion-slow) var(--v-ease-out);
+  }
+
+  &--compact &__utility {
+    width: var(--v-appshell-rail-width-sm);
+    flex-basis: var(--v-appshell-rail-width-sm);
+  }
+
+  &--editor &__main {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: var(--v-color-bg);
+  }
+
+  &--editor &__sidebar {
+    --v-appshell-sidebar-width: 200px;
+    border-right: var(--v-border-width) solid var(--v-color-border);
+  }
+
+  &--tablet &__body {
+    flex-direction: column;
+  }
+
+  &--tablet &__sidebar {
+    width: 100%;
+    flex-basis: auto;
+    border-right: 0;
+  }
+
+  &--tablet &__main {
+    margin: 0 var(--v-space-3) var(--v-space-3);
+  }
+
+  &--tablet &__utility {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+    transform: translateX(100%);
+    background: var(--v-color-surface);
+    border-left: var(--v-border-width) solid var(--v-color-border);
+    box-shadow: var(--v-shadow-lg);
+  }
+
+  &--tablet.v-appshell--utility-open &__utility {
+    transform: translateX(0);
+  }
+
+  &__utility-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--v-space-1);
+  }
+
+  &__utility-title {
+    margin: 0;
+  }
+
+  &__quick-actions,
+  &__shortcuts {
+    display: flex;
+    flex-direction: column;
+    gap: var(--v-space-1);
+    margin-bottom: var(--v-space-4);
+  }
+
+  &__section-label {
+    margin: 0 0 var(--v-space-1);
+    font-size: var(--v-font-size-caption);
+    font-weight: var(--v-font-weight-semibold);
+    color: var(--v-color-text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  // Aparência e estados vêm de VButton ghost; o item só ocupa a largura da coluna.
+  &__quick-action,
+  &__shortcut {
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  &__shortcut-keys {
+    margin-left: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    &__sidebar,
+    &__utility {
+      transition: none;
+    }
+  }
+}

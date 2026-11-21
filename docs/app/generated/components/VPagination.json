@@ -1,0 +1,715 @@
+{
+ "name": "VPagination",
+ "slug": "vpagination",
+ "category": "navegacao",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/navigation/VPagination/VPagination.vue",
+ "typesFile": "src/components/navigation/VPagination/VPagination.types.ts",
+ "storyFile": "src/components/navigation/VPagination/VPagination.stories.ts",
+ "title": "VPagination",
+ "description": "Controle de navegação página a página. Divide grandes volumes em páginas discretas com variantes default, compact, ellipsis e seletor de page size.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "modelValue",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/navigation/VPagination/VPagination.types.ts",
+   "default": null
+  },
+  {
+   "name": "total",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/navigation/VPagination/VPagination.types.ts",
+   "default": "0",
+   "defaultValue": 0
+  },
+  {
+   "name": "pageSize",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/navigation/VPagination/VPagination.types.ts",
+   "default": "10",
+   "defaultValue": 10
+  },
+  {
+   "name": "pageCount",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/navigation/VPagination/VPagination.types.ts",
+   "default": null
+  },
+  {
+   "name": "siblingCount",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/navigation/VPagination/VPagination.types.ts",
+   "default": null
+  },
+  {
+   "name": "boundaryCount",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/navigation/VPagination/VPagination.types.ts",
+   "default": null
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VPagination/VPagination.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "loading",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VPagination/VPagination.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "size",
+   "type": "VPaginationSize",
+   "expandedType": "VPaginationSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/navigation/VPagination/VPagination.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "variant",
+   "type": "VPaginationVariant",
+   "expandedType": "VPaginationVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "compact",
+     "ellipsis"
+    ]
+   },
+   "declaredIn": "src/components/navigation/VPagination/VPagination.types.ts",
+   "default": "\"default\"",
+   "defaultValue": "default"
+  },
+  {
+   "name": "showPageSize",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VPagination/VPagination.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "showResultCount",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VPagination/VPagination.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "pageSizeOptions",
+   "type": "number[]",
+   "expandedType": "number[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/navigation/VPagination/VPagination.types.ts",
+   "default": null
+  },
+  {
+   "name": "prevLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VPagination/VPagination.types.ts",
+   "default": null
+  },
+  {
+   "name": "nextLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VPagination/VPagination.types.ts",
+   "default": null
+  },
+  {
+   "name": "pageSizeLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VPagination/VPagination.types.ts",
+   "default": null
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VPagination/VPagination.types.ts",
+   "default": null
+  }
+ ],
+ "events": [
+  {
+   "name": "update:modelValue",
+   "payload": "page: number",
+   "description": ""
+  },
+  {
+   "name": "update:page",
+   "payload": "page: number",
+   "description": ""
+  },
+  {
+   "name": "update:pageSize",
+   "payload": "size: number",
+   "description": ""
+  }
+ ],
+ "slots": [],
+ "defaults": {
+  "total": 0,
+  "pageSize": 10,
+  "disabled": false,
+  "loading": false,
+  "size": "md",
+  "variant": "default",
+  "showPageSize": false,
+  "showResultCount": false
+ },
+ "hasModel": true,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "",
+   "args": {
+    "total": 240,
+    "pageSize": 10,
+    "size": "md",
+    "variant": "default",
+    "modelValue": 3
+   },
+   "render": {
+    "template": "<VPagination\n  v-model=\"page\"\n  :total=\"storyArgs.total ?? 240\"\n  :page-size=\"pageSize\"\n  :size=\"storyArgs.size ?? 'md'\"\n  :variant=\"storyArgs.variant ?? 'default'\"\n  :disabled=\"Boolean(storyArgs.disabled)\"\n  :loading=\"Boolean(storyArgs.loading)\"\n  :show-page-size=\"Boolean(storyArgs.showPageSize)\"\n  :show-result-count=\"Boolean(storyArgs.showResultCount)\"\n  @update:page-size=\"pageSize = $event\"\n/>",
+    "state": {
+     "page": 3,
+     "pageSize": 10,
+     "storyArgs": {
+      "total": 240,
+      "pageSize": 10,
+      "size": "md",
+      "variant": "default",
+      "modelValue": 3
+     }
+    },
+    "kinds": {
+     "page": "ref",
+     "pageSize": "ref",
+     "storyArgs": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Ellipsis",
+   "name": "Ellipsis",
+   "description": "",
+   "args": {
+    "total": 240,
+    "pageSize": 10,
+    "size": "md",
+    "variant": "ellipsis",
+    "modelValue": 9
+   },
+   "render": {
+    "template": "<VPagination\n  v-model=\"page\"\n  :total=\"storyArgs.total ?? 240\"\n  :page-size=\"pageSize\"\n  :size=\"storyArgs.size ?? 'md'\"\n  :variant=\"storyArgs.variant ?? 'default'\"\n  :disabled=\"Boolean(storyArgs.disabled)\"\n  :loading=\"Boolean(storyArgs.loading)\"\n  :show-page-size=\"Boolean(storyArgs.showPageSize)\"\n  :show-result-count=\"Boolean(storyArgs.showResultCount)\"\n  @update:page-size=\"pageSize = $event\"\n/>",
+    "state": {
+     "page": 9,
+     "pageSize": 10,
+     "storyArgs": {
+      "total": 240,
+      "pageSize": 10,
+      "size": "md",
+      "variant": "ellipsis",
+      "modelValue": 9
+     }
+    },
+    "kinds": {
+     "page": "ref",
+     "pageSize": "ref",
+     "storyArgs": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Compact",
+   "name": "Compact",
+   "description": "",
+   "args": {
+    "total": 240,
+    "pageSize": 10,
+    "size": "md",
+    "variant": "compact",
+    "modelValue": 3
+   },
+   "render": {
+    "template": "<VPagination\n  v-model=\"page\"\n  :total=\"storyArgs.total ?? 240\"\n  :page-size=\"pageSize\"\n  :size=\"storyArgs.size ?? 'md'\"\n  :variant=\"storyArgs.variant ?? 'default'\"\n  :disabled=\"Boolean(storyArgs.disabled)\"\n  :loading=\"Boolean(storyArgs.loading)\"\n  :show-page-size=\"Boolean(storyArgs.showPageSize)\"\n  :show-result-count=\"Boolean(storyArgs.showResultCount)\"\n  @update:page-size=\"pageSize = $event\"\n/>",
+    "state": {
+     "page": 3,
+     "pageSize": 10,
+     "storyArgs": {
+      "total": 240,
+      "pageSize": 10,
+      "size": "md",
+      "variant": "compact",
+      "modelValue": 3
+     }
+    },
+    "kinds": {
+     "page": "ref",
+     "pageSize": "ref",
+     "storyArgs": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "WithPageSize",
+   "name": "With Page Size",
+   "description": "",
+   "args": {
+    "total": 240,
+    "pageSize": 10,
+    "size": "md",
+    "variant": "default",
+    "modelValue": 3,
+    "showPageSize": true,
+    "showResultCount": true
+   },
+   "render": {
+    "template": "<VPagination\n  v-model=\"page\"\n  :total=\"storyArgs.total ?? 240\"\n  :page-size=\"pageSize\"\n  :size=\"storyArgs.size ?? 'md'\"\n  :variant=\"storyArgs.variant ?? 'default'\"\n  :disabled=\"Boolean(storyArgs.disabled)\"\n  :loading=\"Boolean(storyArgs.loading)\"\n  :show-page-size=\"Boolean(storyArgs.showPageSize)\"\n  :show-result-count=\"Boolean(storyArgs.showResultCount)\"\n  @update:page-size=\"pageSize = $event\"\n/>",
+    "state": {
+     "page": 3,
+     "pageSize": 10,
+     "storyArgs": {
+      "total": 240,
+      "pageSize": 10,
+      "size": "md",
+      "variant": "default",
+      "modelValue": 3,
+      "showPageSize": true,
+      "showResultCount": true
+     }
+    },
+    "kinds": {
+     "page": "ref",
+     "pageSize": "ref",
+     "storyArgs": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Variação **Tamanhos**. Interativo: o estado é mantido na própria story (`v-model`).",
+   "args": {
+    "total": 240,
+    "pageSize": 10,
+    "size": "md",
+    "variant": "default"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-direction:column;gap:16px;width:100%;\">\n  <VPagination v-model=\"page\" :total=\"240\" :page-size=\"10\" size=\"sm\" />\n  <VPagination v-model=\"page\" :total=\"240\" :page-size=\"10\" size=\"md\" />\n  <VPagination v-model=\"page\" :total=\"240\" :page-size=\"10\" size=\"lg\" />\n</div>",
+    "state": {
+     "page": 3
+    },
+    "kinds": {
+     "page": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "FirstPage",
+   "name": "First Page",
+   "description": "",
+   "args": {
+    "total": 240,
+    "pageSize": 10,
+    "size": "md",
+    "variant": "default",
+    "modelValue": 1
+   },
+   "render": {
+    "template": "<VPagination\n  v-model=\"page\"\n  :total=\"storyArgs.total ?? 240\"\n  :page-size=\"pageSize\"\n  :size=\"storyArgs.size ?? 'md'\"\n  :variant=\"storyArgs.variant ?? 'default'\"\n  :disabled=\"Boolean(storyArgs.disabled)\"\n  :loading=\"Boolean(storyArgs.loading)\"\n  :show-page-size=\"Boolean(storyArgs.showPageSize)\"\n  :show-result-count=\"Boolean(storyArgs.showResultCount)\"\n  @update:page-size=\"pageSize = $event\"\n/>",
+    "state": {
+     "page": 1,
+     "pageSize": 10,
+     "storyArgs": {
+      "total": 240,
+      "pageSize": 10,
+      "size": "md",
+      "variant": "default",
+      "modelValue": 1
+     }
+    },
+    "kinds": {
+     "page": "ref",
+     "pageSize": "ref",
+     "storyArgs": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "LastPage",
+   "name": "Last Page",
+   "description": "",
+   "args": {
+    "total": 240,
+    "pageSize": 10,
+    "size": "md",
+    "variant": "default",
+    "modelValue": 24
+   },
+   "render": {
+    "template": "<VPagination\n  v-model=\"page\"\n  :total=\"storyArgs.total ?? 240\"\n  :page-size=\"pageSize\"\n  :size=\"storyArgs.size ?? 'md'\"\n  :variant=\"storyArgs.variant ?? 'default'\"\n  :disabled=\"Boolean(storyArgs.disabled)\"\n  :loading=\"Boolean(storyArgs.loading)\"\n  :show-page-size=\"Boolean(storyArgs.showPageSize)\"\n  :show-result-count=\"Boolean(storyArgs.showResultCount)\"\n  @update:page-size=\"pageSize = $event\"\n/>",
+    "state": {
+     "page": 24,
+     "pageSize": 10,
+     "storyArgs": {
+      "total": 240,
+      "pageSize": 10,
+      "size": "md",
+      "variant": "default",
+      "modelValue": 24
+     }
+    },
+    "kinds": {
+     "page": "ref",
+     "pageSize": "ref",
+     "storyArgs": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "",
+   "args": {
+    "total": 240,
+    "pageSize": 10,
+    "size": "md",
+    "variant": "default",
+    "modelValue": 3,
+    "disabled": true,
+    "showPageSize": true,
+    "showResultCount": true
+   },
+   "render": {
+    "template": "<VPagination\n  v-model=\"page\"\n  :total=\"storyArgs.total ?? 240\"\n  :page-size=\"pageSize\"\n  :size=\"storyArgs.size ?? 'md'\"\n  :variant=\"storyArgs.variant ?? 'default'\"\n  :disabled=\"Boolean(storyArgs.disabled)\"\n  :loading=\"Boolean(storyArgs.loading)\"\n  :show-page-size=\"Boolean(storyArgs.showPageSize)\"\n  :show-result-count=\"Boolean(storyArgs.showResultCount)\"\n  @update:page-size=\"pageSize = $event\"\n/>",
+    "state": {
+     "page": 3,
+     "pageSize": 10,
+     "storyArgs": {
+      "total": 240,
+      "pageSize": 10,
+      "size": "md",
+      "variant": "default",
+      "modelValue": 3,
+      "disabled": true,
+      "showPageSize": true,
+      "showResultCount": true
+     }
+    },
+    "kinds": {
+     "page": "ref",
+     "pageSize": "ref",
+     "storyArgs": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Loading",
+   "name": "Loading",
+   "description": "",
+   "args": {
+    "total": 240,
+    "pageSize": 10,
+    "size": "md",
+    "variant": "default",
+    "modelValue": 3,
+    "loading": true,
+    "showPageSize": true,
+    "showResultCount": true
+   },
+   "render": {
+    "template": "<VPagination\n  v-model=\"page\"\n  :total=\"storyArgs.total ?? 240\"\n  :page-size=\"pageSize\"\n  :size=\"storyArgs.size ?? 'md'\"\n  :variant=\"storyArgs.variant ?? 'default'\"\n  :disabled=\"Boolean(storyArgs.disabled)\"\n  :loading=\"Boolean(storyArgs.loading)\"\n  :show-page-size=\"Boolean(storyArgs.showPageSize)\"\n  :show-result-count=\"Boolean(storyArgs.showResultCount)\"\n  @update:page-size=\"pageSize = $event\"\n/>",
+    "state": {
+     "page": 3,
+     "pageSize": 10,
+     "storyArgs": {
+      "total": 240,
+      "pageSize": 10,
+      "size": "md",
+      "variant": "default",
+      "modelValue": 3,
+      "loading": true,
+      "showPageSize": true,
+      "showResultCount": true
+     }
+    },
+    "kinds": {
+     "page": "ref",
+     "pageSize": "ref",
+     "storyArgs": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Interactive",
+   "name": "Interactive",
+   "description": "Variação **Interativo**. Interativo: o estado é mantido na própria story (`v-model`).",
+   "args": {
+    "total": 240,
+    "pageSize": 10,
+    "size": "md",
+    "variant": "default"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-direction:column;gap:12px;width:100%;\">\n  <p style=\"margin:0;color:var(--v-color-text-muted);font-size:14px;\">\n    Página {{ page }} · {{ pageSize }} itens/página · estado: {{ stateLabel() }}\n  </p>\n  <VPagination\n    v-model=\"page\"\n    :total=\"240\"\n    :page-size=\"pageSize\"\n    :disabled=\"disabled\"\n    :loading=\"loading\"\n    show-page-size\n    show-result-count\n    @update:page-size=\"pageSize = $event\"\n  />\n  <div style=\"display:flex;gap:8px;flex-wrap:wrap;\">\n    <VButton variant=\"secondary\" size=\"sm\" @click=\"disabled = !disabled\">\n      {{ disabled ? 'Habilitar' : 'Desabilitar' }}\n    </button>\n    <VButton variant=\"secondary\" size=\"sm\" @click=\"loading = !loading\">\n      {{ loading ? 'Parar loading' : 'Simular loading' }}\n    </button>\n  </div>\n</div>",
+    "state": {
+     "page": 3,
+     "pageSize": 10,
+     "disabled": false,
+     "loading": false
+    },
+    "kinds": {
+     "page": "ref",
+     "pageSize": "ref",
+     "disabled": "ref",
+     "loading": "ref",
+     "stateLabel": "plain"
+    },
+    "fns": {
+     "stateLabel": "() => {\n        if (loading.value) return \"loading\";\n        if (disabled.value) return \"disabled\";\n        return \"default\";\n      }"
+    },
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "SiblingAndBoundaryCount",
+   "name": "Sibling And Boundary Count",
+   "description": "Variação **Sibling e Boundary Count**. Props: `total=500`, `pageSize=10`, `modelValue=25`, `siblingCount=2`, `boundaryCount=2`.",
+   "args": {
+    "total": 500,
+    "pageSize": 10,
+    "size": "md",
+    "variant": "default",
+    "modelValue": 25,
+    "siblingCount": 2,
+    "boundaryCount": 2
+   },
+   "render": null
+  },
+  {
+   "key": "PageCount",
+   "name": "Page Count",
+   "description": "Variação **Page Count**. Props: `pageCount=12`, `modelValue=6`.",
+   "args": {
+    "total": 240,
+    "pageSize": 10,
+    "size": "md",
+    "variant": "default",
+    "pageCount": 12,
+    "modelValue": 6
+   },
+   "render": null
+  },
+  {
+   "key": "PageSizeOptions",
+   "name": "Page Size Options",
+   "description": "Variação **Page tamanho Options**. Props: `total=240`, `showPageSize=true`, `showResultCount=true`.",
+   "args": {
+    "total": 240,
+    "pageSize": 10,
+    "size": "md",
+    "variant": "default",
+    "showPageSize": true,
+    "pageSizeOptions": [
+     10,
+     25,
+     50,
+     100
+    ],
+    "showResultCount": true
+   },
+   "render": null
+  },
+  {
+   "key": "CustomLabels",
+   "name": "Custom Labels",
+   "description": "Variação **Personalizado Labels**. Props: `prevLabel=\"Anterior\"`, `nextLabel=\"Próxima\"`, `pageSizeLabel=\"Itens por página\"`, `showPageSize=true`.",
+   "args": {
+    "total": 240,
+    "pageSize": 10,
+    "size": "md",
+    "variant": "default",
+    "prevLabel": "Anterior",
+    "nextLabel": "Próxima",
+    "pageSizeLabel": "Itens por página",
+    "showPageSize": true
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "total": 500,
+  "pageSize": 10,
+  "size": "md",
+  "variant": "default",
+  "modelValue": 25,
+  "siblingCount": 2,
+  "boundaryCount": 2
+ },
+ "docs": {
+  "accessibility": "- `<nav aria-label=\"Pagination\">` como root\n- `aria-current=\"page\"` na página ativa\n- `aria-label` em prev/next e em cada página\n- Ellipsis com `aria-hidden=\"true\"`\n- Botões desabilitados com atributo `disabled` nativo\n- Teclado: Tab entre controles, ArrowLeft/ArrowRight em prev/next, Enter na página focada",
+  "states": "Default · Hover · Focus-visible · Pressed · Active (página selecionada) · Disabled (componente inteiro) · Loading (spinner sobre os controles).\n\nLayout inline com page size: paginação à esquerda, \"Items per page\" + dropdown + \"Showing X–Y of",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | background | 160ms | ease-out |\n| Pressed | transform | 80ms | ease-in |\n| Active change | background/color | 300ms | ease-in-out |\n| Focus | outline | 100ms | standard |\n\nRespeitar `prefers-reduced-motion`.",
+  "anatomy": "- **Previous button** — seta `‹` (ou `Prev` na variante compact)\n- **Page item** — célula clicável com número\n- **Active state** — página atual com fundo primary e texto branco\n- **Ellipsis** — indicador `…` não-clicável para intervalos grandes\n- **Next button** — seta `›` (ou `Next` na variante compact)\n- **Page size** (opcional) — `VDropdownMenu` inline à direita + texto \"Showing X–Y of"
+ },
+ "libCategory": "navigation",
+ "navParent": null
+}

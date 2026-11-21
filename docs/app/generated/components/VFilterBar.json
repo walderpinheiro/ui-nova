@@ -1,0 +1,862 @@
+{
+ "name": "VFilterBar",
+ "slug": "vfilterbar",
+ "category": "dados",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/table/VFilterBar/VFilterBar.vue",
+ "typesFile": "src/components/table/VFilterBar/VFilterBar.types.ts",
+ "storyFile": "src/components/table/VFilterBar/VFilterBar.stories.ts",
+ "title": "FilterBar",
+ "description": "Conjunto de controles inline para buscar, filtrar e refinar data views: ajuda a estreitar conteúdo rapidamente com interface limpa, consistente e flexível. (Design) valores: Flexible (search, selects, date ranges, chips…), Composable (mix-and-match p/ qualquer caso), Clean & Consistent. (Visual) valores: Discoverable (filtros comuns fáceis de achar/entender), Flexible, Fast (estreita resultados em segundos).",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\nimport { VFilterBar } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VFilterBar title=\"Project Tasks\" resultsCount=243 totalCount=1284 activeCount=3 />\n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "search",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/table/VFilterBar/VFilterBar.types.ts",
+   "default": null
+  },
+  {
+   "name": "filters",
+   "type": "Record<string, string>",
+   "expandedType": "Record<string, string>",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/table/VFilterBar/VFilterBar.types.ts",
+   "default": null
+  },
+  {
+   "name": "dateRange",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/table/VFilterBar/VFilterBar.types.ts",
+   "default": null
+  },
+  {
+   "name": "chips",
+   "type": "VFilterChip[]",
+   "expandedType": "VFilterChip[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/table/VFilterBar/VFilterBar.types.ts",
+   "default": "[]",
+   "defaultValue": []
+  },
+  {
+   "name": "selects",
+   "type": "VFilterSelect[]",
+   "expandedType": "VFilterSelect[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/table/VFilterBar/VFilterBar.types.ts",
+   "default": "[]",
+   "defaultValue": []
+  },
+  {
+   "name": "resultsCount",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/table/VFilterBar/VFilterBar.types.ts",
+   "default": null
+  },
+  {
+   "name": "totalCount",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/table/VFilterBar/VFilterBar.types.ts",
+   "default": null
+  },
+  {
+   "name": "activeCount",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/table/VFilterBar/VFilterBar.types.ts",
+   "default": null
+  },
+  {
+   "name": "size",
+   "type": "VFilterBarSize",
+   "expandedType": "VFilterBarSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/table/VFilterBar/VFilterBar.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "variant",
+   "type": "VFilterBarVariant",
+   "expandedType": "VFilterBarVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "basic",
+     "sticky",
+     "chips",
+     "advanced"
+    ]
+   },
+   "declaredIn": "src/components/table/VFilterBar/VFilterBar.types.ts",
+   "default": "\"basic\"",
+   "defaultValue": "basic"
+  },
+  {
+   "name": "sticky",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/table/VFilterBar/VFilterBar.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "loading",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/table/VFilterBar/VFilterBar.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/table/VFilterBar/VFilterBar.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "searchShortcut",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/table/VFilterBar/VFilterBar.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "title",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/table/VFilterBar/VFilterBar.types.ts",
+   "default": null
+  },
+  {
+   "name": "dataTestId",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/table/VFilterBar/VFilterBar.types.ts",
+   "default": null
+  }
+ ],
+ "events": [
+  {
+   "name": "update:search",
+   "payload": "string",
+   "description": ""
+  },
+  {
+   "name": "update:filters",
+   "payload": "Record<string, string>",
+   "description": ""
+  },
+  {
+   "name": "update:dateRange",
+   "payload": "string",
+   "description": ""
+  },
+  {
+   "name": "update:chips",
+   "payload": "import('./VFilterBar.types').VFilterChip[]",
+   "description": ""
+  },
+  {
+   "name": "change",
+   "payload": "",
+   "description": ""
+  },
+  {
+   "name": "clear",
+   "payload": "",
+   "description": ""
+  },
+  {
+   "name": "chip-remove",
+   "payload": "string",
+   "description": ""
+  }
+ ],
+ "slots": [],
+ "defaults": {
+  "chips": [],
+  "selects": [],
+  "size": "md",
+  "variant": "basic",
+  "sticky": false,
+  "loading": false,
+  "disabled": false,
+  "searchShortcut": true
+ },
+ "hasModel": false,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo.",
+   "args": {
+    "title": "Project Tasks",
+    "chips": [
+     {
+      "id": "design",
+      "label": "Design"
+     },
+     {
+      "id": "priority",
+      "label": "High Priority"
+     },
+     {
+      "id": "owner",
+      "label": "Alex Chen"
+     }
+    ],
+    "selects": [
+     {
+      "id": "status",
+      "label": "Status",
+      "value": "all",
+      "options": [
+       {
+        "label": "All",
+        "value": "all"
+       },
+       {
+        "label": "Active",
+        "value": "active"
+       }
+      ]
+     },
+     {
+      "id": "assignee",
+      "label": "Assignee",
+      "value": "all",
+      "options": [
+       {
+        "label": "All",
+        "value": "all"
+       },
+       {
+        "label": "Alex Chen",
+        "value": "alex"
+       }
+      ]
+     }
+    ],
+    "resultsCount": 243,
+    "totalCount": 1284,
+    "activeCount": 3,
+    "dateRange": "Jan 1 2026 – Jan 31 2026",
+    "variant": "advanced"
+   },
+   "render": null
+  },
+  {
+   "key": "Hero",
+   "name": "Hero",
+   "description": "Variação **Hero**. Props: `title=\"Project Tasks\"`, `resultsCount=243`, `totalCount=1284`, `activeCount=3`, `variant=\"advanced\"`.",
+   "args": {
+    "title": "Project Tasks",
+    "chips": [
+     {
+      "id": "design",
+      "label": "Design"
+     },
+     {
+      "id": "priority",
+      "label": "High Priority"
+     },
+     {
+      "id": "owner",
+      "label": "Alex Chen"
+     }
+    ],
+    "selects": [
+     {
+      "id": "status",
+      "label": "Status",
+      "value": "all",
+      "options": [
+       {
+        "label": "All",
+        "value": "all"
+       },
+       {
+        "label": "Active",
+        "value": "active"
+       }
+      ]
+     },
+     {
+      "id": "assignee",
+      "label": "Assignee",
+      "value": "all",
+      "options": [
+       {
+        "label": "All",
+        "value": "all"
+       },
+       {
+        "label": "Alex Chen",
+        "value": "alex"
+       }
+      ]
+     }
+    ],
+    "resultsCount": 243,
+    "totalCount": 1284,
+    "activeCount": 3,
+    "dateRange": "Jan 1 2026 – Jan 31 2026",
+    "variant": "advanced"
+   },
+   "render": null
+  },
+  {
+   "key": "Variants",
+   "name": "Variants",
+   "description": "Variação **Variantes**.",
+   "args": {
+    "title": "Project Tasks",
+    "chips": [
+     {
+      "id": "design",
+      "label": "Design"
+     },
+     {
+      "id": "priority",
+      "label": "High Priority"
+     },
+     {
+      "id": "owner",
+      "label": "Alex Chen"
+     }
+    ],
+    "selects": [
+     {
+      "id": "status",
+      "label": "Status",
+      "value": "all",
+      "options": [
+       {
+        "label": "All",
+        "value": "all"
+       },
+       {
+        "label": "Active",
+        "value": "active"
+       }
+      ]
+     },
+     {
+      "id": "assignee",
+      "label": "Assignee",
+      "value": "all",
+      "options": [
+       {
+        "label": "All",
+        "value": "all"
+       },
+       {
+        "label": "Alex Chen",
+        "value": "alex"
+       }
+      ]
+     }
+    ],
+    "resultsCount": 243,
+    "totalCount": 1284,
+    "activeCount": 3,
+    "dateRange": "Jan 1 2026 – Jan 31 2026",
+    "variant": "advanced"
+   },
+   "render": {
+    "template": "<div style=\"display:grid;gap:24px\">\n  <VFilterBar title=\"Basic\" variant=\"basic\" :selects=\"selects\" :results-count=\"1482\" />\n  <VFilterBar variant=\"chips\" :chips=\"chips\" :results-count=\"243\" :total-count=\"1284\" />\n  <VFilterBar variant=\"advanced\" title=\"Advanced\" :selects=\"selects\" :chips=\"chips\" :results-count=\"1482\" />\n  <VFilterBar variant=\"sticky\" sticky :results-count=\"243\" :active-count=\"2\" />\n</div>",
+    "state": {
+     "chips": [
+      {
+       "id": "design",
+       "label": "Design"
+      },
+      {
+       "id": "priority",
+       "label": "High Priority"
+      },
+      {
+       "id": "owner",
+       "label": "Alex Chen"
+      }
+     ],
+     "selects": [
+      {
+       "id": "status",
+       "label": "Status",
+       "value": "all",
+       "options": [
+        {
+         "label": "All",
+         "value": "all"
+        },
+        {
+         "label": "Active",
+         "value": "active"
+        }
+       ]
+      },
+      {
+       "id": "assignee",
+       "label": "Assignee",
+       "value": "all",
+       "options": [
+        {
+         "label": "All",
+         "value": "all"
+        },
+        {
+         "label": "Alex Chen",
+         "value": "alex"
+        }
+       ]
+      }
+     ]
+    },
+    "kinds": {
+     "chips": "plain",
+     "selects": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Variação **Tamanhos**.",
+   "args": {
+    "title": "Project Tasks",
+    "chips": [
+     {
+      "id": "design",
+      "label": "Design"
+     },
+     {
+      "id": "priority",
+      "label": "High Priority"
+     },
+     {
+      "id": "owner",
+      "label": "Alex Chen"
+     }
+    ],
+    "selects": [
+     {
+      "id": "status",
+      "label": "Status",
+      "value": "all",
+      "options": [
+       {
+        "label": "All",
+        "value": "all"
+       },
+       {
+        "label": "Active",
+        "value": "active"
+       }
+      ]
+     },
+     {
+      "id": "assignee",
+      "label": "Assignee",
+      "value": "all",
+      "options": [
+       {
+        "label": "All",
+        "value": "all"
+       },
+       {
+        "label": "Alex Chen",
+        "value": "alex"
+       }
+      ]
+     }
+    ],
+    "resultsCount": 243,
+    "totalCount": 1284,
+    "activeCount": 3,
+    "dateRange": "Jan 1 2026 – Jan 31 2026",
+    "variant": "advanced"
+   },
+   "render": {
+    "template": "<div style=\"display:grid;gap:24px\">\n  <VFilterBar size=\"sm\" :selects=\"selects\" :results-count=\"243\" />\n  <VFilterBar size=\"md\" :selects=\"selects\" :results-count=\"243\" />\n  <VFilterBar size=\"lg\" :selects=\"selects\" :results-count=\"243\" />\n</div>",
+    "state": {
+     "selects": [
+      {
+       "id": "status",
+       "label": "Status",
+       "value": "all",
+       "options": [
+        {
+         "label": "All",
+         "value": "all"
+        },
+        {
+         "label": "Active",
+         "value": "active"
+        }
+       ]
+      },
+      {
+       "id": "assignee",
+       "label": "Assignee",
+       "value": "all",
+       "options": [
+        {
+         "label": "All",
+         "value": "all"
+        },
+        {
+         "label": "Alex Chen",
+         "value": "alex"
+        }
+       ]
+      }
+     ]
+    },
+    "kinds": {
+     "selects": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "States",
+   "name": "States",
+   "description": "Variação **Estados**.",
+   "args": {
+    "title": "Project Tasks",
+    "chips": [
+     {
+      "id": "design",
+      "label": "Design"
+     },
+     {
+      "id": "priority",
+      "label": "High Priority"
+     },
+     {
+      "id": "owner",
+      "label": "Alex Chen"
+     }
+    ],
+    "selects": [
+     {
+      "id": "status",
+      "label": "Status",
+      "value": "all",
+      "options": [
+       {
+        "label": "All",
+        "value": "all"
+       },
+       {
+        "label": "Active",
+        "value": "active"
+       }
+      ]
+     },
+     {
+      "id": "assignee",
+      "label": "Assignee",
+      "value": "all",
+      "options": [
+       {
+        "label": "All",
+        "value": "all"
+       },
+       {
+        "label": "Alex Chen",
+        "value": "alex"
+       }
+      ]
+     }
+    ],
+    "resultsCount": 243,
+    "totalCount": 1284,
+    "activeCount": 3,
+    "dateRange": "Jan 1 2026 – Jan 31 2026",
+    "variant": "advanced"
+   },
+   "render": {
+    "template": "<div style=\"display:grid;gap:24px\">\n  <VFilterBar :selects=\"selects\" :results-count=\"243\" />\n  <VFilterBar loading :selects=\"selects\" :results-count=\"243\" />\n  <VFilterBar disabled :selects=\"selects\" :results-count=\"243\" />\n  <VFilterBar variant=\"chips\" :chips=\"[{ id: 'active', label: 'Active', dot: true, severity: 'success' }]\" :results-count=\"1482\" />\n</div>",
+    "state": {
+     "selects": [
+      {
+       "id": "status",
+       "label": "Status",
+       "value": "all",
+       "options": [
+        {
+         "label": "All",
+         "value": "all"
+        },
+        {
+         "label": "Active",
+         "value": "active"
+        }
+       ]
+      },
+      {
+       "id": "assignee",
+       "label": "Assignee",
+       "value": "all",
+       "options": [
+        {
+         "label": "All",
+         "value": "all"
+        },
+        {
+         "label": "Alex Chen",
+         "value": "alex"
+        }
+       ]
+      }
+     ]
+    },
+    "kinds": {
+     "selects": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "FiltersAndShortcut",
+   "name": "Filters And Shortcut",
+   "description": "Variação **Filters e Shortcut**. Props: `searchShortcut=true`.",
+   "args": {
+    "title": "Project Tasks",
+    "chips": [
+     {
+      "id": "design",
+      "label": "Design"
+     },
+     {
+      "id": "priority",
+      "label": "High Priority"
+     },
+     {
+      "id": "owner",
+      "label": "Alex Chen"
+     }
+    ],
+    "selects": [
+     {
+      "id": "status",
+      "label": "Status",
+      "value": "all",
+      "options": [
+       {
+        "label": "All",
+        "value": "all"
+       },
+       {
+        "label": "Active",
+        "value": "active"
+       }
+      ]
+     },
+     {
+      "id": "assignee",
+      "label": "Assignee",
+      "value": "all",
+      "options": [
+       {
+        "label": "All",
+        "value": "all"
+       },
+       {
+        "label": "Alex Chen",
+        "value": "alex"
+       }
+      ]
+     }
+    ],
+    "resultsCount": 243,
+    "totalCount": 1284,
+    "activeCount": 3,
+    "dateRange": "Jan 1 2026 – Jan 31 2026",
+    "variant": "advanced",
+    "filters": {
+     "status": "open"
+    },
+    "searchShortcut": true
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "title": "Project Tasks",
+  "chips": [
+   {
+    "id": "design",
+    "label": "Design"
+   },
+   {
+    "id": "priority",
+    "label": "High Priority"
+   },
+   {
+    "id": "owner",
+    "label": "Alex Chen"
+   }
+  ],
+  "selects": [
+   {
+    "id": "status",
+    "label": "Status",
+    "value": "all",
+    "options": [
+     {
+      "label": "All",
+      "value": "all"
+     },
+     {
+      "label": "Active",
+      "value": "active"
+     }
+    ]
+   },
+   {
+    "id": "assignee",
+    "label": "Assignee",
+    "value": "all",
+    "options": [
+     {
+      "label": "All",
+      "value": "all"
+     },
+     {
+      "label": "Alex Chen",
+      "value": "alex"
+     }
+    ]
+   }
+  ],
+  "resultsCount": 243,
+  "totalCount": 1284,
+  "activeCount": 3,
+  "dateRange": "Jan 1 2026 – Jan 31 2026",
+  "variant": "advanced"
+ },
+ "docs": {
+  "accessibility": "- Labels claros e descritivos; ordem lógica de Tab; indicadores de foco visíveis; anúncios de filtros ativos/mudanças ao screen reader; cor não é o único indicador (chips + texto; dot + label); atalhos de teclado (Esc p/ limpar; ⌘K p/ buscar); roles/atributos ARIA adequados; alto contraste e estados acessíveis; (Visual) funciona em light e dark mode."
+ },
+ "libCategory": "table",
+ "navParent": null
+}

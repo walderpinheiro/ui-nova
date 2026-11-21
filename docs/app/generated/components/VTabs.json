@@ -1,0 +1,516 @@
+{
+ "name": "VTabs",
+ "slug": "vtabs",
+ "category": "navegacao",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/navigation/VTabs/VTabs.vue",
+ "typesFile": "src/components/navigation/VTabs/VTabs.types.ts",
+ "storyFile": "src/components/navigation/VTabs/VTabs.stories.ts",
+ "title": "Tabs",
+ "description": "Ajudar o utilizador a navegar entre conteúdos relacionados dentro do mesmo contexto, mantendo a informação organizada e acessível. É navegação contextual (não muda de página): alterna painéis de conteúdo relacionado (ex.: Overview/Features/Pricing/FAQ, General/Team/Billing/Integrations, Home/Analytics/Settings/Security).",
+ "tagline": "Contextual content navigation",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "modelValue",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VTabs/VTabs.types.ts",
+   "default": null
+  },
+  {
+   "name": "items",
+   "type": "VTabItem[]",
+   "expandedType": "VTabItem[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/navigation/VTabs/VTabs.types.ts",
+   "default": null
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VTabs/VTabs.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "size",
+   "type": "VTabsSize",
+   "expandedType": "VTabsSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/navigation/VTabs/VTabs.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "variant",
+   "type": "VTabsVariant",
+   "expandedType": "VTabsVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "pill",
+     "icon",
+     "underline"
+    ]
+   },
+   "declaredIn": "src/components/navigation/VTabs/VTabs.types.ts",
+   "default": "\"underline\"",
+   "defaultValue": "underline"
+  },
+  {
+   "name": "dividers",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VTabs/VTabs.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "panels",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Renders the tabpanel area. Set `false` to use tabs as navigation (no tabpanel/aria-controls). Default `true`.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VTabs/VTabs.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VTabs/VTabs.types.ts",
+   "default": null
+  }
+ ],
+ "events": [
+  {
+   "name": "update:modelValue",
+   "payload": "value: string",
+   "description": ""
+  }
+ ],
+ "slots": [
+  {
+   "name": "actions",
+   "props": []
+  },
+  {
+   "name": "default",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "disabled": false,
+  "size": "md",
+  "variant": "underline",
+  "dividers": false,
+  "panels": true
+ },
+ "hasModel": true,
+ "stories": [
+  {
+   "key": "Underline",
+   "name": "Underline",
+   "description": "Variação **Underline**.",
+   "args": {
+    "size": "md",
+    "variant": "underline",
+    "items": [
+     {
+      "value": "overview",
+      "label": "Overview",
+      "icon": "home"
+     },
+     {
+      "value": "features",
+      "label": "Features"
+     },
+     {
+      "value": "pricing",
+      "label": "Pricing"
+     },
+     {
+      "value": "faq",
+      "label": "FAQ"
+     }
+    ]
+   },
+   "render": null
+  },
+  {
+   "key": "Pill",
+   "name": "Pill",
+   "description": "Variação **Pill**. Props: `variant=\"pill\"`.",
+   "args": {
+    "size": "md",
+    "variant": "pill",
+    "items": [
+     {
+      "value": "general",
+      "label": "General"
+     },
+     {
+      "value": "team",
+      "label": "Team"
+     },
+     {
+      "value": "billing",
+      "label": "Billing"
+     },
+     {
+      "value": "integrations",
+      "label": "Integrations"
+     }
+    ]
+   },
+   "render": null
+  },
+  {
+   "key": "Icon",
+   "name": "Icon",
+   "description": "Variação **Ícone**. Props: `variant=\"icon\"`.",
+   "args": {
+    "size": "md",
+    "variant": "icon",
+    "items": [
+     {
+      "value": "home",
+      "label": "Home",
+      "icon": "home"
+     },
+     {
+      "value": "analytics",
+      "label": "Analytics",
+      "icon": "analytics"
+     },
+     {
+      "value": "settings",
+      "label": "Settings",
+      "icon": "settings"
+     },
+     {
+      "value": "security",
+      "label": "Security",
+      "icon": "security"
+     }
+    ]
+   },
+   "render": null
+  },
+  {
+   "key": "Small",
+   "name": "Small",
+   "description": "Variação **Pequeno**. Props: `size=\"sm\"`.",
+   "args": {
+    "size": "sm",
+    "variant": "underline",
+    "items": [
+     {
+      "value": "overview",
+      "label": "Overview",
+      "icon": "home"
+     },
+     {
+      "value": "features",
+      "label": "Features"
+     },
+     {
+      "value": "pricing",
+      "label": "Pricing"
+     },
+     {
+      "value": "faq",
+      "label": "FAQ"
+     }
+    ]
+   },
+   "render": null
+  },
+  {
+   "key": "Large",
+   "name": "Large",
+   "description": "Variação **Grande**. Props: `size=\"lg\"`.",
+   "args": {
+    "size": "lg",
+    "variant": "underline",
+    "items": [
+     {
+      "value": "overview",
+      "label": "Overview",
+      "icon": "home"
+     },
+     {
+      "value": "features",
+      "label": "Features"
+     },
+     {
+      "value": "pricing",
+      "label": "Pricing"
+     },
+     {
+      "value": "faq",
+      "label": "FAQ"
+     }
+    ]
+   },
+   "render": null
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "Variação **Desabilitado**. Props: `disabled=true`.",
+   "args": {
+    "size": "md",
+    "variant": "underline",
+    "items": [
+     {
+      "value": "overview",
+      "label": "Overview"
+     },
+     {
+      "value": "features",
+      "label": "Features",
+      "disabled": true
+     }
+    ],
+    "disabled": true
+   },
+   "render": null
+  },
+  {
+   "key": "NavigationWithActions",
+   "name": "Navigation With Actions",
+   "description": "Variação **Navegação com ações**. Props: `variant=\"underline\"`, `panels=false`, `modelValue=\"overview\"`. Slots usados: `#actions`.",
+   "args": {
+    "size": "md",
+    "variant": "underline",
+    "items": [
+     {
+      "value": "overview",
+      "label": "Overview"
+     },
+     {
+      "value": "holdings",
+      "label": "Holdings"
+     },
+     {
+      "value": "activity",
+      "label": "Activity"
+     }
+    ],
+    "panels": false,
+    "modelValue": "overview"
+   },
+   "render": {
+    "template": "<VTabs v-bind=\"args\">\n  <template #actions>\n    <span style=\"font-size:12px;color:var(--v-color-text-muted)\">Updated 2m ago</span>\n  </template>\n</VTabs>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "underline",
+      "items": [
+       {
+        "value": "overview",
+        "label": "Overview"
+       },
+       {
+        "value": "holdings",
+        "label": "Holdings"
+       },
+       {
+        "value": "activity",
+        "label": "Activity"
+       }
+      ],
+      "panels": false,
+      "modelValue": "overview"
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Dividers",
+   "name": "Dividers",
+   "description": "Variação **Dividers**. Props: `dividers=true`.",
+   "args": {
+    "size": "md",
+    "variant": "underline",
+    "items": [
+     {
+      "value": "overview",
+      "label": "Overview",
+      "icon": "home"
+     },
+     {
+      "value": "features",
+      "label": "Features"
+     },
+     {
+      "value": "pricing",
+      "label": "Pricing"
+     },
+     {
+      "value": "faq",
+      "label": "FAQ"
+     }
+    ],
+    "dividers": true
+   },
+   "render": null
+  },
+  {
+   "key": "ControlledVModel",
+   "name": "Controlled VModel",
+   "description": "Estado controlado: `v-model` ligado a um `ref` e exibido abaixo; as abas também podem ser trocadas por código.",
+   "args": {
+    "size": "md",
+    "variant": "underline",
+    "items": [
+     {
+      "value": "overview",
+      "label": "Overview",
+      "icon": "home"
+     },
+     {
+      "value": "features",
+      "label": "Features"
+     },
+     {
+      "value": "pricing",
+      "label": "Pricing"
+     },
+     {
+      "value": "faq",
+      "label": "FAQ"
+     }
+    ]
+   },
+   "render": {
+    "template": "<div style=\"display:grid;gap:12px\"><VTabs v-bind=\"args\" v-model=\"tab\" /><code>v-model = {{ tab }}</code><VButton variant=\"ghost\" size=\"sm\" @click=\"tab = 'pricing'\">Ir para Pricing</VButton></div>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "underline",
+      "items": [
+       {
+        "value": "overview",
+        "label": "Overview",
+        "icon": "home"
+       },
+       {
+        "value": "features",
+        "label": "Features"
+       },
+       {
+        "value": "pricing",
+        "label": "Pricing"
+       },
+       {
+        "value": "faq",
+        "label": "FAQ"
+       }
+      ]
+     },
+     "tab": "features"
+    },
+    "kinds": {
+     "args": "plain",
+     "tab": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  }
+ ],
+ "playgroundArgs": {
+  "size": "md",
+  "variant": "underline",
+  "items": [
+   {
+    "value": "overview",
+    "label": "Overview",
+    "icon": "home"
+   },
+   {
+    "value": "features",
+    "label": "Features"
+   },
+   {
+    "value": "pricing",
+    "label": "Pricing"
+   },
+   {
+    "value": "faq",
+    "label": "FAQ"
+   }
+  ]
+ },
+ "docs": {
+  "accessibility": "Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.",
+  "states": "Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | background/transform | 100ms | standard |\n| Focus | outline/box-shadow | 100ms | standard |\n| Enter/Exit | opacity/transform | 160ms | standard |\n\nRespeitar `prefers-reduced-motion`.",
+  "anatomy": ""
+ },
+ "libCategory": "navigation",
+ "navParent": null
+}

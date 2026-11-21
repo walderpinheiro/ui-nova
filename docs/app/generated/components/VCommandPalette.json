@@ -1,0 +1,682 @@
+{
+ "name": "VCommandPalette",
+ "slug": "vcommandpalette",
+ "category": "navegacao",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/navigation/VCommandPalette/VCommandPalette.vue",
+ "typesFile": "src/components/navigation/VCommandPalette/VCommandPalette.types.ts",
+ "storyFile": "src/components/navigation/VCommandPalette/VCommandPalette.stories.ts",
+ "title": "VCommandPalette",
+ "description": "Superfície universal de busca de comandos: encontrar conteúdo, executar ações e navegar pelo app a partir de um único lugar. Rápida, versátil e **keyboard-first**.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "modelValue",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Controlled visibility (`v-model`).",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VCommandPalette/VCommandPalette.types.ts",
+   "default": "undefined"
+  },
+  {
+   "name": "open",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Alias for `v-model:open`.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VCommandPalette/VCommandPalette.types.ts",
+   "default": "undefined"
+  },
+  {
+   "name": "query",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Search query (`v-model:query`).",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VCommandPalette/VCommandPalette.types.ts",
+   "default": "undefined"
+  },
+  {
+   "name": "placeholder",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VCommandPalette/VCommandPalette.types.ts",
+   "default": "undefined"
+  },
+  {
+   "name": "items",
+   "type": "VCommandPaletteGroup[]",
+   "expandedType": "VCommandPaletteGroup[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/navigation/VCommandPalette/VCommandPalette.types.ts",
+   "default": "undefined"
+  },
+  {
+   "name": "loading",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VCommandPalette/VCommandPalette.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VCommandPalette/VCommandPalette.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "dismissible",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VCommandPalette/VCommandPalette.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "size",
+   "type": "VCommandPaletteSize",
+   "expandedType": "VCommandPaletteSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/navigation/VCommandPalette/VCommandPalette.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "variant",
+   "type": "VCommandPaletteVariant",
+   "expandedType": "VCommandPaletteVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "global-search",
+     "quick-actions",
+     "file-switcher",
+     "settings-palette"
+    ]
+   },
+   "declaredIn": "src/components/navigation/VCommandPalette/VCommandPalette.types.ts",
+   "default": "\"global-search\"",
+   "defaultValue": "global-search"
+  },
+  {
+   "name": "shortcutLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VCommandPalette/VCommandPalette.types.ts",
+   "default": "\"⌘K\"",
+   "defaultValue": "⌘K"
+  },
+  {
+   "name": "emptyTitle",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VCommandPalette/VCommandPalette.types.ts",
+   "default": "\"No results found\"",
+   "defaultValue": "No results found"
+  },
+  {
+   "name": "emptyHint",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VCommandPalette/VCommandPalette.types.ts",
+   "default": "\"Try a different search term.\"",
+   "defaultValue": "Try a different search term."
+  },
+  {
+   "name": "searchLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VCommandPalette/VCommandPalette.types.ts",
+   "default": "\"Search commands\"",
+   "defaultValue": "Search commands"
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VCommandPalette/VCommandPalette.types.ts",
+   "default": "undefined"
+  }
+ ],
+ "events": [
+  {
+   "name": "update:modelValue",
+   "payload": "value: boolean",
+   "description": ""
+  },
+  {
+   "name": "update:open",
+   "payload": "value: boolean",
+   "description": ""
+  },
+  {
+   "name": "update:query",
+   "payload": "value: string",
+   "description": ""
+  },
+  {
+   "name": "open-change",
+   "payload": "value: boolean",
+   "description": ""
+  },
+  {
+   "name": "select",
+   "payload": "item: VCommandPaletteItem",
+   "description": ""
+  },
+  {
+   "name": "close",
+   "payload": "",
+   "description": ""
+  },
+  {
+   "name": "dismiss",
+   "payload": "",
+   "description": ""
+  }
+ ],
+ "slots": [
+  {
+   "name": "trigger",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "loading": false,
+  "disabled": false,
+  "dismissible": true,
+  "size": "md",
+  "variant": "global-search",
+  "shortcutLabel": "⌘K",
+  "emptyTitle": "No results found",
+  "emptyHint": "Try a different search term.",
+  "searchLabel": "Search commands"
+ },
+ "hasModel": true,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "",
+   "args": {
+    "modelValue": true,
+    "size": "md",
+    "variant": "global-search",
+    "placeholder": "Search for anything…"
+   },
+   "render": {
+    "template": "<div class=\"stage\" style=\"position:relative;min-height:520px;\"><VCommandPalette v-bind=\"args\" /></div>",
+    "state": {
+     "args": {
+      "modelValue": true,
+      "size": "md",
+      "variant": "global-search",
+      "placeholder": "Search for anything…"
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "QuickActions",
+   "name": "Quick Actions",
+   "description": "",
+   "args": {
+    "modelValue": true,
+    "size": "md",
+    "variant": "quick-actions",
+    "placeholder": "Search for anything…"
+   },
+   "render": {
+    "template": "<div class=\"stage\" style=\"position:relative;min-height:520px;\"><VCommandPalette v-bind=\"args\" /></div>",
+    "state": {
+     "args": {
+      "modelValue": true,
+      "size": "md",
+      "variant": "quick-actions",
+      "placeholder": "Search for anything…"
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "FileSwitcher",
+   "name": "File Switcher",
+   "description": "",
+   "args": {
+    "modelValue": true,
+    "size": "md",
+    "variant": "file-switcher",
+    "placeholder": "Search for anything…"
+   },
+   "render": {
+    "template": "<div class=\"stage\" style=\"position:relative;min-height:520px;\"><VCommandPalette v-bind=\"args\" /></div>",
+    "state": {
+     "args": {
+      "modelValue": true,
+      "size": "md",
+      "variant": "file-switcher",
+      "placeholder": "Search for anything…"
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "SettingsPalette",
+   "name": "Settings Palette",
+   "description": "",
+   "args": {
+    "modelValue": true,
+    "size": "md",
+    "variant": "settings-palette",
+    "placeholder": "Search for anything…"
+   },
+   "render": {
+    "template": "<div class=\"stage\" style=\"position:relative;min-height:520px;\"><VCommandPalette v-bind=\"args\" /></div>",
+    "state": {
+     "args": {
+      "modelValue": true,
+      "size": "md",
+      "variant": "settings-palette",
+      "placeholder": "Search for anything…"
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Small",
+   "name": "Small",
+   "description": "",
+   "args": {
+    "modelValue": true,
+    "size": "sm",
+    "variant": "global-search",
+    "placeholder": "Search for anything…"
+   },
+   "render": {
+    "template": "<div class=\"stage\" style=\"position:relative;min-height:520px;\"><VCommandPalette v-bind=\"args\" /></div>",
+    "state": {
+     "args": {
+      "modelValue": true,
+      "size": "sm",
+      "variant": "global-search",
+      "placeholder": "Search for anything…"
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Large",
+   "name": "Large",
+   "description": "",
+   "args": {
+    "modelValue": true,
+    "size": "lg",
+    "variant": "global-search",
+    "placeholder": "Search for anything…"
+   },
+   "render": {
+    "template": "<div class=\"stage\" style=\"position:relative;min-height:520px;\"><VCommandPalette v-bind=\"args\" /></div>",
+    "state": {
+     "args": {
+      "modelValue": true,
+      "size": "lg",
+      "variant": "global-search",
+      "placeholder": "Search for anything…"
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Closed",
+   "name": "Closed",
+   "description": "",
+   "args": {
+    "modelValue": false,
+    "size": "md",
+    "variant": "global-search",
+    "placeholder": "Search for anything…"
+   },
+   "render": {
+    "template": "<div class=\"stage\" style=\"position:relative;min-height:520px;\"><VCommandPalette v-bind=\"args\" /></div>",
+    "state": {
+     "args": {
+      "modelValue": false,
+      "size": "md",
+      "variant": "global-search",
+      "placeholder": "Search for anything…"
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Loading",
+   "name": "Loading",
+   "description": "",
+   "args": {
+    "modelValue": true,
+    "size": "md",
+    "variant": "global-search",
+    "placeholder": "Search for anything…",
+    "loading": true
+   },
+   "render": {
+    "template": "<div class=\"stage\" style=\"position:relative;min-height:520px;\"><VCommandPalette v-bind=\"args\" /></div>",
+    "state": {
+     "args": {
+      "modelValue": true,
+      "size": "md",
+      "variant": "global-search",
+      "placeholder": "Search for anything…",
+      "loading": true
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Empty",
+   "name": "Empty",
+   "description": "",
+   "args": {
+    "modelValue": true,
+    "size": "md",
+    "variant": "global-search",
+    "placeholder": "Search for anything…",
+    "query": "zzzz-no-match"
+   },
+   "render": {
+    "template": "<div class=\"stage\" style=\"position:relative;min-height:520px;\"><VCommandPalette v-bind=\"args\" /></div>",
+    "state": {
+     "args": {
+      "modelValue": true,
+      "size": "md",
+      "variant": "global-search",
+      "placeholder": "Search for anything…",
+      "query": "zzzz-no-match"
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "",
+   "args": {
+    "modelValue": true,
+    "size": "md",
+    "variant": "global-search",
+    "placeholder": "Search for anything…",
+    "disabled": true
+   },
+   "render": {
+    "template": "<div class=\"stage\" style=\"position:relative;min-height:520px;\"><VCommandPalette v-bind=\"args\" /></div>",
+    "state": {
+     "args": {
+      "modelValue": true,
+      "size": "md",
+      "variant": "global-search",
+      "placeholder": "Search for anything…",
+      "disabled": true
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Variants",
+   "name": "Variants",
+   "description": "Variação **Variantes**.",
+   "args": {
+    "modelValue": true,
+    "size": "md",
+    "variant": "global-search",
+    "placeholder": "Search for anything…"
+   },
+   "render": {
+    "template": "<div style=\"display:grid;gap:24px;\">\n  <div class=\"stage\" style=\"position:relative;min-height:420px;\"><VCommandPalette data-variant=\"global-search\" model-value /></div>\n  <div class=\"stage\" style=\"position:relative;min-height:420px;\"><VCommandPalette data-variant=\"quick-actions\" variant=\"quick-actions\" model-value /></div>\n  <div class=\"stage\" style=\"position:relative;min-height:420px;\"><VCommandPalette data-variant=\"file-switcher\" variant=\"file-switcher\" model-value /></div>\n  <div class=\"stage\" style=\"position:relative;min-height:420px;\"><VCommandPalette data-variant=\"settings-palette\" variant=\"settings-palette\" model-value /></div>\n</div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Interactive",
+   "name": "Interactive",
+   "description": "Variação **Interativo**. Interativo: o estado é mantido na própria story (`v-model`).",
+   "args": {
+    "modelValue": true,
+    "size": "md",
+    "variant": "global-search",
+    "placeholder": "Search for anything…"
+   },
+   "render": {
+    "template": "<VButton data-test-id=\"command-palette-trigger-open\" @click=\"isOpen = true\">Open palette</VButton>\n<p v-if=\"lastSelection\">Selected: {{ lastSelection }}</p>\n<div class=\"stage\" style=\"position:relative;min-height:520px;margin-top:16px;\">\n  <VCommandPalette\n    v-model=\"isOpen\"\n    @select=\"(item) => { lastSelection = item.label; isOpen = false }\"\n  />\n</div>",
+    "state": {
+     "isOpen": false,
+     "lastSelection": ""
+    },
+    "kinds": {
+     "isOpen": "ref",
+     "lastSelection": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "EmptyStateTexts",
+   "name": "Empty State Texts",
+   "description": "Variação **Vazio estado Texts**. Props: `modelValue=true`, `query=\"zzzz\"`, `emptyTitle=\"Nada encontrado\"`, `emptyHint=\"Tente outro termo\"`.",
+   "args": {
+    "modelValue": true,
+    "size": "md",
+    "variant": "global-search",
+    "placeholder": "Search for anything…",
+    "query": "zzzz",
+    "emptyTitle": "Nada encontrado",
+    "emptyHint": "Tente outro termo",
+    "items": []
+   },
+   "render": null
+  },
+  {
+   "key": "NotDismissible",
+   "name": "Not Dismissible",
+   "description": "Variação **Not Dismissible**. Props: `modelValue=true`, `dismissible=false`.",
+   "args": {
+    "modelValue": true,
+    "size": "md",
+    "variant": "global-search",
+    "placeholder": "Search for anything…",
+    "dismissible": false
+   },
+   "render": null
+  },
+  {
+   "key": "ShortcutLabel",
+   "name": "Shortcut Label",
+   "description": "Variação **Shortcut rótulo**. Props: `modelValue=true`, `shortcutLabel=\"Ctrl K\"`.",
+   "args": {
+    "modelValue": true,
+    "size": "md",
+    "variant": "global-search",
+    "placeholder": "Search for anything…",
+    "shortcutLabel": "Ctrl K"
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "modelValue": true,
+  "size": "md",
+  "variant": "global-search",
+  "placeholder": "Search for anything…",
+  "query": "zzzz",
+  "emptyTitle": "Nada encontrado",
+  "emptyHint": "Tente outro termo",
+  "items": []
+ },
+ "docs": {
+  "accessibility": "Checklist unificada (doc + guia, 9–10 itens):\n\n- `role=\"dialog\"` com `aria-expanded` (guia: 'Uses role=\"dialog\" with\n  aria-expanded').\n- Label acessível do input de busca.\n- Navegação completa por teclado (Arrow keys, Enter, Escape).\n- Enter seleciona, Escape fecha.\n- Indicadores de foco claros/visíveis.\n- Anuncia contagem de resultados e empty state (live regions / ARIA).\n- Suporta regiões ARIA; semântica de grupos e labels descritivos.\n- Alto contraste e `prefers-reduced-motion`.\n- \"Follows WAI-ARIA best practices\" (doc) / \"ARIA compliant\n  (aria-expanded, role='dialog')\" (guia).\n- Grupo com `role=\"group\"` + `aria-labelledby`; input `type=\"search\"` ou\n  `combobox` com `aria-controls`/`aria-activedescendant`.",
+  "states": "Closed · Hover result · Focus input · Selected result · Loading · Empty",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Open/Close | opacity/transform | 160ms | ease-out |\n| Result highlight | background/color | 100ms | standard |\n| Input focus | box-shadow | 100ms | ease-out |\n\nRespeitar `prefers-reduced-motion`.",
+  "anatomy": "1. **Input** — lupa + placeholder + badge `⌘K`\n2. **Group label** — Recent, Navigation, Actions\n3. **Result row** — ícone + label + badge de atalho\n4. **Shortcut badge** — hint de teclado\n5. **Empty state** — ícone + mensagem + sugestão"
+ },
+ "libCategory": "navigation",
+ "navParent": null
+}

@@ -1,0 +1,34 @@
+.v-cardgrid {
+  display: grid;
+  width: 100%;
+  gap: var(--v-cardgrid-gap, var(--v-space-6));
+  grid-template-columns: repeat(var(--v-cardgrid-cols, 3), minmax(0, 1fr));
+  transition: gap var(--v-motion-normal) var(--v-ease-standard);
+
+  > * {
+    min-width: 0;
+  }
+
+  // célula do grid (role=listitem): o card dentro dela ocupa a altura toda da linha
+  > .v-cardgrid__item {
+    display: flex;
+    flex-direction: column;
+
+    > * {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+  }
+
+  > * > * {
+    transition:
+      transform var(--v-motion-normal) var(--v-ease-standard),
+      opacity var(--v-motion-normal) var(--v-ease-standard);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    > * > * {
+      transition: none;
+    }
+  }
+}

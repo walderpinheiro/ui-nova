@@ -1,0 +1,74 @@
+{
+ "name": "useTheme",
+ "slug": "usetheme",
+ "category": "composables",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "kind": "module",
+ "source": "src/composables/useTheme.ts",
+ "title": "useTheme",
+ "description": "Lê e aplica o tema (`light`, `dark` ou `system`) num elemento via `data-theme`, com persistência opcional no localStorage.",
+ "usageNotes": "Por padrão o alvo é `document.documentElement` e a chave é `v-theme` — a mesma usada pelo header desta documentação. Num demo isolado, passe `target` e `storageKey: false` para não alterar o tema da página. `toggleTheme` alterna entre claro e escuro com base no tema resolvido.",
+ "example": "<script setup lang=\"ts\">\nimport { useTheme, VButton } from 'vueui-nova-kit'\n\nconst { theme, resolvedTheme, setTheme, toggleTheme } = useTheme()\n</script>\n\n<template>\n  <p>Preferência: {{ theme }} · resolvido: {{ resolvedTheme }}</p>\n  <VButton @click=\"toggleTheme\">Alternar tema</VButton>\n</template>",
+ "returns": [
+  {
+   "name": "theme",
+   "type": "Ref<'light' | 'dark' | 'system'>",
+   "description": "Preferência escolhida pelo usuário."
+  },
+  {
+   "name": "resolvedTheme",
+   "type": "ComputedRef<'light' | 'dark'>",
+   "description": "Tema efetivo, resolvendo `system` com prefers-color-scheme."
+  },
+  {
+   "name": "setTheme",
+   "type": "(t: 'light' | 'dark' | 'system') => void",
+   "description": "Aplica o tema no alvo e persiste se houver storageKey."
+  },
+  {
+   "name": "toggleTheme",
+   "type": "() => void",
+   "description": "Alterna entre claro e escuro a partir do tema resolvido."
+  }
+ ],
+ "demo": true,
+ "api": [
+  {
+   "kind": "type",
+   "name": "VTheme",
+   "signature": "export type VTheme = 'light' | 'dark' | 'system'",
+   "description": "União 'light' | 'dark' | 'system'.",
+   "exported": true
+  },
+  {
+   "kind": "type",
+   "name": "UseThemeOptions",
+   "signature": "export interface UseThemeOptions {\n  \n  target?: HTMLElement | (() => HTMLElement | null)\n  \n  storageKey?: string | false\n  \n  default?: VTheme\n}",
+   "description": "target, storageKey e default controlam onde e como o tema é persistido.",
+   "exported": true
+  },
+  {
+   "kind": "type",
+   "name": "UseThemeReturn",
+   "signature": "export interface UseThemeReturn {\n  theme: Ref<VTheme>\n  resolvedTheme: ComputedRef<'light' | 'dark'>\n  setTheme: (t: VTheme) => void\n  toggleTheme: () => void\n}",
+   "description": "theme, resolvedTheme, setTheme e toggleTheme.",
+   "exported": true
+  },
+  {
+   "kind": "function",
+   "name": "useTheme",
+   "signature": "useTheme(options: UseThemeOptions = {}): UseThemeReturn",
+   "description": "Sincroniza a preferência de tema com data-theme e, opcionalmente, com o localStorage.",
+   "exported": true
+  }
+ ],
+ "props": [],
+ "events": [],
+ "slots": [],
+ "stories": [],
+ "playgroundArgs": {},
+ "libCategory": "motion",
+ "navParent": null
+}

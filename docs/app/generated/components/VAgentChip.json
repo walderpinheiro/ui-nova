@@ -1,0 +1,198 @@
+{
+ "name": "VAgentChip",
+ "slug": "vagentchip",
+ "category": "ia",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/feedback/VAgentChip/VAgentChip.vue",
+ "typesFile": "src/components/feedback/VAgentChip/VAgentChip.types.ts",
+ "storyFile": "src/components/feedback/VAgentChip/VAgentChip.stories.ts",
+ "title": "Agent Chip",
+ "description": "Indicador compacto de execução de ferramenta do agente (pending, success, error) com duração e retry.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "label",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VAgentChip/VAgentChip.types.ts",
+   "default": "\"Running tool\"",
+   "defaultValue": "Running tool"
+  },
+  {
+   "name": "status",
+   "type": "VAgentChipStatus",
+   "expandedType": "VAgentChipStatus",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "pending",
+     "success",
+     "error"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VAgentChip/VAgentChip.types.ts",
+   "default": "\"pending\"",
+   "defaultValue": "pending"
+  },
+  {
+   "name": "durationMs",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/feedback/VAgentChip/VAgentChip.types.ts",
+   "default": "0",
+   "defaultValue": 0
+  },
+  {
+   "name": "motion",
+   "type": "VMotionLevel",
+   "expandedType": "VMotionLevel",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "expressive",
+     "none"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VAgentChip/VAgentChip.types.ts",
+   "default": "V_MOTION_DEFAULT (\"expressive\")",
+   "defaultValue": "expressive"
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VAgentChip/VAgentChip.types.ts",
+   "default": null
+  },
+  {
+   "name": "retryLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VAgentChip/VAgentChip.types.ts",
+   "default": null
+  }
+ ],
+ "events": [
+  {
+   "name": "retry",
+   "payload": "",
+   "description": ""
+  }
+ ],
+ "slots": [
+  {
+   "name": "default",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "label": "Running tool",
+  "status": "pending",
+  "durationMs": 0,
+  "motion": "expressive"
+ },
+ "hasModel": false,
+ "stories": [
+  {
+   "key": "Pending",
+   "name": "Pending",
+   "description": "Variação **Pending**. Props: `label=\"search_docs\"`, `status=\"pending\"`.",
+   "args": {
+    "label": "search_docs",
+    "status": "pending",
+    "durationMs": 0
+   },
+   "render": null
+  },
+  {
+   "key": "Success",
+   "name": "Success",
+   "description": "Variação **Sucesso**. Props: `label=\"search_docs\"`, `status=\"success\"`, `durationMs=1240`.",
+   "args": {
+    "label": "search_docs",
+    "status": "success",
+    "durationMs": 1240
+   },
+   "render": null
+  },
+  {
+   "key": "Error",
+   "name": "Error",
+   "description": "Variação **Erro**. Props: `label=\"fetch_metrics\"`, `status=\"error\"`, `durationMs=890`.",
+   "args": {
+    "label": "fetch_metrics",
+    "status": "error",
+    "durationMs": 890
+   },
+   "render": null
+  },
+  {
+   "key": "ToolSequence",
+   "name": "Tool Sequence",
+   "description": "Variação **Tool Sequence**.",
+   "args": {
+    "label": "search_docs",
+    "status": "pending",
+    "durationMs": 0
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-direction:column;gap:10px;min-width:280px\">\n  <VAgentChip label=\"search_docs\" status=\"success\" :duration-ms=\"1240\" />\n  <VAgentChip label=\"rank_results\" status=\"success\" :duration-ms=\"640\" />\n  <VAgentChip label=\"fetch_metrics\" status=\"pending\" />\n</div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  }
+ ],
+ "playgroundArgs": {
+  "label": "search_docs",
+  "status": "pending",
+  "durationMs": 0
+ },
+ "docs": {
+  "accessibility": "`role=\"status\"`, `aria-live=\"polite\"` e `aria-busy` durante pending. Retry com `aria-label` configurável.",
+  "states": "Pending · Success · Error · Expressive fill animation quando `motion=\"expressive\"`.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Pending fill | scaleX | spring | ease-spring |\n| Success/Error | icon appear | 160ms | ease-out |\n\nRespeitar `prefers-reduced-motion`.",
+  "anatomy": ""
+ },
+ "libCategory": "feedback",
+ "navParent": null
+}

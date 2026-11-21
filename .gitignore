@@ -1,0 +1,33 @@
+# Pastas ocultas (dot directories)
+.*/
+
+evidence/
+.validation-queue.json
+
+node_modules/
+dist/
+storybook-static/
+test-results/
+coverage/
+*.log
+.DS_Store
+Thumbs.db
+
+.env
+.env.*
+!.env.example
+
+.npmrc.publish
+*.tgz
+
+vueui-nova.es.js
+vueui-nova-kit.css
+
+# Site de documentacao Nuxt e pacote A2UI (dentro do projeto)
+docs/.output/
+docs/.nuxt/
+docs/.cache/
+docs/node_modules/
+docs/dist/
+a2ui/**/node_modules/
+a2ui/**/dist/

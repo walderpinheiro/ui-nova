@@ -1,0 +1,919 @@
+{
+ "name": "VDashboardWidgetGrid",
+ "slug": "vdashboardwidgetgrid",
+ "category": "layout",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/grid/VDashboardWidgetGrid/VDashboardWidgetGrid.vue",
+ "typesFile": "src/components/grid/VDashboardWidgetGrid/VDashboardWidgetGrid.types.ts",
+ "storyFile": "src/components/grid/VDashboardWidgetGrid/VDashboardWidgetGrid.stories.ts",
+ "title": "DashboardWidgetGrid",
+ "description": "Grelha de dashboard de 2 dimensões. Cada `VDashboardWidget` ocupa uma célula (`x`, `y`) com um span (`w` × `h`) e a grade resolve colisões e compactação vertical por si. No **modo de edição** os widgets podem ser arrastados pelo ícone de pega, redimensionados pelo canto inferior direito e movidos/redimensionados pelo teclado (setas movem; Shift + setas redimensionam).",
+ "tagline": "A flexible layout grid for dashboard widgets with drag, resize, and responsive placement.",
+ "usageNotes": "",
+ "example": "<template>\n  <VDashboardWidgetGrid\n    :widgets=\"widgets\"\n    :cols=\"12\"\n    :row-height=\"128\"\n    @update:layout=\"onLayoutChange\"\n  />\n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "cols",
+   "type": "VGridCols",
+   "expandedType": "VGridCols",
+   "required": false,
+   "description": "Number of columns, or a breakpoint map resolved against the grid's own width (e.g. `{ default: 1, sm: 4, lg: 12 }`).",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/grid/VDashboardWidgetGrid/VDashboardWidgetGrid.types.ts",
+   "default": "12",
+   "defaultValue": 12
+  },
+  {
+   "name": "rowHeight",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/grid/VDashboardWidgetGrid/VDashboardWidgetGrid.types.ts",
+   "default": "128",
+   "defaultValue": 128
+  },
+  {
+   "name": "gap",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/grid/VDashboardWidgetGrid/VDashboardWidgetGrid.types.ts",
+   "default": "4",
+   "defaultValue": 4
+  },
+  {
+   "name": "variant",
+   "type": "VDashboardWidgetGridVariant",
+   "expandedType": "VDashboardWidgetGridVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "compact",
+     "freeform",
+     "analytics",
+     "editorial"
+    ]
+   },
+   "declaredIn": "src/components/grid/VDashboardWidgetGrid/VDashboardWidgetGrid.types.ts",
+   "default": "\"freeform\"",
+   "defaultValue": "freeform"
+  },
+  {
+   "name": "editMode",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VDashboardWidgetGrid/VDashboardWidgetGrid.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "layout",
+   "type": "VDashboardWidgetLayoutItem[]",
+   "expandedType": "VDashboardWidgetLayoutItem[]",
+   "required": false,
+   "description": "Controlled layout (`v-model:layout`). Items matched to widgets by `id` override the widget's own x/y/w/h.",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/grid/VDashboardWidgetGrid/VDashboardWidgetGrid.types.ts",
+   "default": null
+  },
+  {
+   "name": "addLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Label of the built-in toolbar \"add\" button.",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/grid/VDashboardWidgetGrid/VDashboardWidgetGrid.types.ts",
+   "default": "\"+ Add widget\"",
+   "defaultValue": "+ Add widget"
+  },
+  {
+   "name": "hideToolbar",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Hides the built-in toolbar (use the `toolbar` slot or external controls).",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VDashboardWidgetGrid/VDashboardWidgetGrid.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/grid/VDashboardWidgetGrid/VDashboardWidgetGrid.types.ts",
+   "default": null
+  }
+ ],
+ "events": [
+  {
+   "name": "update:layout",
+   "payload": "layout: VDashboardWidgetLayoutItem[]",
+   "description": ""
+  },
+  {
+   "name": "update:editMode",
+   "payload": "editMode: boolean",
+   "description": ""
+  },
+  {
+   "name": "add",
+   "payload": "",
+   "description": "The toolbar \"+ Add widget\" button was pressed."
+  }
+ ],
+ "slots": [
+  {
+   "name": "toolbar",
+   "props": [
+    "edit-mode",
+    "toggle",
+    "add"
+   ]
+  },
+  {
+   "name": "default",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "cols": 12,
+  "rowHeight": 128,
+  "gap": 4,
+  "variant": "freeform",
+  "editMode": false,
+  "addLabel": "+ Add widget",
+  "hideToolbar": false
+ },
+ "hasModel": false,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Dashboard analítico em uma grade de 12 colunas. Cada widget declara a posição (`x`, `y`) e o tamanho (`w` × `h`) em unidades de célula; a altura da célula vem de `rowHeight`. Clique em **Edit layout** para ativar o arrasto e o redimensionamento.",
+   "args": {
+    "cols": 12,
+    "rowHeight": 128,
+    "gap": 4,
+    "editMode": false
+   },
+   "render": {
+    "template": "    <div class=\"demo-page\">\n      <component :is=\"'style'\">\n  .demo-kpi { display:flex; align-items:center; gap:var(--v-space-3); }\n  .demo-kpi__icon { display:inline-grid; place-items:center; width:40px; height:40px; border-radius:var(--v-radius-md); background:var(--v-color-surface-muted); color:var(--v-color-primary); }\n  .demo-kpi__value { font-size:var(--v-font-size-h2); font-weight:var(--v-font-weight-semibold); line-height:1.1; margin-bottom:var(--v-space-1); }\n  .demo-spark { width:100%; height:40px; margin-top:var(--v-space-3); }\n  .demo-list { display:flex; flex-direction:column; gap:var(--v-space-3); }\n  .demo-feed, .demo-tasks { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:var(--v-space-3); font-size:var(--v-font-size-text-small); }\n  .demo-feed li { display:flex; align-items:center; gap:var(--v-space-3); }\n  .demo-feed__text { flex:1; min-width:0; }\n  .demo-feed__time { color:var(--v-color-text-muted); white-space:nowrap; }\n  .demo-tasks { margin-top:var(--v-space-3); gap:var(--v-space-2); }\n  .demo-tasks li { display:flex; align-items:center; gap:var(--v-space-2); }\n  .demo-tasks li[data-done='true'] { color:var(--v-color-text-muted); text-decoration:line-through; }\n  .demo-center { display:grid; place-items:center; height:100%; }\n  .demo-badges { display:flex; flex-wrap:wrap; gap:var(--v-space-2); }\n  .demo-page { padding:var(--v-space-4); }\n</component>\n      <VDashboardWidgetGrid v-bind=\"args\">\n        <VDashboardWidget v-for=\"w in widgets\" :key=\"w.id\" :id=\"w.id\" :title=\"w.title\" :x=\"w.x\" :y=\"w.y\" :w=\"w.w\" :h=\"w.h\" :locked=\"w.locked\">\n          \n  <template v-if=\"w.kind === 'revenue'\">\n    <div class=\"demo-kpi\">\n      <span class=\"demo-kpi__icon\"><VIcon :icon=\"icons.dollar\" /></span>\n      <div>\n        <div class=\"demo-kpi__value\">€24.780</div>\n        <VBadge variant=\"success\" size=\"sm\">+12% vs. mês anterior</VBadge>\n      </div>\n    </div>\n    <svg class=\"demo-spark\" viewBox=\"0 0 120 32\" preserveAspectRatio=\"none\" aria-hidden=\"true\">\n      <polyline points=\"0,26 14,22 28,24 42,16 56,18 70,10 84,14 98,6 120,3\" fill=\"none\" stroke=\"var(--v-color-primary)\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" vector-effect=\"non-scaling-stroke\" />\n    </svg>\n  </template>\n  <template v-else-if=\"w.kind === 'users'\">\n    <div class=\"demo-kpi\">\n      <span class=\"demo-kpi__icon\"><VIcon :icon=\"icons.users\" /></span>\n      <div>\n        <div class=\"demo-kpi__value\">8.421</div>\n        <VBadge variant=\"success\" size=\"sm\">+8%</VBadge>\n      </div>\n    </div>\n    <VGroupAvatar :members=\"[{ initials: 'SC' }, { initials: 'AL' }, { initials: 'JP' }, { initials: 'MR' }, { initials: 'TK' }]\" :max=\"4\" size=\"sm\" />\n  </template>\n  <template v-else-if=\"w.kind === 'traffic'\">\n    <div class=\"demo-list\">\n      <div v-for=\"s in [['Pesquisa orgânica', 64], ['Direto', 22], ['Redes sociais', 14]]\" :key=\"s[0]\">\n        <VProgress :value=\"s[1]\" size=\"sm\" :label=\"s[0] + ' · ' + s[1] + '%'\" />\n      </div>\n    </div>\n  </template>\n  <template v-else-if=\"w.kind === 'activity'\">\n    <ul class=\"demo-feed\">\n      <li v-for=\"a in [['Sarah Chen', 'criou um projeto', '2 min'], ['Alex Lima', 'atualizou o design system', '12 min'], ['João Pires', 'se cadastrou', '28 min'], ['Marta Reis', 'concluiu o backup', '1 h'], ['Tiago Kane', 'publicou a v1.2.0', '2 h']]\" :key=\"a[0]\">\n        <VAvatar :initials=\"a[0].split(' ').map((n) => n[0]).join('')\" size=\"sm\" />\n        <span class=\"demo-feed__text\"><strong>{{ a[0] }}</strong> {{ a[1] }}</span>\n        <span class=\"demo-feed__time\">{{ a[2] }}</span>\n      </li>\n    </ul>\n  </template>\n  <template v-else-if=\"w.kind === 'tasks'\">\n    <VProgress :value=\"60\" size=\"md\" label=\"3 de 5 concluídas\" />\n    <ul class=\"demo-tasks\">\n      <li v-for=\"t in [['Finalizar design', true], ['Implementar a grade', true], ['Escrever documentação', true], ['Adicionar testes', false]]\" :key=\"t[0]\" :data-done=\"t[1]\">\n        <VIcon :icon=\"icons.check\" size=\"sm\" /> {{ t[0] }}\n      </li>\n    </ul>\n  </template>\n  <template v-else-if=\"w.kind === 'goal'\">\n    <div class=\"demo-center\"><VProgress variant=\"circular\" :value=\"78\" label=\"78%\" /></div>\n  </template>\n  <template v-else-if=\"w.kind === 'status'\">\n    <div class=\"demo-badges\">\n      <VBadge variant=\"success\" dot>API operacional</VBadge>\n      <VBadge variant=\"warning\" dot>Fila de e-mails lenta</VBadge>\n      <VBadge variant=\"primary\" dot>Deploy em curso</VBadge>\n      <VBadge variant=\"danger\" dot>Webhook falhou</VBadge>\n    </div>\n  </template>\n\n        </VDashboardWidget>\n      </VDashboardWidgetGrid>\n    </div>",
+    "state": {
+     "args": {
+      "cols": 12,
+      "rowHeight": 128,
+      "gap": 4,
+      "editMode": false
+     },
+     "widgets": [
+      {
+       "id": "revenue",
+       "title": "Receita total",
+       "kind": "revenue",
+       "x": 0,
+       "y": 0,
+       "w": 4,
+       "h": 2
+      },
+      {
+       "id": "users",
+       "title": "Usuários ativos",
+       "kind": "users",
+       "x": 4,
+       "y": 0,
+       "w": 4,
+       "h": 2
+      },
+      {
+       "id": "activity",
+       "title": "Atividade recente",
+       "kind": "activity",
+       "x": 8,
+       "y": 0,
+       "w": 4,
+       "h": 4
+      },
+      {
+       "id": "tasks",
+       "title": "Tarefas",
+       "kind": "tasks",
+       "x": 0,
+       "y": 2,
+       "w": 4,
+       "h": 2
+      },
+      {
+       "id": "traffic",
+       "title": "Tráfego do site",
+       "kind": "traffic",
+       "x": 4,
+       "y": 2,
+       "w": 4,
+       "h": 2
+      }
+     ],
+     "icons": {
+      "dollar": {
+       "width": 24,
+       "height": 24,
+       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 2L12 22M16 4L10 4C7.7909 4 6 5.7909 6 8C6 10.2091 7.7909 12 10 12L14 12C16.2091 12 18 13.7909 18 16C18 18.2091 16.2091 20 14 20L8 20\"/>"
+      },
+      "users": {
+       "width": 24,
+       "height": 24,
+       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M8 14H10C13.3137 14 16 16.6863 16 20C16 20.5523 15.5523 21 15 21H3C2.44772 21 2 20.5523 2 20C2 16.6863 4.68629 14 8 14ZM9 4C10.6569 4 12 5.34315 12 7C12 8.65685 10.6569 10 9 10C7.34315 10 6 8.65685 6 7C6 5.34315 7.34315 4 9 4ZM16 4C17.6569 4 19 5.34315 19 7C19 8.65685 17.6569 10 16 10M18.3333 14.4713C20.554 15.409 22 17.589 22 20C22 20.5523 21.5523 21 21 21\"/>"
+      },
+      "check": {
+       "width": 24,
+       "height": 24,
+       "body": "<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2Z\"/><path d=\"M8 12L10.6667 15L16 9\"/></g>"
+      }
+     }
+    },
+    "kinds": {
+     "args": "plain",
+     "widgets": "plain",
+     "icons": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {
+     "icons.dollar": "dollar-sign",
+     "icons.users": "users",
+     "icons.check": "circle-check"
+    }
+   }
+  },
+  {
+   "key": "EditMode",
+   "name": "Edit Mode",
+   "description": "Modo de edição ativo (`editMode`). Arraste um widget pela alça do cabeçalho para reordená-lo: os demais widgets são empurrados e recompactados. Redimensione pelo canto inferior direito; o span encaixa na grade de pontos. Com um widget focado, as **setas** o movem e **Shift + setas** o redimensionam.",
+   "args": {
+    "cols": 12,
+    "rowHeight": 128,
+    "gap": 4,
+    "editMode": true
+   },
+   "render": {
+    "template": "    <div class=\"demo-page\">\n      <component :is=\"'style'\">\n  .demo-kpi { display:flex; align-items:center; gap:var(--v-space-3); }\n  .demo-kpi__icon { display:inline-grid; place-items:center; width:40px; height:40px; border-radius:var(--v-radius-md); background:var(--v-color-surface-muted); color:var(--v-color-primary); }\n  .demo-kpi__value { font-size:var(--v-font-size-h2); font-weight:var(--v-font-weight-semibold); line-height:1.1; margin-bottom:var(--v-space-1); }\n  .demo-spark { width:100%; height:40px; margin-top:var(--v-space-3); }\n  .demo-list { display:flex; flex-direction:column; gap:var(--v-space-3); }\n  .demo-feed, .demo-tasks { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:var(--v-space-3); font-size:var(--v-font-size-text-small); }\n  .demo-feed li { display:flex; align-items:center; gap:var(--v-space-3); }\n  .demo-feed__text { flex:1; min-width:0; }\n  .demo-feed__time { color:var(--v-color-text-muted); white-space:nowrap; }\n  .demo-tasks { margin-top:var(--v-space-3); gap:var(--v-space-2); }\n  .demo-tasks li { display:flex; align-items:center; gap:var(--v-space-2); }\n  .demo-tasks li[data-done='true'] { color:var(--v-color-text-muted); text-decoration:line-through; }\n  .demo-center { display:grid; place-items:center; height:100%; }\n  .demo-badges { display:flex; flex-wrap:wrap; gap:var(--v-space-2); }\n  .demo-page { padding:var(--v-space-4); }\n</component>\n      <VDashboardWidgetGrid v-bind=\"args\">\n        <VDashboardWidget v-for=\"w in widgets\" :key=\"w.id\" :id=\"w.id\" :title=\"w.title\" :x=\"w.x\" :y=\"w.y\" :w=\"w.w\" :h=\"w.h\" :locked=\"w.locked\">\n          \n  <template v-if=\"w.kind === 'revenue'\">\n    <div class=\"demo-kpi\">\n      <span class=\"demo-kpi__icon\"><VIcon :icon=\"icons.dollar\" /></span>\n      <div>\n        <div class=\"demo-kpi__value\">€24.780</div>\n        <VBadge variant=\"success\" size=\"sm\">+12% vs. mês anterior</VBadge>\n      </div>\n    </div>\n    <svg class=\"demo-spark\" viewBox=\"0 0 120 32\" preserveAspectRatio=\"none\" aria-hidden=\"true\">\n      <polyline points=\"0,26 14,22 28,24 42,16 56,18 70,10 84,14 98,6 120,3\" fill=\"none\" stroke=\"var(--v-color-primary)\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" vector-effect=\"non-scaling-stroke\" />\n    </svg>\n  </template>\n  <template v-else-if=\"w.kind === 'users'\">\n    <div class=\"demo-kpi\">\n      <span class=\"demo-kpi__icon\"><VIcon :icon=\"icons.users\" /></span>\n      <div>\n        <div class=\"demo-kpi__value\">8.421</div>\n        <VBadge variant=\"success\" size=\"sm\">+8%</VBadge>\n      </div>\n    </div>\n    <VGroupAvatar :members=\"[{ initials: 'SC' }, { initials: 'AL' }, { initials: 'JP' }, { initials: 'MR' }, { initials: 'TK' }]\" :max=\"4\" size=\"sm\" />\n  </template>\n  <template v-else-if=\"w.kind === 'traffic'\">\n    <div class=\"demo-list\">\n      <div v-for=\"s in [['Pesquisa orgânica', 64], ['Direto', 22], ['Redes sociais', 14]]\" :key=\"s[0]\">\n        <VProgress :value=\"s[1]\" size=\"sm\" :label=\"s[0] + ' · ' + s[1] + '%'\" />\n      </div>\n    </div>\n  </template>\n  <template v-else-if=\"w.kind === 'activity'\">\n    <ul class=\"demo-feed\">\n      <li v-for=\"a in [['Sarah Chen', 'criou um projeto', '2 min'], ['Alex Lima', 'atualizou o design system', '12 min'], ['João Pires', 'se cadastrou', '28 min'], ['Marta Reis', 'concluiu o backup', '1 h'], ['Tiago Kane', 'publicou a v1.2.0', '2 h']]\" :key=\"a[0]\">\n        <VAvatar :initials=\"a[0].split(' ').map((n) => n[0]).join('')\" size=\"sm\" />\n        <span class=\"demo-feed__text\"><strong>{{ a[0] }}</strong> {{ a[1] }}</span>\n        <span class=\"demo-feed__time\">{{ a[2] }}</span>\n      </li>\n    </ul>\n  </template>\n  <template v-else-if=\"w.kind === 'tasks'\">\n    <VProgress :value=\"60\" size=\"md\" label=\"3 de 5 concluídas\" />\n    <ul class=\"demo-tasks\">\n      <li v-for=\"t in [['Finalizar design', true], ['Implementar a grade', true], ['Escrever documentação', true], ['Adicionar testes', false]]\" :key=\"t[0]\" :data-done=\"t[1]\">\n        <VIcon :icon=\"icons.check\" size=\"sm\" /> {{ t[0] }}\n      </li>\n    </ul>\n  </template>\n  <template v-else-if=\"w.kind === 'goal'\">\n    <div class=\"demo-center\"><VProgress variant=\"circular\" :value=\"78\" label=\"78%\" /></div>\n  </template>\n  <template v-else-if=\"w.kind === 'status'\">\n    <div class=\"demo-badges\">\n      <VBadge variant=\"success\" dot>API operacional</VBadge>\n      <VBadge variant=\"warning\" dot>Fila de e-mails lenta</VBadge>\n      <VBadge variant=\"primary\" dot>Deploy em curso</VBadge>\n      <VBadge variant=\"danger\" dot>Webhook falhou</VBadge>\n    </div>\n  </template>\n\n        </VDashboardWidget>\n      </VDashboardWidgetGrid>\n    </div>",
+    "state": {
+     "args": {
+      "cols": 12,
+      "rowHeight": 128,
+      "gap": 4,
+      "editMode": true
+     },
+     "widgets": [
+      {
+       "id": "revenue",
+       "title": "Receita total",
+       "kind": "revenue",
+       "x": 0,
+       "y": 0,
+       "w": 4,
+       "h": 2
+      },
+      {
+       "id": "users",
+       "title": "Usuários ativos",
+       "kind": "users",
+       "x": 4,
+       "y": 0,
+       "w": 4,
+       "h": 2
+      },
+      {
+       "id": "activity",
+       "title": "Atividade recente",
+       "kind": "activity",
+       "x": 8,
+       "y": 0,
+       "w": 4,
+       "h": 4
+      },
+      {
+       "id": "tasks",
+       "title": "Tarefas",
+       "kind": "tasks",
+       "x": 0,
+       "y": 2,
+       "w": 4,
+       "h": 2
+      },
+      {
+       "id": "traffic",
+       "title": "Tráfego do site",
+       "kind": "traffic",
+       "x": 4,
+       "y": 2,
+       "w": 4,
+       "h": 2
+      }
+     ],
+     "icons": {
+      "dollar": {
+       "width": 24,
+       "height": 24,
+       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 2L12 22M16 4L10 4C7.7909 4 6 5.7909 6 8C6 10.2091 7.7909 12 10 12L14 12C16.2091 12 18 13.7909 18 16C18 18.2091 16.2091 20 14 20L8 20\"/>"
+      },
+      "users": {
+       "width": 24,
+       "height": 24,
+       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M8 14H10C13.3137 14 16 16.6863 16 20C16 20.5523 15.5523 21 15 21H3C2.44772 21 2 20.5523 2 20C2 16.6863 4.68629 14 8 14ZM9 4C10.6569 4 12 5.34315 12 7C12 8.65685 10.6569 10 9 10C7.34315 10 6 8.65685 6 7C6 5.34315 7.34315 4 9 4ZM16 4C17.6569 4 19 5.34315 19 7C19 8.65685 17.6569 10 16 10M18.3333 14.4713C20.554 15.409 22 17.589 22 20C22 20.5523 21.5523 21 21 21\"/>"
+      },
+      "check": {
+       "width": 24,
+       "height": 24,
+       "body": "<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2Z\"/><path d=\"M8 12L10.6667 15L16 9\"/></g>"
+      }
+     }
+    },
+    "kinds": {
+     "args": "plain",
+     "widgets": "plain",
+     "icons": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {
+     "icons.dollar": "dollar-sign",
+     "icons.users": "users",
+     "icons.check": "circle-check"
+    }
+   }
+  },
+  {
+   "key": "Interactive",
+   "name": "Interactive",
+   "description": "Dashboard totalmente controlado: `v-model:layout` guarda o layout, `@close` remove o widget (×) e `@add` insere o próximo widget disponível no fim da grade. Em produção, persista o `layout` (por exemplo em `localStorage`) para restaurar as preferências do usuário.",
+   "args": {
+    "cols": 12,
+    "rowHeight": 128,
+    "gap": 4,
+    "editMode": true
+   },
+   "render": {
+    "template": "      <div class=\"demo-page\">\n        <component :is=\"'style'\">\n  .demo-kpi { display:flex; align-items:center; gap:var(--v-space-3); }\n  .demo-kpi__icon { display:inline-grid; place-items:center; width:40px; height:40px; border-radius:var(--v-radius-md); background:var(--v-color-surface-muted); color:var(--v-color-primary); }\n  .demo-kpi__value { font-size:var(--v-font-size-h2); font-weight:var(--v-font-weight-semibold); line-height:1.1; margin-bottom:var(--v-space-1); }\n  .demo-spark { width:100%; height:40px; margin-top:var(--v-space-3); }\n  .demo-list { display:flex; flex-direction:column; gap:var(--v-space-3); }\n  .demo-feed, .demo-tasks { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:var(--v-space-3); font-size:var(--v-font-size-text-small); }\n  .demo-feed li { display:flex; align-items:center; gap:var(--v-space-3); }\n  .demo-feed__text { flex:1; min-width:0; }\n  .demo-feed__time { color:var(--v-color-text-muted); white-space:nowrap; }\n  .demo-tasks { margin-top:var(--v-space-3); gap:var(--v-space-2); }\n  .demo-tasks li { display:flex; align-items:center; gap:var(--v-space-2); }\n  .demo-tasks li[data-done='true'] { color:var(--v-color-text-muted); text-decoration:line-through; }\n  .demo-center { display:grid; place-items:center; height:100%; }\n  .demo-badges { display:flex; flex-wrap:wrap; gap:var(--v-space-2); }\n  .demo-page { padding:var(--v-space-4); }\n</component>\n        <VDashboardWidgetGrid v-bind=\"args\" v-model:layout=\"layout\" @add=\"add\">\n          <VDashboardWidget v-for=\"w in widgets\" :key=\"w.id\" :id=\"w.id\" :title=\"w.title\" :x=\"w.x\" :y=\"w.y\" :w=\"w.w\" :h=\"w.h\" @close=\"remove(w.id)\">\n            \n  <template v-if=\"w.kind === 'revenue'\">\n    <div class=\"demo-kpi\">\n      <span class=\"demo-kpi__icon\"><VIcon :icon=\"icons.dollar\" /></span>\n      <div>\n        <div class=\"demo-kpi__value\">€24.780</div>\n        <VBadge variant=\"success\" size=\"sm\">+12% vs. mês anterior</VBadge>\n      </div>\n    </div>\n    <svg class=\"demo-spark\" viewBox=\"0 0 120 32\" preserveAspectRatio=\"none\" aria-hidden=\"true\">\n      <polyline points=\"0,26 14,22 28,24 42,16 56,18 70,10 84,14 98,6 120,3\" fill=\"none\" stroke=\"var(--v-color-primary)\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" vector-effect=\"non-scaling-stroke\" />\n    </svg>\n  </template>\n  <template v-else-if=\"w.kind === 'users'\">\n    <div class=\"demo-kpi\">\n      <span class=\"demo-kpi__icon\"><VIcon :icon=\"icons.users\" /></span>\n      <div>\n        <div class=\"demo-kpi__value\">8.421</div>\n        <VBadge variant=\"success\" size=\"sm\">+8%</VBadge>\n      </div>\n    </div>\n    <VGroupAvatar :members=\"[{ initials: 'SC' }, { initials: 'AL' }, { initials: 'JP' }, { initials: 'MR' }, { initials: 'TK' }]\" :max=\"4\" size=\"sm\" />\n  </template>\n  <template v-else-if=\"w.kind === 'traffic'\">\n    <div class=\"demo-list\">\n      <div v-for=\"s in [['Pesquisa orgânica', 64], ['Direto', 22], ['Redes sociais', 14]]\" :key=\"s[0]\">\n        <VProgress :value=\"s[1]\" size=\"sm\" :label=\"s[0] + ' · ' + s[1] + '%'\" />\n      </div>\n    </div>\n  </template>\n  <template v-else-if=\"w.kind === 'activity'\">\n    <ul class=\"demo-feed\">\n      <li v-for=\"a in [['Sarah Chen', 'criou um projeto', '2 min'], ['Alex Lima', 'atualizou o design system', '12 min'], ['João Pires', 'se cadastrou', '28 min'], ['Marta Reis', 'concluiu o backup', '1 h'], ['Tiago Kane', 'publicou a v1.2.0', '2 h']]\" :key=\"a[0]\">\n        <VAvatar :initials=\"a[0].split(' ').map((n) => n[0]).join('')\" size=\"sm\" />\n        <span class=\"demo-feed__text\"><strong>{{ a[0] }}</strong> {{ a[1] }}</span>\n        <span class=\"demo-feed__time\">{{ a[2] }}</span>\n      </li>\n    </ul>\n  </template>\n  <template v-else-if=\"w.kind === 'tasks'\">\n    <VProgress :value=\"60\" size=\"md\" label=\"3 de 5 concluídas\" />\n    <ul class=\"demo-tasks\">\n      <li v-for=\"t in [['Finalizar design', true], ['Implementar a grade', true], ['Escrever documentação', true], ['Adicionar testes', false]]\" :key=\"t[0]\" :data-done=\"t[1]\">\n        <VIcon :icon=\"icons.check\" size=\"sm\" /> {{ t[0] }}\n      </li>\n    </ul>\n  </template>\n  <template v-else-if=\"w.kind === 'goal'\">\n    <div class=\"demo-center\"><VProgress variant=\"circular\" :value=\"78\" label=\"78%\" /></div>\n  </template>\n  <template v-else-if=\"w.kind === 'status'\">\n    <div class=\"demo-badges\">\n      <VBadge variant=\"success\" dot>API operacional</VBadge>\n      <VBadge variant=\"warning\" dot>Fila de e-mails lenta</VBadge>\n      <VBadge variant=\"primary\" dot>Deploy em curso</VBadge>\n      <VBadge variant=\"danger\" dot>Webhook falhou</VBadge>\n    </div>\n  </template>\n\n          </VDashboardWidget>\n        </VDashboardWidgetGrid>\n      </div>",
+    "state": {
+     "args": {
+      "cols": 12,
+      "rowHeight": 128,
+      "gap": 4,
+      "editMode": true
+     },
+     "widgets": [
+      {
+       "id": "revenue",
+       "title": "Receita total",
+       "kind": "revenue",
+       "x": 0,
+       "y": 0,
+       "w": 4,
+       "h": 2
+      },
+      {
+       "id": "users",
+       "title": "Usuários ativos",
+       "kind": "users",
+       "x": 4,
+       "y": 0,
+       "w": 4,
+       "h": 2
+      },
+      {
+       "id": "activity",
+       "title": "Atividade recente",
+       "kind": "activity",
+       "x": 8,
+       "y": 0,
+       "w": 4,
+       "h": 4
+      },
+      {
+       "id": "tasks",
+       "title": "Tarefas",
+       "kind": "tasks",
+       "x": 0,
+       "y": 2,
+       "w": 4,
+       "h": 2
+      },
+      {
+       "id": "traffic",
+       "title": "Tráfego do site",
+       "kind": "traffic",
+       "x": 4,
+       "y": 2,
+       "w": 4,
+       "h": 2
+      }
+     ],
+     "layout": [
+      {
+       "id": "revenue",
+       "x": 0,
+       "y": 0,
+       "w": 4,
+       "h": 2
+      },
+      {
+       "id": "users",
+       "x": 4,
+       "y": 0,
+       "w": 4,
+       "h": 2
+      },
+      {
+       "id": "activity",
+       "x": 8,
+       "y": 0,
+       "w": 4,
+       "h": 4
+      },
+      {
+       "id": "tasks",
+       "x": 0,
+       "y": 2,
+       "w": 4,
+       "h": 2
+      },
+      {
+       "id": "traffic",
+       "x": 4,
+       "y": 2,
+       "w": 4,
+       "h": 2
+      }
+     ],
+     "icons": {
+      "dollar": {
+       "width": 24,
+       "height": 24,
+       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 2L12 22M16 4L10 4C7.7909 4 6 5.7909 6 8C6 10.2091 7.7909 12 10 12L14 12C16.2091 12 18 13.7909 18 16C18 18.2091 16.2091 20 14 20L8 20\"/>"
+      },
+      "users": {
+       "width": 24,
+       "height": 24,
+       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M8 14H10C13.3137 14 16 16.6863 16 20C16 20.5523 15.5523 21 15 21H3C2.44772 21 2 20.5523 2 20C2 16.6863 4.68629 14 8 14ZM9 4C10.6569 4 12 5.34315 12 7C12 8.65685 10.6569 10 9 10C7.34315 10 6 8.65685 6 7C6 5.34315 7.34315 4 9 4ZM16 4C17.6569 4 19 5.34315 19 7C19 8.65685 17.6569 10 16 10M18.3333 14.4713C20.554 15.409 22 17.589 22 20C22 20.5523 21.5523 21 21 21\"/>"
+      },
+      "check": {
+       "width": 24,
+       "height": 24,
+       "body": "<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2Z\"/><path d=\"M8 12L10.6667 15L16 9\"/></g>"
+      }
+     }
+    },
+    "kinds": {
+     "args": "plain",
+     "widgets": "ref",
+     "layout": "ref",
+     "icons": "plain",
+     "add": "plain",
+     "remove": "plain"
+    },
+    "fns": {
+     "add": "function add() {\n        const next = catalog.find((c) => !widgets.value.some((w) => w.id === c.id));\n        if (!next) return;\n        widgets.value = [...widgets.value, { ...next }];\n        layout.value = [...layout.value, { id: next.id, x: next.x, y: next.y, w: next.w, h: next.h }];\n      }",
+     "remove": "function remove(id) {\n        widgets.value = widgets.value.filter((w) => w.id !== id);\n        layout.value = layout.value.filter((l) => l.id !== id);\n      }"
+    },
+    "aliases": {},
+    "icons": {
+     "icons.dollar": "dollar-sign",
+     "icons.users": "users",
+     "icons.check": "circle-check"
+    }
+   }
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Tamanhos de widget em unidades da grade: **SM** 3 × 1, **MD** 4 × 2 e **LG** 6 × 2. O corpo do widget rola quando o conteúdo excede a altura.",
+   "args": {
+    "cols": 12,
+    "rowHeight": 128,
+    "gap": 4,
+    "editMode": false
+   },
+   "render": {
+    "template": "    <div class=\"demo-page\">\n      <component :is=\"'style'\">\n  .demo-kpi { display:flex; align-items:center; gap:var(--v-space-3); }\n  .demo-kpi__icon { display:inline-grid; place-items:center; width:40px; height:40px; border-radius:var(--v-radius-md); background:var(--v-color-surface-muted); color:var(--v-color-primary); }\n  .demo-kpi__value { font-size:var(--v-font-size-h2); font-weight:var(--v-font-weight-semibold); line-height:1.1; margin-bottom:var(--v-space-1); }\n  .demo-spark { width:100%; height:40px; margin-top:var(--v-space-3); }\n  .demo-list { display:flex; flex-direction:column; gap:var(--v-space-3); }\n  .demo-feed, .demo-tasks { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:var(--v-space-3); font-size:var(--v-font-size-text-small); }\n  .demo-feed li { display:flex; align-items:center; gap:var(--v-space-3); }\n  .demo-feed__text { flex:1; min-width:0; }\n  .demo-feed__time { color:var(--v-color-text-muted); white-space:nowrap; }\n  .demo-tasks { margin-top:var(--v-space-3); gap:var(--v-space-2); }\n  .demo-tasks li { display:flex; align-items:center; gap:var(--v-space-2); }\n  .demo-tasks li[data-done='true'] { color:var(--v-color-text-muted); text-decoration:line-through; }\n  .demo-center { display:grid; place-items:center; height:100%; }\n  .demo-badges { display:flex; flex-wrap:wrap; gap:var(--v-space-2); }\n  .demo-page { padding:var(--v-space-4); }\n</component>\n      <VDashboardWidgetGrid v-bind=\"args\">\n        <VDashboardWidget v-for=\"w in widgets\" :key=\"w.id\" :id=\"w.id\" :title=\"w.title\" :x=\"w.x\" :y=\"w.y\" :w=\"w.w\" :h=\"w.h\" :locked=\"w.locked\">\n          \n  <template v-if=\"w.kind === 'revenue'\">\n    <div class=\"demo-kpi\">\n      <span class=\"demo-kpi__icon\"><VIcon :icon=\"icons.dollar\" /></span>\n      <div>\n        <div class=\"demo-kpi__value\">€24.780</div>\n        <VBadge variant=\"success\" size=\"sm\">+12% vs. mês anterior</VBadge>\n      </div>\n    </div>\n    <svg class=\"demo-spark\" viewBox=\"0 0 120 32\" preserveAspectRatio=\"none\" aria-hidden=\"true\">\n      <polyline points=\"0,26 14,22 28,24 42,16 56,18 70,10 84,14 98,6 120,3\" fill=\"none\" stroke=\"var(--v-color-primary)\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" vector-effect=\"non-scaling-stroke\" />\n    </svg>\n  </template>\n  <template v-else-if=\"w.kind === 'users'\">\n    <div class=\"demo-kpi\">\n      <span class=\"demo-kpi__icon\"><VIcon :icon=\"icons.users\" /></span>\n      <div>\n        <div class=\"demo-kpi__value\">8.421</div>\n        <VBadge variant=\"success\" size=\"sm\">+8%</VBadge>\n      </div>\n    </div>\n    <VGroupAvatar :members=\"[{ initials: 'SC' }, { initials: 'AL' }, { initials: 'JP' }, { initials: 'MR' }, { initials: 'TK' }]\" :max=\"4\" size=\"sm\" />\n  </template>\n  <template v-else-if=\"w.kind === 'traffic'\">\n    <div class=\"demo-list\">\n      <div v-for=\"s in [['Pesquisa orgânica', 64], ['Direto', 22], ['Redes sociais', 14]]\" :key=\"s[0]\">\n        <VProgress :value=\"s[1]\" size=\"sm\" :label=\"s[0] + ' · ' + s[1] + '%'\" />\n      </div>\n    </div>\n  </template>\n  <template v-else-if=\"w.kind === 'activity'\">\n    <ul class=\"demo-feed\">\n      <li v-for=\"a in [['Sarah Chen', 'criou um projeto', '2 min'], ['Alex Lima', 'atualizou o design system', '12 min'], ['João Pires', 'se cadastrou', '28 min'], ['Marta Reis', 'concluiu o backup', '1 h'], ['Tiago Kane', 'publicou a v1.2.0', '2 h']]\" :key=\"a[0]\">\n        <VAvatar :initials=\"a[0].split(' ').map((n) => n[0]).join('')\" size=\"sm\" />\n        <span class=\"demo-feed__text\"><strong>{{ a[0] }}</strong> {{ a[1] }}</span>\n        <span class=\"demo-feed__time\">{{ a[2] }}</span>\n      </li>\n    </ul>\n  </template>\n  <template v-else-if=\"w.kind === 'tasks'\">\n    <VProgress :value=\"60\" size=\"md\" label=\"3 de 5 concluídas\" />\n    <ul class=\"demo-tasks\">\n      <li v-for=\"t in [['Finalizar design', true], ['Implementar a grade', true], ['Escrever documentação', true], ['Adicionar testes', false]]\" :key=\"t[0]\" :data-done=\"t[1]\">\n        <VIcon :icon=\"icons.check\" size=\"sm\" /> {{ t[0] }}\n      </li>\n    </ul>\n  </template>\n  <template v-else-if=\"w.kind === 'goal'\">\n    <div class=\"demo-center\"><VProgress variant=\"circular\" :value=\"78\" label=\"78%\" /></div>\n  </template>\n  <template v-else-if=\"w.kind === 'status'\">\n    <div class=\"demo-badges\">\n      <VBadge variant=\"success\" dot>API operacional</VBadge>\n      <VBadge variant=\"warning\" dot>Fila de e-mails lenta</VBadge>\n      <VBadge variant=\"primary\" dot>Deploy em curso</VBadge>\n      <VBadge variant=\"danger\" dot>Webhook falhou</VBadge>\n    </div>\n  </template>\n\n        </VDashboardWidget>\n      </VDashboardWidgetGrid>\n    </div>",
+    "state": {
+     "args": {
+      "cols": 12,
+      "rowHeight": 128,
+      "gap": 4,
+      "editMode": false
+     },
+     "icons": {
+      "dollar": {
+       "width": 24,
+       "height": 24,
+       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 2L12 22M16 4L10 4C7.7909 4 6 5.7909 6 8C6 10.2091 7.7909 12 10 12L14 12C16.2091 12 18 13.7909 18 16C18 18.2091 16.2091 20 14 20L8 20\"/>"
+      },
+      "users": {
+       "width": 24,
+       "height": 24,
+       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M8 14H10C13.3137 14 16 16.6863 16 20C16 20.5523 15.5523 21 15 21H3C2.44772 21 2 20.5523 2 20C2 16.6863 4.68629 14 8 14ZM9 4C10.6569 4 12 5.34315 12 7C12 8.65685 10.6569 10 9 10C7.34315 10 6 8.65685 6 7C6 5.34315 7.34315 4 9 4ZM16 4C17.6569 4 19 5.34315 19 7C19 8.65685 17.6569 10 16 10M18.3333 14.4713C20.554 15.409 22 17.589 22 20C22 20.5523 21.5523 21 21 21\"/>"
+      },
+      "check": {
+       "width": 24,
+       "height": 24,
+       "body": "<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2Z\"/><path d=\"M8 12L10.6667 15L16 9\"/></g>"
+      }
+     },
+     "widgets": [
+      {
+       "id": "sm",
+       "title": "SM · 3 × 1",
+       "kind": "status",
+       "x": 0,
+       "y": 0,
+       "w": 3,
+       "h": 1
+      },
+      {
+       "id": "md",
+       "title": "MD · 4 × 2",
+       "kind": "revenue",
+       "x": 3,
+       "y": 0,
+       "w": 4,
+       "h": 2
+      },
+      {
+       "id": "lg",
+       "title": "LG · 6 × 2",
+       "kind": "activity",
+       "x": 6,
+       "y": 0,
+       "w": 6,
+       "h": 2
+      },
+      {
+       "id": "goal",
+       "title": "SM · 3 × 1",
+       "kind": "goal",
+       "x": 0,
+       "y": 1,
+       "w": 3,
+       "h": 1
+      }
+     ]
+    },
+    "kinds": {
+     "args": "plain",
+     "icons": "plain",
+     "widgets": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {
+     "icons.dollar": "dollar-sign",
+     "icons.users": "users",
+     "icons.check": "circle-check"
+    }
+   }
+  },
+  {
+   "key": "LockedWidget",
+   "name": "Locked Widget",
+   "description": "Um widget com `locked` mostra um cadeado, não tem pegas e não pode ser movido, redimensionado nem removido; os outros widgets reorganizam-se à sua volta. `disabled` desativa o widget por completo.",
+   "args": {
+    "cols": 12,
+    "rowHeight": 128,
+    "gap": 4,
+    "editMode": true
+   },
+   "render": {
+    "template": "    <div class=\"demo-page\">\n      <component :is=\"'style'\">\n  .demo-kpi { display:flex; align-items:center; gap:var(--v-space-3); }\n  .demo-kpi__icon { display:inline-grid; place-items:center; width:40px; height:40px; border-radius:var(--v-radius-md); background:var(--v-color-surface-muted); color:var(--v-color-primary); }\n  .demo-kpi__value { font-size:var(--v-font-size-h2); font-weight:var(--v-font-weight-semibold); line-height:1.1; margin-bottom:var(--v-space-1); }\n  .demo-spark { width:100%; height:40px; margin-top:var(--v-space-3); }\n  .demo-list { display:flex; flex-direction:column; gap:var(--v-space-3); }\n  .demo-feed, .demo-tasks { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:var(--v-space-3); font-size:var(--v-font-size-text-small); }\n  .demo-feed li { display:flex; align-items:center; gap:var(--v-space-3); }\n  .demo-feed__text { flex:1; min-width:0; }\n  .demo-feed__time { color:var(--v-color-text-muted); white-space:nowrap; }\n  .demo-tasks { margin-top:var(--v-space-3); gap:var(--v-space-2); }\n  .demo-tasks li { display:flex; align-items:center; gap:var(--v-space-2); }\n  .demo-tasks li[data-done='true'] { color:var(--v-color-text-muted); text-decoration:line-through; }\n  .demo-center { display:grid; place-items:center; height:100%; }\n  .demo-badges { display:flex; flex-wrap:wrap; gap:var(--v-space-2); }\n  .demo-page { padding:var(--v-space-4); }\n</component>\n      <VDashboardWidgetGrid v-bind=\"args\">\n        <VDashboardWidget v-for=\"w in widgets\" :key=\"w.id\" :id=\"w.id\" :title=\"w.title\" :x=\"w.x\" :y=\"w.y\" :w=\"w.w\" :h=\"w.h\" :locked=\"w.locked\">\n          \n  <template v-if=\"w.kind === 'revenue'\">\n    <div class=\"demo-kpi\">\n      <span class=\"demo-kpi__icon\"><VIcon :icon=\"icons.dollar\" /></span>\n      <div>\n        <div class=\"demo-kpi__value\">€24.780</div>\n        <VBadge variant=\"success\" size=\"sm\">+12% vs. mês anterior</VBadge>\n      </div>\n    </div>\n    <svg class=\"demo-spark\" viewBox=\"0 0 120 32\" preserveAspectRatio=\"none\" aria-hidden=\"true\">\n      <polyline points=\"0,26 14,22 28,24 42,16 56,18 70,10 84,14 98,6 120,3\" fill=\"none\" stroke=\"var(--v-color-primary)\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" vector-effect=\"non-scaling-stroke\" />\n    </svg>\n  </template>\n  <template v-else-if=\"w.kind === 'users'\">\n    <div class=\"demo-kpi\">\n      <span class=\"demo-kpi__icon\"><VIcon :icon=\"icons.users\" /></span>\n      <div>\n        <div class=\"demo-kpi__value\">8.421</div>\n        <VBadge variant=\"success\" size=\"sm\">+8%</VBadge>\n      </div>\n    </div>\n    <VGroupAvatar :members=\"[{ initials: 'SC' }, { initials: 'AL' }, { initials: 'JP' }, { initials: 'MR' }, { initials: 'TK' }]\" :max=\"4\" size=\"sm\" />\n  </template>\n  <template v-else-if=\"w.kind === 'traffic'\">\n    <div class=\"demo-list\">\n      <div v-for=\"s in [['Pesquisa orgânica', 64], ['Direto', 22], ['Redes sociais', 14]]\" :key=\"s[0]\">\n        <VProgress :value=\"s[1]\" size=\"sm\" :label=\"s[0] + ' · ' + s[1] + '%'\" />\n      </div>\n    </div>\n  </template>\n  <template v-else-if=\"w.kind === 'activity'\">\n    <ul class=\"demo-feed\">\n      <li v-for=\"a in [['Sarah Chen', 'criou um projeto', '2 min'], ['Alex Lima', 'atualizou o design system', '12 min'], ['João Pires', 'se cadastrou', '28 min'], ['Marta Reis', 'concluiu o backup', '1 h'], ['Tiago Kane', 'publicou a v1.2.0', '2 h']]\" :key=\"a[0]\">\n        <VAvatar :initials=\"a[0].split(' ').map((n) => n[0]).join('')\" size=\"sm\" />\n        <span class=\"demo-feed__text\"><strong>{{ a[0] }}</strong> {{ a[1] }}</span>\n        <span class=\"demo-feed__time\">{{ a[2] }}</span>\n      </li>\n    </ul>\n  </template>\n  <template v-else-if=\"w.kind === 'tasks'\">\n    <VProgress :value=\"60\" size=\"md\" label=\"3 de 5 concluídas\" />\n    <ul class=\"demo-tasks\">\n      <li v-for=\"t in [['Finalizar design', true], ['Implementar a grade', true], ['Escrever documentação', true], ['Adicionar testes', false]]\" :key=\"t[0]\" :data-done=\"t[1]\">\n        <VIcon :icon=\"icons.check\" size=\"sm\" /> {{ t[0] }}\n      </li>\n    </ul>\n  </template>\n  <template v-else-if=\"w.kind === 'goal'\">\n    <div class=\"demo-center\"><VProgress variant=\"circular\" :value=\"78\" label=\"78%\" /></div>\n  </template>\n  <template v-else-if=\"w.kind === 'status'\">\n    <div class=\"demo-badges\">\n      <VBadge variant=\"success\" dot>API operacional</VBadge>\n      <VBadge variant=\"warning\" dot>Fila de e-mails lenta</VBadge>\n      <VBadge variant=\"primary\" dot>Deploy em curso</VBadge>\n      <VBadge variant=\"danger\" dot>Webhook falhou</VBadge>\n    </div>\n  </template>\n\n        </VDashboardWidget>\n      </VDashboardWidgetGrid>\n    </div>",
+    "state": {
+     "args": {
+      "cols": 12,
+      "rowHeight": 128,
+      "gap": 4,
+      "editMode": true
+     },
+     "icons": {
+      "dollar": {
+       "width": 24,
+       "height": 24,
+       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 2L12 22M16 4L10 4C7.7909 4 6 5.7909 6 8C6 10.2091 7.7909 12 10 12L14 12C16.2091 12 18 13.7909 18 16C18 18.2091 16.2091 20 14 20L8 20\"/>"
+      },
+      "users": {
+       "width": 24,
+       "height": 24,
+       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M8 14H10C13.3137 14 16 16.6863 16 20C16 20.5523 15.5523 21 15 21H3C2.44772 21 2 20.5523 2 20C2 16.6863 4.68629 14 8 14ZM9 4C10.6569 4 12 5.34315 12 7C12 8.65685 10.6569 10 9 10C7.34315 10 6 8.65685 6 7C6 5.34315 7.34315 4 9 4ZM16 4C17.6569 4 19 5.34315 19 7C19 8.65685 17.6569 10 16 10M18.3333 14.4713C20.554 15.409 22 17.589 22 20C22 20.5523 21.5523 21 21 21\"/>"
+      },
+      "check": {
+       "width": 24,
+       "height": 24,
+       "body": "<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2Z\"/><path d=\"M8 12L10.6667 15L16 9\"/></g>"
+      }
+     },
+     "widgets": [
+      {
+       "id": "goal",
+       "title": "Progresso da equipe",
+       "kind": "goal",
+       "x": 0,
+       "y": 0,
+       "w": 4,
+       "h": 3,
+       "locked": true
+      },
+      {
+       "id": "revenue",
+       "title": "Receita total",
+       "kind": "revenue",
+       "x": 4,
+       "y": 0,
+       "w": 4,
+       "h": 2
+      },
+      {
+       "id": "status",
+       "title": "Estado dos serviços",
+       "kind": "status",
+       "x": 8,
+       "y": 0,
+       "w": 4,
+       "h": 2
+      }
+     ]
+    },
+    "kinds": {
+     "args": "plain",
+     "icons": "plain",
+     "widgets": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {
+     "icons.dollar": "dollar-sign",
+     "icons.users": "users",
+     "icons.check": "circle-check"
+    }
+   }
+  },
+  {
+   "key": "ResponsiveColumns",
+   "name": "Responsive Columns",
+   "description": "`cols` aceita um mapa por breakpoint (`{ default: 1, sm: 4, md: 8, lg: 12 }`) avaliado contra a **largura da própria grade**, não do tela. Arraste o canto inferior direito do container para estreitá-lo: os widgets são limitados às colunas disponíveis e se empilham.",
+   "args": {
+    "cols": {
+     "default": 1,
+     "sm": 4,
+     "md": 8,
+     "lg": 12
+    },
+    "rowHeight": 128,
+    "gap": 4,
+    "editMode": false
+   },
+   "render": {
+    "template": "      <div class=\"demo-page\">\n        <component :is=\"'style'\">\n  .demo-kpi { display:flex; align-items:center; gap:var(--v-space-3); }\n  .demo-kpi__icon { display:inline-grid; place-items:center; width:40px; height:40px; border-radius:var(--v-radius-md); background:var(--v-color-surface-muted); color:var(--v-color-primary); }\n  .demo-kpi__value { font-size:var(--v-font-size-h2); font-weight:var(--v-font-weight-semibold); line-height:1.1; margin-bottom:var(--v-space-1); }\n  .demo-spark { width:100%; height:40px; margin-top:var(--v-space-3); }\n  .demo-list { display:flex; flex-direction:column; gap:var(--v-space-3); }\n  .demo-feed, .demo-tasks { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:var(--v-space-3); font-size:var(--v-font-size-text-small); }\n  .demo-feed li { display:flex; align-items:center; gap:var(--v-space-3); }\n  .demo-feed__text { flex:1; min-width:0; }\n  .demo-feed__time { color:var(--v-color-text-muted); white-space:nowrap; }\n  .demo-tasks { margin-top:var(--v-space-3); gap:var(--v-space-2); }\n  .demo-tasks li { display:flex; align-items:center; gap:var(--v-space-2); }\n  .demo-tasks li[data-done='true'] { color:var(--v-color-text-muted); text-decoration:line-through; }\n  .demo-center { display:grid; place-items:center; height:100%; }\n  .demo-badges { display:flex; flex-wrap:wrap; gap:var(--v-space-2); }\n  .demo-page { padding:var(--v-space-4); }\n</component>\n        <div style=\"resize:horizontal;overflow:auto;width:100%;max-width:100%;min-width:280px;border-right:2px dashed var(--v-color-border)\">\n          <VDashboardWidgetGrid v-bind=\"args\">\n            <VDashboardWidget v-for=\"w in widgets\" :key=\"w.id\" :id=\"w.id\" :title=\"w.title\" :x=\"w.x\" :y=\"w.y\" :w=\"w.w\" :h=\"w.h\">\n              \n  <template v-if=\"w.kind === 'revenue'\">\n    <div class=\"demo-kpi\">\n      <span class=\"demo-kpi__icon\"><VIcon :icon=\"icons.dollar\" /></span>\n      <div>\n        <div class=\"demo-kpi__value\">€24.780</div>\n        <VBadge variant=\"success\" size=\"sm\">+12% vs. mês anterior</VBadge>\n      </div>\n    </div>\n    <svg class=\"demo-spark\" viewBox=\"0 0 120 32\" preserveAspectRatio=\"none\" aria-hidden=\"true\">\n      <polyline points=\"0,26 14,22 28,24 42,16 56,18 70,10 84,14 98,6 120,3\" fill=\"none\" stroke=\"var(--v-color-primary)\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" vector-effect=\"non-scaling-stroke\" />\n    </svg>\n  </template>\n  <template v-else-if=\"w.kind === 'users'\">\n    <div class=\"demo-kpi\">\n      <span class=\"demo-kpi__icon\"><VIcon :icon=\"icons.users\" /></span>\n      <div>\n        <div class=\"demo-kpi__value\">8.421</div>\n        <VBadge variant=\"success\" size=\"sm\">+8%</VBadge>\n      </div>\n    </div>\n    <VGroupAvatar :members=\"[{ initials: 'SC' }, { initials: 'AL' }, { initials: 'JP' }, { initials: 'MR' }, { initials: 'TK' }]\" :max=\"4\" size=\"sm\" />\n  </template>\n  <template v-else-if=\"w.kind === 'traffic'\">\n    <div class=\"demo-list\">\n      <div v-for=\"s in [['Pesquisa orgânica', 64], ['Direto', 22], ['Redes sociais', 14]]\" :key=\"s[0]\">\n        <VProgress :value=\"s[1]\" size=\"sm\" :label=\"s[0] + ' · ' + s[1] + '%'\" />\n      </div>\n    </div>\n  </template>\n  <template v-else-if=\"w.kind === 'activity'\">\n    <ul class=\"demo-feed\">\n      <li v-for=\"a in [['Sarah Chen', 'criou um projeto', '2 min'], ['Alex Lima', 'atualizou o design system', '12 min'], ['João Pires', 'se cadastrou', '28 min'], ['Marta Reis', 'concluiu o backup', '1 h'], ['Tiago Kane', 'publicou a v1.2.0', '2 h']]\" :key=\"a[0]\">\n        <VAvatar :initials=\"a[0].split(' ').map((n) => n[0]).join('')\" size=\"sm\" />\n        <span class=\"demo-feed__text\"><strong>{{ a[0] }}</strong> {{ a[1] }}</span>\n        <span class=\"demo-feed__time\">{{ a[2] }}</span>\n      </li>\n    </ul>\n  </template>\n  <template v-else-if=\"w.kind === 'tasks'\">\n    <VProgress :value=\"60\" size=\"md\" label=\"3 de 5 concluídas\" />\n    <ul class=\"demo-tasks\">\n      <li v-for=\"t in [['Finalizar design', true], ['Implementar a grade', true], ['Escrever documentação', true], ['Adicionar testes', false]]\" :key=\"t[0]\" :data-done=\"t[1]\">\n        <VIcon :icon=\"icons.check\" size=\"sm\" /> {{ t[0] }}\n      </li>\n    </ul>\n  </template>\n  <template v-else-if=\"w.kind === 'goal'\">\n    <div class=\"demo-center\"><VProgress variant=\"circular\" :value=\"78\" label=\"78%\" /></div>\n  </template>\n  <template v-else-if=\"w.kind === 'status'\">\n    <div class=\"demo-badges\">\n      <VBadge variant=\"success\" dot>API operacional</VBadge>\n      <VBadge variant=\"warning\" dot>Fila de e-mails lenta</VBadge>\n      <VBadge variant=\"primary\" dot>Deploy em curso</VBadge>\n      <VBadge variant=\"danger\" dot>Webhook falhou</VBadge>\n    </div>\n  </template>\n\n            </VDashboardWidget>\n          </VDashboardWidgetGrid>\n        </div>\n      </div>",
+    "state": {
+     "args": {
+      "cols": {
+       "default": 1,
+       "sm": 4,
+       "md": 8,
+       "lg": 12
+      },
+      "rowHeight": 128,
+      "gap": 4,
+      "editMode": false
+     },
+     "widgets": [
+      {
+       "id": "revenue",
+       "title": "Receita total",
+       "kind": "revenue",
+       "x": 0,
+       "y": 0,
+       "w": 4,
+       "h": 2
+      },
+      {
+       "id": "users",
+       "title": "Usuários ativos",
+       "kind": "users",
+       "x": 4,
+       "y": 0,
+       "w": 4,
+       "h": 2
+      },
+      {
+       "id": "activity",
+       "title": "Atividade recente",
+       "kind": "activity",
+       "x": 8,
+       "y": 0,
+       "w": 4,
+       "h": 4
+      },
+      {
+       "id": "tasks",
+       "title": "Tarefas",
+       "kind": "tasks",
+       "x": 0,
+       "y": 2,
+       "w": 4,
+       "h": 2
+      },
+      {
+       "id": "traffic",
+       "title": "Tráfego do site",
+       "kind": "traffic",
+       "x": 4,
+       "y": 2,
+       "w": 4,
+       "h": 2
+      }
+     ],
+     "icons": {
+      "dollar": {
+       "width": 24,
+       "height": 24,
+       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 2L12 22M16 4L10 4C7.7909 4 6 5.7909 6 8C6 10.2091 7.7909 12 10 12L14 12C16.2091 12 18 13.7909 18 16C18 18.2091 16.2091 20 14 20L8 20\"/>"
+      },
+      "users": {
+       "width": 24,
+       "height": 24,
+       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M8 14H10C13.3137 14 16 16.6863 16 20C16 20.5523 15.5523 21 15 21H3C2.44772 21 2 20.5523 2 20C2 16.6863 4.68629 14 8 14ZM9 4C10.6569 4 12 5.34315 12 7C12 8.65685 10.6569 10 9 10C7.34315 10 6 8.65685 6 7C6 5.34315 7.34315 4 9 4ZM16 4C17.6569 4 19 5.34315 19 7C19 8.65685 17.6569 10 16 10M18.3333 14.4713C20.554 15.409 22 17.589 22 20C22 20.5523 21.5523 21 21 21\"/>"
+      },
+      "check": {
+       "width": 24,
+       "height": 24,
+       "body": "<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2Z\"/><path d=\"M8 12L10.6667 15L16 9\"/></g>"
+      }
+     }
+    },
+    "kinds": {
+     "args": "plain",
+     "widgets": "plain",
+     "icons": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {
+     "icons.dollar": "dollar-sign",
+     "icons.users": "users",
+     "icons.check": "circle-check"
+    }
+   }
+  },
+  {
+   "key": "CompactVariant",
+   "name": "Compact Variant",
+   "description": "Variante `compact`: linhas mais baixas (`rowHeight=100`) e espaçamento reduzido para maior densidade de informação.",
+   "args": {
+    "cols": 12,
+    "rowHeight": 100,
+    "gap": 2,
+    "editMode": false,
+    "variant": "compact"
+   },
+   "render": {
+    "template": "    <div class=\"demo-page\">\n      <component :is=\"'style'\">\n  .demo-kpi { display:flex; align-items:center; gap:var(--v-space-3); }\n  .demo-kpi__icon { display:inline-grid; place-items:center; width:40px; height:40px; border-radius:var(--v-radius-md); background:var(--v-color-surface-muted); color:var(--v-color-primary); }\n  .demo-kpi__value { font-size:var(--v-font-size-h2); font-weight:var(--v-font-weight-semibold); line-height:1.1; margin-bottom:var(--v-space-1); }\n  .demo-spark { width:100%; height:40px; margin-top:var(--v-space-3); }\n  .demo-list { display:flex; flex-direction:column; gap:var(--v-space-3); }\n  .demo-feed, .demo-tasks { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:var(--v-space-3); font-size:var(--v-font-size-text-small); }\n  .demo-feed li { display:flex; align-items:center; gap:var(--v-space-3); }\n  .demo-feed__text { flex:1; min-width:0; }\n  .demo-feed__time { color:var(--v-color-text-muted); white-space:nowrap; }\n  .demo-tasks { margin-top:var(--v-space-3); gap:var(--v-space-2); }\n  .demo-tasks li { display:flex; align-items:center; gap:var(--v-space-2); }\n  .demo-tasks li[data-done='true'] { color:var(--v-color-text-muted); text-decoration:line-through; }\n  .demo-center { display:grid; place-items:center; height:100%; }\n  .demo-badges { display:flex; flex-wrap:wrap; gap:var(--v-space-2); }\n  .demo-page { padding:var(--v-space-4); }\n</component>\n      <VDashboardWidgetGrid v-bind=\"args\">\n        <VDashboardWidget v-for=\"w in widgets\" :key=\"w.id\" :id=\"w.id\" :title=\"w.title\" :x=\"w.x\" :y=\"w.y\" :w=\"w.w\" :h=\"w.h\" :locked=\"w.locked\">\n          \n  <template v-if=\"w.kind === 'revenue'\">\n    <div class=\"demo-kpi\">\n      <span class=\"demo-kpi__icon\"><VIcon :icon=\"icons.dollar\" /></span>\n      <div>\n        <div class=\"demo-kpi__value\">€24.780</div>\n        <VBadge variant=\"success\" size=\"sm\">+12% vs. mês anterior</VBadge>\n      </div>\n    </div>\n    <svg class=\"demo-spark\" viewBox=\"0 0 120 32\" preserveAspectRatio=\"none\" aria-hidden=\"true\">\n      <polyline points=\"0,26 14,22 28,24 42,16 56,18 70,10 84,14 98,6 120,3\" fill=\"none\" stroke=\"var(--v-color-primary)\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\" vector-effect=\"non-scaling-stroke\" />\n    </svg>\n  </template>\n  <template v-else-if=\"w.kind === 'users'\">\n    <div class=\"demo-kpi\">\n      <span class=\"demo-kpi__icon\"><VIcon :icon=\"icons.users\" /></span>\n      <div>\n        <div class=\"demo-kpi__value\">8.421</div>\n        <VBadge variant=\"success\" size=\"sm\">+8%</VBadge>\n      </div>\n    </div>\n    <VGroupAvatar :members=\"[{ initials: 'SC' }, { initials: 'AL' }, { initials: 'JP' }, { initials: 'MR' }, { initials: 'TK' }]\" :max=\"4\" size=\"sm\" />\n  </template>\n  <template v-else-if=\"w.kind === 'traffic'\">\n    <div class=\"demo-list\">\n      <div v-for=\"s in [['Pesquisa orgânica', 64], ['Direto', 22], ['Redes sociais', 14]]\" :key=\"s[0]\">\n        <VProgress :value=\"s[1]\" size=\"sm\" :label=\"s[0] + ' · ' + s[1] + '%'\" />\n      </div>\n    </div>\n  </template>\n  <template v-else-if=\"w.kind === 'activity'\">\n    <ul class=\"demo-feed\">\n      <li v-for=\"a in [['Sarah Chen', 'criou um projeto', '2 min'], ['Alex Lima', 'atualizou o design system', '12 min'], ['João Pires', 'se cadastrou', '28 min'], ['Marta Reis', 'concluiu o backup', '1 h'], ['Tiago Kane', 'publicou a v1.2.0', '2 h']]\" :key=\"a[0]\">\n        <VAvatar :initials=\"a[0].split(' ').map((n) => n[0]).join('')\" size=\"sm\" />\n        <span class=\"demo-feed__text\"><strong>{{ a[0] }}</strong> {{ a[1] }}</span>\n        <span class=\"demo-feed__time\">{{ a[2] }}</span>\n      </li>\n    </ul>\n  </template>\n  <template v-else-if=\"w.kind === 'tasks'\">\n    <VProgress :value=\"60\" size=\"md\" label=\"3 de 5 concluídas\" />\n    <ul class=\"demo-tasks\">\n      <li v-for=\"t in [['Finalizar design', true], ['Implementar a grade', true], ['Escrever documentação', true], ['Adicionar testes', false]]\" :key=\"t[0]\" :data-done=\"t[1]\">\n        <VIcon :icon=\"icons.check\" size=\"sm\" /> {{ t[0] }}\n      </li>\n    </ul>\n  </template>\n  <template v-else-if=\"w.kind === 'goal'\">\n    <div class=\"demo-center\"><VProgress variant=\"circular\" :value=\"78\" label=\"78%\" /></div>\n  </template>\n  <template v-else-if=\"w.kind === 'status'\">\n    <div class=\"demo-badges\">\n      <VBadge variant=\"success\" dot>API operacional</VBadge>\n      <VBadge variant=\"warning\" dot>Fila de e-mails lenta</VBadge>\n      <VBadge variant=\"primary\" dot>Deploy em curso</VBadge>\n      <VBadge variant=\"danger\" dot>Webhook falhou</VBadge>\n    </div>\n  </template>\n\n        </VDashboardWidget>\n      </VDashboardWidgetGrid>\n    </div>",
+    "state": {
+     "args": {
+      "cols": 12,
+      "rowHeight": 100,
+      "gap": 2,
+      "editMode": false,
+      "variant": "compact"
+     },
+     "widgets": [
+      {
+       "id": "revenue",
+       "title": "Receita total",
+       "kind": "revenue",
+       "x": 0,
+       "y": 0,
+       "w": 4,
+       "h": 2
+      },
+      {
+       "id": "users",
+       "title": "Usuários ativos",
+       "kind": "users",
+       "x": 4,
+       "y": 0,
+       "w": 4,
+       "h": 2
+      },
+      {
+       "id": "activity",
+       "title": "Atividade recente",
+       "kind": "activity",
+       "x": 8,
+       "y": 0,
+       "w": 4,
+       "h": 4
+      },
+      {
+       "id": "tasks",
+       "title": "Tarefas",
+       "kind": "tasks",
+       "x": 0,
+       "y": 2,
+       "w": 4,
+       "h": 2
+      },
+      {
+       "id": "traffic",
+       "title": "Tráfego do site",
+       "kind": "traffic",
+       "x": 4,
+       "y": 2,
+       "w": 4,
+       "h": 2
+      }
+     ],
+     "icons": {
+      "dollar": {
+       "width": 24,
+       "height": 24,
+       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M12 2L12 22M16 4L10 4C7.7909 4 6 5.7909 6 8C6 10.2091 7.7909 12 10 12L14 12C16.2091 12 18 13.7909 18 16C18 18.2091 16.2091 20 14 20L8 20\"/>"
+      },
+      "users": {
+       "width": 24,
+       "height": 24,
+       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M8 14H10C13.3137 14 16 16.6863 16 20C16 20.5523 15.5523 21 15 21H3C2.44772 21 2 20.5523 2 20C2 16.6863 4.68629 14 8 14ZM9 4C10.6569 4 12 5.34315 12 7C12 8.65685 10.6569 10 9 10C7.34315 10 6 8.65685 6 7C6 5.34315 7.34315 4 9 4ZM16 4C17.6569 4 19 5.34315 19 7C19 8.65685 17.6569 10 16 10M18.3333 14.4713C20.554 15.409 22 17.589 22 20C22 20.5523 21.5523 21 21 21\"/>"
+      },
+      "check": {
+       "width": 24,
+       "height": 24,
+       "body": "<g fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"><path d=\"M12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2Z\"/><path d=\"M8 12L10.6667 15L16 9\"/></g>"
+      }
+     }
+    },
+    "kinds": {
+     "args": "plain",
+     "widgets": "plain",
+     "icons": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {
+     "icons.dollar": "dollar-sign",
+     "icons.users": "users",
+     "icons.check": "circle-check"
+    }
+   }
+  }
+ ],
+ "playgroundArgs": {
+  "cols": 12,
+  "rowHeight": 128,
+  "gap": 4,
+  "editMode": false
+ },
+ "docs": {
+  "accessibility": "1. **Keyboard navigation (Tab, Arrow keys)** — (ambas as páginas) navegação sequencial e por setas entre widgets.\n2. **ARIA roles for grid and widgets / ARIA roles and labels** — `role=\"grid\"`, `role=\"gridcell\"`/`article`, `aria-label` do widget.\n3. **Focusable drag and resize handles** — pegas focáveis e operáveis por teclado.\n4. **Resizable via keyboard (Shift + Arrow)** — (página 2) redimensionar com Shift + setas.\n5. **Screen reader announcements / Screen reader friendly** — mudanças de layout anunciadas via `aria-live`.\n6. **Visible focus states** — anel de foco sempre visível.\n7. **Sufficient color contrast** — texto e indicadores com contraste suficiente.\n8. **Works with assistive technologies** — compatível com tecnologias de apoio.\n9. **Respects / Supports reduced motion preference** — `prefers-reduced-motion: reduce` desliga animações."
+ },
+ "libCategory": "grid",
+ "navParent": null
+}

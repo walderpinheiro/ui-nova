@@ -1,0 +1,494 @@
+{
+ "name": "VStepper",
+ "slug": "vstepper",
+ "category": "navegacao",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/navigation/VStepper/VStepper.vue",
+ "typesFile": "src/components/navigation/VStepper/VStepper.types.ts",
+ "storyFile": "src/components/navigation/VStepper/VStepper.stories.ts",
+ "title": "Stepper",
+ "description": "Componente VueUI Nova para **stepper**, seguindo tokens semânticos e Light Mode como referência principal.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "modelValue",
+   "type": "string | number",
+   "expandedType": "string | number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VStepper/VStepper.types.ts",
+   "default": null
+  },
+  {
+   "name": "steps",
+   "type": "VStepperStep[]",
+   "expandedType": "VStepperStep[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/navigation/VStepper/VStepper.types.ts",
+   "default": null
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VStepper/VStepper.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "loading",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VStepper/VStepper.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "size",
+   "type": "VStepperSize",
+   "expandedType": "VStepperSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/navigation/VStepper/VStepper.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "variant",
+   "type": "VStepperVariant",
+   "expandedType": "VStepperVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "primary",
+     "subtle"
+    ]
+   },
+   "declaredIn": "src/components/navigation/VStepper/VStepper.types.ts",
+   "default": "\"default\"",
+   "defaultValue": "default"
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VStepper/VStepper.types.ts",
+   "default": null
+  }
+ ],
+ "events": [
+  {
+   "name": "update:modelValue",
+   "payload": "value: string | number",
+   "description": ""
+  },
+  {
+   "name": "step-click",
+   "payload": "step: VStepperStep",
+   "description": ""
+  }
+ ],
+ "slots": [],
+ "defaults": {
+  "disabled": false,
+  "loading": false,
+  "size": "md",
+  "variant": "default"
+ },
+ "hasModel": true,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo.",
+   "args": {
+    "modelValue": "profile",
+    "steps": [
+     {
+      "value": "account",
+      "label": "Account"
+     },
+     {
+      "value": "profile",
+      "label": "Profile"
+     },
+     {
+      "value": "review",
+      "label": "Review"
+     },
+     {
+      "value": "confirm",
+      "label": "Confirm"
+     }
+    ],
+    "size": "md",
+    "variant": "default"
+   },
+   "render": null
+  },
+  {
+   "key": "FirstStep",
+   "name": "First Step",
+   "description": "Variação **First Step**. Props: `modelValue=\"account\"`.",
+   "args": {
+    "modelValue": "account",
+    "steps": [
+     {
+      "value": "account",
+      "label": "Account"
+     },
+     {
+      "value": "profile",
+      "label": "Profile"
+     },
+     {
+      "value": "review",
+      "label": "Review"
+     },
+     {
+      "value": "confirm",
+      "label": "Confirm"
+     }
+    ],
+    "size": "md",
+    "variant": "default"
+   },
+   "render": null
+  },
+  {
+   "key": "LastStep",
+   "name": "Last Step",
+   "description": "Variação **Last Step**. Props: `modelValue=\"confirm\"`.",
+   "args": {
+    "modelValue": "confirm",
+    "steps": [
+     {
+      "value": "account",
+      "label": "Account"
+     },
+     {
+      "value": "profile",
+      "label": "Profile"
+     },
+     {
+      "value": "review",
+      "label": "Review"
+     },
+     {
+      "value": "confirm",
+      "label": "Confirm"
+     }
+    ],
+    "size": "md",
+    "variant": "default"
+   },
+   "render": null
+  },
+  {
+   "key": "WithDescriptions",
+   "name": "With Descriptions",
+   "description": "Variação **Com Descriptions**. Props: `modelValue=\"profile\"`.",
+   "args": {
+    "modelValue": "profile",
+    "steps": [
+     {
+      "value": "account",
+      "label": "Account",
+      "description": "Sign in details"
+     },
+     {
+      "value": "profile",
+      "label": "Profile",
+      "description": "Personal info"
+     },
+     {
+      "value": "review",
+      "label": "Review",
+      "description": "Verify data"
+     },
+     {
+      "value": "confirm",
+      "label": "Confirm",
+      "description": "Finish setup"
+     }
+    ],
+    "size": "md",
+    "variant": "default"
+   },
+   "render": null
+  },
+  {
+   "key": "Interactive",
+   "name": "Interactive",
+   "description": "Variação **Interativo**. Interativo: o estado é mantido na própria story (`v-model`).",
+   "args": {
+    "modelValue": "profile",
+    "steps": [
+     {
+      "value": "account",
+      "label": "Account"
+     },
+     {
+      "value": "profile",
+      "label": "Profile"
+     },
+     {
+      "value": "review",
+      "label": "Review"
+     },
+     {
+      "value": "confirm",
+      "label": "Confirm"
+     }
+    ],
+    "size": "md",
+    "variant": "default"
+   },
+   "render": {
+    "template": "<div>\n  <VStepper v-bind=\"args\" v-model=\"current\" />\n  <p style=\"margin-top:12px;color:var(--v-color-text-muted);font-size:14px;\">Current step: {{ current }}</p>\n</div>",
+    "state": {
+     "args": {
+      "modelValue": "profile",
+      "steps": [
+       {
+        "value": "account",
+        "label": "Account"
+       },
+       {
+        "value": "profile",
+        "label": "Profile"
+       },
+       {
+        "value": "review",
+        "label": "Review"
+       },
+       {
+        "value": "confirm",
+        "label": "Confirm"
+       }
+      ],
+      "size": "md",
+      "variant": "default"
+     },
+     "current": "profile"
+    },
+    "kinds": {
+     "args": "plain",
+     "current": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "Variação **Desabilitado**. Props: `disabled=true`.",
+   "args": {
+    "modelValue": "profile",
+    "steps": [
+     {
+      "value": "account",
+      "label": "Account"
+     },
+     {
+      "value": "profile",
+      "label": "Profile"
+     },
+     {
+      "value": "review",
+      "label": "Review"
+     },
+     {
+      "value": "confirm",
+      "label": "Confirm"
+     }
+    ],
+    "size": "md",
+    "variant": "default",
+    "disabled": true
+   },
+   "render": null
+  },
+  {
+   "key": "Loading",
+   "name": "Loading",
+   "description": "Variação **Carregando**. Props: `loading=true`.",
+   "args": {
+    "modelValue": "profile",
+    "steps": [
+     {
+      "value": "account",
+      "label": "Account"
+     },
+     {
+      "value": "profile",
+      "label": "Profile"
+     },
+     {
+      "value": "review",
+      "label": "Review"
+     },
+     {
+      "value": "confirm",
+      "label": "Confirm"
+     }
+    ],
+    "size": "md",
+    "variant": "default",
+    "loading": true
+   },
+   "render": null
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Variação **Tamanhos**.",
+   "args": {
+    "modelValue": "profile",
+    "steps": [
+     {
+      "value": "account",
+      "label": "Account"
+     },
+     {
+      "value": "profile",
+      "label": "Profile"
+     },
+     {
+      "value": "review",
+      "label": "Review"
+     },
+     {
+      "value": "confirm",
+      "label": "Confirm"
+     }
+    ],
+    "size": "md",
+    "variant": "default"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-direction:column;gap:24px;\">\n  <VStepper size=\"sm\" model-value=\"profile\" />\n  <VStepper size=\"md\" model-value=\"profile\" />\n  <VStepper size=\"lg\" model-value=\"profile\" />\n</div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Variants",
+   "name": "Variants",
+   "description": "Variação **Variantes**.",
+   "args": {
+    "modelValue": "profile",
+    "steps": [
+     {
+      "value": "account",
+      "label": "Account"
+     },
+     {
+      "value": "profile",
+      "label": "Profile"
+     },
+     {
+      "value": "review",
+      "label": "Review"
+     },
+     {
+      "value": "confirm",
+      "label": "Confirm"
+     }
+    ],
+    "size": "md",
+    "variant": "default"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-direction:column;gap:24px;\">\n  <VStepper variant=\"default\" model-value=\"review\" />\n  <VStepper variant=\"primary\" model-value=\"review\" />\n  <VStepper variant=\"subtle\" model-value=\"review\" />\n</div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  }
+ ],
+ "playgroundArgs": {
+  "modelValue": "profile",
+  "steps": [
+   {
+    "value": "account",
+    "label": "Account"
+   },
+   {
+    "value": "profile",
+    "label": "Profile"
+   },
+   {
+    "value": "review",
+    "label": "Review"
+   },
+   {
+    "value": "confirm",
+    "label": "Confirm"
+   }
+  ],
+  "size": "md",
+  "variant": "default"
+ },
+ "docs": {
+  "accessibility": "Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.",
+  "states": "Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | background/transform | 100ms | standard |\n| Focus | outline/box-shadow | 100ms | standard |\n| Enter/Exit | opacity/transform | 160ms | standard |\n\nRespeitar `prefers-reduced-motion`.",
+  "anatomy": ""
+ },
+ "libCategory": "navigation",
+ "navParent": null
+}

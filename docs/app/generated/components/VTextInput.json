@@ -1,0 +1,530 @@
+{
+ "name": "VTextInput",
+ "slug": "vtextinput",
+ "category": "formularios",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/form/VTextInput/VTextInput.vue",
+ "typesFile": "src/components/form/VTextInput/VTextInput.types.ts",
+ "storyFile": "src/components/form/VTextInput/VTextInput.stories.ts",
+ "title": "Text Input",
+ "description": "Campo de texto de linha única para formulários e busca, com label, helper, erro, ícone, prefixo/sufixo e clear.",
+ "tagline": "A flexible single-line text input for forms and search-like data entry.",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "modelValue",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VTextInput/VTextInput.types.ts",
+   "default": "\"\"",
+   "defaultValue": ""
+  },
+  {
+   "name": "label",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VTextInput/VTextInput.types.ts",
+   "default": null
+  },
+  {
+   "name": "helperText",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VTextInput/VTextInput.types.ts",
+   "default": null
+  },
+  {
+   "name": "errorMessage",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VTextInput/VTextInput.types.ts",
+   "default": null
+  },
+  {
+   "name": "successMessage",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VTextInput/VTextInput.types.ts",
+   "default": null
+  },
+  {
+   "name": "placeholder",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VTextInput/VTextInput.types.ts",
+   "default": null
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VTextInput/VTextInput.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "readonly",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VTextInput/VTextInput.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "required",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VTextInput/VTextInput.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "size",
+   "type": "VTextInputSize",
+   "expandedType": "VTextInputSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/form/VTextInput/VTextInput.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "clearable",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VTextInput/VTextInput.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "clearLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VTextInput/VTextInput.types.ts",
+   "default": null
+  },
+  {
+   "name": "leadingIcon",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VTextInput/VTextInput.types.ts",
+   "default": null
+  },
+  {
+   "name": "prefix",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VTextInput/VTextInput.types.ts",
+   "default": null
+  },
+  {
+   "name": "suffix",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VTextInput/VTextInput.types.ts",
+   "default": null
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VTextInput/VTextInput.types.ts",
+   "default": null
+  },
+  {
+   "name": "id",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VTextInput/VTextInput.types.ts",
+   "default": null
+  },
+  {
+   "name": "autocomplete",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VTextInput/VTextInput.types.ts",
+   "default": null
+  },
+  {
+   "name": "type",
+   "type": "VTextInputType",
+   "expandedType": "VTextInputType",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "text",
+     "email",
+     "url",
+     "search",
+     "tel"
+    ]
+   },
+   "declaredIn": "src/components/form/VTextInput/VTextInput.types.ts",
+   "default": "\"text\"",
+   "defaultValue": "text"
+  },
+  {
+   "name": "spellcheck",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VTextInput/VTextInput.types.ts",
+   "default": null
+  },
+  {
+   "name": "autocapitalize",
+   "type": "'off' | 'none' | 'on' | 'sentences' | 'words' | 'characters'",
+   "expandedType": "\"none\" | \"off\" | \"on\" | \"sentences\" | \"words\" | \"characters\"",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "none",
+     "off",
+     "on",
+     "sentences",
+     "words",
+     "characters"
+    ]
+   },
+   "declaredIn": "src/components/form/VTextInput/VTextInput.types.ts",
+   "default": null
+  }
+ ],
+ "events": [
+  {
+   "name": "update:modelValue",
+   "payload": "value: string",
+   "description": ""
+  },
+  {
+   "name": "clear",
+   "payload": "",
+   "description": ""
+  },
+  {
+   "name": "focus",
+   "payload": "payload: FocusEvent",
+   "description": ""
+  },
+  {
+   "name": "blur",
+   "payload": "payload: FocusEvent",
+   "description": ""
+  }
+ ],
+ "slots": [
+  {
+   "name": "leading-icon",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "modelValue": "",
+  "disabled": false,
+  "readonly": false,
+  "required": false,
+  "size": "md",
+  "clearable": false,
+  "type": "text"
+ },
+ "hasModel": true,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo. Props: `label=\"Label\"`, `placeholder=\"Enter text\"`.",
+   "args": {
+    "size": "md",
+    "placeholder": "Enter text",
+    "label": "Label"
+   },
+   "render": null
+  },
+  {
+   "key": "WithIcon",
+   "name": "With Icon",
+   "description": "Variação **Com ícone**. Props: `label=\"Search\"`, `placeholder=\"Search products...\"`, `leadingIcon=\"search\"`, `clearable=true`, `helperText=\"Find products, documentatio…\"`.",
+   "args": {
+    "size": "md",
+    "placeholder": "Search products...",
+    "label": "Search",
+    "leadingIcon": "search",
+    "clearable": true,
+    "helperText": "Find products, documentation, and more…"
+   },
+   "render": null
+  },
+  {
+   "key": "WithPrefixSuffix",
+   "name": "With Prefix Suffix",
+   "description": "Variação **Com Prefix Suffix**. Props: `label=\"Amount\"`, `modelValue=\"0.00\"`, `prefix=\"$\"`, `suffix=\"USD\"`, `placeholder=\"0.00\"`.",
+   "args": {
+    "size": "md",
+    "placeholder": "0.00",
+    "label": "Amount",
+    "modelValue": "0.00",
+    "prefix": "$",
+    "suffix": "USD"
+   },
+   "render": null
+  },
+  {
+   "key": "Error",
+   "name": "Error",
+   "description": "Variação **Erro**. Props: `label=\"Email address\"`, `modelValue=\"invalid\"`, `leadingIcon=\"mail\"`, `errorMessage=\"Please enter a valid email …\"`.",
+   "args": {
+    "size": "md",
+    "placeholder": "Enter text",
+    "label": "Email address",
+    "modelValue": "invalid",
+    "leadingIcon": "mail",
+    "errorMessage": "Please enter a valid email address."
+   },
+   "render": null
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "Variação **Desabilitado**. Props: `label=\"Disabled input\"`, `modelValue=\"Cannot edit\"`, `disabled=true`.",
+   "args": {
+    "size": "md",
+    "placeholder": "Enter text",
+    "label": "Disabled input",
+    "modelValue": "Cannot edit",
+    "disabled": true
+   },
+   "render": null
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Variação **Tamanhos**.",
+   "args": {
+    "size": "md",
+    "placeholder": "Enter text",
+    "label": "Label"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-direction:column;gap:16px;max-width:420px\">\n  <VTextInput size=\"sm\" label=\"Small\" placeholder=\"Small input\" />\n  <VTextInput size=\"md\" label=\"Medium\" placeholder=\"Medium input\" />\n  <VTextInput size=\"lg\" label=\"Large\" placeholder=\"Large input\" />\n</div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Clearable",
+   "name": "Clearable",
+   "description": "Variação **Limpável**. Interativo: o estado é mantido na própria story (`v-model`).",
+   "args": {
+    "size": "md",
+    "placeholder": "Enter text",
+    "label": "Label"
+   },
+   "render": {
+    "template": "<VTextInput\n  v-model=\"search\"\n  label=\"Search\"\n  placeholder=\"Search products...\"\n  leading-icon=\"search\"\n  clearable\n  helper-text=\"Use clearable for search inputs to help users quickly reset their input.\"\n/>",
+    "state": {
+     "search": "Product"
+    },
+    "kinds": {
+     "search": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "SuccessMessage",
+   "name": "Success Message",
+   "description": "Variação **Sucesso Message**. Props: `label=\"Usuário\"`, `modelValue=\"walder\"`, `successMessage=\"Nome disponível\"`.",
+   "args": {
+    "size": "md",
+    "placeholder": "Enter text",
+    "label": "Usuário",
+    "modelValue": "walder",
+    "successMessage": "Nome disponível"
+   },
+   "render": null
+  },
+  {
+   "key": "ReadonlyRequired",
+   "name": "Readonly Required",
+   "description": "Variação **Somente leitura obrigatório**. Props: `label=\"ID\"`, `modelValue=\"ABC-123\"`, `readonly=true`, `required=true`.",
+   "args": {
+    "size": "md",
+    "placeholder": "Enter text",
+    "label": "ID",
+    "modelValue": "ABC-123",
+    "readonly": true,
+    "required": true
+   },
+   "render": null
+  },
+  {
+   "key": "TypeEmail",
+   "name": "Type Email",
+   "description": "Variação **Type Email**. Props: `label=\"E-mail\"`, `type=\"email\"`, `placeholder=\"voce@empresa.com\"`.",
+   "args": {
+    "size": "md",
+    "placeholder": "voce@empresa.com",
+    "label": "E-mail",
+    "type": "email"
+   },
+   "render": null
+  },
+  {
+   "key": "TypeUrlTel",
+   "name": "Type Url Tel",
+   "description": "Variação **Type Url Tel**. Props: `label=\"Site\"`, `type=\"url\"`, `placeholder=\"https://\"`.",
+   "args": {
+    "size": "md",
+    "placeholder": "https://",
+    "label": "Site",
+    "type": "url"
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "size": "md",
+  "placeholder": "Enter text",
+  "label": "Label"
+ },
+ "docs": {
+  "accessibility": "Label associado via `for`/`id`, `aria-describedby` para helper/erro/sucesso, `aria-invalid` no erro, clear focável com `aria-label`, ícones decorativos com `aria-hidden`, suporte a `autocomplete`/`name`/`type`.",
+  "states": "Default · Hover · Focus-visible · Filled · Invalid · Success · Disabled · Readonly.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Focus ring | border-color/box-shadow/transform | 100ms | ease-out |\n| Placeholder → value | placeholder opacity | 100ms | ease-out |\n| Clear reveal | opacity/scale | 100ms | ease-out |\n\nRespeitar `prefers-reduced-motion`.",
+  "anatomy": ""
+ },
+ "libCategory": "form",
+ "navParent": null
+}

@@ -1,0 +1,357 @@
+{
+ "name": "VFlowPath",
+ "slug": "vflowpath",
+ "category": "graficos",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/data/VFlowPath/VFlowPath.vue",
+ "typesFile": "src/components/data/VFlowPath/VFlowPath.types.ts",
+ "storyFile": "src/components/data/VFlowPath/VFlowPath.stories.ts",
+ "title": "FlowPath",
+ "description": "Caminho de fluxo linear (agentes, serviços, etapas) com métricas na aresta. Em containers estreitos (< 34rem) vira vertical via container query. Slots: `node`, `edge`.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<VFlowPath :nodes=\"nodes\" :edges=\"[{ status: 'success', metrics: [{ value: '188 ms', label: 'latency' }] }]\" />",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "nodes",
+   "type": "VFlowNode[]",
+   "expandedType": "VFlowNode[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/data/VFlowPath/VFlowPath.types.ts",
+   "default": null
+  },
+  {
+   "name": "edges",
+   "type": "VFlowEdge[]",
+   "expandedType": "VFlowEdge[]",
+   "required": false,
+   "description": "`edges[i]` connects `nodes[i]` → `nodes[i + 1]`.",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/data/VFlowPath/VFlowPath.types.ts",
+   "default": null
+  },
+  {
+   "name": "animated",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Animated dash on `active` edges.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/data/VFlowPath/VFlowPath.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/data/VFlowPath/VFlowPath.types.ts",
+   "default": null
+  },
+  {
+   "name": "dataTestId",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/data/VFlowPath/VFlowPath.types.ts",
+   "default": null
+  }
+ ],
+ "events": [],
+ "slots": [
+  {
+   "name": "node",
+   "props": [
+    "node",
+    "index"
+   ]
+  },
+  {
+   "name": "edge",
+   "props": [
+    "edge",
+    "from",
+    "to"
+   ]
+  }
+ ],
+ "defaults": {
+  "animated": true
+ },
+ "hasModel": false,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão** (Router → Billing).",
+   "args": {
+    "nodes": [
+     {
+      "id": "router",
+      "title": "Router Agent",
+      "subtitle": "sandy context · scope: admin"
+     },
+     {
+      "id": "billing",
+      "title": "Billing Agent",
+      "subtitle": "accepted request · scope: admin"
+     }
+    ],
+    "edges": [
+     {
+      "label": "Handoff",
+      "status": "success",
+      "metrics": [
+       {
+        "value": "9.1 KB",
+        "label": "context"
+       },
+       {
+        "value": "188 ms",
+        "label": "latency"
+       },
+       {
+        "value": "1,904",
+        "label": "tokens"
+       },
+       {
+        "value": "5 of 5",
+        "label": "fields"
+       }
+      ]
+     }
+    ],
+    "animated": true,
+    "ariaLabel": "Handoff path"
+   },
+   "render": null
+  },
+  {
+   "key": "MultiHopStatuses",
+   "name": "Multi Hop Statuses",
+   "description": "Variação **Vários saltos** com estados `active`, `warning` e `error`.",
+   "args": {
+    "nodes": [
+     {
+      "id": "in",
+      "title": "Intake"
+     },
+     {
+      "id": "router",
+      "title": "Router"
+     },
+     {
+      "id": "billing",
+      "title": "Billing"
+     },
+     {
+      "id": "ledger",
+      "title": "Ledger",
+      "icon": {
+       "width": 24,
+       "height": 24,
+       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M20 4C20 5.1046 16.4184 6 12 6C7.5816 6 4 5.1046 4 4C4 2.8954 7.5816 2 12 2C16.4184 2 20 2.8954 20 4ZM4 4L4 20C4 21.1046 7.5816 22 12 22C16.4184 22 20 21.1046 20 20L20 4M4 12C4 13.1046 7.5816 14 12 14C16.4184 14 20 13.1046 20 12\"/>"
+      }
+     }
+    ],
+    "edges": [
+     {
+      "status": "active",
+      "metrics": [
+       {
+        "value": "42 ms",
+        "label": "latency"
+       }
+      ]
+     },
+     {
+      "status": "warning",
+      "metrics": [
+       {
+        "value": "4 of 5",
+        "label": "fields"
+       }
+      ]
+     },
+     {
+      "status": "error",
+      "metrics": [
+       {
+        "value": "timeout",
+        "label": "30 s"
+       }
+      ]
+     }
+    ],
+    "animated": true,
+    "ariaLabel": "Handoff path"
+   },
+   "render": null
+  },
+  {
+   "key": "Narrow",
+   "name": "Narrow",
+   "description": "Variação **Container estreito**: layout vertical automático.",
+   "args": {
+    "nodes": [
+     {
+      "id": "router",
+      "title": "Router Agent",
+      "subtitle": "sandy context · scope: admin"
+     },
+     {
+      "id": "billing",
+      "title": "Billing Agent",
+      "subtitle": "accepted request · scope: admin"
+     }
+    ],
+    "edges": [
+     {
+      "label": "Handoff",
+      "status": "success",
+      "metrics": [
+       {
+        "value": "9.1 KB",
+        "label": "context"
+       },
+       {
+        "value": "188 ms",
+        "label": "latency"
+       },
+       {
+        "value": "1,904",
+        "label": "tokens"
+       },
+       {
+        "value": "5 of 5",
+        "label": "fields"
+       }
+      ]
+     }
+    ],
+    "animated": true,
+    "ariaLabel": "Handoff path"
+   },
+   "render": {
+    "template": "<div style=\"max-width:320px;\"><VFlowPath v-bind=\"args\" /></div>",
+    "state": {
+     "args": {
+      "nodes": [
+       {
+        "id": "router",
+        "title": "Router Agent",
+        "subtitle": "sandy context · scope: admin"
+       },
+       {
+        "id": "billing",
+        "title": "Billing Agent",
+        "subtitle": "accepted request · scope: admin"
+       }
+      ],
+      "edges": [
+       {
+        "label": "Handoff",
+        "status": "success",
+        "metrics": [
+         {
+          "value": "9.1 KB",
+          "label": "context"
+         },
+         {
+          "value": "188 ms",
+          "label": "latency"
+         },
+         {
+          "value": "1,904",
+          "label": "tokens"
+         },
+         {
+          "value": "5 of 5",
+          "label": "fields"
+         }
+        ]
+       }
+      ],
+      "animated": true,
+      "ariaLabel": "Handoff path"
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  }
+ ],
+ "playgroundArgs": {
+  "nodes": [
+   {
+    "id": "router",
+    "title": "Router Agent",
+    "subtitle": "sandy context · scope: admin"
+   },
+   {
+    "id": "billing",
+    "title": "Billing Agent",
+    "subtitle": "accepted request · scope: admin"
+   }
+  ],
+  "edges": [
+   {
+    "label": "Handoff",
+    "status": "success",
+    "metrics": [
+     {
+      "value": "9.1 KB",
+      "label": "context"
+     },
+     {
+      "value": "188 ms",
+      "label": "latency"
+     },
+     {
+      "value": "1,904",
+      "label": "tokens"
+     },
+     {
+      "value": "5 of 5",
+      "label": "fields"
+     }
+    ]
+   }
+  ],
+  "animated": true,
+  "ariaLabel": "Handoff path"
+ },
+ "docs": null,
+ "libCategory": "data",
+ "navParent": null
+}

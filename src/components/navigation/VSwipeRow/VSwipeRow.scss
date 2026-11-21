@@ -1,0 +1,86 @@
+@import '../../_shared/_interactive.scss';
+
+.v-swipe-row {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: var(--v-radius-md);
+  clip-path: inset(0 round var(--v-radius-md));
+  background: var(--v-color-surface);
+  font-family: var(--v-font-family-sans);
+
+  &--disabled {
+    opacity: var(--v-state-disabled-opacity);
+    pointer-events: none;
+  }
+
+  &__actions {
+    position: absolute;
+    inset-block: 0;
+    right: 0;
+    display: flex;
+    align-items: stretch;
+    // Nothing of the action layer may be painted while the row is at rest
+    // (avoids anti-aliased colour fringes on the rounded corners).
+    visibility: hidden;
+    // Visibilidade fica "visible" durante toda a transição: ao fechar, some ao fim
+    // de --v-motion-normal; ao abrir, aparece já (visible é o ponto de partida/chegada).
+    transition: visibility var(--v-motion-normal) linear;
+  }
+
+  &--open &__actions,
+  &--dragging &__actions {
+    visibility: visible;
+  }
+
+  // Ação é VButton (variant secondary/destructive). Layout próprio da linha:
+  // faixa cheia da altura da row, sem raio nem borda, largura mínima do token.
+  // `.v-swipe-row__action.v-button` vence `.v-button--*` por especificidade.
+  &__action.v-button {
+    align-self: stretch;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--v-swipe-row-action-min-width);
+    height: auto;
+    padding-inline: var(--v-space-3);
+    border: 0;
+    border-radius: 0;
+    font-size: var(--v-font-size-text-small);
+    white-space: nowrap;
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+    border-radius: inherit;
+    background: var(--v-color-surface);
+    transition: transform var(--v-motion-normal) var(--v-ease-standard);
+    touch-action: pan-y;
+    will-change: transform;
+    outline: none;
+
+    &:focus-visible {
+      outline: var(--v-focus-ring-width) solid var(--v-color-focus);
+      outline-offset: calc(var(--v-focus-ring-width) * -1);
+    }
+  }
+
+  &--expressive &__content {
+    cursor: grab;
+    user-select: none;
+  }
+
+  &--dragging &__content {
+    cursor: grabbing;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v-swipe-row__content,
+  .v-swipe-row__actions,
+  .v-swipe-row__action.v-button {
+    transition: none;
+  }
+}

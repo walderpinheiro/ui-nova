@@ -1,0 +1,1819 @@
+{
+ "name": "VDropdownMenu",
+ "slug": "vdropdownmenu",
+ "category": "selecao",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/navigation/VDropdownMenu/VDropdownMenu.vue",
+ "typesFile": "src/components/navigation/VDropdownMenu/VDropdownMenu.types.ts",
+ "storyFile": "src/components/navigation/VDropdownMenu/VDropdownMenu.stories.ts",
+ "title": "Dropdown Menu",
+ "description": "Lista de ações e navegação compacta (\"Action list and compact navigation\"): acesso a ações/links a partir de um único gatilho, mantendo a interface limpa e focada. Título do hero: \"PRIMARY EXAMPLE — Small menu. Fast actions. Everything you need, right where you need it.\" Atributos: **Flexible** (ações, links e menus aninhados), **Accessible** (keyboard friendly, screen reader ready), **Modern** (limpo, consistente).",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "modelValue",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VDropdownMenu/VDropdownMenu.types.ts",
+   "default": null
+  },
+  {
+   "name": "value",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VDropdownMenu/VDropdownMenu.types.ts",
+   "default": null
+  },
+  {
+   "name": "label",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VDropdownMenu/VDropdownMenu.types.ts",
+   "default": null
+  },
+  {
+   "name": "icon",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VDropdownMenu/VDropdownMenu.types.ts",
+   "default": null
+  },
+  {
+   "name": "showTriggerIcon",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VDropdownMenu/VDropdownMenu.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "showChevron",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VDropdownMenu/VDropdownMenu.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "items",
+   "type": "VDropdownMenuItem[]",
+   "expandedType": "VDropdownMenuItem[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/navigation/VDropdownMenu/VDropdownMenu.types.ts",
+   "default": null
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VDropdownMenu/VDropdownMenu.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "loading",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VDropdownMenu/VDropdownMenu.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "size",
+   "type": "VDropdownMenuSize",
+   "expandedType": "VDropdownMenuSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/navigation/VDropdownMenu/VDropdownMenu.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "variant",
+   "type": "VDropdownMenuVariant | 'default' | 'subtle'",
+   "expandedType": "\"default\" | \"subtle\" | VDropdownMenuVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "primary",
+     "subtle",
+     "destructive",
+     "secondary",
+     "ghost"
+    ]
+   },
+   "declaredIn": "src/components/navigation/VDropdownMenu/VDropdownMenu.types.ts",
+   "default": "\"secondary\"",
+   "defaultValue": "secondary"
+  },
+  {
+   "name": "triggerStyle",
+   "type": "VDropdownMenuTriggerStyle",
+   "expandedType": "VDropdownMenuTriggerStyle",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "icon",
+     "field"
+    ]
+   },
+   "declaredIn": "src/components/navigation/VDropdownMenu/VDropdownMenu.types.ts",
+   "default": null
+  },
+  {
+   "name": "menuAlign",
+   "type": "VDropdownMenuMenuAlign",
+   "expandedType": "VDropdownMenuMenuAlign",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "start",
+     "end"
+    ]
+   },
+   "declaredIn": "src/components/navigation/VDropdownMenu/VDropdownMenu.types.ts",
+   "default": null
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VDropdownMenu/VDropdownMenu.types.ts",
+   "default": null
+  },
+  {
+   "name": "teleport",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Renderiza o painel em `document.body` (fora de overflow/z-index do pai). Default true.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VDropdownMenu/VDropdownMenu.types.ts",
+   "default": "true",
+   "defaultValue": true
+  }
+ ],
+ "events": [
+  {
+   "name": "update:modelValue",
+   "payload": "value: boolean",
+   "description": ""
+  },
+  {
+   "name": "update:value",
+   "payload": "value: string",
+   "description": ""
+  },
+  {
+   "name": "open-change",
+   "payload": "value: boolean",
+   "description": ""
+  },
+  {
+   "name": "select",
+   "payload": "value: string",
+   "description": ""
+  }
+ ],
+ "slots": [
+  {
+   "name": "trigger",
+   "props": [
+    "is-open",
+    "toggle",
+    "attrs",
+    "bind-ref"
+   ]
+  },
+  {
+   "name": "default",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "showTriggerIcon": true,
+  "showChevron": true,
+  "disabled": false,
+  "loading": false,
+  "size": "md",
+  "variant": "secondary",
+  "teleport": true
+ },
+ "hasModel": true,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo.",
+   "args": {
+    "size": "md",
+    "variant": "secondary",
+    "label": "More options",
+    "items": [
+     {
+      "value": "view",
+      "label": "View details",
+      "icon": "eye"
+     },
+     {
+      "value": "share",
+      "label": "Share",
+      "icon": "share",
+      "children": [
+       {
+        "value": "copy-link",
+        "label": "Copy link",
+        "icon": "link"
+       },
+       {
+        "value": "slack",
+        "label": "Share to Slack",
+        "icon": "slack"
+       },
+       {
+        "value": "email",
+        "label": "Share to email",
+        "icon": "email"
+       }
+      ]
+     },
+     {
+      "value": "rename",
+      "label": "Rename",
+      "icon": "edit"
+     },
+     {
+      "value": "duplicate",
+      "label": "Duplicate",
+      "icon": "duplicate"
+     },
+     {
+      "value": "divider-delete",
+      "label": "",
+      "divider": true
+     },
+     {
+      "value": "delete",
+      "label": "Delete",
+      "icon": "trash",
+      "destructive": true
+     }
+    ]
+   },
+   "render": null
+  },
+  {
+   "key": "Primary",
+   "name": "Primary",
+   "description": "Variação **Primária**. Props: `variant=\"primary\"`.",
+   "args": {
+    "size": "md",
+    "variant": "primary",
+    "label": "More options",
+    "items": [
+     {
+      "value": "view",
+      "label": "View details",
+      "icon": "eye"
+     },
+     {
+      "value": "share",
+      "label": "Share",
+      "icon": "share",
+      "children": [
+       {
+        "value": "copy-link",
+        "label": "Copy link",
+        "icon": "link"
+       },
+       {
+        "value": "slack",
+        "label": "Share to Slack",
+        "icon": "slack"
+       },
+       {
+        "value": "email",
+        "label": "Share to email",
+        "icon": "email"
+       }
+      ]
+     },
+     {
+      "value": "rename",
+      "label": "Rename",
+      "icon": "edit"
+     },
+     {
+      "value": "duplicate",
+      "label": "Duplicate",
+      "icon": "duplicate"
+     },
+     {
+      "value": "divider-delete",
+      "label": "",
+      "divider": true
+     },
+     {
+      "value": "delete",
+      "label": "Delete",
+      "icon": "trash",
+      "destructive": true
+     }
+    ]
+   },
+   "render": null
+  },
+  {
+   "key": "Ghost",
+   "name": "Ghost",
+   "description": "Variação **Ghost**. Props: `variant=\"ghost\"`.",
+   "args": {
+    "size": "md",
+    "variant": "ghost",
+    "label": "More options",
+    "items": [
+     {
+      "value": "view",
+      "label": "View details",
+      "icon": "eye"
+     },
+     {
+      "value": "share",
+      "label": "Share",
+      "icon": "share",
+      "children": [
+       {
+        "value": "copy-link",
+        "label": "Copy link",
+        "icon": "link"
+       },
+       {
+        "value": "slack",
+        "label": "Share to Slack",
+        "icon": "slack"
+       },
+       {
+        "value": "email",
+        "label": "Share to email",
+        "icon": "email"
+       }
+      ]
+     },
+     {
+      "value": "rename",
+      "label": "Rename",
+      "icon": "edit"
+     },
+     {
+      "value": "duplicate",
+      "label": "Duplicate",
+      "icon": "duplicate"
+     },
+     {
+      "value": "divider-delete",
+      "label": "",
+      "divider": true
+     },
+     {
+      "value": "delete",
+      "label": "Delete",
+      "icon": "trash",
+      "destructive": true
+     }
+    ]
+   },
+   "render": null
+  },
+  {
+   "key": "Destructive",
+   "name": "Destructive",
+   "description": "Variação **Destrutiva**. Props: `variant=\"destructive\"`.",
+   "args": {
+    "size": "md",
+    "variant": "destructive",
+    "label": "More options",
+    "items": [
+     {
+      "value": "view",
+      "label": "View details",
+      "icon": "eye"
+     },
+     {
+      "value": "share",
+      "label": "Share",
+      "icon": "share",
+      "children": [
+       {
+        "value": "copy-link",
+        "label": "Copy link",
+        "icon": "link"
+       },
+       {
+        "value": "slack",
+        "label": "Share to Slack",
+        "icon": "slack"
+       },
+       {
+        "value": "email",
+        "label": "Share to email",
+        "icon": "email"
+       }
+      ]
+     },
+     {
+      "value": "rename",
+      "label": "Rename",
+      "icon": "edit"
+     },
+     {
+      "value": "duplicate",
+      "label": "Duplicate",
+      "icon": "duplicate"
+     },
+     {
+      "value": "divider-delete",
+      "label": "",
+      "divider": true
+     },
+     {
+      "value": "delete",
+      "label": "Delete",
+      "icon": "trash",
+      "destructive": true
+     }
+    ]
+   },
+   "render": null
+  },
+  {
+   "key": "Small",
+   "name": "Small",
+   "description": "Variação **Pequeno**. Props: `size=\"sm\"`.",
+   "args": {
+    "size": "sm",
+    "variant": "secondary",
+    "label": "More options",
+    "items": [
+     {
+      "value": "view",
+      "label": "View details",
+      "icon": "eye"
+     },
+     {
+      "value": "share",
+      "label": "Share",
+      "icon": "share",
+      "children": [
+       {
+        "value": "copy-link",
+        "label": "Copy link",
+        "icon": "link"
+       },
+       {
+        "value": "slack",
+        "label": "Share to Slack",
+        "icon": "slack"
+       },
+       {
+        "value": "email",
+        "label": "Share to email",
+        "icon": "email"
+       }
+      ]
+     },
+     {
+      "value": "rename",
+      "label": "Rename",
+      "icon": "edit"
+     },
+     {
+      "value": "duplicate",
+      "label": "Duplicate",
+      "icon": "duplicate"
+     },
+     {
+      "value": "divider-delete",
+      "label": "",
+      "divider": true
+     },
+     {
+      "value": "delete",
+      "label": "Delete",
+      "icon": "trash",
+      "destructive": true
+     }
+    ]
+   },
+   "render": null
+  },
+  {
+   "key": "Large",
+   "name": "Large",
+   "description": "Variação **Grande**. Props: `size=\"lg\"`.",
+   "args": {
+    "size": "lg",
+    "variant": "secondary",
+    "label": "More options",
+    "items": [
+     {
+      "value": "view",
+      "label": "View details",
+      "icon": "eye"
+     },
+     {
+      "value": "share",
+      "label": "Share",
+      "icon": "share",
+      "children": [
+       {
+        "value": "copy-link",
+        "label": "Copy link",
+        "icon": "link"
+       },
+       {
+        "value": "slack",
+        "label": "Share to Slack",
+        "icon": "slack"
+       },
+       {
+        "value": "email",
+        "label": "Share to email",
+        "icon": "email"
+       }
+      ]
+     },
+     {
+      "value": "rename",
+      "label": "Rename",
+      "icon": "edit"
+     },
+     {
+      "value": "duplicate",
+      "label": "Duplicate",
+      "icon": "duplicate"
+     },
+     {
+      "value": "divider-delete",
+      "label": "",
+      "divider": true
+     },
+     {
+      "value": "delete",
+      "label": "Delete",
+      "icon": "trash",
+      "destructive": true
+     }
+    ]
+   },
+   "render": null
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "Variação **Desabilitado**. Props: `disabled=true`.",
+   "args": {
+    "size": "md",
+    "variant": "secondary",
+    "label": "More options",
+    "items": [
+     {
+      "value": "view",
+      "label": "View details",
+      "icon": "eye"
+     },
+     {
+      "value": "share",
+      "label": "Share",
+      "icon": "share",
+      "children": [
+       {
+        "value": "copy-link",
+        "label": "Copy link",
+        "icon": "link"
+       },
+       {
+        "value": "slack",
+        "label": "Share to Slack",
+        "icon": "slack"
+       },
+       {
+        "value": "email",
+        "label": "Share to email",
+        "icon": "email"
+       }
+      ]
+     },
+     {
+      "value": "rename",
+      "label": "Rename",
+      "icon": "edit"
+     },
+     {
+      "value": "duplicate",
+      "label": "Duplicate",
+      "icon": "duplicate"
+     },
+     {
+      "value": "divider-delete",
+      "label": "",
+      "divider": true
+     },
+     {
+      "value": "delete",
+      "label": "Delete",
+      "icon": "trash",
+      "destructive": true
+     }
+    ],
+    "disabled": true
+   },
+   "render": null
+  },
+  {
+   "key": "Loading",
+   "name": "Loading",
+   "description": "Variação **Carregando**. Props: `loading=true`.",
+   "args": {
+    "size": "md",
+    "variant": "secondary",
+    "label": "More options",
+    "items": [
+     {
+      "value": "view",
+      "label": "View details",
+      "icon": "eye"
+     },
+     {
+      "value": "share",
+      "label": "Share",
+      "icon": "share",
+      "children": [
+       {
+        "value": "copy-link",
+        "label": "Copy link",
+        "icon": "link"
+       },
+       {
+        "value": "slack",
+        "label": "Share to Slack",
+        "icon": "slack"
+       },
+       {
+        "value": "email",
+        "label": "Share to email",
+        "icon": "email"
+       }
+      ]
+     },
+     {
+      "value": "rename",
+      "label": "Rename",
+      "icon": "edit"
+     },
+     {
+      "value": "duplicate",
+      "label": "Duplicate",
+      "icon": "duplicate"
+     },
+     {
+      "value": "divider-delete",
+      "label": "",
+      "divider": true
+     },
+     {
+      "value": "delete",
+      "label": "Delete",
+      "icon": "trash",
+      "destructive": true
+     }
+    ],
+    "loading": true
+   },
+   "render": null
+  },
+  {
+   "key": "TriggerStyleField",
+   "name": "Trigger Style Field",
+   "description": "Variação **Trigger Style Field**. Props: `triggerStyle=\"field\"`, `label=\"Selecione…\"`, `value=\"edit\"`.",
+   "args": {
+    "size": "md",
+    "variant": "secondary",
+    "label": "Selecione…",
+    "items": [
+     {
+      "value": "view",
+      "label": "View details",
+      "icon": "eye"
+     },
+     {
+      "value": "share",
+      "label": "Share",
+      "icon": "share",
+      "children": [
+       {
+        "value": "copy-link",
+        "label": "Copy link",
+        "icon": "link"
+       },
+       {
+        "value": "slack",
+        "label": "Share to Slack",
+        "icon": "slack"
+       },
+       {
+        "value": "email",
+        "label": "Share to email",
+        "icon": "email"
+       }
+      ]
+     },
+     {
+      "value": "rename",
+      "label": "Rename",
+      "icon": "edit"
+     },
+     {
+      "value": "duplicate",
+      "label": "Duplicate",
+      "icon": "duplicate"
+     },
+     {
+      "value": "divider-delete",
+      "label": "",
+      "divider": true
+     },
+     {
+      "value": "delete",
+      "label": "Delete",
+      "icon": "trash",
+      "destructive": true
+     }
+    ],
+    "triggerStyle": "field",
+    "value": "edit"
+   },
+   "render": null
+  },
+  {
+   "key": "MenuAlignEnd",
+   "name": "Menu Align End",
+   "description": "Variação **Menu Align End**. Props: `menuAlign=\"end\"`, `label=\"Alinhado ao fim\"`.",
+   "args": {
+    "size": "md",
+    "variant": "secondary",
+    "label": "Alinhado ao fim",
+    "items": [
+     {
+      "value": "view",
+      "label": "View details",
+      "icon": "eye"
+     },
+     {
+      "value": "share",
+      "label": "Share",
+      "icon": "share",
+      "children": [
+       {
+        "value": "copy-link",
+        "label": "Copy link",
+        "icon": "link"
+       },
+       {
+        "value": "slack",
+        "label": "Share to Slack",
+        "icon": "slack"
+       },
+       {
+        "value": "email",
+        "label": "Share to email",
+        "icon": "email"
+       }
+      ]
+     },
+     {
+      "value": "rename",
+      "label": "Rename",
+      "icon": "edit"
+     },
+     {
+      "value": "duplicate",
+      "label": "Duplicate",
+      "icon": "duplicate"
+     },
+     {
+      "value": "divider-delete",
+      "label": "",
+      "divider": true
+     },
+     {
+      "value": "delete",
+      "label": "Delete",
+      "icon": "trash",
+      "destructive": true
+     }
+    ],
+    "menuAlign": "end"
+   },
+   "render": null
+  },
+  {
+   "key": "NoChevron",
+   "name": "No Chevron",
+   "description": "Variação **Sem chevron**. Props: `showChevron=false`, `label=\"Sem chevron\"`.",
+   "args": {
+    "size": "md",
+    "variant": "secondary",
+    "label": "Sem chevron",
+    "items": [
+     {
+      "value": "view",
+      "label": "View details",
+      "icon": "eye"
+     },
+     {
+      "value": "share",
+      "label": "Share",
+      "icon": "share",
+      "children": [
+       {
+        "value": "copy-link",
+        "label": "Copy link",
+        "icon": "link"
+       },
+       {
+        "value": "slack",
+        "label": "Share to Slack",
+        "icon": "slack"
+       },
+       {
+        "value": "email",
+        "label": "Share to email",
+        "icon": "email"
+       }
+      ]
+     },
+     {
+      "value": "rename",
+      "label": "Rename",
+      "icon": "edit"
+     },
+     {
+      "value": "duplicate",
+      "label": "Duplicate",
+      "icon": "duplicate"
+     },
+     {
+      "value": "divider-delete",
+      "label": "",
+      "divider": true
+     },
+     {
+      "value": "delete",
+      "label": "Delete",
+      "icon": "trash",
+      "destructive": true
+     }
+    ],
+    "showChevron": false
+   },
+   "render": null
+  },
+  {
+   "key": "NoTriggerIcon",
+   "name": "No Trigger Icon",
+   "description": "Variação **Sem Trigger ícone**. Props: `showTriggerIcon=false`, `label=\"Sem ícone\"`.",
+   "args": {
+    "size": "md",
+    "variant": "secondary",
+    "label": "Sem ícone",
+    "items": [
+     {
+      "value": "view",
+      "label": "View details",
+      "icon": "eye"
+     },
+     {
+      "value": "share",
+      "label": "Share",
+      "icon": "share",
+      "children": [
+       {
+        "value": "copy-link",
+        "label": "Copy link",
+        "icon": "link"
+       },
+       {
+        "value": "slack",
+        "label": "Share to Slack",
+        "icon": "slack"
+       },
+       {
+        "value": "email",
+        "label": "Share to email",
+        "icon": "email"
+       }
+      ]
+     },
+     {
+      "value": "rename",
+      "label": "Rename",
+      "icon": "edit"
+     },
+     {
+      "value": "duplicate",
+      "label": "Duplicate",
+      "icon": "duplicate"
+     },
+     {
+      "value": "divider-delete",
+      "label": "",
+      "divider": true
+     },
+     {
+      "value": "delete",
+      "label": "Delete",
+      "icon": "trash",
+      "destructive": true
+     }
+    ],
+    "showTriggerIcon": false
+   },
+   "render": null
+  },
+  {
+   "key": "AccountMenu",
+   "name": "Account Menu",
+   "description": "Menu de conta com ícones, divisor e item destrutivo ao final. Use `variant=\"ghost\"` para gatilhos discretos em barras de navegação.",
+   "args": {
+    "size": "md",
+    "variant": "ghost",
+    "label": "Walder Filho",
+    "items": [
+     {
+      "value": "profile",
+      "label": "Meu perfil",
+      "icon": "eye"
+     },
+     {
+      "value": "edit",
+      "label": "Editar conta",
+      "icon": "edit"
+     },
+     {
+      "value": "invite",
+      "label": "Convidar por e-mail",
+      "icon": "email"
+     },
+     {
+      "value": "billing",
+      "label": "Cobrança",
+      "icon": "link",
+      "disabled": true
+     },
+     {
+      "value": "div",
+      "label": "",
+      "divider": true
+     },
+     {
+      "value": "logout",
+      "label": "Excluir conta",
+      "icon": "trash",
+      "destructive": true
+     }
+    ],
+    "showTriggerIcon": false
+   },
+   "render": {
+    "template": "<div style=\"min-height:300px;padding:8px\"><VDropdownMenu v-bind=\"args\" /></div>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "ghost",
+      "label": "Walder Filho",
+      "items": [
+       {
+        "value": "profile",
+        "label": "Meu perfil",
+        "icon": "eye"
+       },
+       {
+        "value": "edit",
+        "label": "Editar conta",
+        "icon": "edit"
+       },
+       {
+        "value": "invite",
+        "label": "Convidar por e-mail",
+        "icon": "email"
+       },
+       {
+        "value": "billing",
+        "label": "Cobrança",
+        "icon": "link",
+        "disabled": true
+       },
+       {
+        "value": "div",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "logout",
+        "label": "Excluir conta",
+        "icon": "trash",
+        "destructive": true
+       }
+      ],
+      "showTriggerIcon": false
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "RowActions",
+   "name": "Row Actions",
+   "description": "Ações de linha de tabela: gatilho apenas com ícone (`triggerStyle=\"icon\"`), submenu em \"Compartilhar\" e exclusão destrutiva separada por divisor.",
+   "args": {
+    "size": "md",
+    "variant": "ghost",
+    "label": "Ações da linha",
+    "items": [
+     {
+      "value": "view",
+      "label": "View details",
+      "icon": "eye"
+     },
+     {
+      "value": "share",
+      "label": "Share",
+      "icon": "share",
+      "children": [
+       {
+        "value": "copy-link",
+        "label": "Copy link",
+        "icon": "link"
+       },
+       {
+        "value": "slack",
+        "label": "Share to Slack",
+        "icon": "slack"
+       },
+       {
+        "value": "email",
+        "label": "Share to email",
+        "icon": "email"
+       }
+      ]
+     },
+     {
+      "value": "rename",
+      "label": "Rename",
+      "icon": "edit"
+     },
+     {
+      "value": "duplicate",
+      "label": "Duplicate",
+      "icon": "duplicate"
+     },
+     {
+      "value": "divider-delete",
+      "label": "",
+      "divider": true
+     },
+     {
+      "value": "delete",
+      "label": "Delete",
+      "icon": "trash",
+      "destructive": true
+     }
+    ],
+    "triggerStyle": "icon",
+    "ariaLabel": "Ações da linha",
+    "menuAlign": "end"
+   },
+   "render": {
+    "template": "<div style=\"min-height:300px;padding:8px;display:flex;justify-content:flex-end;width:320px\"><VDropdownMenu v-bind=\"args\" /></div>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "ghost",
+      "label": "Ações da linha",
+      "items": [
+       {
+        "value": "view",
+        "label": "View details",
+        "icon": "eye"
+       },
+       {
+        "value": "share",
+        "label": "Share",
+        "icon": "share",
+        "children": [
+         {
+          "value": "copy-link",
+          "label": "Copy link",
+          "icon": "link"
+         },
+         {
+          "value": "slack",
+          "label": "Share to Slack",
+          "icon": "slack"
+         },
+         {
+          "value": "email",
+          "label": "Share to email",
+          "icon": "email"
+         }
+        ]
+       },
+       {
+        "value": "rename",
+        "label": "Rename",
+        "icon": "edit"
+       },
+       {
+        "value": "duplicate",
+        "label": "Duplicate",
+        "icon": "duplicate"
+       },
+       {
+        "value": "divider-delete",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "delete",
+        "label": "Delete",
+        "icon": "trash",
+        "destructive": true
+       }
+      ],
+      "triggerStyle": "icon",
+      "ariaLabel": "Ações da linha",
+      "menuAlign": "end"
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "SelectionMenu",
+   "name": "Selection Menu",
+   "description": "Menu de seleção única: o item escolhido recebe destaque e marca de check; `v-model:value` mantém o valor atual.",
+   "args": {
+    "size": "md",
+    "variant": "secondary",
+    "label": "More options",
+    "items": [
+     {
+      "value": "view",
+      "label": "View details",
+      "icon": "eye"
+     },
+     {
+      "value": "share",
+      "label": "Share",
+      "icon": "share",
+      "children": [
+       {
+        "value": "copy-link",
+        "label": "Copy link",
+        "icon": "link"
+       },
+       {
+        "value": "slack",
+        "label": "Share to Slack",
+        "icon": "slack"
+       },
+       {
+        "value": "email",
+        "label": "Share to email",
+        "icon": "email"
+       }
+      ]
+     },
+     {
+      "value": "rename",
+      "label": "Rename",
+      "icon": "edit"
+     },
+     {
+      "value": "duplicate",
+      "label": "Duplicate",
+      "icon": "duplicate"
+     },
+     {
+      "value": "divider-delete",
+      "label": "",
+      "divider": true
+     },
+     {
+      "value": "delete",
+      "label": "Delete",
+      "icon": "trash",
+      "destructive": true
+     }
+    ]
+   },
+   "render": {
+    "template": "<div style=\"min-height:300px;padding:8px\"><VDropdownMenu v-bind=\"args\" label=\"Ordenar por\" v-model:value=\"value\" :items=\"items\" :show-trigger-icon=\"false\" /></div>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "secondary",
+      "label": "More options",
+      "items": [
+       {
+        "value": "view",
+        "label": "View details",
+        "icon": "eye"
+       },
+       {
+        "value": "share",
+        "label": "Share",
+        "icon": "share",
+        "children": [
+         {
+          "value": "copy-link",
+          "label": "Copy link",
+          "icon": "link"
+         },
+         {
+          "value": "slack",
+          "label": "Share to Slack",
+          "icon": "slack"
+         },
+         {
+          "value": "email",
+          "label": "Share to email",
+          "icon": "email"
+         }
+        ]
+       },
+       {
+        "value": "rename",
+        "label": "Rename",
+        "icon": "edit"
+       },
+       {
+        "value": "duplicate",
+        "label": "Duplicate",
+        "icon": "duplicate"
+       },
+       {
+        "value": "divider-delete",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "delete",
+        "label": "Delete",
+        "icon": "trash",
+        "destructive": true
+       }
+      ]
+     },
+     "value": "recent",
+     "items": [
+      {
+       "value": "recent",
+       "label": "Mais recentes"
+      },
+      {
+       "value": "oldest",
+       "label": "Mais antigos"
+      },
+      {
+       "value": "name",
+       "label": "Nome (A-Z)"
+      },
+      {
+       "value": "size",
+       "label": "Tamanho"
+      }
+     ]
+    },
+    "kinds": {
+     "args": "plain",
+     "value": "ref",
+     "items": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "ControlledOpenAndValue",
+   "name": "Controlled Open And Value",
+   "description": "Abertura e valor controlados: `v-model` (aberto) e `v-model:value` (item escolhido). O estado atual é exibido abaixo apenas para demonstração.",
+   "args": {
+    "size": "md",
+    "variant": "secondary",
+    "label": "More options",
+    "items": [
+     {
+      "value": "view",
+      "label": "View details",
+      "icon": "eye"
+     },
+     {
+      "value": "share",
+      "label": "Share",
+      "icon": "share",
+      "children": [
+       {
+        "value": "copy-link",
+        "label": "Copy link",
+        "icon": "link"
+       },
+       {
+        "value": "slack",
+        "label": "Share to Slack",
+        "icon": "slack"
+       },
+       {
+        "value": "email",
+        "label": "Share to email",
+        "icon": "email"
+       }
+      ]
+     },
+     {
+      "value": "rename",
+      "label": "Rename",
+      "icon": "edit"
+     },
+     {
+      "value": "duplicate",
+      "label": "Duplicate",
+      "icon": "duplicate"
+     },
+     {
+      "value": "divider-delete",
+      "label": "",
+      "divider": true
+     },
+     {
+      "value": "delete",
+      "label": "Delete",
+      "icon": "trash",
+      "destructive": true
+     }
+    ]
+   },
+   "render": {
+    "template": "<div style=\"min-height:300px;padding:8px\"><VDropdownMenu v-bind=\"args\" v-model=\"open\" v-model:value=\"value\" label=\"Ações\" /></div>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "secondary",
+      "label": "More options",
+      "items": [
+       {
+        "value": "view",
+        "label": "View details",
+        "icon": "eye"
+       },
+       {
+        "value": "share",
+        "label": "Share",
+        "icon": "share",
+        "children": [
+         {
+          "value": "copy-link",
+          "label": "Copy link",
+          "icon": "link"
+         },
+         {
+          "value": "slack",
+          "label": "Share to Slack",
+          "icon": "slack"
+         },
+         {
+          "value": "email",
+          "label": "Share to email",
+          "icon": "email"
+         }
+        ]
+       },
+       {
+        "value": "rename",
+        "label": "Rename",
+        "icon": "edit"
+       },
+       {
+        "value": "duplicate",
+        "label": "Duplicate",
+        "icon": "duplicate"
+       },
+       {
+        "value": "divider-delete",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "delete",
+        "label": "Delete",
+        "icon": "trash",
+        "destructive": true
+       }
+      ]
+     },
+     "open": false,
+     "value": ""
+    },
+    "kinds": {
+     "args": "plain",
+     "open": "ref",
+     "value": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "InsideOverflowHidden",
+   "name": "Inside Overflow Hidden",
+   "description": "Gatilho dentro de um contêiner com `overflow: hidden` e altura curta. O painel é teleportado para `body`, então não é recortado. Props: `teleport` (default `true`).",
+   "args": {
+    "size": "md",
+    "variant": "secondary",
+    "label": "Dentro de overflow hidden",
+    "items": [
+     {
+      "value": "view",
+      "label": "View details",
+      "icon": "eye"
+     },
+     {
+      "value": "share",
+      "label": "Share",
+      "icon": "share",
+      "children": [
+       {
+        "value": "copy-link",
+        "label": "Copy link",
+        "icon": "link"
+       },
+       {
+        "value": "slack",
+        "label": "Share to Slack",
+        "icon": "slack"
+       },
+       {
+        "value": "email",
+        "label": "Share to email",
+        "icon": "email"
+       }
+      ]
+     },
+     {
+      "value": "rename",
+      "label": "Rename",
+      "icon": "edit"
+     },
+     {
+      "value": "duplicate",
+      "label": "Duplicate",
+      "icon": "duplicate"
+     },
+     {
+      "value": "divider-delete",
+      "label": "",
+      "divider": true
+     },
+     {
+      "value": "delete",
+      "label": "Delete",
+      "icon": "trash",
+      "destructive": true
+     }
+    ]
+   },
+   "render": {
+    "template": "<div style=\"height:96px;width:280px;overflow:hidden;padding:8px;border:1px dashed var(--v-color-border)\"><VDropdownMenu v-bind=\"args\" /></div>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "secondary",
+      "label": "Dentro de overflow hidden",
+      "items": [
+       {
+        "value": "view",
+        "label": "View details",
+        "icon": "eye"
+       },
+       {
+        "value": "share",
+        "label": "Share",
+        "icon": "share",
+        "children": [
+         {
+          "value": "copy-link",
+          "label": "Copy link",
+          "icon": "link"
+         },
+         {
+          "value": "slack",
+          "label": "Share to Slack",
+          "icon": "slack"
+         },
+         {
+          "value": "email",
+          "label": "Share to email",
+          "icon": "email"
+         }
+        ]
+       },
+       {
+        "value": "rename",
+        "label": "Rename",
+        "icon": "edit"
+       },
+       {
+        "value": "duplicate",
+        "label": "Duplicate",
+        "icon": "duplicate"
+       },
+       {
+        "value": "divider-delete",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "delete",
+        "label": "Delete",
+        "icon": "trash",
+        "destructive": true
+       }
+      ]
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "ManyItems",
+   "name": "Many Items",
+   "description": "Lista longa com mais de 15 itens. O painel rola internamente (overflow padrão do overlay) e não ultrapassa a viewport. Props: `items` com 20 entradas.",
+   "args": {
+    "size": "md",
+    "variant": "secondary",
+    "label": "Muitos itens",
+    "items": [
+     {
+      "value": "item-1",
+      "label": "Item 1"
+     },
+     {
+      "value": "item-2",
+      "label": "Item 2"
+     },
+     {
+      "value": "item-3",
+      "label": "Item 3"
+     },
+     {
+      "value": "item-4",
+      "label": "Item 4"
+     },
+     {
+      "value": "item-5",
+      "label": "Item 5"
+     },
+     {
+      "value": "item-6",
+      "label": "Item 6"
+     },
+     {
+      "value": "item-7",
+      "label": "Item 7"
+     },
+     {
+      "value": "item-8",
+      "label": "Item 8"
+     },
+     {
+      "value": "item-9",
+      "label": "Item 9"
+     },
+     {
+      "value": "item-10",
+      "label": "Item 10"
+     },
+     {
+      "value": "item-11",
+      "label": "Item 11"
+     },
+     {
+      "value": "item-12",
+      "label": "Item 12"
+     },
+     {
+      "value": "item-13",
+      "label": "Item 13"
+     },
+     {
+      "value": "item-14",
+      "label": "Item 14"
+     },
+     {
+      "value": "item-15",
+      "label": "Item 15"
+     },
+     {
+      "value": "item-16",
+      "label": "Item 16"
+     },
+     {
+      "value": "item-17",
+      "label": "Item 17"
+     },
+     {
+      "value": "item-18",
+      "label": "Item 18"
+     },
+     {
+      "value": "item-19",
+      "label": "Item 19"
+     },
+     {
+      "value": "item-20",
+      "label": "Item 20"
+     }
+    ]
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "size": "md",
+  "variant": "secondary",
+  "label": "More options",
+  "items": [
+   {
+    "value": "view",
+    "label": "View details",
+    "icon": "eye"
+   },
+   {
+    "value": "share",
+    "label": "Share",
+    "icon": "share",
+    "children": [
+     {
+      "value": "copy-link",
+      "label": "Copy link",
+      "icon": "link"
+     },
+     {
+      "value": "slack",
+      "label": "Share to Slack",
+      "icon": "slack"
+     },
+     {
+      "value": "email",
+      "label": "Share to email",
+      "icon": "email"
+     }
+    ]
+   },
+   {
+    "value": "rename",
+    "label": "Rename",
+    "icon": "edit"
+   },
+   {
+    "value": "duplicate",
+    "label": "Duplicate",
+    "icon": "duplicate"
+   },
+   {
+    "value": "divider-delete",
+    "label": "",
+    "divider": true
+   },
+   {
+    "value": "delete",
+    "label": "Delete",
+    "icon": "trash",
+    "destructive": true
+   }
+  ]
+ },
+ "docs": {
+  "accessibility": "Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.",
+  "states": "Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | background/transform | 100ms | standard |\n| Focus | outline/box-shadow | 100ms | standard |\n| Enter/Exit | opacity/transform | 160ms | standard |\n\nRespeitar `prefers-reduced-motion`.",
+  "anatomy": ""
+ },
+ "libCategory": "navigation",
+ "navParent": null
+}

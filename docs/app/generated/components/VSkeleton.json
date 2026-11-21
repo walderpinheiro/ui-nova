@@ -1,0 +1,248 @@
+{
+ "name": "VSkeleton",
+ "slug": "vskeleton",
+ "category": "feedback",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/feedback/VSkeleton/VSkeleton.vue",
+ "typesFile": "src/components/feedback/VSkeleton/VSkeleton.types.ts",
+ "storyFile": "src/components/feedback/VSkeleton/VSkeleton.stories.ts",
+ "title": "Skeleton",
+ "description": "Placeholder de carregamento flexível para conteúdo que está a caminho: melhora a velocidade percebida e mantém o utilizador envolvido enquanto dashboard, cartões, tabelas e gráficos carregam. O skeleton deve espelhar forma e layout do conteúdo real para uma transição coesa (Pro tip: \"Use VSkeleton to match the shape and layout of your real content for a smoother, more cohesive loading experience.\").",
+ "tagline": "A flexible loading placeholder for content that's on its way.",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "variant",
+   "type": "VSkeletonVariant",
+   "expandedType": "VSkeletonVariant",
+   "required": false,
+   "description": "Content pattern rendered by the skeleton.",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "avatar",
+     "text",
+     "card",
+     "table-row",
+     "chart"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VSkeleton/VSkeleton.types.ts",
+   "default": "\"text\"",
+   "defaultValue": "text"
+  },
+  {
+   "name": "size",
+   "type": "VSkeletonSize",
+   "expandedType": "VSkeletonSize",
+   "required": false,
+   "description": "Scale of shapes within the selected variant.",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg",
+     "xs"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VSkeleton/VSkeleton.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "lines",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "Number of text lines when `variant` is `text`.",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/feedback/VSkeleton/VSkeleton.types.ts",
+   "default": "3",
+   "defaultValue": 3
+  },
+  {
+   "name": "animated",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Enables the shimmer animation while content is loading.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VSkeleton/VSkeleton.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "paused",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Freezes the shimmer while keeping the placeholder visible.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VSkeleton/VSkeleton.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Marks the placeholder unavailable and removes motion.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VSkeleton/VSkeleton.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Accessible name announced to assistive technology.",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VSkeleton/VSkeleton.types.ts",
+   "default": null
+  }
+ ],
+ "events": [],
+ "slots": [
+  {
+   "name": "default",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "variant": "text",
+  "size": "md",
+  "lines": 3,
+  "animated": true,
+  "paused": false,
+  "disabled": false
+ },
+ "hasModel": false,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo.",
+   "args": {
+    "size": "md",
+    "variant": "text",
+    "lines": 3,
+    "animated": true
+   },
+   "render": null
+  },
+  {
+   "key": "Avatar",
+   "name": "Avatar",
+   "description": "Variação **Avatar**. Props: `variant=\"avatar\"`.",
+   "args": {
+    "size": "md",
+    "variant": "avatar",
+    "lines": 3,
+    "animated": true
+   },
+   "render": null
+  },
+  {
+   "key": "Card",
+   "name": "Card",
+   "description": "Variação **Card**. Props: `variant=\"card\"`.",
+   "args": {
+    "size": "md",
+    "variant": "card",
+    "lines": 3,
+    "animated": true
+   },
+   "render": null
+  },
+  {
+   "key": "TableRow",
+   "name": "Table Row",
+   "description": "Variação **Table Row**. Props: `variant=\"table-row\"`.",
+   "args": {
+    "size": "md",
+    "variant": "table-row",
+    "lines": 3,
+    "animated": true
+   },
+   "render": null
+  },
+  {
+   "key": "Chart",
+   "name": "Chart",
+   "description": "Variação **Chart**. Props: `variant=\"chart\"`.",
+   "args": {
+    "size": "md",
+    "variant": "chart",
+    "lines": 3,
+    "animated": true
+   },
+   "render": null
+  },
+  {
+   "key": "Paused",
+   "name": "Paused",
+   "description": "Variação **Paused**. Props: `paused=true`.",
+   "args": {
+    "size": "md",
+    "variant": "text",
+    "lines": 3,
+    "animated": true,
+    "paused": true
+   },
+   "render": null
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "Variação **Desabilitado**. Props: `disabled=true`.",
+   "args": {
+    "size": "md",
+    "variant": "text",
+    "lines": 3,
+    "animated": true,
+    "disabled": true
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "size": "md",
+  "variant": "text",
+  "lines": 3,
+  "animated": true
+ },
+ "docs": {
+  "accessibility": "Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.",
+  "states": "Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | background/transform | 100ms | standard |\n| Focus | outline/box-shadow | 100ms | standard |\n| Enter/Exit | opacity/transform | 160ms | standard |\n\nRespeitar `prefers-reduced-motion`.",
+  "anatomy": "Root → optional leading visual → content/slot → optional actions/feedback."
+ },
+ "libCategory": "feedback",
+ "navParent": null
+}

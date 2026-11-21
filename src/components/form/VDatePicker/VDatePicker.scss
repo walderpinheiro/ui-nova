@@ -1,0 +1,223 @@
+@import '../_shared/field';
+@import '../../_shared/overlayPlacement.scss';
+@import '../../_shared/interactive';
+
+.v-date-picker {
+  @apply flex flex-col gap-2 font-sans;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--v-space-2);
+  width: 100%;
+  max-width: var(--v-date-picker-max-width);
+  font-family: var(--v-font-family-sans);
+
+  --v-date-picker-height: var(--v-date-picker-height-md);
+
+  &--sm {
+    --v-date-picker-height: var(--v-date-picker-height-sm);
+  }
+
+  &--lg {
+    --v-date-picker-height: var(--v-date-picker-height-lg);
+  }
+
+  &__label {
+    @include field-label;
+  }
+
+  &__field {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--v-space-2);
+    min-height: var(--v-date-picker-height);
+    padding-inline: var(--v-space-3);
+    border: var(--v-border-width) solid var(--v-color-border);
+    border-radius: var(--v-radius-md);
+    background: var(--v-color-surface);
+    box-shadow: var(--v-shadow-sm);
+    transition:
+      border-color var(--v-motion-fast) var(--v-ease-out),
+      box-shadow var(--v-motion-normal) var(--v-ease-out),
+      background var(--v-motion-fast) var(--v-ease-out);
+
+    &:hover {
+      border-color: var(--v-color-neutral-300);
+    }
+
+    &:focus-within {
+      border-color: var(--v-color-primary);
+      box-shadow: 0 0 0 var(--v-field-focus-spread) color-mix(in srgb, var(--v-color-primary) 25%, transparent);
+    }
+  }
+
+  &--open &__field {
+    background: color-mix(in srgb, var(--v-color-primary) 6%, var(--v-color-surface));
+  }
+
+  &--disabled {
+    opacity: var(--v-state-disabled-opacity);
+    pointer-events: none;
+  }
+
+  &__leading-icon {
+    display: inline-flex;
+    color: var(--v-color-text-muted);
+  }
+
+  &__value {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    font: inherit;
+    font-size: var(--v-font-size-text-medium);
+    line-height: var(--v-line-height-text-medium);
+    color: var(--v-color-text);
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  &__presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--v-space-2);
+  }
+
+  &__anchor {
+    position: relative;
+    width: 100%;
+  }
+
+  // Painel é teleportado para o body e posicionado com position: fixed (useAnchoredOverlay).
+  // O body não herda as variáveis de .v-date-picker: o que o painel usa é definido aqui ou em :root.
+  &__calendar {
+    @include v-overlay-surface;
+    // Calendário tem altura fixa: não rola; o teto acompanha só a viewport.
+    --v-overlay-max-height: 100vh;
+    box-sizing: border-box;
+    width: var(--v-date-picker-panel-width);
+    padding: var(--v-space-4);
+    overflow: visible;
+  }
+
+  &__calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--v-space-3);
+  }
+
+  &__weekdays,
+  &__days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: var(--v-field-gap-tight);
+  }
+
+  &__weekdays span {
+    text-align: center;
+    font-size: var(--v-font-size-caption);
+    color: var(--v-color-text-muted);
+    padding-block: var(--v-space-1);
+  }
+
+  &__day {
+    @include v-interactive-transition;
+    @include v-pressed;
+    @include v-focus-ring(true);
+    aspect-ratio: 1;
+    border: 0;
+    border-radius: var(--v-radius-sm);
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+
+    &:hover:not(:disabled):not(.v-date-picker__day--selected):not(.v-date-picker__day--disabled) {
+      background: color-mix(in srgb, var(--v-color-primary) 8%, transparent);
+    }
+
+    &--outside {
+      color: var(--v-color-text-muted);
+      opacity: 0.45;
+    }
+
+    &--today {
+      box-shadow: inset 0 0 0 1px var(--v-color-primary);
+    }
+
+    &--in-range {
+      background: color-mix(in srgb, var(--v-color-primary) 12%, transparent);
+    }
+
+    &--selected {
+      background: var(--v-color-primary);
+      color: var(--v-color-on-primary);
+    }
+
+    &--disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    &--event {
+      position: relative;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: var(--v-date-picker-dot-offset);
+        left: 50%;
+        width: var(--v-date-picker-dot-size);
+        height: var(--v-date-picker-dot-size);
+        border-radius: var(--v-radius-circle);
+        background: var(--v-color-purple-base);
+        transform: translateX(-50%);
+      }
+    }
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    gap: var(--v-space-2);
+    margin-top: var(--v-space-4);
+  }
+
+  &__footer .v-button {
+    margin-left: auto;
+  }
+
+  &__live {
+    position: absolute;
+    width: var(--v-sr-only-size);
+    height: var(--v-sr-only-size);
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    &__field,
+    &__day {
+      transition: none;
+    }
+  }
+}
+
+// Transição de abrir/fechar do painel teleportado (<Transition name="v-overlay">).
+@include v-overlay-transition('v-overlay');
+
+@media (prefers-reduced-motion: reduce) {
+
+  .v-date-picker__calendar,
+  .v-overlay-enter-active,
+  .v-overlay-leave-active {
+    transition: none;
+    animation: none;
+  }
+}

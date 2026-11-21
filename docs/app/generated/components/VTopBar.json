@@ -1,0 +1,575 @@
+{
+ "name": "VTopBar",
+ "slug": "vtopbar",
+ "category": "navegacao",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/navigation/VTopBar/VTopBar.vue",
+ "typesFile": "src/components/navigation/VTopBar/VTopBar.types.ts",
+ "storyFile": "src/components/navigation/VTopBar/VTopBar.stories.ts",
+ "title": "VTopBar",
+ "description": "Chrome global do app: logo, navegação principal e ações globais no topo da aplicação.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "title",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VTopBar/VTopBar.types.ts",
+   "default": null
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VTopBar/VTopBar.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "loading",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VTopBar/VTopBar.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "bordered",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VTopBar/VTopBar.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "sticky",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VTopBar/VTopBar.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "size",
+   "type": "VTopBarSize",
+   "expandedType": "VTopBarSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/navigation/VTopBar/VTopBar.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "variant",
+   "type": "VTopBarVariant",
+   "expandedType": "VTopBarVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "primary",
+     "subtle",
+     "app"
+    ]
+   },
+   "declaredIn": "src/components/navigation/VTopBar/VTopBar.types.ts",
+   "default": "\"default\"",
+   "defaultValue": "default"
+  },
+  {
+   "name": "items",
+   "type": "VTopBarItem[]",
+   "expandedType": "VTopBarItem[]",
+   "required": false,
+   "description": "Center navigation. The active item renders as a solid pill.",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/navigation/VTopBar/VTopBar.types.ts",
+   "default": "[]",
+   "defaultValue": []
+  },
+  {
+   "name": "activeItem",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VTopBar/VTopBar.types.ts",
+   "default": null
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VTopBar/VTopBar.types.ts",
+   "default": null
+  }
+ ],
+ "events": [
+  {
+   "name": "select",
+   "payload": "value: string",
+   "description": ""
+  },
+  {
+   "name": "update:activeItem",
+   "payload": "value: string",
+   "description": ""
+  }
+ ],
+ "slots": [
+  {
+   "name": "leading",
+   "props": []
+  },
+  {
+   "name": "default",
+   "props": []
+  },
+  {
+   "name": "actions",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "disabled": false,
+  "loading": false,
+  "bordered": true,
+  "sticky": false,
+  "size": "md",
+  "variant": "default",
+  "items": []
+ },
+ "hasModel": false,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo. Slots usados: `#leading`, `#actions`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "bordered": true,
+    "ariaLabel": "Application header"
+   },
+   "render": {
+    "template": "<VTopBar v-bind=\"args\">\n  <template #leading>\n    <span style=\"display:inline-flex;align-items:center;gap:8px;font-weight:600;\">\n      <span style=\"width:24px;height:24px;border-radius:6px;background:var(--v-color-primary);display:inline-block;\"></span>\n      Acme\n    </span>\n  </template>\n  <nav style=\"display:flex;gap:16px;color:var(--v-color-text-muted);font-size:14px;\">\n    <span style=\"color:var(--v-color-primary);font-weight:600;\">Dashboard</span>\n    <span>Projects</span>\n    <span>Settings</span>\n  </nav>\n  <template #actions>\n    <VButton variant=\"outline\" size=\"sm\">Help</VButton>\n    <span style=\"width:32px;height:32px;border-radius:var(--v-radius-circle);background:var(--v-color-neutral-200);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;\">AC</span>\n  </template>\n</VTopBar>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "default",
+      "bordered": true,
+      "ariaLabel": "Application header"
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "TitleOnly",
+   "name": "Title Only",
+   "description": "Variação **Título somente**. Props: `title=\"Projects\"`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "bordered": true,
+    "ariaLabel": "Application header",
+    "title": "Projects"
+   },
+   "render": null
+  },
+  {
+   "key": "Subtle",
+   "name": "Subtle",
+   "description": "Variação **Subtle**. Props: `variant=\"subtle\"`, `bordered=false`. Slots usados: `#actions`.",
+   "args": {
+    "size": "md",
+    "variant": "subtle",
+    "bordered": false,
+    "ariaLabel": "Application header"
+   },
+   "render": {
+    "template": "<VTopBar v-bind=\"args\" title=\"Editor workspace\">\n  <template #actions>\n    <VButton variant=\"primary\" size=\"sm\">Share</VButton>\n  </template>\n</VTopBar>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "subtle",
+      "bordered": false,
+      "ariaLabel": "Application header"
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "App",
+   "name": "App",
+   "description": "Variação **App**. Props: `variant=\"app\"`, `activeItem=\"traces\"`, `bordered=true`. Slots usados: `#leading`, `#actions`.",
+   "args": {
+    "size": "md",
+    "variant": "app",
+    "bordered": true,
+    "ariaLabel": "Application header",
+    "items": [
+     {
+      "value": "overview",
+      "label": "Overview"
+     },
+     {
+      "value": "workflows",
+      "label": "Workflows"
+     },
+     {
+      "value": "map",
+      "label": "Live Map"
+     },
+     {
+      "value": "traces",
+      "label": "Traces"
+     },
+     {
+      "value": "incidents",
+      "label": "Incidents"
+     },
+     {
+      "value": "insights",
+      "label": "Insights"
+     }
+    ],
+    "activeItem": "traces"
+   },
+   "render": {
+    "template": "<VTopBar v-bind=\"args\">\n  <template #leading>\n    <span style=\"display:inline-flex;align-items:center;gap:8px;font-weight:600;\">\n      <span style=\"width:28px;height:28px;border-radius:8px;background:var(--v-color-primary-500);display:inline-block;\"></span>\n      OrchestrateIQ\n    </span>\n  </template>\n  <template #actions>\n    <span style=\"padding:4px 10px;border-radius:999px;background:var(--v-color-success-soft);color:var(--v-color-success-strong);font-size:12px;font-weight:600;\">Live</span>\n    <span style=\"width:32px;height:32px;border-radius:999px;background:var(--v-color-neutral-200);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;\">PT</span>\n  </template>\n</VTopBar>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "app",
+      "bordered": true,
+      "ariaLabel": "Application header",
+      "items": [
+       {
+        "value": "overview",
+        "label": "Overview"
+       },
+       {
+        "value": "workflows",
+        "label": "Workflows"
+       },
+       {
+        "value": "map",
+        "label": "Live Map"
+       },
+       {
+        "value": "traces",
+        "label": "Traces"
+       },
+       {
+        "value": "incidents",
+        "label": "Incidents"
+       },
+       {
+        "value": "insights",
+        "label": "Insights"
+       }
+      ],
+      "activeItem": "traces"
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Primary",
+   "name": "Primary",
+   "description": "Variação **Primária**. Props: `variant=\"primary\"`. Slots usados: `#actions`.",
+   "args": {
+    "size": "md",
+    "variant": "primary",
+    "bordered": true,
+    "ariaLabel": "Application header"
+   },
+   "render": {
+    "template": "<VTopBar v-bind=\"args\" title=\"Marketing dashboard\">\n  <template #actions>\n    <VButton variant=\"ghost\" size=\"sm\">Upgrade</VButton>\n  </template>\n</VTopBar>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "primary",
+      "bordered": true,
+      "ariaLabel": "Application header"
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Sticky",
+   "name": "Sticky",
+   "description": "Variação **Sticky**. Props: `sticky=true`. Slots usados: `#actions`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "bordered": true,
+    "ariaLabel": "Application header",
+    "sticky": true
+   },
+   "render": {
+    "template": "<div style=\"height:240px;overflow:auto;border:1px solid var(--v-color-border);border-radius:8px;\">\n  <VTopBar v-bind=\"args\" title=\"Scrollable page\">\n    <template #actions><VButton variant=\"secondary\" size=\"sm\">Action</VButton></template>\n  </VTopBar>\n  <div style=\"padding:24px;\">Conteúdo longo para demonstrar sticky header…</div>\n  <div style=\"height:480px;padding:24px;\">Mais conteúdo</div>\n</div>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "default",
+      "bordered": true,
+      "ariaLabel": "Application header",
+      "sticky": true
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "Variação **Desabilitado**. Props: `disabled=true`, `title=\"Disabled header\"`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "bordered": true,
+    "ariaLabel": "Application header",
+    "disabled": true,
+    "title": "Disabled header"
+   },
+   "render": null
+  },
+  {
+   "key": "Loading",
+   "name": "Loading",
+   "description": "Variação **Carregando**. Props: `loading=true`, `title=\"Loading header\"`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "bordered": true,
+    "ariaLabel": "Application header",
+    "loading": true,
+    "title": "Loading header"
+   },
+   "render": null
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Variação **Tamanhos**.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "bordered": true,
+    "ariaLabel": "Application header"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-direction:column;gap:12px;\">\n  <VTopBar size=\"sm\" title=\"Small top bar\" />\n  <VTopBar size=\"md\" title=\"Medium top bar\" />\n  <VTopBar size=\"lg\" title=\"Large top bar\" />\n</div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "NarrowOverflow",
+   "name": "Narrow Overflow",
+   "description": "Variação **Estreito overflow**. Props: `variant=\"app\"`, `activeItem=\"settings\"`, `bordered=true`. Slots usados: `#leading`.",
+   "args": {
+    "size": "md",
+    "variant": "app",
+    "bordered": true,
+    "ariaLabel": "Application header",
+    "items": [
+     {
+      "value": "overview",
+      "label": "Overview"
+     },
+     {
+      "value": "workflows",
+      "label": "Workflows"
+     },
+     {
+      "value": "map",
+      "label": "Live Map"
+     },
+     {
+      "value": "traces",
+      "label": "Traces"
+     },
+     {
+      "value": "incidents",
+      "label": "Incidents"
+     },
+     {
+      "value": "insights",
+      "label": "Insights"
+     },
+     {
+      "value": "alerts",
+      "label": "Alerts"
+     },
+     {
+      "value": "settings",
+      "label": "Settings"
+     }
+    ],
+    "activeItem": "settings"
+   },
+   "render": {
+    "template": "<div style=\"width:360px;border:1px dashed var(--v-color-border)\"><VTopBar v-bind=\"args\"><template #leading><strong>Acme</strong></template></VTopBar></div>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "app",
+      "bordered": true,
+      "ariaLabel": "Application header",
+      "items": [
+       {
+        "value": "overview",
+        "label": "Overview"
+       },
+       {
+        "value": "workflows",
+        "label": "Workflows"
+       },
+       {
+        "value": "map",
+        "label": "Live Map"
+       },
+       {
+        "value": "traces",
+        "label": "Traces"
+       },
+       {
+        "value": "incidents",
+        "label": "Incidents"
+       },
+       {
+        "value": "insights",
+        "label": "Insights"
+       },
+       {
+        "value": "alerts",
+        "label": "Alerts"
+       },
+       {
+        "value": "settings",
+        "label": "Settings"
+       }
+      ],
+      "activeItem": "settings"
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  }
+ ],
+ "playgroundArgs": {
+  "size": "md",
+  "variant": "default",
+  "bordered": true,
+  "ariaLabel": "Application header",
+  "title": "Projects"
+ },
+ "docs": {
+  "accessibility": "- `<header role=\"banner\">` como root\n- Título principal via `<h1>` quando usa prop `title`\n- Estados `disabled` e `loading` com `aria-disabled` / `aria-busy`",
+  "states": "",
+  "motion": "",
+  "anatomy": "- **Leading** — logo/marca (`#leading`)\n- **Content** — navegação ou título (`default` slot / prop `title`)\n- **Actions** — busca, notificações, perfil (`#actions`)"
+ },
+ "libCategory": "navigation",
+ "navParent": null
+}

@@ -1,0 +1,75 @@
+{
+  "name": "@vueui-nova/a2ui",
+  "version": "1.0.0",
+  "description": "Renderer A2UI v1.0 para a ui-nova (vueui-nova-kit) sobre @a2ui/web_core: o agente descreve a tela em JSON e o app renderiza com os componentes da lib.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./style.css": "./dist/style.css",
+    "./catalog.json": "./catalog/v1.json",
+    "./catalog/v1.json": "./catalog/v1.json",
+    "./instructions.md": "./catalog/instructions.md",
+    "./package.json": "./package.json",
+    "./gallery.json": "./catalog/gallery.json",
+    "./conformance.json": "./reports/conformance.json"
+  },
+  "files": [
+    "dist",
+    "catalog",
+    "reports/conformance.json",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "keywords": [
+    "a2ui",
+    "agent",
+    "ai",
+    "generative-ui",
+    "vue",
+    "vue3",
+    "ui-nova",
+    "vueui-nova-kit"
+  ],
+  "author": "Walder <pinheirowalder1@gmail.com>",
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json && node scripts/copy-assets.mjs",
+    "typecheck": "tsc -p tsconfig.build.json --noEmit",
+    "test": "node scripts/smoke.mjs && vitest run",
+    "test:unit": "vitest run tests/components.test.ts tests/security.test.ts tests/runtime.test.ts tests/ssr.test.ts",
+    "test:conformance": "vitest run tests/conformance.test.ts",
+    "prepack": "npm run build"
+  },
+  "peerDependencies": {
+    "vue": "^3.4.0",
+    "vueui-nova-kit": ">=1.0.0 <2"
+  },
+  "dependencies": {
+    "@a2ui/web_core": "~0.15.0"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.0",
+    "js-yaml": "^4.3.2",
+    "jsdom": "^26.1.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.0.0",
+    "vitest": "^3.2.7",
+    "vue": "^3.5.0",
+    "vueui-nova-kit": "file:../../.."
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

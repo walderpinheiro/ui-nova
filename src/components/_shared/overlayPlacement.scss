@@ -1,0 +1,70 @@
+@mixin anchored-overlay-panel($gap: var(--v-space-1), $z-index: var(--v-popover-z-index, 1000)) {
+  position: absolute;
+  z-index: $z-index;
+  margin: 0;
+
+  &--bottom-start {
+    top: calc(100% + #{$gap});
+    bottom: auto;
+    left: 0;
+    right: auto;
+  }
+
+  &--bottom-end {
+    top: calc(100% + #{$gap});
+    bottom: auto;
+    right: 0;
+    left: auto;
+  }
+
+  &--top-start {
+    bottom: calc(100% + #{$gap});
+    top: auto;
+    left: 0;
+    right: auto;
+  }
+
+  &--top-end {
+    bottom: calc(100% + #{$gap});
+    top: auto;
+    right: 0;
+    left: auto;
+  }
+}
+
+// Superfície de overlay compartilhada (menus, selects, popovers).
+// Posicionamento real vem de useAnchoredOverlay (position: fixed + top/left inline).
+@mixin v-overlay-surface {
+  position: fixed;
+  z-index: var(--v-overlay-z-index);
+  border-radius: var(--v-overlay-radius);
+  box-shadow: var(--v-overlay-shadow);
+  background: var(--v-color-surface-elevated, var(--v-color-surface));
+  border: var(--v-border-width) solid var(--v-color-border);
+  max-height: min(var(--v-overlay-max-height, 320px), var(--v-overlay-available-height, 100vh));
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+// Transição de abrir/fechar. Nome padrão `v-overlay` (<Transition name="v-overlay">).
+@mixin v-overlay-transition($name: 'v-overlay') {
+  .#{$name}-enter-active {
+    transition:
+      opacity var(--v-overlay-motion-open) var(--v-ease-out, ease-out),
+      transform var(--v-overlay-motion-open) var(--v-ease-out, ease-out);
+  }
+  .#{$name}-leave-active {
+    transition:
+      opacity var(--v-overlay-motion-close) var(--v-ease-in, ease-in),
+      transform var(--v-overlay-motion-close) var(--v-ease-in, ease-in);
+  }
+  .#{$name}-enter-from,
+  .#{$name}-leave-to {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--v-overlay-offset))) scale(var(--v-overlay-scale-from));
+  }
+  [data-placement^='top'].#{$name}-enter-from,
+  [data-placement^='top'].#{$name}-leave-to {
+    transform: translateY(var(--v-overlay-offset)) scale(var(--v-overlay-scale-from));
+  }
+}

@@ -1,0 +1,422 @@
+{
+ "name": "VTooltip",
+ "slug": "vtooltip",
+ "category": "overlays",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/feedback/VTooltip/VTooltip.vue",
+ "typesFile": "src/components/feedback/VTooltip/VTooltip.types.ts",
+ "storyFile": "src/components/feedback/VTooltip/VTooltip.stories.ts",
+ "title": "Tooltip",
+ "description": "Dica contextual (contextual helper hint) que exibe informação breve e contextual ao dar hover, focus ou tap num elemento. Explica recursos, reduz carga cognitiva e mantém a interface limpa e focada. Promessa hero: \"Explain more with less. Small hints.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "content",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VTooltip/VTooltip.types.ts",
+   "default": null
+  },
+  {
+   "name": "placement",
+   "type": "VTooltipPlacement",
+   "expandedType": "VTooltipPlacement",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "top",
+     "bottom",
+     "left",
+     "right"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VTooltip/VTooltip.types.ts",
+   "default": "\"top\"",
+   "defaultValue": "top"
+  },
+  {
+   "name": "size",
+   "type": "VTooltipSize",
+   "expandedType": "VTooltipSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg",
+     "xl"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VTooltip/VTooltip.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "variant",
+   "type": "VTooltipVariant",
+   "expandedType": "VTooltipVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "success",
+     "error",
+     "with-icon",
+     "brand",
+     "light"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VTooltip/VTooltip.types.ts",
+   "default": "\"default\"",
+   "defaultValue": "default"
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VTooltip/VTooltip.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "showArrow",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VTooltip/VTooltip.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "hideDelay",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/feedback/VTooltip/VTooltip.types.ts",
+   "default": "500",
+   "defaultValue": 500
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VTooltip/VTooltip.types.ts",
+   "default": null
+  },
+  {
+   "name": "motion",
+   "type": "VMotionLevel",
+   "expandedType": "VMotionLevel",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "expressive",
+     "none"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VTooltip/VTooltip.types.ts",
+   "default": "V_MOTION_DEFAULT (\"expressive\")",
+   "defaultValue": "expressive"
+  },
+  {
+   "name": "warmGroup",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Warm Tooltip: share open delay within a toolbar group.",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VTooltip/VTooltip.types.ts",
+   "default": null
+  },
+  {
+   "name": "open",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Modo controlado: quando definido (!== undefined) força a visibilidade e\nignora hover/focus/teclado. Sem a prop, o comportamento é o padrão.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VTooltip/VTooltip.types.ts",
+   "default": "undefined"
+  }
+ ],
+ "events": [],
+ "slots": [
+  {
+   "name": "default",
+   "props": []
+  },
+  {
+   "name": "icon",
+   "props": []
+  },
+  {
+   "name": "content",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "placement": "top",
+  "size": "md",
+  "variant": "default",
+  "disabled": false,
+  "showArrow": true,
+  "hideDelay": 500,
+  "motion": "expressive"
+ },
+ "hasModel": false,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo.",
+   "args": {
+    "content": "This is a helpful tooltip",
+    "size": "md",
+    "variant": "default",
+    "placement": "top"
+   },
+   "render": {
+    "template": "<VTooltip v-bind=\"args\">\n  <VButton variant=\"secondary\">Hover me</VButton>\n</VTooltip>",
+    "state": {
+     "args": {
+      "content": "This is a helpful tooltip",
+      "size": "md",
+      "variant": "default",
+      "placement": "top"
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Placements",
+   "name": "Placements",
+   "description": "Variação **Placements**.",
+   "args": {
+    "content": "This is a helpful tooltip",
+    "size": "md",
+    "variant": "default",
+    "placement": "top"
+   },
+   "render": {
+    "template": "<div style=\"display:grid;gap:24px;place-items:center;padding:80px;\">\n  <VTooltip content=\"Top tooltip\" placement=\"top\"><VButton variant=\"secondary\" size=\"sm\">Top</VButton></VTooltip>\n  <div style=\"display:flex;gap:48px;align-items:center;\">\n    <VTooltip content=\"Left tooltip\" placement=\"left\"><VButton variant=\"secondary\" size=\"sm\">Left</VButton></VTooltip>\n    <VTooltip content=\"Right tooltip\" placement=\"right\"><VButton variant=\"secondary\" size=\"sm\">Right</VButton></VTooltip>\n  </div>\n  <VTooltip content=\"Bottom tooltip\" placement=\"bottom\"><VButton variant=\"secondary\" size=\"sm\">Bottom</VButton></VTooltip>\n</div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Variants",
+   "name": "Variants",
+   "description": "Variação **Variantes**.",
+   "args": {
+    "content": "This is a helpful tooltip",
+    "size": "md",
+    "variant": "default",
+    "placement": "top"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-wrap:wrap;gap:16px;padding:48px;\">\n  <VTooltip content=\"Supports text only.\" variant=\"default\"><VButton variant=\"secondary\" size=\"sm\" aria-label=\"Ajuda\">?</VButton></VTooltip>\n  <VTooltip content=\"With an icon\" variant=\"with-icon\"><VButton variant=\"secondary\" size=\"sm\" aria-label=\"Ajuda\">?</VButton></VTooltip>\n  <VTooltip content=\"Success saved!\" variant=\"success\"><VButton variant=\"secondary\" size=\"sm\" aria-label=\"Ajuda\">?</VButton></VTooltip>\n  <VTooltip content=\"Action unavailable\" variant=\"error\"><VButton variant=\"secondary\" size=\"sm\" aria-label=\"Ajuda\">?</VButton></VTooltip>\n  <VTooltip content=\"Pro tip!\" variant=\"brand\"><VButton variant=\"secondary\" size=\"sm\" aria-label=\"Ajuda\">?</VButton></VTooltip>\n  <VTooltip content=\"Light tooltip\" variant=\"light\"><VButton variant=\"secondary\" size=\"sm\" aria-label=\"Ajuda\">?</VButton></VTooltip>\n</div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "NoArrow",
+   "name": "No Arrow",
+   "description": "Variação **Sem Arrow**. Props: `showArrow=false`, `content=\"Sem seta\"`.",
+   "args": {
+    "content": "Sem seta",
+    "size": "md",
+    "variant": "default",
+    "placement": "top",
+    "showArrow": false
+   },
+   "render": {
+    "template": "<div style=\"padding:64px;\">\n  <VTooltip v-bind=\"args\">\n    <VButton variant=\"secondary\">Sem seta</VButton>\n  </VTooltip>\n</div>",
+    "state": {
+     "args": {
+      "content": "Sem seta",
+      "size": "md",
+      "variant": "default",
+      "placement": "top",
+      "showArrow": false
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "HideDelay",
+   "name": "Hide Delay",
+   "description": "Variação **Hide Delay**. Props: `hideDelay=800`, `content=\"Some após 800ms\"`.",
+   "args": {
+    "content": "Some após 800ms",
+    "size": "md",
+    "variant": "default",
+    "placement": "top",
+    "hideDelay": 800
+   },
+   "render": {
+    "template": "<div style=\"padding:64px;\">\n  <VTooltip v-bind=\"args\">\n    <VButton variant=\"secondary\">Hide delay</VButton>\n  </VTooltip>\n</div>",
+    "state": {
+     "args": {
+      "content": "Some após 800ms",
+      "size": "md",
+      "variant": "default",
+      "placement": "top",
+      "hideDelay": 800
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "WarmGroup",
+   "name": "Warm Group",
+   "description": "Variação **Warm grupo**. Props: `warmGroup=\"toolbar\"`, `content=\"Grupo aquecido\"`.",
+   "args": {
+    "content": "Grupo aquecido",
+    "size": "md",
+    "variant": "default",
+    "placement": "top",
+    "warmGroup": "toolbar"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;gap:16px;padding:64px;\">\n  <VTooltip v-bind=\"args\">\n    <VButton variant=\"secondary\">Ação 1</VButton>\n  </VTooltip>\n  <VTooltip v-bind=\"args\">\n    <VButton variant=\"secondary\">Ação 2</VButton>\n  </VTooltip>\n</div>",
+    "state": {
+     "args": {
+      "content": "Grupo aquecido",
+      "size": "md",
+      "variant": "default",
+      "placement": "top",
+      "warmGroup": "toolbar"
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "Variação **Desabilitado**. Props: `disabled=true`, `content=\"Desabilitado\"`. O trigger responde ao hover, mas o tooltip não aparece.",
+   "args": {
+    "content": "Desabilitado",
+    "size": "md",
+    "variant": "default",
+    "placement": "top",
+    "disabled": true
+   },
+   "render": {
+    "template": "<div style=\"padding:64px;\">\n  <VTooltip v-bind=\"args\">\n    <VButton variant=\"secondary\">Desabilitado</VButton>\n  </VTooltip>\n</div>",
+    "state": {
+     "args": {
+      "content": "Desabilitado",
+      "size": "md",
+      "variant": "default",
+      "placement": "top",
+      "disabled": true
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  }
+ ],
+ "playgroundArgs": {
+  "content": "This is a helpful tooltip",
+  "size": "md",
+  "variant": "default",
+  "placement": "top"
+ },
+ "docs": {
+  "accessibility": "Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.",
+  "states": "Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | background/transform | 100ms | standard |\n| Focus | outline/box-shadow | 100ms | standard |\n| Enter/Exit | opacity/transform | 160ms | standard |\n\nRespeitar `prefers-reduced-motion`.",
+  "anatomy": ""
+ },
+ "libCategory": "feedback",
+ "navParent": null
+}

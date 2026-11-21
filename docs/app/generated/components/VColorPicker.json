@@ -1,0 +1,320 @@
+{
+ "name": "VColorPicker",
+ "slug": "vcolorpicker",
+ "category": "selecao",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/form/VColorPicker/VColorPicker.vue",
+ "typesFile": "src/components/form/VColorPicker/VColorPicker.types.ts",
+ "storyFile": "src/components/form/VColorPicker/VColorPicker.stories.ts",
+ "title": "Color Picker",
+ "description": "Seleção de cor para temas, branding e ferramentas criativas com popover, paletas, HEX e alpha.",
+ "tagline": "A color selection component for themes, branding, and creative tools.",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "modelValue",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VColorPicker/VColorPicker.types.ts",
+   "default": "\"#6366F1\"",
+   "defaultValue": "#6366F1"
+  },
+  {
+   "name": "variant",
+   "type": "VColorPickerVariant",
+   "expandedType": "VColorPickerVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "inline",
+     "popover",
+     "hex",
+     "opacity",
+     "preset"
+    ]
+   },
+   "declaredIn": "src/components/form/VColorPicker/VColorPicker.types.ts",
+   "default": "\"popover\"",
+   "defaultValue": "popover"
+  },
+  {
+   "name": "size",
+   "type": "VColorPickerSize",
+   "expandedType": "VColorPickerSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/form/VColorPicker/VColorPicker.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VColorPicker/VColorPicker.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "showAlpha",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VColorPicker/VColorPicker.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "presets",
+   "type": "string[]",
+   "expandedType": "string[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/form/VColorPicker/VColorPicker.types.ts",
+   "default": null
+  },
+  {
+   "name": "recentColors",
+   "type": "string[]",
+   "expandedType": "string[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/form/VColorPicker/VColorPicker.types.ts",
+   "default": null
+  },
+  {
+   "name": "label",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VColorPicker/VColorPicker.types.ts",
+   "default": null
+  },
+  {
+   "name": "inlineSwatches",
+   "type": "string[]",
+   "expandedType": "string[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/form/VColorPicker/VColorPicker.types.ts",
+   "default": null
+  },
+  {
+   "name": "selected",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VColorPicker/VColorPicker.types.ts",
+   "default": null
+  }
+ ],
+ "events": [
+  {
+   "name": "update:modelValue",
+   "payload": "value: string",
+   "description": ""
+  },
+  {
+   "name": "change",
+   "payload": "value: string",
+   "description": ""
+  },
+  {
+   "name": "open-change",
+   "payload": "value: boolean",
+   "description": ""
+  }
+ ],
+ "slots": [],
+ "defaults": {
+  "modelValue": "#6366F1",
+  "variant": "popover",
+  "size": "md",
+  "disabled": false,
+  "showAlpha": false
+ },
+ "hasModel": true,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo. Props: `variant=\"popover\"`, `showAlpha=true`.",
+   "args": {
+    "size": "md",
+    "modelValue": "#6366F1",
+    "variant": "popover",
+    "showAlpha": true
+   },
+   "render": null
+  },
+  {
+   "key": "Variants",
+   "name": "Variants",
+   "description": "Variação **Variantes**. Interativo: o estado é mantido na própria story (`v-model`).",
+   "args": {
+    "size": "md",
+    "modelValue": "#6366F1"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-direction:column;gap:24px;\">\n  <VColorPicker v-model=\"color\" variant=\"popover\" :show-alpha=\"true\" />\n  <VColorPicker v-model=\"color\" variant=\"inline\" />\n  <VColorPicker v-model=\"color\" variant=\"hex\" />\n  <VColorPicker v-model=\"color\" variant=\"opacity\" :show-alpha=\"true\" />\n  <VColorPicker v-model=\"color\" variant=\"preset\" :presets=\"presets\" />\n</div>",
+    "state": {
+     "color": "#6366F1",
+     "presets": [
+      "#6366F1",
+      "#8B5CF6",
+      "#EC4899",
+      "#F97316",
+      "#22C55E",
+      "#94A3B8"
+     ]
+    },
+    "kinds": {
+     "color": "ref",
+     "presets": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Variação **Tamanhos**. Interativo: o estado é mantido na própria story (`v-model`).",
+   "args": {
+    "size": "md",
+    "modelValue": "#6366F1"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;gap:16px;align-items:center;\">\n  <VColorPicker v-model=\"color\" size=\"sm\" />\n  <VColorPicker v-model=\"color\" size=\"md\" />\n  <VColorPicker v-model=\"color\" size=\"lg\" />\n</div>",
+    "state": {
+     "color": "#6366F1"
+    },
+    "kinds": {
+     "color": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "Variação **Desabilitado**. Props: `disabled=true`.",
+   "args": {
+    "size": "md",
+    "modelValue": "#6366F1",
+    "disabled": true
+   },
+   "render": null
+  },
+  {
+   "key": "RecentColors",
+   "name": "Recent Colors",
+   "description": "Variação **Recent Colors**. Props: `variant=\"popover\"`, `label=\"Cor\"`.",
+   "args": {
+    "size": "md",
+    "modelValue": "#6366F1",
+    "variant": "popover",
+    "recentColors": [
+     "#ef4444",
+     "#f59e0b",
+     "#10b981",
+     "#3b82f6"
+    ],
+    "label": "Cor"
+   },
+   "render": null
+  },
+  {
+   "key": "InlineSwatches",
+   "name": "Inline Swatches",
+   "description": "Variação **Inline Swatches**. Props: `variant=\"inline\"`, `label=\"Cor\"`.",
+   "args": {
+    "size": "md",
+    "modelValue": "#6366F1",
+    "variant": "inline",
+    "inlineSwatches": [
+     "#ef4444",
+     "#f59e0b",
+     "#10b981",
+     "#3b82f6",
+     "#8b5cf6"
+    ],
+    "label": "Cor"
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "size": "md",
+  "modelValue": "#6366F1",
+  "variant": "popover",
+  "showAlpha": true
+ },
+ "docs": {
+  "accessibility": "1. **Full keyboard navigation (Tab, Arrow keys)** — todo o fluxo operável por teclado; setas movem handles, Enter confirma, Esc fecha.\n2. **Proper labels for color channels (HEX, RGB)** — cada canal/campo com `<label>` associado e nome acessível.\n3. **Announces selected color to screen readers** — valor HEX/RGB anunciado via `aria-live` a cada mudança.\n4. **Maintains sufficient contrast in UI contexts** — `✓`/texto sobre swatches garante contraste mínimo (anel/overlay quando a cor é clara).\n5. **Supports high contrast mode** — bordas/indicadores visíveis em forced-colors.\n6. **Clear focus indicators** — anel de foco accent em trigger, sliders e swatches via `:focus-visible`.\n7. **ARIA compliant and semantic structure** — papéis `dialog`/`slider`/`listbox`/`option` com `aria-valuenow/min/max/text` conforme APG.",
+  "states": "",
+  "motion": "",
+  "anatomy": ""
+ },
+ "libCategory": "form",
+ "navParent": null
+}

@@ -1,0 +1,304 @@
+/*
+ * Estilos do site de documentação.
+ * Regra: nenhuma cor fixa — tudo deriva dos tokens --v-* do vueui-nova-kit,
+ * que já são redefinidos em [data-theme=dark].
+ */
+:root {
+  --site-serif: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --site-sans: var(--v-font-family-sans, 'Inter', system-ui, sans-serif);
+  --site-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* identidade: primária da lib e variações */
+  --site-accent: var(--v-color-primary);
+  --site-accent-strong: var(--v-color-primary-hover);
+  --site-accent-text: var(--v-color-primary-text);
+  --site-accent-soft: color-mix(in srgb, var(--v-color-primary-500) 12%, var(--v-color-bg));
+  --site-accent-softer: color-mix(in srgb, var(--v-color-primary-500) 6%, var(--v-color-bg));
+  --site-accent-line: color-mix(in srgb, var(--v-color-primary-500) 28%, var(--v-color-border));
+  --site-on-accent: var(--v-color-on-primary);
+
+  --site-bg: var(--v-color-bg);
+  --site-surface: var(--v-color-surface);
+  --site-muted: var(--v-color-surface-muted);
+  --site-text: var(--v-color-text);
+  --site-text-muted: var(--v-color-text-muted);
+  --site-border: var(--v-color-border);
+
+  --site-shadow-float: 0 1px 2px color-mix(in srgb, var(--v-color-primary-700) 10%, transparent),
+    0 18px 40px -12px color-mix(in srgb, var(--v-color-primary-700) 28%, transparent);
+  --site-radius: var(--v-radius-lg, 12px);
+  --site-header-h: 64px;
+  --site-ease: var(--v-ease-standard, cubic-bezier(0.2, 0, 0, 1));
+  --site-code-bg: color-mix(in srgb, var(--v-color-primary-500) 5%, var(--v-color-surface-muted));
+}
+
+[data-theme='dark'] {
+  --site-accent-soft: color-mix(in srgb, var(--v-color-primary-500) 18%, var(--v-color-bg));
+  --site-accent-softer: color-mix(in srgb, var(--v-color-primary-500) 9%, var(--v-color-bg));
+  --site-shadow-float: 0 1px 2px color-mix(in srgb, var(--v-color-bg) 60%, transparent),
+    0 22px 48px -12px color-mix(in srgb, var(--v-color-bg) 85%, transparent);
+  --site-code-bg: color-mix(in srgb, var(--v-color-primary-500) 7%, var(--v-color-surface));
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--site-header-h) + 16px);
+}
+
+body {
+  margin: 0;
+  background: var(--site-bg);
+  color: var(--site-text);
+  font-family: var(--site-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.25s var(--site-ease), color 0.25s var(--site-ease);
+}
+
+a {
+  color: var(--site-accent-text);
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 3px;
+}
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--v-color-primary-500) 30%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--v-color-focus);
+  outline-offset: 2px;
+}
+
+/* A lib já desenha o anel de foco nos próprios controles. Um outline global
+   no <input> interno aparece como um retângulo de cantos quadrados por cima
+   da borda arredondada do VTextInput (e equivalentes). */
+:is([class^='v-'], [class*=' v-'], [class^='v-'] *, [class*=' v-'] *):focus-visible {
+  outline: none;
+}
+
+code,
+kbd,
+pre {
+  font-family: var(--site-mono);
+}
+
+:not(pre) > code {
+  font-size: 0.86em;
+  padding: 0.12em 0.4em;
+  border-radius: 6px;
+  background: var(--site-accent-softer);
+  border: 1px solid var(--site-accent-line);
+  color: var(--site-accent-text);
+  white-space: nowrap;
+}
+
+.site-wrap {
+  width: min(1200px, 100% - 48px);
+  margin-inline: auto;
+}
+
+.serif {
+  font-family: var(--site-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--site-accent-text);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- prosa das páginas de docs ---------- */
+.prose {
+  max-width: 760px;
+}
+.prose h1 {
+  font-family: var(--site-serif);
+  font-weight: 400;
+  font-size: clamp(40px, 5vw, 56px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  margin: 8px 0 16px;
+}
+.prose h2 {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 48px 0 12px;
+  padding-top: 8px;
+}
+.prose h3 {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 32px 0 8px;
+}
+.prose p,
+.prose li {
+  color: var(--site-text);
+}
+.prose .lead {
+  font-size: 18px;
+  color: var(--site-text-muted);
+  margin-bottom: 32px;
+}
+.prose ul,
+.prose ol {
+  padding-left: 22px;
+  margin: 12px 0;
+}
+.prose ul {
+  list-style: disc;
+}
+.prose ol {
+  list-style: decimal;
+}
+.prose li::marker {
+  color: var(--site-accent);
+}
+.prose li + li {
+  margin-top: 6px;
+}
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  margin: 16px 0;
+}
+/* Mobile: tabela larga rola dentro dela mesma, nunca a página (sem corte à esquerda ao arrastar). */
+@media (max-width: 860px) {
+  .prose table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .prose th,
+  .prose td {
+    min-width: 96px;
+  }
+}
+.prose {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.prose pre {
+  overflow-wrap: normal;
+}
+.prose th,
+.prose td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--site-border);
+  vertical-align: top;
+}
+.prose th {
+  font-weight: 600;
+  color: var(--site-text-muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* ---------- animações de entrada ---------- */
+@keyframes site-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes site-float-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px) rotate(var(--rot, 0deg)) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(var(--rot, 0deg)) scale(1);
+  }
+}
+@keyframes site-bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+.rise {
+  animation: site-rise 0.8s var(--site-ease) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+.reveal-ready .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+}
+.reveal {
+  transition: opacity 0.7s var(--site-ease), transform 0.7s var(--site-ease);
+  transition-delay: var(--delay, 0ms);
+}
+.reveal-ready .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal,
+  .reveal-ready .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Contorno de bug do vueui-nova-kit 1.0.0-rc.4 (aplicado no site, sem tocar na lib): o indicador da
+   variante pill do VTabs fica com 1px de altura e ignora --v-tabs-indicator-sy, então o rótulo ativo
+   (branco) aparece sem fundo. Aqui o indicador usa as variáveis de tamanho que o próprio componente expõe. */
+.v-tabs--pill .v-tabs__indicator {
+  width: calc(var(--v-tabs-indicator-sx, 0) * 1px);
+  height: calc(var(--v-tabs-indicator-sy, 0) * 1px);
+  transform: translate(var(--v-tabs-indicator-x, 0px), var(--v-tabs-indicator-y, 0px));
+  transition:
+    transform var(--v-motion-normal) var(--v-ease-standard),
+    width var(--v-motion-normal) var(--v-ease-standard);
+}

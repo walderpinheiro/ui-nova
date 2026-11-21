@@ -1,0 +1,720 @@
+{
+ "name": "VButton",
+ "slug": "vbutton",
+ "category": "acoes",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/form/VButton/VButton.vue",
+ "typesFile": "src/components/form/VButton/VButton.types.ts",
+ "storyFile": "src/components/form/VButton/VButton.stories.ts",
+ "title": "Button",
+ "description": "Disparador de ação versátil para ações primárias, secundárias e contextuais. É o controle de ação fundamental do sistema: confirma formulários (\"Save changes\"), cria recursos (\"Create project\"), cancela fluxos (\"Cancel\"), abre menus contextuais (\"…\") e sinaliza processamento (loading). Card lateral da doc resume a diretriz de uso: \"Buttons help users take action and make progress. Keep labels clear and concise.\"",
+ "tagline": "A versatile action trigger for primary, secondary, and contextual actions.",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VButton/VButton.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "loading",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VButton/VButton.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "size",
+   "type": "VButtonSize",
+   "expandedType": "VButtonSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/form/VButton/VButton.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "shape",
+   "type": "VButtonShape",
+   "expandedType": "VButtonShape",
+   "required": false,
+   "description": "`pill` is the fully rounded action used in dashboard headers.",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "pill"
+    ]
+   },
+   "declaredIn": "src/components/form/VButton/VButton.types.ts",
+   "default": null
+  },
+  {
+   "name": "variant",
+   "type": "VButtonVariant",
+   "expandedType": "VButtonVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "primary",
+     "inverse",
+     "destructive",
+     "loading",
+     "secondary",
+     "ghost",
+     "outline",
+     "icon"
+    ]
+   },
+   "declaredIn": "src/components/form/VButton/VButton.types.ts",
+   "default": "\"primary\"",
+   "defaultValue": "primary"
+  },
+  {
+   "name": "intent",
+   "type": "VButtonIntent",
+   "expandedType": "VButtonIntent",
+   "required": false,
+   "description": "Só afeta `variant=\"primary\"`. Default `neutral`.",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "neutral",
+     "success"
+    ]
+   },
+   "declaredIn": "src/components/form/VButton/VButton.types.ts",
+   "default": null
+  },
+  {
+   "name": "type",
+   "type": "VButtonType",
+   "expandedType": "VButtonType",
+   "required": false,
+   "description": "Native button behavior. Defaults to button to avoid accidental form submits.",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "button",
+     "submit",
+     "reset"
+    ]
+   },
+   "declaredIn": "src/components/form/VButton/VButton.types.ts",
+   "default": "\"button\"",
+   "defaultValue": "button"
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VButton/VButton.types.ts",
+   "default": null
+  },
+  {
+   "name": "motion",
+   "type": "VMotionLevel",
+   "expandedType": "VMotionLevel",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "expressive",
+     "none"
+    ]
+   },
+   "declaredIn": "src/components/form/VButton/VButton.types.ts",
+   "default": "V_MOTION_DEFAULT (\"expressive\")",
+   "defaultValue": "expressive"
+  },
+  {
+   "name": "microInteraction",
+   "type": "VButtonMicroInteraction",
+   "expandedType": "VButtonMicroInteraction",
+   "required": false,
+   "description": "Expressive micro-interaction pattern (Fuse, Hold, Pulse Heart).",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "fuse",
+     "hold",
+     "favorite"
+    ]
+   },
+   "declaredIn": "src/components/form/VButton/VButton.types.ts",
+   "default": "\"default\"",
+   "defaultValue": "default"
+  },
+  {
+   "name": "undoWindow",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "Fuse Button: undo window in ms after action.",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/form/VButton/VButton.types.ts",
+   "default": null
+  },
+  {
+   "name": "holdDuration",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "Hold Button: ms to hold before confirm.",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/form/VButton/VButton.types.ts",
+   "default": null
+  },
+  {
+   "name": "favoriteCount",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "Pulse Heart: displayed count.",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/form/VButton/VButton.types.ts",
+   "default": null
+  }
+ ],
+ "events": [
+  {
+   "name": "click",
+   "payload": "event: MouseEvent",
+   "description": ""
+  },
+  {
+   "name": "undo",
+   "payload": "",
+   "description": ""
+  },
+  {
+   "name": "confirmed",
+   "payload": "",
+   "description": ""
+  }
+ ],
+ "slots": [
+  {
+   "name": "icon",
+   "props": []
+  },
+  {
+   "name": "default",
+   "props": []
+  },
+  {
+   "name": "undo-label",
+   "props": []
+  },
+  {
+   "name": "icon-end",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "disabled": false,
+  "loading": false,
+  "size": "md",
+  "variant": "primary",
+  "type": "button",
+  "motion": "expressive",
+  "microInteraction": "default"
+ },
+ "hasModel": false,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo.",
+   "args": {
+    "size": "md",
+    "variant": "primary"
+   },
+   "render": {
+    "template": "<VButton v-bind=\"args\">{{ label }}</VButton>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "primary"
+     },
+     "label": "Primary"
+    },
+    "kinds": {
+     "args": "plain",
+     "label": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Primary",
+   "name": "Primary",
+   "description": "Variação **Primária**. Props: `variant=\"primary\"`.",
+   "args": {
+    "size": "md",
+    "variant": "primary"
+   },
+   "render": {
+    "template": "<VButton v-bind=\"args\">{{ label }}</VButton>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "primary"
+     },
+     "label": "Primary"
+    },
+    "kinds": {
+     "args": "plain",
+     "label": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Secondary",
+   "name": "Secondary",
+   "description": "Variação **Secundária**. Props: `variant=\"secondary\"`.",
+   "args": {
+    "size": "md",
+    "variant": "secondary"
+   },
+   "render": {
+    "template": "<VButton v-bind=\"args\">{{ label }}</VButton>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "secondary"
+     },
+     "label": "Secondary"
+    },
+    "kinds": {
+     "args": "plain",
+     "label": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Ghost",
+   "name": "Ghost",
+   "description": "Variação **Ghost**. Props: `variant=\"ghost\"`.",
+   "args": {
+    "size": "md",
+    "variant": "ghost"
+   },
+   "render": {
+    "template": "<VButton v-bind=\"args\">{{ label }}</VButton>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "ghost"
+     },
+     "label": "Ghost"
+    },
+    "kinds": {
+     "args": "plain",
+     "label": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Outline",
+   "name": "Outline",
+   "description": "Variação **Contorno**. Props: `variant=\"outline\"`.",
+   "args": {
+    "size": "md",
+    "variant": "outline"
+   },
+   "render": {
+    "template": "<VButton v-bind=\"args\">{{ label }}</VButton>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "outline"
+     },
+     "label": "Outline"
+    },
+    "kinds": {
+     "args": "plain",
+     "label": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Pill",
+   "name": "Pill",
+   "description": "Variação **Pill**. Slots usados: `#icon`.",
+   "args": {
+    "size": "md",
+    "variant": "primary"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;gap:12px;align-items:center;flex-wrap:wrap;\">\n  <VButton variant=\"outline\" shape=\"pill\">\n    <template #icon><VIcon :icon=\"arrowLeftIcon\" size=\"sm\" /></template>\n    Back to trace\n  </VButton>\n  <VButton variant=\"primary\" shape=\"pill\">\n    <template #icon><VIcon :icon=\"arrowRightIcon\" size=\"sm\" /></template>\n    Compare with failed run\n  </VButton>\n</div>",
+    "state": {
+     "arrowLeftIcon": {
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M19 12H5.94129M11.8771 5L5.17385 11.5875C4.94205 11.8153 4.94205 12.1847 5.17385 12.4125L11.8771 19\"/>"
+     },
+     "arrowRightIcon": {
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19\"/>"
+     }
+    },
+    "kinds": {
+     "arrowLeftIcon": "plain",
+     "arrowRightIcon": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {
+     "arrowLeftIcon": "arrow-left",
+     "arrowRightIcon": "arrow-right"
+    }
+   }
+  },
+  {
+   "key": "Destructive",
+   "name": "Destructive",
+   "description": "Variação **Destrutiva**. Props: `variant=\"destructive\"`.",
+   "args": {
+    "size": "md",
+    "variant": "destructive"
+   },
+   "render": {
+    "template": "<VButton v-bind=\"args\">{{ label }}</VButton>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "destructive"
+     },
+     "label": "Destructive"
+    },
+    "kinds": {
+     "args": "plain",
+     "label": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Icon",
+   "name": "Icon",
+   "description": "Variação **Ícone**. Props: `variant=\"icon\"`, `ariaLabel=\"Favorite\"`. Slots usados: `#icon`.",
+   "args": {
+    "size": "md",
+    "variant": "icon",
+    "ariaLabel": "Favorite"
+   },
+   "render": {
+    "template": "<VButton v-bind=\"args\"><template #icon>♥</template></VButton>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "icon",
+      "ariaLabel": "Favorite"
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "LoadingVariant",
+   "name": "Loading Variant",
+   "description": "Variação **Carregando variante**. Props: `variant=\"loading\"`.",
+   "args": {
+    "size": "md",
+    "variant": "loading"
+   },
+   "render": {
+    "template": "<VButton v-bind=\"args\">Loading</VButton>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "loading"
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Variação **Tamanhos**.",
+   "args": {
+    "size": "md",
+    "variant": "primary"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;gap:12px;align-items:center\"><VButton size=\"sm\">Small</VButton><VButton size=\"md\">Medium</VButton><VButton size=\"lg\">Large</VButton></div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "IconSizes",
+   "name": "Icon Sizes",
+   "description": "Ícone quadrado por tamanho: `variant=\"icon\"` usa a altura do tamanho (sm 32 / md 40 / lg 48).",
+   "args": {
+    "size": "md",
+    "variant": "primary"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;gap:12px;align-items:center\"><VButton variant=\"icon\" size=\"sm\" aria-label=\"Favorite\">♥</VButton><VButton variant=\"icon\" size=\"md\" aria-label=\"Favorite\">♥</VButton><VButton variant=\"icon\" size=\"lg\" aria-label=\"Favorite\">♥</VButton></div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "States",
+   "name": "States",
+   "description": "Variação **Estados**.",
+   "args": {
+    "size": "md",
+    "variant": "primary"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;gap:12px;align-items:center;flex-wrap:wrap\"><VButton>Default</VButton><VButton disabled>Disabled</VButton><VButton loading>Loading</VButton></div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "Variação **Desabilitado**. Props: `disabled=true`.",
+   "args": {
+    "size": "md",
+    "variant": "primary",
+    "disabled": true
+   },
+   "render": {
+    "template": "<VButton v-bind=\"args\">{{ label }}</VButton>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "primary",
+      "disabled": true
+     },
+     "label": "Primary"
+    },
+    "kinds": {
+     "args": "plain",
+     "label": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Loading",
+   "name": "Loading",
+   "description": "Variação **Carregando**. Props: `loading=true`.",
+   "args": {
+    "size": "md",
+    "variant": "primary",
+    "loading": true
+   },
+   "render": {
+    "template": "<VButton v-bind=\"args\">Loading</VButton>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "primary",
+      "loading": true
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Inverse",
+   "name": "Inverse",
+   "description": "Variação **Inversa**. Props: `variant=\"inverse\"`.",
+   "args": {
+    "size": "md",
+    "variant": "inverse"
+   },
+   "render": {
+    "template": "<VButton v-bind=\"args\">{{ label }}</VButton>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "inverse"
+     },
+     "label": "Ask AI"
+    },
+    "kinds": {
+     "args": "plain",
+     "label": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "InverseWithIcon",
+   "name": "Inverse With Icon",
+   "description": "Variação **Inversa com ícone**.",
+   "args": {
+    "size": "md",
+    "variant": "primary"
+   },
+   "render": {
+    "template": "<VButton variant=\"inverse\" shape=\"pill\"><VIcon :icon=\"arrowRightIcon\" size=\"sm\" />Ask AI</VButton>",
+    "state": {
+     "arrowRightIcon": {
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M5 12H18.0587M12.1229 5L18.8261 11.5875C19.058 11.8153 19.058 12.1847 18.8261 12.4125L12.1229 19\"/>"
+     }
+    },
+    "kinds": {
+     "arrowRightIcon": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {
+     "arrowRightIcon": "arrow-right"
+    }
+   }
+  },
+  {
+   "key": "TypeSubmit",
+   "name": "Type Submit",
+   "description": "Variação **Type Submit**. Props: `type=\"submit\"`, `variant=\"primary\"`.",
+   "args": {
+    "size": "md",
+    "variant": "primary",
+    "type": "submit"
+   },
+   "render": {
+    "template": "<VButton v-bind=\"args\">{{ label }}</VButton>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "primary",
+      "type": "submit"
+     },
+     "label": "Primary"
+    },
+    "kinds": {
+     "args": "plain",
+     "label": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  }
+ ],
+ "playgroundArgs": {
+  "size": "md",
+  "variant": "primary"
+ },
+ "docs": {
+  "accessibility": "Semântica nativa `<button>`, foco visível com anel `0 0 0 3px rgba(99,102,241,.3)`, `aria-label` obrigatório em icon buttons, target mínimo 44×44px, teclado Enter/Space conforme padrão nativo.",
+  "states": "Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Appear | opacity/transform | 100ms | ease-out |\n| Hover | background/box-shadow | 100ms | ease-out |\n| Press | transform scale(.98) | 80ms | ease-out |\n| Loading | spinner rotate | 200ms | linear |\n| Focus | outline/box-shadow | 100ms | ease-out |\n\nRespeitar `prefers-reduced-motion`.",
+  "anatomy": ""
+ },
+ "libCategory": "form",
+ "navParent": null
+}

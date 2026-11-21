@@ -1,0 +1,58 @@
+// Atalho de teclado. Estático: sem transições, então não há bloco de reduced-motion.
+.v-kbd {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--v-space-1);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  vertical-align: middle;
+  font-family: var(--v-font-family-mono, ui-monospace, monospace);
+  font-weight: var(--v-font-weight-semibold);
+  white-space: nowrap;
+  user-select: none;
+
+  &--sm {
+    --v-kbd-height: 20px;
+    --v-kbd-font-size: 11px;
+  }
+
+  &--md {
+    --v-kbd-height: 24px;
+    --v-kbd-font-size: 12px;
+  }
+
+  &__key {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--v-kbd-height);
+    min-width: var(--v-kbd-height);
+    margin: 0;
+    padding: 0 var(--v-space-1);
+    border: var(--v-border-width) solid var(--v-color-border);
+    border-radius: var(--v-radius-sm);
+    background: var(--v-color-surface-muted);
+    box-shadow: 0 1px 0 var(--v-color-border-strong);
+    color: var(--v-color-text-muted);
+    font-family: inherit;
+    font-size: var(--v-kbd-font-size);
+    font-weight: inherit;
+    line-height: 1;
+  }
+
+  &__sep {
+    color: var(--v-color-text-muted);
+    font-size: var(--v-kbd-font-size);
+    line-height: 1;
+  }
+
+  // Separação entre passos de uma sequência (ex.: "g i").
+  &__step-gap {
+    display: inline-block;
+    width: var(--v-space-1);
+  }
+}

@@ -1,0 +1,18 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Docs/Lacunas" />
+
+# Lacunas e backlog
+
+Na versão **1.0.0**, todos os **93 componentes** em `src/components/**` (exportados por `src/index.ts`) possuem implementação `.vue`, estilos via tokens `--v-*`, stories e testes — **não há mais pastas de scaffold sem implementação**.
+
+## Backlog de funcionalidades (pós-1.0.0)
+
+1. Componentes de gráfico: `LineChart` e `StepAreaChart` existem só em `src/templates/_charts` (candidatos a promoção). Já promovidos para `data/`: `VBarChart`, `VBarList`, `VFunnelChart`.
+2. ~~Sem componente KPI/Stat.~~ Resolvido com `data/VStatCard`.
+3. `VAvatar` sem prop de cor nem placeholder de foto.
+4. `VSearchField` sem formato pill.
+5. `VCard` não permite desligar a estrutura de header.
+6. Sem select-button apoiado em `VDropdownMenu`.
+7. Timeline vertical resolvida com `data/VTimeline` (etapas e feed de atividade); ainda **sem gantt** (a agenda do CareOps é feita à mão em `TimelineGrid.vue`).
+8. `VSidebar`: o rodapé padrão mostra o usuário demo "Alex Chen" a menos que `show-footer=false`; o padrão ignora pai com altura fixa em alguns hosts; `expanded-sections` precisa listar todos os ids de grupos abertos.

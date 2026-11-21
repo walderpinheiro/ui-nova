@@ -1,0 +1,400 @@
+{
+ "name": "VBreadcrumb",
+ "slug": "vbreadcrumb",
+ "category": "navegacao",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/navigation/VBreadcrumb/VBreadcrumb.vue",
+ "typesFile": "src/components/navigation/VBreadcrumb/VBreadcrumb.types.ts",
+ "storyFile": "src/components/navigation/VBreadcrumb/VBreadcrumb.stories.ts",
+ "title": "Breadcrumb",
+ "description": "Trilha de navegação hierárquica que mostra onde o usuário está e permite voltar rapidamente aos níveis anteriores.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "items",
+   "type": "VBreadcrumbItem[]",
+   "expandedType": "VBreadcrumbItem[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/navigation/VBreadcrumb/VBreadcrumb.types.ts",
+   "default": null
+  },
+  {
+   "name": "size",
+   "type": "VBreadcrumbSize",
+   "expandedType": "VBreadcrumbSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/navigation/VBreadcrumb/VBreadcrumb.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "variant",
+   "type": "VBreadcrumbVariant",
+   "expandedType": "VBreadcrumbVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "compact",
+     "icons",
+     "overflow"
+    ]
+   },
+   "declaredIn": "src/components/navigation/VBreadcrumb/VBreadcrumb.types.ts",
+   "default": "\"default\"",
+   "defaultValue": "default"
+  },
+  {
+   "name": "maxItems",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/navigation/VBreadcrumb/VBreadcrumb.types.ts",
+   "default": "4",
+   "defaultValue": 4
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VBreadcrumb/VBreadcrumb.types.ts",
+   "default": null
+  }
+ ],
+ "events": [
+  {
+   "name": "navigate",
+   "payload": "payload: { item: { label: string; href?: string; originalIndex: number }; index: number }",
+   "description": ""
+  }
+ ],
+ "slots": [
+  {
+   "name": "separator",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "size": "md",
+  "variant": "default",
+  "maxItems": 4
+ },
+ "hasModel": false,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "items": [
+     {
+      "label": "Home",
+      "to": "/"
+     },
+     {
+      "label": "Projects",
+      "to": "/projects"
+     },
+     {
+      "label": "Marketing Site",
+      "to": "/projects/marketing"
+     },
+     {
+      "label": "Assets"
+     }
+    ]
+   },
+   "render": null
+  },
+  {
+   "key": "Compact",
+   "name": "Compact",
+   "description": "Variação **Compact**. Props: `variant=\"compact\"`.",
+   "args": {
+    "size": "md",
+    "variant": "compact",
+    "items": [
+     {
+      "label": "Home",
+      "to": "/"
+     },
+     {
+      "label": "Projects",
+      "to": "/projects"
+     },
+     {
+      "label": "Marketing Site",
+      "to": "/projects/marketing"
+     },
+     {
+      "label": "Assets"
+     }
+    ]
+   },
+   "render": null
+  },
+  {
+   "key": "WithIcons",
+   "name": "With Icons",
+   "description": "Variação **Com ícones**. Props: `variant=\"icons\"`.",
+   "args": {
+    "size": "md",
+    "variant": "icons",
+    "items": [
+     {
+      "label": "Home",
+      "to": "/",
+      "icon": "home"
+     },
+     {
+      "label": "Projects",
+      "to": "/projects",
+      "icon": "folder"
+     },
+     {
+      "label": "Marketing Site",
+      "to": "/projects/marketing",
+      "icon": "document"
+     },
+     {
+      "label": "Assets"
+     }
+    ]
+   },
+   "render": null
+  },
+  {
+   "key": "Overflow",
+   "name": "Overflow",
+   "description": "Variação **Overflow**. Props: `variant=\"overflow\"`.",
+   "args": {
+    "size": "md",
+    "variant": "overflow",
+    "items": [
+     {
+      "label": "Home",
+      "to": "/"
+     },
+     {
+      "label": "Projects",
+      "to": "/projects"
+     },
+     {
+      "label": "Marketing Site",
+      "to": "/projects/marketing"
+     },
+     {
+      "label": "Assets"
+     }
+    ]
+   },
+   "render": null
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Variação **Tamanhos**.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "items": [
+     {
+      "label": "Home",
+      "to": "/"
+     },
+     {
+      "label": "Projects",
+      "to": "/projects"
+     },
+     {
+      "label": "Marketing Site",
+      "to": "/projects/marketing"
+     },
+     {
+      "label": "Assets"
+     }
+    ]
+   },
+   "render": {
+    "template": "<div style=\"display:grid;gap:16px;\">\n  <VBreadcrumb data-test-id=\"docs-breadcrumb-size-sm\" size=\"sm\" :items=\"items\" />\n  <VBreadcrumb data-test-id=\"docs-breadcrumb-size-md\" size=\"md\" :items=\"items\" />\n  <VBreadcrumb data-test-id=\"docs-breadcrumb-size-lg\" size=\"lg\" :items=\"items\" />\n</div>",
+    "state": {
+     "items": [
+      {
+       "label": "Home",
+       "to": "/"
+      },
+      {
+       "label": "Projects",
+       "to": "/projects"
+      },
+      {
+       "label": "Marketing Site",
+       "to": "/projects/marketing"
+      },
+      {
+       "label": "Assets"
+      }
+     ]
+    },
+    "kinds": {
+     "items": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "CustomSeparator",
+   "name": "Custom Separator",
+   "description": "Variação **Personalizado Separator**. Slots usados: `#separator`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "items": [
+     {
+      "label": "Home",
+      "to": "/"
+     },
+     {
+      "label": "Projects",
+      "to": "/projects"
+     },
+     {
+      "label": "Marketing Site",
+      "to": "/projects/marketing"
+     },
+     {
+      "label": "Assets"
+     }
+    ]
+   },
+   "render": {
+    "template": "<VBreadcrumb v-bind=\"args\">\n  <template #separator><span>/</span></template>\n</VBreadcrumb>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "default",
+      "items": [
+       {
+        "label": "Home",
+        "to": "/"
+       },
+       {
+        "label": "Projects",
+        "to": "/projects"
+       },
+       {
+        "label": "Marketing Site",
+        "to": "/projects/marketing"
+       },
+       {
+        "label": "Assets"
+       }
+      ]
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "MaxItems",
+   "name": "Max Items",
+   "description": "Variação **Max itens**. Props: `variant=\"overflow\"`, `maxItems=3`.",
+   "args": {
+    "size": "md",
+    "variant": "overflow",
+    "items": [
+     {
+      "label": "Home",
+      "to": "/"
+     },
+     {
+      "label": "Projects",
+      "to": "/projects"
+     },
+     {
+      "label": "Marketing Site",
+      "to": "/projects/marketing"
+     },
+     {
+      "label": "Assets"
+     }
+    ],
+    "maxItems": 3
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "size": "md",
+  "variant": "default",
+  "items": [
+   {
+    "label": "Home",
+    "to": "/"
+   },
+   {
+    "label": "Projects",
+    "to": "/projects"
+   },
+   {
+    "label": "Marketing Site",
+    "to": "/projects/marketing"
+   },
+   {
+    "label": "Assets"
+   }
+  ]
+ },
+ "docs": {
+  "accessibility": "- `<nav aria-label=\"Breadcrumb\">` com lista ordenada interna\n- Foco visível em links e overflow\n- Teclado: Tab entre links, Enter ativa, Escape fecha overflow\n- Página atual com `aria-current=\"page\"`",
+  "states": "Default · Hover · Focus-visible · Pressed · Current page · Disabled",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Item hover/focus | background/color | 100ms | ease-out |\n| Overflow open | opacity/transform | 160ms | ease-out |\n| Pressed | transform scale(0.98) | 80ms | ease-out |\n\nRespeitar `prefers-reduced-motion`.",
+  "anatomy": "1. **Home icon (optional)** — ícone de casa antes do primeiro item (`default` / `overflow`).\n2. **Breadcrumb item (link)** — nível clicável com hover, focus e pressed.\n3. **Separator** — chevron `›` entre itens; customizável via slot `#separator`.\n4. **Current page** — último item em negrito, `aria-current=\"page\"`, sem link.\n5. **Overflow** — botão `…` com menu dropdown para níveis ocultos."
+ },
+ "libCategory": "navigation",
+ "navParent": null
+}

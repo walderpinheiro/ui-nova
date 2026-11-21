@@ -1,0 +1,557 @@
+{
+ "VActionList": {
+  "wave": "v1",
+  "a2ui": "ActionList",
+  "note": "Itens viram actions; `href` dos itens é descartado pelo renderer."
+ },
+ "VButton": {
+  "wave": "v1",
+  "a2ui": "Button",
+  "note": ""
+ },
+ "VDateTile": {
+  "wave": "v1",
+  "a2ui": "DateTile",
+  "note": ""
+ },
+ "VDescriptionList": {
+  "wave": "v1",
+  "a2ui": "DescriptionList",
+  "note": ""
+ },
+ "VDiffStat": {
+  "wave": "v1",
+  "a2ui": "DiffStat",
+  "note": ""
+ },
+ "VTable": {
+  "wave": "v1",
+  "a2ui": "Table",
+  "note": "Somente leitura + row-click; paginação pelo componente Pagination ligado ao mesmo data model."
+ },
+ "VTimeline": {
+  "wave": "v1",
+  "a2ui": "Timeline",
+  "note": ""
+ },
+ "VAlert": {
+  "wave": "v1",
+  "a2ui": "Alert",
+  "note": ""
+ },
+ "VBanner": {
+  "wave": "v1",
+  "a2ui": "Banner",
+  "note": ""
+ },
+ "VEmptyState": {
+  "wave": "v1",
+  "a2ui": "EmptyState",
+  "note": ""
+ },
+ "VNotificationItem": {
+  "wave": "v1",
+  "a2ui": "NotificationItem",
+  "note": ""
+ },
+ "VProgress": {
+  "wave": "v1",
+  "a2ui": "Progress",
+  "note": ""
+ },
+ "VSkeleton": {
+  "wave": "v1",
+  "a2ui": "Skeleton",
+  "note": ""
+ },
+ "VSpinner": {
+  "wave": "v1",
+  "a2ui": "Spinner",
+  "note": ""
+ },
+ "VStatusMark": {
+  "wave": "v1",
+  "a2ui": "StatusMark",
+  "note": ""
+ },
+ "VToast": {
+  "wave": "v1",
+  "a2ui": "Toast",
+  "note": "Aviso efêmero dentro da surface; fecha sozinho após `duration`."
+ },
+ "VCheckbox": {
+  "wave": "v1",
+  "a2ui": "Checkbox",
+  "note": ""
+ },
+ "VNumberInput": {
+  "wave": "v1",
+  "a2ui": "NumberInput",
+  "note": ""
+ },
+ "VOtpInput": {
+  "wave": "v1",
+  "a2ui": "OtpInput",
+  "note": "Input sensível (D11): só renderiza com `allowSensitive: true` no host."
+ },
+ "VPasswordInput": {
+  "wave": "v1",
+  "a2ui": "PasswordInput",
+  "note": "Input sensível (D11): só renderiza com `allowSensitive: true` no host; sem isso vira fallback + error."
+ },
+ "VRadioGroup": {
+  "wave": "v1",
+  "a2ui": "RadioGroup",
+  "note": ""
+ },
+ "VSearchField": {
+  "wave": "v1",
+  "a2ui": "SearchField",
+  "note": "Sugestões vêm do data model; o agente atualiza `suggestions` em resposta a `searchAction`."
+ },
+ "VSlider": {
+  "wave": "v1",
+  "a2ui": "Slider",
+  "note": ""
+ },
+ "VSwitch": {
+  "wave": "v1",
+  "a2ui": "Switch",
+  "note": ""
+ },
+ "VTagInput": {
+  "wave": "v1",
+  "a2ui": "TagInput",
+  "note": "`validateTag` (função) fica fora do fio; use `maxTags`, `allowDuplicates` e `@checks`."
+ },
+ "VTextarea": {
+  "wave": "v1",
+  "a2ui": "Textarea",
+  "note": ""
+ },
+ "VTextInput": {
+  "wave": "v1",
+  "a2ui": "TextInput",
+  "note": ""
+ },
+ "VBadge": {
+  "wave": "v1",
+  "a2ui": "Badge",
+  "note": ""
+ },
+ "VIcon": {
+  "wave": "v1",
+  "a2ui": "Icon",
+  "note": "Prop `icon` (mesmo nome usado nos demais componentes da ui-nova; no catálogo básico é `name`) — string do registry central de ícones keyline."
+ },
+ "VKbd": {
+  "wave": "v1",
+  "a2ui": "Kbd",
+  "note": ""
+ },
+ "VTag": {
+  "wave": "v1",
+  "a2ui": "Tag",
+  "note": ""
+ },
+ "VBarChart": {
+  "wave": "v1",
+  "a2ui": "BarChart",
+  "note": ""
+ },
+ "VBarList": {
+  "wave": "v1",
+  "a2ui": "BarList",
+  "note": ""
+ },
+ "VFlowPath": {
+  "wave": "v1",
+  "a2ui": "FlowPath",
+  "note": ""
+ },
+ "VFunnelChart": {
+  "wave": "v1",
+  "a2ui": "FunnelChart",
+  "note": ""
+ },
+ "VStatCard": {
+  "wave": "v1",
+  "a2ui": "StatCard",
+  "note": ""
+ },
+ "VAgentChip": {
+  "wave": "v1",
+  "a2ui": "AgentChip",
+  "note": ""
+ },
+ "VThoughtLine": {
+  "wave": "v1",
+  "a2ui": "ThoughtLine",
+  "note": ""
+ },
+ "VAutoLayoutGrid": {
+  "wave": "v1",
+  "a2ui": "AutoLayoutGrid",
+  "note": ""
+ },
+ "VAutoLayoutGridItem": {
+  "wave": "v1",
+  "a2ui": "AutoLayoutGridItem",
+  "note": ""
+ },
+ "VCardGrid": {
+  "wave": "v1",
+  "a2ui": "CardGrid",
+  "note": ""
+ },
+ "VDashboardColumn": {
+  "wave": "v1",
+  "a2ui": "DashboardColumn",
+  "note": "Coluna que empilha widgets (`children`). Redimensionar e arrastar são gestos do host e ficam fora do fio; `collapsed` liga ao data model com `variant: \"collapsible\"`."
+ },
+ "VDashboardRow": {
+  "wave": "v1",
+  "a2ui": "DashboardRow",
+  "note": "Fileira de seção: `title`/`subtitle` à esquerda, `children` no meio e `actions` (ids) à direita; `wrap` quebra em telas pequenas."
+ },
+ "VMasonryGrid": {
+  "wave": "v1",
+  "a2ui": "MasonryGrid",
+  "note": ""
+ },
+ "VMasonryItem": {
+  "wave": "v1",
+  "a2ui": "MasonryItem",
+  "note": ""
+ },
+ "VThumbnailGrid": {
+  "wave": "v1",
+  "a2ui": "ThumbnailGrid",
+  "note": "`items[].src` passa pela política de URL do host (só https por padrão); `selected` é a lista de ids ligada ao data model."
+ },
+ "VWidgetCell": {
+  "wave": "v1",
+  "a2ui": "WidgetCell",
+  "note": "Célula de dashboard: KPI (`value`/`delta`), lista (`items`), CTA (`actionLabel` → `action`) ou placeholder (`addAction`). Navegação só por action (`footerAction`), nunca por href."
+ },
+ "VAvatar": {
+  "wave": "v1",
+  "a2ui": "Avatar",
+  "note": ""
+ },
+ "VGroupAvatar": {
+  "wave": "v1",
+  "a2ui": "GroupAvatar",
+  "note": ""
+ },
+ "VImageGallery": {
+  "wave": "v1",
+  "a2ui": "ImageGallery",
+  "note": "URLs passam pela política de URL do host (só https por padrão)."
+ },
+ "VBreadcrumb": {
+  "wave": "v1",
+  "a2ui": "Breadcrumb",
+  "note": "Navegação só por action: o renderer descarta `href`/`to` dos itens."
+ },
+ "VPagination": {
+  "wave": "v1",
+  "a2ui": "Pagination",
+  "note": ""
+ },
+ "VStepper": {
+  "wave": "v1",
+  "a2ui": "Stepper",
+  "note": ""
+ },
+ "VTabs": {
+  "wave": "v1",
+  "a2ui": "Tabs",
+  "note": "`items` é derivado de `tabs[].{value,label,icon}`; o slot default renderiza o `child` da aba ativa."
+ },
+ "VTreeNavigation": {
+  "wave": "v1",
+  "a2ui": "TreeNavigation",
+  "note": "Árvore completa no fio; `loadChildren` (função) fica fora."
+ },
+ "VDialog": {
+  "wave": "v1",
+  "a2ui": "Modal",
+  "note": ""
+ },
+ "VDrawer": {
+  "wave": "v1",
+  "a2ui": "Drawer",
+  "note": "Overlay lateral com o mesmo modelo do Modal."
+ },
+ "VSheet": {
+  "wave": "v1",
+  "a2ui": "Sheet",
+  "note": "Overlay lateral com o mesmo modelo do Modal."
+ },
+ "VTooltip": {
+  "wave": "v1",
+  "a2ui": "Tooltip",
+  "note": "Envolve um filho (`child`) com `content` textual."
+ },
+ "VColorPicker": {
+  "wave": "v1",
+  "a2ui": "ColorPicker",
+  "note": "O valor é o dado escolhido pelo usuário (hex); cores de apresentação continuam só por token (D8)."
+ },
+ "VDatePicker": {
+  "wave": "v1",
+  "a2ui": "DatePicker",
+  "note": ""
+ },
+ "VDateRangePicker": {
+  "wave": "v1",
+  "a2ui": "DateRangePicker",
+  "note": "Valor `{start, end}` em ISO 8601 no fio; o renderer converte para Date e de volta."
+ },
+ "VDropdownMenu": {
+  "wave": "v1",
+  "a2ui": "DropdownMenu",
+  "note": "O gatilho é o botão da própria lib (`label`/`icon`); cada item escolhido dispara `selectAction`."
+ },
+ "VSegmentedControl": {
+  "wave": "v1",
+  "a2ui": "SegmentedControl",
+  "note": ""
+ },
+ "VSelect": {
+  "wave": "v1",
+  "a2ui": "Select",
+  "note": ""
+ },
+ "VTimeRange": {
+  "wave": "v1",
+  "a2ui": "TimeRange",
+  "note": "Dois valores ligados: `start` e `end` (HH:mm)."
+ },
+ "VAccordion": {
+  "wave": "v1",
+  "a2ui": "Accordion",
+  "note": ""
+ },
+ "VAccordionItem": {
+  "wave": "v1",
+  "a2ui": "AccordionItem",
+  "note": "Só é válido como filho de Accordion."
+ },
+ "VCard": {
+  "wave": "v1",
+  "a2ui": "Card",
+  "note": ""
+ },
+ "VPanel": {
+  "wave": "v1",
+  "a2ui": "Panel",
+  "note": ""
+ },
+ "VSection": {
+  "wave": "v1",
+  "a2ui": "Section",
+  "note": ""
+ },
+ "VSwipeRow": {
+  "wave": "fora",
+  "a2ui": "—",
+  "note": "Gesto de swipe da UI do host; numa surface as ações viram Buttons."
+ },
+ "VToolbar": {
+  "wave": "fora",
+  "a2ui": "—",
+  "note": "Ferramentas de editor do host."
+ },
+ "VToolbarButton": {
+  "wave": "fora",
+  "a2ui": "—",
+  "note": "Subparte do VToolbar."
+ },
+ "VToolbarDivider": {
+  "wave": "fora",
+  "a2ui": "—",
+  "note": "Subparte do VToolbar."
+ },
+ "VToolbarGroup": {
+  "wave": "fora",
+  "a2ui": "—",
+  "note": "Subparte do VToolbar."
+ },
+ "VToolbarSpacer": {
+  "wave": "fora",
+  "a2ui": "—",
+  "note": "Subparte do VToolbar."
+ },
+ "gestures": {
+  "wave": "fora",
+  "a2ui": "—",
+  "note": "Módulo JS (motion)."
+ },
+ "springs": {
+  "wave": "fora",
+  "a2ui": "—",
+  "note": "Módulo JS (motion)."
+ },
+ "useAudioRecorder": {
+  "wave": "fora",
+  "a2ui": "—",
+  "note": "Composable."
+ },
+ "usePointerDrag": {
+  "wave": "fora",
+  "a2ui": "—",
+  "note": "Composable."
+ },
+ "useReducedMotion": {
+  "wave": "fora",
+  "a2ui": "—",
+  "note": "Composable — usado PELO renderer para respeitar prefers-reduced-motion."
+ },
+ "useSpringValue": {
+  "wave": "fora",
+  "a2ui": "—",
+  "note": "Composable."
+ },
+ "useTheme": {
+  "wave": "fora",
+  "a2ui": "—",
+  "note": "Composable — usado PELO renderer para aplicar o tema da surface."
+ },
+ "useWarmTooltipGroup": {
+  "wave": "fora",
+  "a2ui": "—",
+  "note": "Composable."
+ },
+ "VFilterBar": {
+  "wave": "fora",
+  "a2ui": "—",
+  "note": "Barra de filtros da aplicação; numa surface, SearchField + Select + DateRangePicker compõem o mesmo resultado."
+ },
+ "VGroupedTable": {
+  "wave": "fora",
+  "a2ui": "—",
+  "note": "Cada coluna tem slot próprio (template por célula); numa surface o Table com rows cobre o caso."
+ },
+ "VKanbanBoard": {
+  "wave": "fora",
+  "a2ui": "—",
+  "note": "Arrastar e soltar com estado otimista é UI de aplicação, não conteúdo declarativo de surface."
+ },
+ "VNotificationCenter": {
+  "wave": "fora",
+  "a2ui": "—",
+  "note": "Feature global do host."
+ },
+ "VToastStack": {
+  "wave": "fora",
+  "a2ui": "—",
+  "note": "Container global do host."
+ },
+ "VFileUpload": {
+  "wave": "fora",
+  "a2ui": "—",
+  "note": "Arquivo (File) não é JSON: o upload é do host, que entrega ao agente só a referência (URL/id) por action."
+ },
+ "VAudioRecorder": {
+  "wave": "fora",
+  "a2ui": "—",
+  "note": "Exige microfone e fluxo de mídia; não é UI declarativa."
+ },
+ "VPromptBar": {
+  "wave": "fora",
+  "a2ui": "—",
+  "note": "É o input do chat do host, não conteúdo de surface."
+ },
+ "VAppShell": {
+  "wave": "fora",
+  "a2ui": "—",
+  "note": "Shell de app."
+ },
+ "VCanvasGrid": {
+  "wave": "fora",
+  "a2ui": "—",
+  "note": "Editor visual com pan, zoom e arrastar objetos: é gesto do host, não conteúdo de surface (mesmo critério do VDashboardWidgetGrid)."
+ },
+ "VDashboardWidget": {
+  "wave": "fora",
+  "a2ui": "—",
+  "note": "Subparte do VDashboardWidgetGrid."
+ },
+ "VDashboardWidgetGrid": {
+  "wave": "fora",
+  "a2ui": "—",
+  "note": "Editor de dashboard com arrastar e redimensionar; numa surface CardGrid + StatCard cobrem o caso."
+ },
+ "VResizablePanel": {
+  "wave": "fora",
+  "a2ui": "—",
+  "note": "Layout do host."
+ },
+ "VSnapGrid": {
+  "wave": "fora",
+  "a2ui": "—",
+  "note": "Canvas de construção com arrastar e redimensionar por ponteiro: gesto do host, não conteúdo de surface."
+ },
+ "VSplitView": {
+  "wave": "fora",
+  "a2ui": "—",
+  "note": "Layout do host."
+ },
+ "VBottomUtilityBar": {
+  "wave": "fora",
+  "a2ui": "—",
+  "note": "Shell de app (fixed/safe-area)."
+ },
+ "VCommandItem": {
+  "wave": "fora",
+  "a2ui": "—",
+  "note": "Subparte do VCommandPalette."
+ },
+ "VCommandPalette": {
+  "wave": "fora",
+  "a2ui": "—",
+  "note": "Feature global do host (Cmd+K)."
+ },
+ "VNavItem": {
+  "wave": "fora",
+  "a2ui": "—",
+  "note": "Subparte de navegação do shell."
+ },
+ "VSidebar": {
+  "wave": "fora",
+  "a2ui": "—",
+  "note": "Shell de app."
+ },
+ "VTopBar": {
+  "wave": "fora",
+  "a2ui": "—",
+  "note": "Shell de app."
+ },
+ "VContextMenu": {
+  "wave": "fora",
+  "a2ui": "—",
+  "note": "Abre nas coordenadas do clique direito sobre a UI do host; numa surface o DropdownMenu cobre o caso."
+ },
+ "VPopover": {
+  "wave": "fora",
+  "a2ui": "—",
+  "note": "Ancorado a um gatilho arbitrário; Tooltip e DropdownMenu cobrem os casos de surface."
+ },
+ "VMenuBar": {
+  "wave": "fora",
+  "a2ui": "—",
+  "note": "Shell de app."
+ },
+ "VInspectorPanel": {
+  "wave": "fora",
+  "a2ui": "—",
+  "note": "Painel de editor do host."
+ },
+ "VWindow": {
+  "wave": "fora",
+  "a2ui": "—",
+  "note": "Janela estilo desktop do host."
+ }
+}

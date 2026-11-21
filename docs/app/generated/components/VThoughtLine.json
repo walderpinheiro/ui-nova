@@ -1,0 +1,233 @@
+{
+ "name": "VThoughtLine",
+ "slug": "vthoughtline",
+ "category": "ia",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/feedback/VThoughtLine/VThoughtLine.vue",
+ "typesFile": "src/components/feedback/VThoughtLine/VThoughtLine.types.ts",
+ "storyFile": "src/components/feedback/VThoughtLine/VThoughtLine.stories.ts",
+ "title": "Thought Line",
+ "description": "Linha expansível de raciocínio do agente com timer, trace de passos e resumo ao concluir.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "label",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VThoughtLine/VThoughtLine.types.ts",
+   "default": "\"Thinking\"",
+   "defaultValue": "Thinking"
+  },
+  {
+   "name": "steps",
+   "type": "VThoughtLineStep[]",
+   "expandedType": "VThoughtLineStep[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/feedback/VThoughtLine/VThoughtLine.types.ts",
+   "default": "[]",
+   "defaultValue": []
+  },
+  {
+   "name": "duration",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/feedback/VThoughtLine/VThoughtLine.types.ts",
+   "default": "0",
+   "defaultValue": 0
+  },
+  {
+   "name": "motion",
+   "type": "VMotionLevel",
+   "expandedType": "VMotionLevel",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "expressive",
+     "none"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VThoughtLine/VThoughtLine.types.ts",
+   "default": "V_MOTION_DEFAULT (\"expressive\")",
+   "defaultValue": "expressive"
+  },
+  {
+   "name": "defaultExpanded",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VThoughtLine/VThoughtLine.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VThoughtLine/VThoughtLine.types.ts",
+   "default": null
+  }
+ ],
+ "events": [
+  {
+   "name": "update:expanded",
+   "payload": "value: boolean",
+   "description": ""
+  }
+ ],
+ "slots": [],
+ "defaults": {
+  "label": "Thinking",
+  "steps": [],
+  "duration": 0,
+  "motion": "expressive",
+  "defaultExpanded": false
+ },
+ "hasModel": false,
+ "stories": [
+  {
+   "key": "Thinking",
+   "name": "Thinking",
+   "description": "Variação **Thinking**. Props: `label=\"Reasoning\"`.",
+   "args": {
+    "label": "Reasoning",
+    "steps": [
+     {
+      "id": "scan",
+      "label": "Scanning documentation"
+     },
+     {
+      "id": "rank",
+      "label": "Ranking candidate answers"
+     }
+    ],
+    "duration": 0,
+    "defaultExpanded": false
+   },
+   "render": null
+  },
+  {
+   "key": "Complete",
+   "name": "Complete",
+   "description": "Variação **Complete**. Props: `label=\"Reasoning\"`, `duration=3600`.",
+   "args": {
+    "label": "Reasoning",
+    "steps": [
+     {
+      "id": "scan",
+      "label": "Scanning documentation"
+     },
+     {
+      "id": "rank",
+      "label": "Ranking candidate answers"
+     },
+     {
+      "id": "draft",
+      "label": "Drafting response outline"
+     }
+    ],
+    "duration": 3600,
+    "defaultExpanded": false
+   },
+   "render": null
+  },
+  {
+   "key": "Expanded",
+   "name": "Expanded",
+   "description": "Variação **Expandido**. Props: `label=\"Reasoning\"`, `defaultExpanded=true`.",
+   "args": {
+    "label": "Reasoning",
+    "steps": [
+     {
+      "id": "scan",
+      "label": "Scanning documentation"
+     },
+     {
+      "id": "rank",
+      "label": "Ranking candidate answers"
+     }
+    ],
+    "duration": 0,
+    "defaultExpanded": true
+   },
+   "render": null
+  },
+  {
+   "key": "CollapsedTrace",
+   "name": "Collapsed Trace",
+   "description": "Variação **Recolhido Trace**. Props: `label=\"Reasoning\"`, `duration=2100`.",
+   "args": {
+    "label": "Reasoning",
+    "steps": [
+     {
+      "id": "only",
+      "label": "Validated release notes against changelog"
+     }
+    ],
+    "duration": 2100,
+    "defaultExpanded": false
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "label": "Reasoning",
+  "steps": [
+   {
+    "id": "scan",
+    "label": "Scanning documentation"
+   },
+   {
+    "id": "rank",
+    "label": "Ranking candidate answers"
+   }
+  ],
+  "duration": 0,
+  "defaultExpanded": false
+ },
+ "docs": {
+  "accessibility": "Header como `<button>` com `aria-expanded`. Trace oculto quando colapsado.",
+  "states": "Thinking (timer ativo) · Complete (`duration` > 0) · Expanded/Collapsed trace.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Expand trace | height/opacity | 200ms | ease-out |\n| Step reveal | opacity/transform | stagger 60ms | ease-out |\n\nRespeitar `prefers-reduced-motion`.",
+  "anatomy": ""
+ },
+ "libCategory": "feedback",
+ "navParent": null
+}

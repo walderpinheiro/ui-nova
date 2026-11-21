@@ -1,0 +1,43 @@
+import { Meta, Canvas, Controls, Stories } from '@storybook/addon-docs/blocks';
+import * as VKbdStories from './VKbd.stories';
+
+<Meta of={VKbdStories} />
+
+# Kbd
+
+**Categoria:** primitives  
+`VKbd` mostra um atalho de teclado (`Ctrl+K`, `⌘ K`, `Esc`). É apenas informativo: não dispara nada.
+
+Use para documentar atalhos em menus, dicas e campos de busca. Para um controle clicável, use `VButton`.
+
+## Component
+
+<Canvas of={VKbdStories.Default} />
+
+## Combo
+
+<Canvas of={VKbdStories.Combo} />
+
+## Tamanhos
+
+<Canvas of={VKbdStories.Sizes} />
+
+## No contexto
+
+<Canvas of={VKbdStories.InContext} />
+
+## Uso
+```vue
+<script setup lang="ts">
+import { VKbd } from 'vueui-nova-kit'
+</script>
+
+<template>
+  <VKbd keys="Ctrl+K" />
+  <VKbd :keys="['⌘', 'K']" size="md" />
+</template>
+```
+
+## Props
+
+<Controls />

@@ -1,0 +1,852 @@
+{
+ "name": "VAppShell",
+ "slug": "vappshell",
+ "category": "layout",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/grid/VAppShell/VAppShell.vue",
+ "typesFile": "src/components/grid/VAppShell/VAppShell.types.ts",
+ "storyFile": "src/components/grid/VAppShell/VAppShell.stories.ts",
+ "title": "AppShell",
+ "description": "`VAppShell` é o **core application layout**: shell de aplicação com top bar, navegação lateral e painel utilitário. Tipografia densa: navegação em 14px, legendas de seção em 11px e itens de painel em 12px.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<VAppShell> <template #sidebar> <AppNavigation /> </template> <template #default> <RouterView /> </template> </VAppShell>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "variant",
+   "type": "VAppShellVariant",
+   "expandedType": "VAppShellVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "dashboard",
+     "editor",
+     "settings",
+     "content-management"
+    ]
+   },
+   "declaredIn": "src/components/grid/VAppShell/VAppShell.types.ts",
+   "default": "\"dashboard\"",
+   "defaultValue": "dashboard"
+  },
+  {
+   "name": "layoutMode",
+   "type": "VAppShellLayoutMode",
+   "expandedType": "VAppShellLayoutMode",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "compact",
+     "desktop",
+     "tablet"
+    ]
+   },
+   "declaredIn": "src/components/grid/VAppShell/VAppShell.types.ts",
+   "default": "\"desktop\"",
+   "defaultValue": "desktop"
+  },
+  {
+   "name": "sidebarCollapsed",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VAppShell/VAppShell.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "utilityOpen",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VAppShell/VAppShell.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "brandName",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/grid/VAppShell/VAppShell.types.ts",
+   "default": null
+  },
+  {
+   "name": "searchPlaceholder",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/grid/VAppShell/VAppShell.types.ts",
+   "default": null
+  },
+  {
+   "name": "searchShortcut",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/grid/VAppShell/VAppShell.types.ts",
+   "default": null
+  },
+  {
+   "name": "searchQuery",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/grid/VAppShell/VAppShell.types.ts",
+   "default": null
+  },
+  {
+   "name": "activeNavItem",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/grid/VAppShell/VAppShell.types.ts",
+   "default": null
+  },
+  {
+   "name": "navItems",
+   "type": "VAppShellNavItem[]",
+   "expandedType": "VAppShellNavItem[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/grid/VAppShell/VAppShell.types.ts",
+   "default": null
+  },
+  {
+   "name": "quickActions",
+   "type": "VAppShellQuickAction[]",
+   "expandedType": "VAppShellQuickAction[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/grid/VAppShell/VAppShell.types.ts",
+   "default": null
+  },
+  {
+   "name": "shortcuts",
+   "type": "VAppShellShortcut[]",
+   "expandedType": "VAppShellShortcut[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/grid/VAppShell/VAppShell.types.ts",
+   "default": null
+  },
+  {
+   "name": "userAvatar",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/grid/VAppShell/VAppShell.types.ts",
+   "default": null
+  },
+  {
+   "name": "showUtility",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VAppShell/VAppShell.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "showBuiltInTopBar",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VAppShell/VAppShell.types.ts",
+   "default": "true",
+   "defaultValue": true
+  }
+ ],
+ "events": [
+  {
+   "name": "update:sidebarCollapsed",
+   "payload": "collapsed: boolean",
+   "description": ""
+  },
+  {
+   "name": "update:utilityOpen",
+   "payload": "open: boolean",
+   "description": ""
+  },
+  {
+   "name": "update:searchQuery",
+   "payload": "query: string",
+   "description": ""
+  },
+  {
+   "name": "update:activeNavItem",
+   "payload": "value: string",
+   "description": ""
+  },
+  {
+   "name": "nav",
+   "payload": "value: string",
+   "description": ""
+  },
+  {
+   "name": "search",
+   "payload": "query: string",
+   "description": ""
+  },
+  {
+   "name": "quick-action",
+   "payload": "name: string",
+   "description": ""
+  },
+  {
+   "name": "shortcut",
+   "payload": "keys: string",
+   "description": ""
+  }
+ ],
+ "slots": [
+  {
+   "name": "topbar",
+   "props": []
+  },
+  {
+   "name": "sidebar",
+   "props": []
+  },
+  {
+   "name": "default",
+   "props": []
+  },
+  {
+   "name": "utility",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "variant": "dashboard",
+  "layoutMode": "desktop",
+  "sidebarCollapsed": false,
+  "utilityOpen": true,
+  "showUtility": true,
+  "showBuiltInTopBar": true
+ },
+ "hasModel": false,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Shell padrão (dashboard): top bar, navegação lateral de 14px, conteúdo com título de 20px e painel utilitário com ações rápidas e atalhos. Use **Controls** para experimentar as props.",
+   "args": {
+    "variant": "dashboard",
+    "layoutMode": "desktop",
+    "utilityOpen": true
+   },
+   "render": {
+    "template": "<div style=\"height:640px;border:1px solid var(--v-color-border);border-radius:12px;overflow:hidden;\"><VAppShell v-bind=\"args\">\n  <div style=\"display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px;\">\n    <div><h1 style=\"margin:0;font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-0.01em;\">Welcome back, Alex</h1><p style=\"margin:4px 0 0;font-size:14px;color:var(--v-color-text-muted);\">Here's what's happening with your projects today.</p></div>\n    <VButton size=\"sm\">New report</VButton>\n  </div>\n  <VCardGrid :cols=\"3\" :gap=\"4\">\n    <VCard v-for=\"k in kpis\" :key=\"k.label\" variant=\"outlined\">\n      <div style=\"display:flex;flex-direction:column;gap:2px;\">\n        <span style=\"font-size:12px;color:var(--v-color-text-muted);\">{{ k.label }}</span>\n        <span style=\"font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-0.02em;\">{{ k.value }}</span>\n        <span style=\"font-size:12px;font-weight:500;color:var(--v-color-success-strong);\">{{ k.delta }}</span>\n      </div>\n    </VCard>\n  </VCardGrid></VAppShell></div>",
+    "state": {
+     "args": {
+      "variant": "dashboard",
+      "layoutMode": "desktop",
+      "utilityOpen": true
+     },
+     "kpis": [
+      {
+       "label": "Total projects",
+       "value": "24",
+       "delta": "+12.04%"
+      },
+      {
+       "label": "Active users",
+       "value": "1,280",
+       "delta": "+8.2%"
+      },
+      {
+       "label": "Deployments",
+       "value": "12",
+       "delta": "+33.0%"
+      }
+     ]
+    },
+    "kinds": {
+     "args": "plain",
+     "kpis": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "CollapsedSidebar",
+   "name": "Collapsed Sidebar",
+   "description": "`sidebarCollapsed=true`: a navegação vira um rail de 72px apenas com ícones, liberando espaço para o conteúdo. O painel utilitário está fechado para destacar o rail.",
+   "args": {
+    "variant": "dashboard",
+    "layoutMode": "desktop",
+    "utilityOpen": false,
+    "sidebarCollapsed": true
+   },
+   "render": {
+    "template": "<div style=\"height:640px;border:1px solid var(--v-color-border);border-radius:12px;overflow:hidden;\"><VAppShell v-bind=\"args\">\n  <div style=\"display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px;\">\n    <div><h1 style=\"margin:0;font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-0.01em;\">Welcome back, Alex</h1><p style=\"margin:4px 0 0;font-size:14px;color:var(--v-color-text-muted);\">Here's what's happening with your projects today.</p></div>\n    <VButton size=\"sm\">New report</VButton>\n  </div>\n  <VCardGrid :cols=\"3\" :gap=\"4\">\n    <VCard v-for=\"k in kpis\" :key=\"k.label\" variant=\"outlined\">\n      <div style=\"display:flex;flex-direction:column;gap:2px;\">\n        <span style=\"font-size:12px;color:var(--v-color-text-muted);\">{{ k.label }}</span>\n        <span style=\"font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-0.02em;\">{{ k.value }}</span>\n        <span style=\"font-size:12px;font-weight:500;color:var(--v-color-success-strong);\">{{ k.delta }}</span>\n      </div>\n    </VCard>\n  </VCardGrid></VAppShell></div>",
+    "state": {
+     "args": {
+      "variant": "dashboard",
+      "layoutMode": "desktop",
+      "utilityOpen": false,
+      "sidebarCollapsed": true
+     },
+     "kpis": [
+      {
+       "label": "Total projects",
+       "value": "24",
+       "delta": "+12.04%"
+      },
+      {
+       "label": "Active users",
+       "value": "1,280",
+       "delta": "+8.2%"
+      },
+      {
+       "label": "Deployments",
+       "value": "12",
+       "delta": "+33.0%"
+      }
+     ]
+    },
+    "kinds": {
+     "args": "plain",
+     "kpis": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "TabletLayout",
+   "name": "Tablet Layout",
+   "description": "`layoutMode=\"tablet\"`: a navegação empilha acima do conteúdo e o painel utilitário vira um drawer lateral (`utilityOpen`). Aqui o drawer está aberto, em um container de 820px.",
+   "args": {
+    "variant": "dashboard",
+    "layoutMode": "tablet",
+    "utilityOpen": true
+   },
+   "render": {
+    "template": "<div style=\"height:720px;border:1px solid var(--v-color-border);border-radius:12px;overflow:hidden;max-width:820px;margin:0 auto;transform:translateZ(0);\"><VAppShell v-bind=\"args\">\n  <div style=\"display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px;\">\n    <div><h1 style=\"margin:0;font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-0.01em;\">Welcome back, Alex</h1><p style=\"margin:4px 0 0;font-size:14px;color:var(--v-color-text-muted);\">Here's what's happening with your projects today.</p></div>\n    <VButton size=\"sm\">New report</VButton>\n  </div>\n  <VCardGrid :cols=\"2\" :gap=\"4\">\n    <VCard v-for=\"k in kpis\" :key=\"k.label\" variant=\"outlined\">\n      <div style=\"display:flex;flex-direction:column;gap:2px;\">\n        <span style=\"font-size:12px;color:var(--v-color-text-muted);\">{{ k.label }}</span>\n        <span style=\"font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-0.02em;\">{{ k.value }}</span>\n        <span style=\"font-size:12px;font-weight:500;color:var(--v-color-success-strong);\">{{ k.delta }}</span>\n      </div>\n    </VCard>\n  </VCardGrid></VAppShell></div>",
+    "state": {
+     "args": {
+      "variant": "dashboard",
+      "layoutMode": "tablet",
+      "utilityOpen": true
+     },
+     "kpis": [
+      {
+       "label": "Total projects",
+       "value": "24",
+       "delta": "+12.04%"
+      },
+      {
+       "label": "Active users",
+       "value": "1,280",
+       "delta": "+8.2%"
+      },
+      {
+       "label": "Deployments",
+       "value": "12",
+       "delta": "+33.0%"
+      }
+     ]
+    },
+    "kinds": {
+     "args": "plain",
+     "kpis": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "EditorVariant",
+   "name": "Editor Variant",
+   "description": "`variant=\"editor\"`: conteúdo em tela cheia sem moldura de card, sidebar como explorador de arquivos (slot `sidebar`) e painel utilitário como inspetor (slot `utility`).",
+   "args": {
+    "variant": "editor",
+    "layoutMode": "desktop",
+    "utilityOpen": true,
+    "brandName": "Studio",
+    "searchPlaceholder": "Ir para arquivo…"
+   },
+   "render": {
+    "template": "<div style=\"height:640px;border:1px solid var(--v-color-border);border-radius:12px;overflow:hidden;\">\n  <VAppShell v-bind=\"args\">\n    <template #sidebar>\n      <div style=\"padding:12px 8px;font-size:14px;\">\n        <p style=\"margin:0 0 4px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--v-color-text-muted);margin-left:8px;\">Explorer</p>\n        <div v-for=\"(f, i) in files\" :key=\"f\" :style=\"{padding:'6px 8px',borderRadius:'6px',color:i===1?'var(--v-color-primary-text)':'var(--v-color-text-muted)',background:i===1?'var(--v-color-primary-50)':'transparent',fontWeight:i===1?600:400}\">{{ f }}</div>\n      </div>\n    </template>\n    <div style=\"display:flex;flex-direction:column;height:100%;\">\n      <div style=\"display:flex;align-items:center;gap:8px;padding:8px 16px;border-bottom:1px solid var(--v-color-border);font-size:13px;\">\n        <span style=\"font-weight:600;\">App.vue</span><span style=\"color:var(--v-color-text-muted);\">Vue SFC</span>\n        <span style=\"margin-left:auto;display:flex;gap:8px;\"><VButton size=\"sm\" variant=\"ghost\">Format</VButton><VButton size=\"sm\">Run</VButton></span>\n      </div>\n      <div style=\"flex:1;overflow:auto;padding:12px 0;font-family:var(--v-font-family-mono,monospace);font-size:13px;line-height:1.7;background:var(--v-color-surface);\">\n        <div v-for=\"(l, i) in lines\" :key=\"i\" style=\"display:flex;\"><span style=\"width:44px;text-align:right;padding-right:16px;color:var(--v-color-text-muted);user-select:none;\">{{ i + 1 }}</span><pre style=\"margin:0;font:inherit;\">{{ l }}</pre></div>\n      </div>\n    </div>\n    <template #utility>\n      <div style=\"font-size:13px;\">\n        <p style=\"margin:0 0 4px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--v-color-text-muted);\">Inspector</p>\n        <div v-for=\"r in props\" :key=\"r[0]\" style=\"display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--v-color-border);\"><span style=\"color:var(--v-color-text-muted);\">{{ r[0] }}</span><span>{{ r[1] }}</span></div>\n      </div>\n    </template>\n  </VAppShell>\n</div>",
+    "state": {
+     "args": {
+      "variant": "editor",
+      "layoutMode": "desktop",
+      "utilityOpen": true,
+      "brandName": "Studio",
+      "searchPlaceholder": "Ir para arquivo…"
+     },
+     "files": [
+      "src",
+      "App.vue",
+      "main.ts",
+      "router.ts",
+      "styles.css"
+     ],
+     "lines": [
+      "<script setup lang=\"ts\">",
+      "import { ref } from 'vue'",
+      "",
+      "const count = ref(0)",
+      "</script>",
+      "",
+      "<template>",
+      "  <button @click=\"count++\">",
+      "    Count: {{ count }}",
+      "  </button>",
+      "</template>"
+     ],
+     "props": [
+      [
+       "Language",
+       "Vue"
+      ],
+      [
+       "Lines",
+       "11"
+      ],
+      [
+       "Encoding",
+       "UTF-8"
+      ],
+      [
+       "Indent",
+       "2 spaces"
+      ]
+     ]
+    },
+    "kinds": {
+     "args": "plain",
+     "files": "plain",
+     "lines": "plain",
+     "props": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "UtilityPanelOpen",
+   "name": "Utility Panel Open",
+   "description": "`utilityOpen=true` com ações rápidas e atalhos de teclado padrão no painel direito, em linhas compactas de 32px.",
+   "args": {
+    "variant": "dashboard",
+    "layoutMode": "desktop",
+    "utilityOpen": true,
+    "activeNavItem": "projects"
+   },
+   "render": {
+    "template": "<div style=\"height:640px;border:1px solid var(--v-color-border);border-radius:12px;overflow:hidden;\"><VAppShell v-bind=\"args\">\n  <div style=\"display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px;\">\n    <div><h1 style=\"margin:0;font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-0.01em;\">Welcome back, Alex</h1><p style=\"margin:4px 0 0;font-size:14px;color:var(--v-color-text-muted);\">Here's what's happening with your projects today.</p></div>\n    <VButton size=\"sm\">New report</VButton>\n  </div>\n  <VCardGrid :cols=\"3\" :gap=\"4\">\n    <VCard v-for=\"k in kpis\" :key=\"k.label\" variant=\"outlined\">\n      <div style=\"display:flex;flex-direction:column;gap:2px;\">\n        <span style=\"font-size:12px;color:var(--v-color-text-muted);\">{{ k.label }}</span>\n        <span style=\"font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-0.02em;\">{{ k.value }}</span>\n        <span style=\"font-size:12px;font-weight:500;color:var(--v-color-success-strong);\">{{ k.delta }}</span>\n      </div>\n    </VCard>\n  </VCardGrid></VAppShell></div>",
+    "state": {
+     "args": {
+      "variant": "dashboard",
+      "layoutMode": "desktop",
+      "utilityOpen": true,
+      "activeNavItem": "projects"
+     },
+     "kpis": [
+      {
+       "label": "Total projects",
+       "value": "24",
+       "delta": "+12.04%"
+      },
+      {
+       "label": "Active users",
+       "value": "1,280",
+       "delta": "+8.2%"
+      },
+      {
+       "label": "Deployments",
+       "value": "12",
+       "delta": "+33.0%"
+      }
+     ]
+    },
+    "kinds": {
+     "args": "plain",
+     "kpis": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "CustomBrandAndSearch",
+   "name": "Custom Brand And Search",
+   "description": "Marca e busca personalizadas: `brandName=\"Acme\"`, `searchPlaceholder`, `searchShortcut=\"/\"` e `searchQuery` preenchida (exibe o botão de limpar).",
+   "args": {
+    "variant": "dashboard",
+    "layoutMode": "desktop",
+    "utilityOpen": false,
+    "brandName": "Acme",
+    "searchPlaceholder": "Buscar no Acme…",
+    "searchShortcut": "/",
+    "searchQuery": "relatório",
+    "userAvatar": "AC"
+   },
+   "render": {
+    "template": "<div style=\"height:640px;border:1px solid var(--v-color-border);border-radius:12px;overflow:hidden;\"><VAppShell v-bind=\"args\">\n  <div style=\"display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px;\">\n    <div><h1 style=\"margin:0;font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-0.01em;\">Welcome back, Alex</h1><p style=\"margin:4px 0 0;font-size:14px;color:var(--v-color-text-muted);\">Here's what's happening with your projects today.</p></div>\n    <VButton size=\"sm\">New report</VButton>\n  </div>\n  <VCardGrid :cols=\"3\" :gap=\"4\">\n    <VCard v-for=\"k in kpis\" :key=\"k.label\" variant=\"outlined\">\n      <div style=\"display:flex;flex-direction:column;gap:2px;\">\n        <span style=\"font-size:12px;color:var(--v-color-text-muted);\">{{ k.label }}</span>\n        <span style=\"font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-0.02em;\">{{ k.value }}</span>\n        <span style=\"font-size:12px;font-weight:500;color:var(--v-color-success-strong);\">{{ k.delta }}</span>\n      </div>\n    </VCard>\n  </VCardGrid></VAppShell></div>",
+    "state": {
+     "args": {
+      "variant": "dashboard",
+      "layoutMode": "desktop",
+      "utilityOpen": false,
+      "brandName": "Acme",
+      "searchPlaceholder": "Buscar no Acme…",
+      "searchShortcut": "/",
+      "searchQuery": "relatório",
+      "userAvatar": "AC"
+     },
+     "kpis": [
+      {
+       "label": "Total projects",
+       "value": "24",
+       "delta": "+12.04%"
+      },
+      {
+       "label": "Active users",
+       "value": "1,280",
+       "delta": "+8.2%"
+      },
+      {
+       "label": "Deployments",
+       "value": "12",
+       "delta": "+33.0%"
+      }
+     ]
+    },
+    "kinds": {
+     "args": "plain",
+     "kpis": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "NavItemsAndShortcuts",
+   "name": "Nav Items And Shortcuts",
+   "description": "Navegação, ações rápidas e atalhos customizados via `navItems`, `activeNavItem`, `quickActions` e `shortcuts`.",
+   "args": {
+    "variant": "dashboard",
+    "layoutMode": "desktop",
+    "utilityOpen": true,
+    "navItems": [
+     {
+      "value": "home",
+      "label": "Início",
+      "icon": "dashboard"
+     },
+     {
+      "value": "docs",
+      "label": "Documentos",
+      "icon": "documents"
+     },
+     {
+      "value": "team",
+      "label": "Equipe",
+      "icon": "team"
+     },
+     {
+      "value": "settings",
+      "label": "Configurações",
+      "icon": "settings"
+     }
+    ],
+    "activeNavItem": "docs",
+    "quickActions": [
+     {
+      "name": "new",
+      "label": "Novo documento",
+      "icon": "plus"
+     },
+     {
+      "name": "invite",
+      "label": "Convidar pessoa",
+      "icon": "userPlus"
+     }
+    ],
+    "shortcuts": [
+     {
+      "keys": "G H",
+      "label": "Ir para início"
+     },
+     {
+      "keys": "G D",
+      "label": "Ir para documentos"
+     },
+     {
+      "keys": "Ctrl N",
+      "label": "Novo documento"
+     }
+    ]
+   },
+   "render": {
+    "template": "<div style=\"height:640px;border:1px solid var(--v-color-border);border-radius:12px;overflow:hidden;\"><VAppShell v-bind=\"args\">\n  <div style=\"display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px;\">\n    <div><h1 style=\"margin:0;font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-0.01em;\">Welcome back, Alex</h1><p style=\"margin:4px 0 0;font-size:14px;color:var(--v-color-text-muted);\">Here's what's happening with your projects today.</p></div>\n    <VButton size=\"sm\">New report</VButton>\n  </div>\n  <VCardGrid :cols=\"3\" :gap=\"4\">\n    <VCard v-for=\"k in kpis\" :key=\"k.label\" variant=\"outlined\">\n      <div style=\"display:flex;flex-direction:column;gap:2px;\">\n        <span style=\"font-size:12px;color:var(--v-color-text-muted);\">{{ k.label }}</span>\n        <span style=\"font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-0.02em;\">{{ k.value }}</span>\n        <span style=\"font-size:12px;font-weight:500;color:var(--v-color-success-strong);\">{{ k.delta }}</span>\n      </div>\n    </VCard>\n  </VCardGrid></VAppShell></div>",
+    "state": {
+     "args": {
+      "variant": "dashboard",
+      "layoutMode": "desktop",
+      "utilityOpen": true,
+      "navItems": [
+       {
+        "value": "home",
+        "label": "Início",
+        "icon": "dashboard"
+       },
+       {
+        "value": "docs",
+        "label": "Documentos",
+        "icon": "documents"
+       },
+       {
+        "value": "team",
+        "label": "Equipe",
+        "icon": "team"
+       },
+       {
+        "value": "settings",
+        "label": "Configurações",
+        "icon": "settings"
+       }
+      ],
+      "activeNavItem": "docs",
+      "quickActions": [
+       {
+        "name": "new",
+        "label": "Novo documento",
+        "icon": "plus"
+       },
+       {
+        "name": "invite",
+        "label": "Convidar pessoa",
+        "icon": "userPlus"
+       }
+      ],
+      "shortcuts": [
+       {
+        "keys": "G H",
+        "label": "Ir para início"
+       },
+       {
+        "keys": "G D",
+        "label": "Ir para documentos"
+       },
+       {
+        "keys": "Ctrl N",
+        "label": "Novo documento"
+       }
+      ]
+     },
+     "kpis": [
+      {
+       "label": "Total projects",
+       "value": "24",
+       "delta": "+12.04%"
+      },
+      {
+       "label": "Active users",
+       "value": "1,280",
+       "delta": "+8.2%"
+      },
+      {
+       "label": "Deployments",
+       "value": "12",
+       "delta": "+33.0%"
+      }
+     ]
+    },
+    "kinds": {
+     "args": "plain",
+     "kpis": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "NoUtility",
+   "name": "No Utility",
+   "description": "`showUtility=false`: remove o painel direito e o conteúdo ocupa toda a largura restante.",
+   "args": {
+    "variant": "dashboard",
+    "layoutMode": "desktop",
+    "utilityOpen": true,
+    "showUtility": false
+   },
+   "render": {
+    "template": "<div style=\"height:640px;border:1px solid var(--v-color-border);border-radius:12px;overflow:hidden;\"><VAppShell v-bind=\"args\">\n  <div style=\"display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px;\">\n    <div><h1 style=\"margin:0;font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-0.01em;\">Welcome back, Alex</h1><p style=\"margin:4px 0 0;font-size:14px;color:var(--v-color-text-muted);\">Here's what's happening with your projects today.</p></div>\n    <VButton size=\"sm\">New report</VButton>\n  </div>\n  <VCardGrid :cols=\"3\" :gap=\"4\">\n    <VCard v-for=\"k in kpis\" :key=\"k.label\" variant=\"outlined\">\n      <div style=\"display:flex;flex-direction:column;gap:2px;\">\n        <span style=\"font-size:12px;color:var(--v-color-text-muted);\">{{ k.label }}</span>\n        <span style=\"font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-0.02em;\">{{ k.value }}</span>\n        <span style=\"font-size:12px;font-weight:500;color:var(--v-color-success-strong);\">{{ k.delta }}</span>\n      </div>\n    </VCard>\n  </VCardGrid></VAppShell></div>",
+    "state": {
+     "args": {
+      "variant": "dashboard",
+      "layoutMode": "desktop",
+      "utilityOpen": true,
+      "showUtility": false
+     },
+     "kpis": [
+      {
+       "label": "Total projects",
+       "value": "24",
+       "delta": "+12.04%"
+      },
+      {
+       "label": "Active users",
+       "value": "1,280",
+       "delta": "+8.2%"
+      },
+      {
+       "label": "Deployments",
+       "value": "12",
+       "delta": "+33.0%"
+      }
+     ]
+    },
+    "kinds": {
+     "args": "plain",
+     "kpis": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "NoBuiltInTopBar",
+   "name": "No Built In Top Bar",
+   "description": "`showBuiltInTopBar=false` (ou slot `topbar`): o shell renderiza apenas corpo e navegação, útil quando o app fornece seu próprio cabeçalho.",
+   "args": {
+    "variant": "dashboard",
+    "layoutMode": "desktop",
+    "utilityOpen": true,
+    "showBuiltInTopBar": false
+   },
+   "render": {
+    "template": "<div style=\"height:640px;border:1px solid var(--v-color-border);border-radius:12px;overflow:hidden;\"><VAppShell v-bind=\"args\">\n  <div style=\"display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px;\">\n    <div><h1 style=\"margin:0;font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-0.01em;\">Welcome back, Alex</h1><p style=\"margin:4px 0 0;font-size:14px;color:var(--v-color-text-muted);\">Here's what's happening with your projects today.</p></div>\n    <VButton size=\"sm\">New report</VButton>\n  </div>\n  <VCardGrid :cols=\"3\" :gap=\"4\">\n    <VCard v-for=\"k in kpis\" :key=\"k.label\" variant=\"outlined\">\n      <div style=\"display:flex;flex-direction:column;gap:2px;\">\n        <span style=\"font-size:12px;color:var(--v-color-text-muted);\">{{ k.label }}</span>\n        <span style=\"font-size:24px;line-height:1.2;font-weight:600;letter-spacing:-0.02em;\">{{ k.value }}</span>\n        <span style=\"font-size:12px;font-weight:500;color:var(--v-color-success-strong);\">{{ k.delta }}</span>\n      </div>\n    </VCard>\n  </VCardGrid></VAppShell></div>",
+    "state": {
+     "args": {
+      "variant": "dashboard",
+      "layoutMode": "desktop",
+      "utilityOpen": true,
+      "showBuiltInTopBar": false
+     },
+     "kpis": [
+      {
+       "label": "Total projects",
+       "value": "24",
+       "delta": "+12.04%"
+      },
+      {
+       "label": "Active users",
+       "value": "1,280",
+       "delta": "+8.2%"
+      },
+      {
+       "label": "Deployments",
+       "value": "12",
+       "delta": "+33.0%"
+      }
+     ]
+    },
+    "kinds": {
+     "args": "plain",
+     "kpis": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  }
+ ],
+ "playgroundArgs": {
+  "variant": "dashboard",
+  "layoutMode": "desktop",
+  "utilityOpen": true
+ },
+ "docs": {
+  "accessibility": "Checklist literal (\"Accessibility — Built with accessibility in mind\"):\n\n- ARIA landmarks (banner, navigation, main).\n- Keyboard navigation (Tab, Enter, Space).\n- Screen reader friendly.\n- Focus management.\n- High contrast support.\n- Responsive and touch friendly."
+ },
+ "libCategory": "grid",
+ "navParent": null
+}

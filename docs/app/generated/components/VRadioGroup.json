@@ -1,0 +1,551 @@
+{
+ "name": "VRadioGroup",
+ "slug": "vradiogroup",
+ "category": "formularios",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/form/VRadioGroup/VRadioGroup.vue",
+ "typesFile": "src/components/form/VRadioGroup/VRadioGroup.types.ts",
+ "storyFile": "src/components/form/VRadioGroup/VRadioGroup.stories.ts",
+ "title": "Radio Group",
+ "description": "Seleção única entre opções mutuamente exclusivas, com layouts vertical, horizontal e card.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "modelValue",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VRadioGroup/VRadioGroup.types.ts",
+   "default": "\"\"",
+   "defaultValue": ""
+  },
+  {
+   "name": "options",
+   "type": "VRadioOption[]",
+   "expandedType": "VRadioOption[]",
+   "required": true,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/form/VRadioGroup/VRadioGroup.types.ts",
+   "default": "[]",
+   "defaultValue": []
+  },
+  {
+   "name": "label",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VRadioGroup/VRadioGroup.types.ts",
+   "default": null
+  },
+  {
+   "name": "description",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VRadioGroup/VRadioGroup.types.ts",
+   "default": null
+  },
+  {
+   "name": "errorMessage",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VRadioGroup/VRadioGroup.types.ts",
+   "default": null
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VRadioGroup/VRadioGroup.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "size",
+   "type": "VRadioGroupSize",
+   "expandedType": "VRadioGroupSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/form/VRadioGroup/VRadioGroup.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "layout",
+   "type": "VRadioGroupLayout",
+   "expandedType": "VRadioGroupLayout",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "vertical",
+     "horizontal",
+     "card"
+    ]
+   },
+   "declaredIn": "src/components/form/VRadioGroup/VRadioGroup.types.ts",
+   "default": "\"vertical\"",
+   "defaultValue": "vertical"
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VRadioGroup/VRadioGroup.types.ts",
+   "default": null
+  },
+  {
+   "name": "id",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VRadioGroup/VRadioGroup.types.ts",
+   "default": null
+  },
+  {
+   "name": "required",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VRadioGroup/VRadioGroup.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "motion",
+   "type": "VMotionLevel",
+   "expandedType": "VMotionLevel",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "expressive",
+     "none"
+    ]
+   },
+   "declaredIn": "src/components/form/VRadioGroup/VRadioGroup.types.ts",
+   "default": "V_MOTION_DEFAULT (\"expressive\")",
+   "defaultValue": "expressive"
+  }
+ ],
+ "events": [
+  {
+   "name": "update:modelValue",
+   "payload": "value: string",
+   "description": ""
+  },
+  {
+   "name": "change",
+   "payload": "value: string",
+   "description": ""
+  }
+ ],
+ "slots": [],
+ "defaults": {
+  "modelValue": "",
+  "options": [],
+  "disabled": false,
+  "size": "md",
+  "layout": "vertical",
+  "required": false,
+  "motion": "expressive"
+ },
+ "hasModel": true,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo. Props: `modelValue=\"email\"`, `label=\"Notification method\"`.",
+   "args": {
+    "size": "md",
+    "layout": "vertical",
+    "options": [
+     {
+      "value": "email",
+      "label": "Email notifications",
+      "description": "Get notified via email"
+     },
+     {
+      "value": "push",
+      "label": "Push notifications",
+      "description": "Get notified on your device"
+     },
+     {
+      "value": "sms",
+      "label": "SMS notifications",
+      "description": "Get text message alerts"
+     }
+    ],
+    "label": "Notification method",
+    "modelValue": "email"
+   },
+   "render": null
+  },
+  {
+   "key": "Vertical",
+   "name": "Vertical",
+   "description": "Variação **Vertical**. Props: `modelValue=\"email\"`, `label=\"Choose a notification chann…\"`, `layout=\"vertical\"`.",
+   "args": {
+    "size": "md",
+    "layout": "vertical",
+    "options": [
+     {
+      "value": "email",
+      "label": "Email notifications",
+      "description": "Get notified via email"
+     },
+     {
+      "value": "push",
+      "label": "Push notifications",
+      "description": "Get notified on your device"
+     },
+     {
+      "value": "sms",
+      "label": "SMS notifications",
+      "description": "Get text message alerts"
+     }
+    ],
+    "label": "Choose a notification channel",
+    "modelValue": "email"
+   },
+   "render": null
+  },
+  {
+   "key": "Horizontal",
+   "name": "Horizontal",
+   "description": "Variação **Horizontal**. Props: `modelValue=\"monthly\"`, `label=\"Billing cycle\"`, `layout=\"horizontal\"`.",
+   "args": {
+    "size": "md",
+    "layout": "horizontal",
+    "options": [
+     {
+      "value": "monthly",
+      "label": "Monthly"
+     },
+     {
+      "value": "yearly",
+      "label": "Yearly"
+     },
+     {
+      "value": "lifetime",
+      "label": "Lifetime"
+     }
+    ],
+    "label": "Billing cycle",
+    "modelValue": "monthly"
+   },
+   "render": null
+  },
+  {
+   "key": "Card",
+   "name": "Card",
+   "description": "Variação **Card**. Props: `modelValue=\"free\"`, `label=\"Choose a plan\"`, `layout=\"card\"`.",
+   "args": {
+    "size": "md",
+    "layout": "card",
+    "options": [
+     {
+      "value": "free",
+      "label": "Free",
+      "description": "For getting started"
+     },
+     {
+      "value": "pro",
+      "label": "Pro",
+      "description": "More features"
+     },
+     {
+      "value": "business",
+      "label": "Business",
+      "description": "Advanced controls"
+     }
+    ],
+    "label": "Choose a plan",
+    "modelValue": "free"
+   },
+   "render": null
+  },
+  {
+   "key": "Plans",
+   "name": "Plans",
+   "description": "Variação **Plans**. Props: `modelValue=\"personal\"`, `label=\"Choose a plan\"`.",
+   "args": {
+    "size": "md",
+    "layout": "vertical",
+    "options": [
+     {
+      "value": "personal",
+      "label": "Personal plan",
+      "description": "For individuals"
+     },
+     {
+      "value": "team",
+      "label": "Team plan",
+      "description": "For small teams"
+     },
+     {
+      "value": "enterprise",
+      "label": "Enterprise",
+      "description": "For large organizations"
+     }
+    ],
+    "label": "Choose a plan",
+    "modelValue": "personal"
+   },
+   "render": null
+  },
+  {
+   "key": "Error",
+   "name": "Error",
+   "description": "Variação **Erro**. Props: `modelValue=\"\"`, `label=\"Choose a plan\"`, `required=true`, `errorMessage=\"Please select a plan to con…\"`.",
+   "args": {
+    "size": "md",
+    "layout": "vertical",
+    "options": [
+     {
+      "value": "personal",
+      "label": "Personal plan",
+      "description": "For individuals"
+     },
+     {
+      "value": "team",
+      "label": "Team plan",
+      "description": "For small teams"
+     },
+     {
+      "value": "enterprise",
+      "label": "Enterprise",
+      "description": "For large organizations"
+     }
+    ],
+    "label": "Choose a plan",
+    "modelValue": "",
+    "required": true,
+    "errorMessage": "Please select a plan to continue."
+   },
+   "render": null
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "Variação **Desabilitado**. Props: `modelValue=\"team\"`, `label=\"Choose a plan\"`, `disabled=false`.",
+   "args": {
+    "size": "md",
+    "layout": "vertical",
+    "options": [
+     {
+      "value": "personal",
+      "label": "Personal plan",
+      "description": "For individuals",
+      "disabled": false
+     },
+     {
+      "value": "team",
+      "label": "Team plan",
+      "description": "For small teams",
+      "disabled": true
+     },
+     {
+      "value": "enterprise",
+      "label": "Enterprise",
+      "description": "For large organizations",
+      "disabled": false
+     }
+    ],
+    "label": "Choose a plan",
+    "modelValue": "team",
+    "disabled": false
+   },
+   "render": null
+  },
+  {
+   "key": "GroupDisabled",
+   "name": "Group Disabled",
+   "description": "Variação **Grupo desabilitado**. Props: `modelValue=\"email\"`, `label=\"Notification method\"`, `disabled=true`.",
+   "args": {
+    "size": "md",
+    "layout": "vertical",
+    "options": [
+     {
+      "value": "email",
+      "label": "Email notifications",
+      "description": "Get notified via email"
+     },
+     {
+      "value": "push",
+      "label": "Push notifications",
+      "description": "Get notified on your device"
+     },
+     {
+      "value": "sms",
+      "label": "SMS notifications",
+      "description": "Get text message alerts"
+     }
+    ],
+    "label": "Notification method",
+    "modelValue": "email",
+    "disabled": true
+   },
+   "render": null
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Variação **Tamanhos**. Interativo: o estado é mantido na própria story (`v-model`).",
+   "args": {
+    "size": "md",
+    "layout": "vertical",
+    "options": [
+     {
+      "value": "email",
+      "label": "Email notifications",
+      "description": "Get notified via email"
+     },
+     {
+      "value": "push",
+      "label": "Push notifications",
+      "description": "Get notified on your device"
+     },
+     {
+      "value": "sms",
+      "label": "SMS notifications",
+      "description": "Get text message alerts"
+     }
+    ],
+    "label": "Notification method"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-direction:column;gap:20px;max-width:480px\">\n  <VRadioGroup v-model=\"sm\" size=\"sm\" label=\"Small\" :options=\"notificationOptions\" />\n  <VRadioGroup v-model=\"md\" size=\"md\" label=\"Medium\" :options=\"notificationOptions\" />\n  <VRadioGroup v-model=\"lg\" size=\"lg\" label=\"Large\" :options=\"notificationOptions\" />\n</div>",
+    "state": {
+     "sm": "email",
+     "md": "email",
+     "lg": "email",
+     "notificationOptions": [
+      {
+       "value": "email",
+       "label": "Email notifications",
+       "description": "Get notified via email"
+      },
+      {
+       "value": "push",
+       "label": "Push notifications",
+       "description": "Get notified on your device"
+      },
+      {
+       "value": "sms",
+       "label": "SMS notifications",
+       "description": "Get text message alerts"
+      }
+     ]
+    },
+    "kinds": {
+     "sm": "ref",
+     "md": "ref",
+     "lg": "ref",
+     "notificationOptions": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  }
+ ],
+ "playgroundArgs": {
+  "size": "md",
+  "layout": "vertical",
+  "options": [
+   {
+    "value": "email",
+    "label": "Email notifications",
+    "description": "Get notified via email"
+   },
+   {
+    "value": "push",
+    "label": "Push notifications",
+    "description": "Get notified on your device"
+   },
+   {
+    "value": "sms",
+    "label": "SMS notifications",
+    "description": "Get text message alerts"
+   }
+  ],
+  "label": "Notification method",
+  "modelValue": "email"
+ },
+ "docs": {
+  "accessibility": "`fieldset` + `legend`, inputs nativos `type=\"radio\"`, Tab e arrow keys, foco visível, área mínima 44×44px, `aria-invalid` no erro.",
+  "states": "Unselected · Hover · Focus · Selected · Pressed · Disabled · Disabled Selected · Error.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | border-color | 100ms | ease-out |\n| Select | dot scale/opacity | 140ms | standard |\n| Focus ring | box-shadow | 120ms | ease-out |\n| Pressed | transform scale | 70ms | ease-in |\n| Card select | background/border | 140ms | ease-out |\n\nRespeitar `prefers-reduced-motion`.",
+  "anatomy": ""
+ },
+ "libCategory": "form",
+ "navParent": null
+}

@@ -1,0 +1,346 @@
+@use '../../_shared/interactive' as *;
+
+.v-canvas-grid {
+  --_line: color-mix(in srgb, var(--v-color-text-muted) 20%, transparent);
+  --_line-strong: color-mix(in srgb, var(--v-color-text-muted) 38%, transparent);
+  --_dot: color-mix(in srgb, var(--v-color-text-muted) 45%, transparent);
+  --_guide: var(--v-color-info-base, var(--v-color-primary));
+  --_sel: var(--v-color-primary);
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  height: var(--v-canvas-grid-height, 360px);
+  overflow: hidden;
+  container-type: inline-size;
+  border: var(--v-border-width) solid var(--v-color-border);
+  border-radius: var(--v-radius-lg, var(--v-radius-md));
+  background: var(--v-color-surface);
+  color: var(--v-color-text);
+
+  &--fullscreen {
+    height: 100vh;
+    border-radius: 0;
+  }
+
+  &__viewport {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    touch-action: none;
+    cursor: default;
+    background-color: var(--v-color-surface);
+    background-image:
+      linear-gradient(to right, var(--_line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--_line) 1px, transparent 1px);
+    background-size: var(--_g, 16px) var(--_g, 16px);
+    background-position: var(--_px, 0) var(--_py, 0);
+    @include v-focus-ring(true);
+
+    &.is-pan-mode {
+      cursor: grab;
+
+      .v-canvas-grid__object {
+        cursor: grab;
+      }
+    }
+
+    &.is-panning {
+      cursor: grabbing;
+    }
+  }
+
+  &--dots &__viewport {
+    background-image: radial-gradient(circle at 1px 1px, var(--_dot) 1.2px, transparent 1.6px);
+  }
+
+  &--dense &__viewport {
+    background-image:
+      linear-gradient(to right, var(--_line-strong) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--_line-strong) 1px, transparent 1px),
+      linear-gradient(to right, var(--_line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--_line) 1px, transparent 1px);
+    background-size:
+      var(--_g4) var(--_g4),
+      var(--_g4) var(--_g4),
+      var(--_g) var(--_g),
+      var(--_g) var(--_g);
+  }
+
+  &--presentation &__viewport {
+    --_line: color-mix(in srgb, var(--v-color-text-muted) 14%, transparent);
+  }
+
+  &__world {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    transform-origin: 0 0;
+
+    &.is-animating {
+      transition: transform var(--v-motion-normal) var(--v-ease-out);
+    }
+  }
+
+  &__object {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: var(--v-space-2);
+    border: var(--v-border-width) solid var(--v-color-border-strong, var(--v-color-border));
+    border-radius: var(--v-radius-sm);
+    background: var(--v-color-elevated, var(--v-color-surface));
+    box-shadow: var(--v-shadow-sm);
+    color: var(--v-color-text);
+    font-size: var(--v-font-size-text-small);
+    cursor: move;
+    user-select: none;
+    touch-action: none;
+    transition:
+      transform var(--v-motion-normal) var(--v-ease-out),
+      box-shadow var(--v-motion-normal) var(--v-ease-out);
+    @include v-focus-ring;
+
+    &:hover:not(.is-disabled):not(.is-selected) {
+      outline: 1px dashed color-mix(in srgb, var(--_sel) 70%, transparent);
+      outline-offset: 2px;
+    }
+
+    &.is-selected {
+      z-index: 2;
+    }
+
+    &.is-dragging {
+      transition: none;
+      box-shadow: var(--v-shadow-md);
+      z-index: 3;
+    }
+
+    &.is-disabled {
+      cursor: not-allowed;
+      border-style: dashed;
+      opacity: var(--v-state-disabled-opacity);
+      filter: grayscale(0.8);
+      box-shadow: none;
+    }
+  }
+
+  &__object-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  &__selection {
+    position: absolute;
+    inset: -1px;
+    border: 1.5px solid var(--_sel);
+    border-radius: inherit;
+    background: color-mix(in srgb, var(--_sel) 8%, transparent);
+    pointer-events: none;
+    animation: v-canvas-grid-select var(--v-motion-normal) var(--v-ease-out);
+  }
+
+  &__handle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border: 1.5px solid var(--_sel);
+    border-radius: 2px;
+    background: var(--v-color-surface);
+    pointer-events: auto;
+    touch-action: none;
+
+    &--nw { top: -5px; left: -5px; cursor: nwse-resize; }
+    &--n { top: -5px; left: calc(50% - 4px); cursor: ns-resize; }
+    &--ne { top: -5px; right: -5px; cursor: nesw-resize; }
+    &--e { top: calc(50% - 4px); right: -5px; cursor: ew-resize; }
+    &--se { bottom: -5px; right: -5px; cursor: nwse-resize; }
+    &--s { bottom: -5px; left: calc(50% - 4px); cursor: ns-resize; }
+    &--sw { bottom: -5px; left: -5px; cursor: nesw-resize; }
+    &--w { top: calc(50% - 4px); left: -5px; cursor: ew-resize; }
+  }
+
+  &__guide {
+    position: absolute;
+    top: -5000px;
+    left: -5000px;
+    pointer-events: none;
+    animation: v-canvas-grid-fade var(--v-motion-fast) var(--v-ease-out);
+    z-index: 4;
+
+    &--v {
+      top: -5000px;
+      left: 0;
+      height: 10000px;
+      border-left: 1px dashed var(--_guide);
+    }
+
+    &--h {
+      top: 0;
+      left: -5000px;
+      width: 10000px;
+      border-top: 1px dashed var(--_guide);
+    }
+  }
+
+  // superfícies flutuantes (toolbar, controles, minimapa)
+  &__toolbar,
+  &__controls,
+  &__minimap {
+    position: absolute;
+    z-index: 5;
+    border: var(--v-border-width) solid var(--v-color-border);
+    border-radius: var(--v-radius-md);
+    background: var(--v-color-elevated, var(--v-color-surface));
+    box-shadow: var(--v-shadow-md);
+  }
+
+  &__toolbar {
+    display: flex;
+    gap: 2px;
+    padding: 2px;
+    animation: v-canvas-grid-fade var(--v-motion-normal) var(--v-ease-out);
+  }
+
+  &__controls {
+    left: var(--v-space-3);
+    bottom: var(--v-space-3);
+    display: flex;
+    align-items: center;
+    gap: var(--v-space-1);
+    padding: 2px;
+  }
+
+  &__zoom {
+    display: flex;
+    align-items: center;
+    padding-inline-end: var(--v-space-1);
+    border-inline-end: var(--v-border-width) solid var(--v-color-border);
+  }
+
+  &__zoom-label.v-button {
+    min-width: 3.5rem;
+    padding-inline: var(--v-space-1);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__pan.is-active {
+    background: color-mix(in srgb, var(--_sel) 16%, transparent);
+    color: var(--v-color-primary-text, var(--_sel));
+  }
+
+  &__minimap {
+    right: var(--v-space-3);
+    bottom: var(--v-space-3);
+    overflow: hidden;
+    cursor: pointer;
+
+    svg {
+      display: block;
+    }
+  }
+
+  &__minimap-item {
+    fill: color-mix(in srgb, var(--v-color-text-muted) 35%, transparent);
+
+    &.is-selected {
+      fill: var(--_sel);
+    }
+  }
+
+  &__minimap-view {
+    fill: color-mix(in srgb, var(--_sel) 10%, transparent);
+    stroke: var(--_sel);
+    stroke-width: 1.5;
+  }
+
+  &__hint {
+    position: absolute;
+    top: var(--v-space-2);
+    right: var(--v-space-3);
+    z-index: 5;
+    padding: 2px var(--v-space-2);
+    border-radius: var(--v-radius-sm);
+    background: color-mix(in srgb, var(--v-color-surface) 85%, transparent);
+    color: var(--v-color-text-muted);
+    font-size: var(--v-font-size-caption);
+    pointer-events: none;
+  }
+
+  &__live {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  &--disabled {
+    .v-canvas-grid__viewport {
+      opacity: var(--v-state-disabled-opacity);
+      filter: grayscale(0.6);
+    }
+
+    .v-canvas-grid__object {
+      cursor: not-allowed;
+    }
+  }
+
+  // containers estreitos: minimapa e dica saem (a dica continua acessível)
+  @container (max-width: 520px) {
+    .v-canvas-grid__minimap {
+      display: none;
+    }
+
+    .v-canvas-grid__hint {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .v-canvas-grid__world.is-animating,
+    .v-canvas-grid__object,
+    .v-canvas-grid__selection,
+    .v-canvas-grid__guide,
+    .v-canvas-grid__toolbar {
+      transition: none;
+      animation: none;
+    }
+  }
+}
+
+@keyframes v-canvas-grid-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes v-canvas-grid-select {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

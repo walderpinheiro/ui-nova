@@ -1,0 +1,640 @@
+{
+ "name": "VCheckbox",
+ "slug": "vcheckbox",
+ "category": "formularios",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/form/VCheckbox/VCheckbox.vue",
+ "typesFile": "src/components/form/VCheckbox/VCheckbox.types.ts",
+ "storyFile": "src/components/form/VCheckbox/VCheckbox.stories.ts",
+ "title": "Checkbox",
+ "description": "Caixa de verificação para escolhas booleanas e multisseleção, com estados checked, unchecked e indeterminate.",
+ "tagline": "A checkbox component for boolean choices and multi-select interfaces.",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "modelValue",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VCheckbox/VCheckbox.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "indeterminate",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VCheckbox/VCheckbox.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "motion",
+   "type": "VMotionLevel",
+   "expandedType": "VMotionLevel",
+   "required": false,
+   "description": "Micro-interaction intensity. `expressive` enables Spring Check animation.",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "expressive",
+     "none"
+    ]
+   },
+   "declaredIn": "src/components/form/VCheckbox/VCheckbox.types.ts",
+   "default": "V_MOTION_DEFAULT (\"expressive\")",
+   "defaultValue": "expressive"
+  },
+  {
+   "name": "strikeThrough",
+   "type": "boolean | VMotionStrike",
+   "expandedType": "boolean | VMotionStrike",
+   "required": false,
+   "description": "Strike-through direction when checked (expressive mode).",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/form/VCheckbox/VCheckbox.types.ts",
+   "default": null
+  },
+  {
+   "name": "doneOpacity",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "Label opacity when checked in expressive mode (0–1).",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/form/VCheckbox/VCheckbox.types.ts",
+   "default": "0.62",
+   "defaultValue": 0.62
+  },
+  {
+   "name": "label",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VCheckbox/VCheckbox.types.ts",
+   "default": null
+  },
+  {
+   "name": "description",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VCheckbox/VCheckbox.types.ts",
+   "default": null
+  },
+  {
+   "name": "helperText",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VCheckbox/VCheckbox.types.ts",
+   "default": null
+  },
+  {
+   "name": "errorMessage",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VCheckbox/VCheckbox.types.ts",
+   "default": null
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VCheckbox/VCheckbox.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "size",
+   "type": "VCheckboxSize",
+   "expandedType": "VCheckboxSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/form/VCheckbox/VCheckbox.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VCheckbox/VCheckbox.types.ts",
+   "default": null
+  },
+  {
+   "name": "id",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VCheckbox/VCheckbox.types.ts",
+   "default": null
+  },
+  {
+   "name": "value",
+   "type": "string | number | boolean",
+   "expandedType": "string | number | boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/form/VCheckbox/VCheckbox.types.ts",
+   "default": null
+  },
+  {
+   "name": "required",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VCheckbox/VCheckbox.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "linkHref",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VCheckbox/VCheckbox.types.ts",
+   "default": null
+  },
+  {
+   "name": "linkLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VCheckbox/VCheckbox.types.ts",
+   "default": null
+  }
+ ],
+ "events": [
+  {
+   "name": "update:modelValue",
+   "payload": "value: boolean",
+   "description": ""
+  },
+  {
+   "name": "change",
+   "payload": "value: boolean",
+   "description": ""
+  }
+ ],
+ "slots": [
+  {
+   "name": "label",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "modelValue": false,
+  "indeterminate": false,
+  "motion": "expressive",
+  "doneOpacity": 0.62,
+  "disabled": false,
+  "size": "md",
+  "required": false
+ },
+ "hasModel": true,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo. Props: `label=\"Product updates\"`, `description=\"Get the latest feature rele…\"`.",
+   "args": {
+    "size": "md",
+    "label": "Product updates",
+    "modelValue": false,
+    "description": "Get the latest feature releases and improvements."
+   },
+   "render": {
+    "template": "<VCheckbox v-bind=\"args\" v-model=\"model\" />",
+    "state": {
+     "args": {
+      "size": "md",
+      "label": "Product updates",
+      "modelValue": false,
+      "description": "Get the latest feature releases and improvements."
+     },
+     "model": false
+    },
+    "kinds": {
+     "args": "plain",
+     "model": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Checked",
+   "name": "Checked",
+   "description": "Variação **Marcado**. Props: `modelValue=true`, `label=\"Security alerts\"`, `description=\"Important updates about you…\"`.",
+   "args": {
+    "size": "md",
+    "label": "Security alerts",
+    "modelValue": true,
+    "description": "Important updates about your account security."
+   },
+   "render": {
+    "template": "<VCheckbox v-bind=\"args\" v-model=\"model\" />",
+    "state": {
+     "args": {
+      "size": "md",
+      "label": "Security alerts",
+      "modelValue": true,
+      "description": "Important updates about your account security."
+     },
+     "model": true
+    },
+    "kinds": {
+     "args": "plain",
+     "model": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Indeterminate",
+   "name": "Indeterminate",
+   "description": "Variação **Indeterminado**. Props: `indeterminate=true`, `label=\"Weekly digest\"`, `description=\"A summary of what's new, se…\"`.",
+   "args": {
+    "size": "md",
+    "label": "Weekly digest",
+    "modelValue": false,
+    "indeterminate": true,
+    "description": "A summary of what's new, sent every Monday."
+   },
+   "render": {
+    "template": "<VCheckbox v-bind=\"args\" v-model=\"model\" />",
+    "state": {
+     "args": {
+      "size": "md",
+      "label": "Weekly digest",
+      "modelValue": false,
+      "indeterminate": true,
+      "description": "A summary of what's new, sent every Monday."
+     },
+     "model": false
+    },
+    "kinds": {
+     "args": "plain",
+     "model": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "WithLink",
+   "name": "With Link",
+   "description": "Variação **Com link**. Props: `label=\"I agree to the\"`, `linkLabel=\"Terms of Service\"`, `linkHref=\"#terms\"`. Slots usados: `#terms`.",
+   "args": {
+    "size": "md",
+    "label": "I agree to the",
+    "modelValue": false,
+    "linkLabel": "Terms of Service",
+    "linkHref": "#terms"
+   },
+   "render": {
+    "template": "<VCheckbox v-bind=\"args\" v-model=\"model\" />",
+    "state": {
+     "args": {
+      "size": "md",
+      "label": "I agree to the",
+      "modelValue": false,
+      "linkLabel": "Terms of Service",
+      "linkHref": "#terms"
+     },
+     "model": false
+    },
+    "kinds": {
+     "args": "plain",
+     "model": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "WithHelper",
+   "name": "With Helper",
+   "description": "Variação **Com texto de apoio**. Props: `modelValue=true`, `label=\"Enable two-factor authentic…\"`, `description=\"Add an extra layer of secur…\"`, `helperText=\"We'll only use this for acc…\"`.",
+   "args": {
+    "size": "md",
+    "label": "Enable two-factor authentication",
+    "modelValue": true,
+    "description": "Add an extra layer of security to your account.",
+    "helperText": "We'll only use this for account security."
+   },
+   "render": {
+    "template": "<VCheckbox v-bind=\"args\" v-model=\"model\" />",
+    "state": {
+     "args": {
+      "size": "md",
+      "label": "Enable two-factor authentication",
+      "modelValue": true,
+      "description": "Add an extra layer of security to your account.",
+      "helperText": "We'll only use this for account security."
+     },
+     "model": true
+    },
+    "kinds": {
+     "args": "plain",
+     "model": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Error",
+   "name": "Error",
+   "description": "Variação **Erro**. Props: `label=\"I agree to the Terms of Ser…\"`, `errorMessage=\"You must accept the terms t…\"`.",
+   "args": {
+    "size": "md",
+    "label": "I agree to the Terms of Service",
+    "modelValue": false,
+    "errorMessage": "You must accept the terms to continue."
+   },
+   "render": {
+    "template": "<VCheckbox v-bind=\"args\" v-model=\"model\" />",
+    "state": {
+     "args": {
+      "size": "md",
+      "label": "I agree to the Terms of Service",
+      "modelValue": false,
+      "errorMessage": "You must accept the terms to continue."
+     },
+     "model": false
+    },
+    "kinds": {
+     "args": "plain",
+     "model": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "Variação **Desabilitado**. Props: `modelValue=true`, `disabled=true`, `label=\"Marketing emails\"`, `description=\"Receive tips, stories and p…\"`.",
+   "args": {
+    "size": "md",
+    "label": "Marketing emails",
+    "modelValue": true,
+    "disabled": true,
+    "description": "Receive tips, stories and product news."
+   },
+   "render": {
+    "template": "<VCheckbox v-bind=\"args\" v-model=\"model\" />",
+    "state": {
+     "args": {
+      "size": "md",
+      "label": "Marketing emails",
+      "modelValue": true,
+      "disabled": true,
+      "description": "Receive tips, stories and product news."
+     },
+     "model": true
+    },
+    "kinds": {
+     "args": "plain",
+     "model": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Variação **Tamanhos**. Interativo: o estado é mantido na própria story (`v-model`).",
+   "args": {
+    "size": "md",
+    "label": "Product updates",
+    "modelValue": false
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-direction:column;gap:12px;max-width:420px\">\n  <VCheckbox v-model=\"sm\" size=\"sm\" label=\"Small checkbox\" />\n  <VCheckbox v-model=\"md\" size=\"md\" label=\"Medium checkbox\" />\n  <VCheckbox v-model=\"lg\" size=\"lg\" label=\"Large checkbox\" />\n</div>",
+    "state": {
+     "sm": true,
+     "md": true,
+     "lg": true
+    },
+    "kinds": {
+     "sm": "ref",
+     "md": "ref",
+     "lg": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "NotificationPreferences",
+   "name": "Notification Preferences",
+   "description": "Variação **Notification Preferences**. Interativo: o estado é mantido na própria story (`v-model`).",
+   "args": {
+    "size": "md",
+    "label": "Product updates",
+    "modelValue": false
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-direction:column;gap:12px;max-width:420px;padding:16px;border:1px solid var(--v-color-border);border-radius:12px;background:var(--v-color-surface)\">\n  <strong style=\"font-size:14px\">Notification preferences</strong>\n  <VCheckbox v-model=\"product\" label=\"Product updates\" description=\"Get the latest feature releases and improvements.\" />\n  <VCheckbox v-model=\"marketing\" label=\"Marketing emails\" description=\"Receive tips, stories and product news.\" />\n  <VCheckbox v-model=\"security\" label=\"Security alerts\" description=\"Important updates about your account security.\" />\n  <VCheckbox v-model=\"digest\" :indeterminate=\"digestMixed && !digest\" label=\"Weekly digest\" description=\"A summary of what's new, sent every Monday.\" />\n</div>",
+    "state": {
+     "product": true,
+     "marketing": false,
+     "security": true,
+     "digest": false,
+     "digestMixed": true
+    },
+    "kinds": {
+     "product": "ref",
+     "marketing": "ref",
+     "security": "ref",
+     "digest": "ref",
+     "digestMixed": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Required",
+   "name": "Required",
+   "description": "Variação **Obrigatório**. Props: `required=true`, `label=\"Aceito os termos\"`.",
+   "args": {
+    "size": "md",
+    "label": "Aceito os termos",
+    "modelValue": false,
+    "required": true
+   },
+   "render": {
+    "template": "<VCheckbox v-bind=\"args\" v-model=\"model\" />",
+    "state": {
+     "args": {
+      "size": "md",
+      "label": "Aceito os termos",
+      "modelValue": false,
+      "required": true
+     },
+     "model": false
+    },
+    "kinds": {
+     "args": "plain",
+     "model": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "StrikeThroughExpressive",
+   "name": "Strike Through Expressive",
+   "description": "Variação **Strike Through Expressive**. Props: `motion=\"expressive\"`, `strikeThrough=true`, `doneOpacity=0.4`, `label=\"Tarefa concluída\"`, `modelValue=true`.",
+   "args": {
+    "size": "md",
+    "label": "Tarefa concluída",
+    "modelValue": true,
+    "motion": "expressive",
+    "strikeThrough": true,
+    "doneOpacity": 0.4
+   },
+   "render": {
+    "template": "<VCheckbox v-bind=\"args\" v-model=\"model\" />",
+    "state": {
+     "args": {
+      "size": "md",
+      "label": "Tarefa concluída",
+      "modelValue": true,
+      "motion": "expressive",
+      "strikeThrough": true,
+      "doneOpacity": 0.4
+     },
+     "model": true
+    },
+    "kinds": {
+     "args": "plain",
+     "model": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  }
+ ],
+ "playgroundArgs": {
+  "size": "md",
+  "label": "Product updates",
+  "modelValue": false,
+  "description": "Get the latest feature releases and improvements."
+ },
+ "docs": {
+  "accessibility": "Label associado via `<label>`, `aria-checked=\"mixed\"` no indeterminate, Space para alternar, foco visível, área mínima 44×44px, `aria-invalid` no erro.",
+  "states": "Default · Hover · Focus-visible · Pressed · Checked · Indeterminate · Disabled · Error.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Check icon | opacity/scale | 100ms | ease-out |\n| Hover background | background-color | 100ms | ease-out |\n| Focus ring | box-shadow | 100ms | ease-out |\n\nRespeitar `prefers-reduced-motion`.",
+  "anatomy": ""
+ },
+ "libCategory": "form",
+ "navParent": null
+}

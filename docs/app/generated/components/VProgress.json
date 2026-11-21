@@ -1,0 +1,288 @@
+{
+ "name": "VProgress",
+ "slug": "vprogress",
+ "category": "feedback",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/feedback/VProgress/VProgress.vue",
+ "typesFile": "src/components/feedback/VProgress/VProgress.types.ts",
+ "storyFile": "src/components/feedback/VProgress/VProgress.stories.ts",
+ "title": "Progress",
+ "description": "Indicador de progresso linear e circular que comunica claramente o status de conclusão de uma tarefa ou processo. Usar para atividade contínua, fluxos multi-step ou resultado de ações concluídas. Anotação hero: \"Clear progress at every step\". Pilares: Informative (clearly communicates current status), Responsive (works across different sizes and contexts), Reassuring (builds trust with clear visual feedback).",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "variant",
+   "type": "VProgressVariant",
+   "expandedType": "VProgressVariant",
+   "required": false,
+   "description": "Linear bar or circular ring display.",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "linear",
+     "circular"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VProgress/VProgress.types.ts",
+   "default": "\"linear\"",
+   "defaultValue": "linear"
+  },
+  {
+   "name": "size",
+   "type": "VProgressSize",
+   "expandedType": "VProgressSize",
+   "required": false,
+   "description": "Visual density of the track and indicator.",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VProgress/VProgress.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "value",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "Completion percentage from 0 to 100.",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/feedback/VProgress/VProgress.types.ts",
+   "default": "0",
+   "defaultValue": 0
+  },
+  {
+   "name": "state",
+   "type": "VProgressState",
+   "expandedType": "VProgressState",
+   "required": false,
+   "description": "Visual and semantic progress state.",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "success",
+     "error",
+     "determinate",
+     "indeterminate"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VProgress/VProgress.types.ts",
+   "default": "\"determinate\"",
+   "defaultValue": "determinate"
+  },
+  {
+   "name": "label",
+   "type": "string | boolean",
+   "expandedType": "string | boolean",
+   "required": false,
+   "description": "Visible label text, auto percentage, or hidden when `false`.",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/feedback/VProgress/VProgress.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Accessible name override for the progressbar.",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VProgress/VProgress.types.ts",
+   "default": null
+  },
+  {
+   "name": "ariaValuetext",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Human-readable value text for `aria-valuetext` (e.g. \"21 de 38\").",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VProgress/VProgress.types.ts",
+   "default": null
+  },
+  {
+   "name": "dataTestId",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Root anatomy test id override.",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VProgress/VProgress.types.ts",
+   "default": null
+  }
+ ],
+ "events": [],
+ "slots": [],
+ "defaults": {
+  "variant": "linear",
+  "size": "md",
+  "value": 0,
+  "state": "determinate",
+  "label": true
+ },
+ "hasModel": false,
+ "stories": [
+  {
+   "key": "Linear",
+   "name": "Linear",
+   "description": "Variação **Linear**.",
+   "args": {
+    "variant": "linear",
+    "size": "md",
+    "value": 72,
+    "state": "determinate",
+    "label": true
+   },
+   "render": null
+  },
+  {
+   "key": "Circular",
+   "name": "Circular",
+   "description": "Variação **Circular**. Props: `variant=\"circular\"`.",
+   "args": {
+    "variant": "circular",
+    "size": "md",
+    "value": 72,
+    "state": "determinate",
+    "label": true
+   },
+   "render": null
+  },
+  {
+   "key": "CircularSmall",
+   "name": "Circular Small",
+   "description": "Variação **Circular pequeno**. Props: `variant=\"circular\"`, `size=\"sm\"`.",
+   "args": {
+    "variant": "circular",
+    "size": "sm",
+    "value": 72,
+    "state": "determinate",
+    "label": true
+   },
+   "render": null
+  },
+  {
+   "key": "CircularLarge",
+   "name": "Circular Large",
+   "description": "Variação **Circular grande**. Props: `variant=\"circular\"`, `size=\"lg\"`.",
+   "args": {
+    "variant": "circular",
+    "size": "lg",
+    "value": 72,
+    "state": "determinate",
+    "label": true
+   },
+   "render": null
+  },
+  {
+   "key": "Indeterminate",
+   "name": "Indeterminate",
+   "description": "Variação **Indeterminado**. Props: `state=\"indeterminate\"`, `label=false`.",
+   "args": {
+    "variant": "linear",
+    "size": "md",
+    "value": 72,
+    "state": "indeterminate",
+    "label": false
+   },
+   "render": null
+  },
+  {
+   "key": "Success",
+   "name": "Success",
+   "description": "Variação **Sucesso**. Props: `state=\"success\"`.",
+   "args": {
+    "variant": "linear",
+    "size": "md",
+    "value": 72,
+    "state": "success",
+    "label": true
+   },
+   "render": null
+  },
+  {
+   "key": "Error",
+   "name": "Error",
+   "description": "Variação **Erro**. Props: `state=\"error\"`, `value=72`.",
+   "args": {
+    "variant": "linear",
+    "size": "md",
+    "value": 72,
+    "state": "error",
+    "label": true
+   },
+   "render": null
+  },
+  {
+   "key": "Small",
+   "name": "Small",
+   "description": "Variação **Pequeno**. Props: `size=\"sm\"`.",
+   "args": {
+    "variant": "linear",
+    "size": "sm",
+    "value": 72,
+    "state": "determinate",
+    "label": true
+   },
+   "render": null
+  },
+  {
+   "key": "Large",
+   "name": "Large",
+   "description": "Variação **Grande**. Props: `size=\"lg\"`.",
+   "args": {
+    "variant": "linear",
+    "size": "lg",
+    "value": 72,
+    "state": "determinate",
+    "label": true
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "variant": "linear",
+  "size": "md",
+  "value": 72,
+  "state": "determinate",
+  "label": true
+ },
+ "docs": {
+  "accessibility": "Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.",
+  "states": "Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | background/transform | 100ms | standard |\n| Focus | outline/box-shadow | 100ms | standard |\n| Enter/Exit | opacity/transform | 160ms | standard |\n\nRespeitar `prefers-reduced-motion`.",
+  "anatomy": "Root → optional leading visual → content/slot → optional actions/feedback."
+ },
+ "libCategory": "feedback",
+ "navParent": null
+}

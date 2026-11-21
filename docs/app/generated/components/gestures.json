@@ -1,0 +1,62 @@
+{
+ "name": "gestures",
+ "slug": "gestures",
+ "category": "composables",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "kind": "module",
+ "source": "src/motion/gestures.ts",
+ "title": "Gestures",
+ "description": "Utilitários puros de gesto (sem DOM): resistência elástica fora do intervalo e decisão de concluir um swipe a partir do deslocamento e da velocidade.",
+ "usageNotes": "Use com `usePointerDrag` ou com o seu próprio ponteiro. `rubberBand` amortece valores além de `min`/`max`; `snapFromVelocity` devolve se o gesto deve completar (threshold ou flick). `GESTURE_DEFAULTS` expõe os números padrão da lib.",
+ "example": "import { rubberBand, snapFromVelocity, GESTURE_DEFAULTS } from 'vueui-nova-kit'\n\nconst offset = rubberBand(delta, -120, 0)\nif (snapFromVelocity(-offset, velocity, GESTURE_DEFAULTS.swipeThreshold)) {\n  // conclui o swipe\n}",
+ "returns": [
+  {
+   "name": "rubberBand",
+   "type": "(value, min, max, factor?) => number",
+   "description": "Devolve o valor com resistência elástica fora de [min, max]."
+  },
+  {
+   "name": "snapFromVelocity",
+   "type": "(offset, velocity, threshold?, flick?) => boolean",
+   "description": "Indica se o gesto deve completar, por distância ou por flick."
+  },
+  {
+   "name": "GESTURE_DEFAULTS",
+   "type": "{ swipeThreshold, flickVelocity, rubberBandFactor }",
+   "description": "Limiares padrão usados pelos componentes de swipe."
+  }
+ ],
+ "demo": true,
+ "api": [
+  {
+   "kind": "const",
+   "name": "GESTURE_DEFAULTS",
+   "signature": "GESTURE_DEFAULTS = { swipeThreshold: 80, flickVelocity: 0.5, rubberBandFactor: 0.35, } as const",
+   "description": "Constantes: swipeThreshold 80, flickVelocity 0.5, rubberBandFactor 0.35.",
+   "exported": true
+  },
+  {
+   "kind": "function",
+   "name": "rubberBand",
+   "signature": "rubberBand(value: number, min: number, max: number, factor = GESTURE_DEFAULTS.rubberBandFactor): number",
+   "description": "Aplica um fator de resistência quando o valor sai do intervalo permitido.",
+   "exported": true
+  },
+  {
+   "kind": "function",
+   "name": "snapFromVelocity",
+   "signature": "snapFromVelocity(offset: number, velocity: number, threshold = GESTURE_DEFAULTS.swipeThreshold, flick = GESTURE_DEFAULTS.flickVelocity): boolean",
+   "description": "Retorna true se o deslocamento passa do limiar ou se a velocidade caracteriza um flick.",
+   "exported": true
+  }
+ ],
+ "props": [],
+ "events": [],
+ "slots": [],
+ "stories": [],
+ "playgroundArgs": {},
+ "libCategory": "motion",
+ "navParent": null
+}

@@ -1,0 +1,137 @@
+.v-audio-recorder {
+  --v-audio-height: var(--v-field-height-md);
+  --v-audio-btn: calc(var(--v-audio-height) - var(--v-space-1));
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--v-space-2);
+  width: 100%;
+  max-width: 32rem;
+  padding: var(--v-space-1);
+  border-radius: var(--v-radius-pill);
+  font-family: var(--v-font-family-sans);
+  color: var(--v-color-text);
+  background: var(--v-color-surface);
+  box-shadow: var(--v-shadow-md);
+
+  &--sm {
+    --v-audio-height: var(--v-field-height-sm);
+  }
+
+  &__pill {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: var(--v-space-3);
+    min-width: 0;
+    height: var(--v-audio-height);
+    padding: 0 var(--v-space-1) 0 var(--v-space-4);
+    border-radius: var(--v-radius-pill);
+    background: var(--v-color-surface-muted);
+  }
+
+  &__time {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--v-space-1);
+    min-width: 2.75rem;
+    font-size: var(--v-font-size-text-medium);
+    line-height: 1;
+    font-weight: var(--v-font-weight-medium);
+    font-variant-numeric: tabular-nums;
+    color: var(--v-color-text-muted);
+  }
+
+  &--recording &__time,
+  &--paused &__time {
+    color: var(--v-color-primary);
+  }
+
+  &__rec-dot {
+    width: var(--v-space-1);
+    height: var(--v-space-1);
+    border-radius: var(--v-radius-circle);
+    background: currentColor;
+  }
+
+  &--recording &__rec-dot {
+    animation: v-audio-recorder-pulse var(--v-motion-ambient) ease-in-out infinite alternate;
+  }
+
+  &__wave {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 2px;
+    min-width: 0;
+    height: 1.25rem;
+    overflow: hidden;
+  }
+
+  &__bar {
+    flex: 1 1 0;
+    min-width: 2px;
+    max-width: 3px;
+    border-radius: var(--v-radius-pill);
+    background: var(--v-color-neutral-400);
+    transition: height var(--v-motion-fast) linear;
+
+    &.is-empty {
+      height: 2px;
+      max-width: 2px;
+      background: var(--v-color-neutral-300);
+    }
+
+    &.is-played {
+      background: var(--v-color-primary);
+    }
+  }
+
+  &--recording &__bar:not(.is-empty),
+  &--paused &__bar:not(.is-empty) {
+    background: var(--v-color-primary);
+  }
+
+  &--paused &__wave {
+    opacity: 0.6;
+  }
+
+  &__actions {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--v-space-1);
+  }
+
+  // Botões são VButton (icon-only); aqui só casamos o tamanho ao campo.
+  &__btn.v-button {
+    --v-button-h: var(--v-audio-btn);
+
+    width: var(--v-audio-btn);
+    min-width: var(--v-audio-btn);
+    padding: 0;
+    border-radius: var(--v-radius-circle);
+  }
+}
+
+@keyframes v-audio-recorder-pulse {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0.35;
+    transform: scale(0.7);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v-audio-recorder__rec-dot {
+    animation: none;
+  }
+
+  .v-audio-recorder__bar {
+    transition: none;
+  }
+}

@@ -1,0 +1,472 @@
+{
+ "name": "VInspectorPanel",
+ "slug": "vinspectorpanel",
+ "category": "superficies",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/containment/VInspectorPanel/VInspectorPanel.vue",
+ "typesFile": "src/components/containment/VInspectorPanel/VInspectorPanel.types.ts",
+ "storyFile": "src/components/containment/VInspectorPanel/VInspectorPanel.stories.ts",
+ "title": "VInspectorPanel",
+ "description": "Painel lateral flexível para inspecionar e editar conteúdo, propriedades e definições do item selecionado. Organiza controlos com abas e secções colapsáveis.",
+ "tagline": "A flexible side panel for inspecting and editing content, properties, and settings.",
+ "usageNotes": "",
+ "example": "<VInspectorPanel v-model:open=\"showInspector\" title=\"Inspector\">\n  <template #general>\n    <!-- campos da secção General -->\n  </template>\n</VInspectorPanel>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "open",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Controls visibility. `v-model:open` (primary) — `modelValue` accepted as alias.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/containment/VInspectorPanel/VInspectorPanel.types.ts",
+   "default": "undefined"
+  },
+  {
+   "name": "modelValue",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/containment/VInspectorPanel/VInspectorPanel.types.ts",
+   "default": "undefined"
+  },
+  {
+   "name": "title",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/containment/VInspectorPanel/VInspectorPanel.types.ts",
+   "default": "\"Inspector\"",
+   "defaultValue": "Inspector"
+  },
+  {
+   "name": "tabs",
+   "type": "VInspectorPanelTab[]",
+   "expandedType": "VInspectorPanelTab[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/containment/VInspectorPanel/VInspectorPanel.types.ts",
+   "default": null
+  },
+  {
+   "name": "activeTab",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/containment/VInspectorPanel/VInspectorPanel.types.ts",
+   "default": null
+  },
+  {
+   "name": "sections",
+   "type": "VInspectorPanelSection[]",
+   "expandedType": "VInspectorPanelSection[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/containment/VInspectorPanel/VInspectorPanel.types.ts",
+   "default": null
+  },
+  {
+   "name": "expandedSections",
+   "type": "string[]",
+   "expandedType": "string[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/containment/VInspectorPanel/VInspectorPanel.types.ts",
+   "default": null
+  },
+  {
+   "name": "size",
+   "type": "VInspectorPanelSize",
+   "expandedType": "VInspectorPanelSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "compact",
+     "wide"
+    ]
+   },
+   "declaredIn": "src/components/containment/VInspectorPanel/VInspectorPanel.types.ts",
+   "default": "\"default\"",
+   "defaultValue": "default"
+  },
+  {
+   "name": "variant",
+   "type": "VInspectorPanelVariant",
+   "expandedType": "VInspectorPanelVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "minimal",
+     "tabs",
+     "floating"
+    ]
+   },
+   "declaredIn": "src/components/containment/VInspectorPanel/VInspectorPanel.types.ts",
+   "default": "\"default\"",
+   "defaultValue": "default"
+  },
+  {
+   "name": "showClose",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/containment/VInspectorPanel/VInspectorPanel.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "dismissible",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Escape closes the panel and returns focus to the opener.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/containment/VInspectorPanel/VInspectorPanel.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/containment/VInspectorPanel/VInspectorPanel.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "loading",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/containment/VInspectorPanel/VInspectorPanel.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/containment/VInspectorPanel/VInspectorPanel.types.ts",
+   "default": null
+  }
+ ],
+ "events": [
+  {
+   "name": "update:open",
+   "payload": "value: boolean",
+   "description": ""
+  },
+  {
+   "name": "update:modelValue",
+   "payload": "value: boolean",
+   "description": ""
+  },
+  {
+   "name": "update:activeTab",
+   "payload": "value: string",
+   "description": ""
+  },
+  {
+   "name": "update:expandedSections",
+   "payload": "value: string[]",
+   "description": ""
+  },
+  {
+   "name": "open-change",
+   "payload": "value: boolean",
+   "description": ""
+  },
+  {
+   "name": "tab-change",
+   "payload": "value: string",
+   "description": ""
+  },
+  {
+   "name": "section-toggle",
+   "payload": "value: string, expanded: boolean",
+   "description": ""
+  },
+  {
+   "name": "close",
+   "payload": "",
+   "description": ""
+  },
+  {
+   "name": "dismiss",
+   "payload": "",
+   "description": ""
+  }
+ ],
+ "slots": [
+  {
+   "name": "header",
+   "props": []
+  },
+  {
+   "name": "actions",
+   "props": []
+  },
+  {
+   "name": "[vm.activeTab.value]",
+   "props": []
+  },
+  {
+   "name": "[section.value]",
+   "props": [
+    "section"
+   ]
+  },
+  {
+   "name": "default",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "title": "Inspector",
+  "size": "default",
+  "variant": "default",
+  "showClose": true,
+  "dismissible": true,
+  "disabled": false,
+  "loading": false
+ },
+ "hasModel": true,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo.",
+   "args": {
+    "size": "default",
+    "variant": "default",
+    "title": "Inspector",
+    "open": true
+   },
+   "render": null,
+   "renderError": "render sem template"
+  },
+  {
+   "key": "Minimal",
+   "name": "Minimal",
+   "description": "Variação **Minimal**. Props: `variant=\"minimal\"`.",
+   "args": {
+    "size": "default",
+    "variant": "minimal",
+    "title": "Inspector",
+    "open": true
+   },
+   "render": null
+  },
+  {
+   "key": "Tabs",
+   "name": "Tabs",
+   "description": "Variação **Tabs**. Props: `variant=\"tabs\"`.",
+   "args": {
+    "size": "default",
+    "variant": "tabs",
+    "title": "Inspector",
+    "open": true
+   },
+   "render": null
+  },
+  {
+   "key": "Floating",
+   "name": "Floating",
+   "description": "Variação **Flutuante**. Props: `variant=\"floating\"`.",
+   "args": {
+    "size": "default",
+    "variant": "floating",
+    "title": "Inspector",
+    "open": true
+   },
+   "render": null
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Variação **Tamanhos**.",
+   "args": {
+    "size": "default",
+    "variant": "default",
+    "title": "Inspector",
+    "open": true
+   },
+   "render": {
+    "template": "<div style=\"display: grid; gap: 16px; justify-items: end;\">\n  <VInspectorPanel v-bind=\"args\" size=\"compact\" title=\"Compact — 320px\" />\n  <VInspectorPanel v-bind=\"args\" size=\"default\" title=\"Default — 360px\" />\n  <VInspectorPanel v-bind=\"args\" size=\"wide\" title=\"Wide — 440px\" />\n</div>",
+    "state": {
+     "args": {
+      "size": "default",
+      "variant": "default",
+      "title": "Inspector",
+      "open": true
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Collapsed",
+   "name": "Collapsed",
+   "description": "Variação **Recolhido**.",
+   "args": {
+    "size": "default",
+    "variant": "default",
+    "title": "Inspector",
+    "open": true,
+    "expandedSections": []
+   },
+   "render": null
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "Variação **Desabilitado**. Props: `disabled=true`.",
+   "args": {
+    "size": "default",
+    "variant": "default",
+    "title": "Inspector",
+    "open": true,
+    "disabled": true
+   },
+   "render": null
+  },
+  {
+   "key": "Loading",
+   "name": "Loading",
+   "description": "Variação **Carregando**. Props: `loading=true`.",
+   "args": {
+    "size": "default",
+    "variant": "default",
+    "title": "Inspector",
+    "open": true,
+    "loading": true
+   },
+   "render": null
+  },
+  {
+   "key": "Closed",
+   "name": "Closed",
+   "description": "Variação **Fechado**. Props: `open=false`. O play abre o painel pelo botão de demonstração.",
+   "args": {
+    "size": "default",
+    "variant": "default",
+    "title": "Inspector",
+    "open": false
+   },
+   "render": null,
+   "renderError": "render sem template"
+  },
+  {
+   "key": "NoCloseButton",
+   "name": "No Close Button",
+   "description": "Variação **Sem Close Button**. Props: `showClose=false`.",
+   "args": {
+    "size": "default",
+    "variant": "default",
+    "title": "Inspector",
+    "open": true,
+    "showClose": false
+   },
+   "render": null
+  },
+  {
+   "key": "NotDismissible",
+   "name": "Not Dismissible",
+   "description": "Variação **Not Dismissible**. Props: `dismissible=false`.",
+   "args": {
+    "size": "default",
+    "variant": "default",
+    "title": "Inspector",
+    "open": true,
+    "dismissible": false
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "size": "default",
+  "variant": "default",
+  "title": "Inspector",
+  "open": true
+ },
+ "docs": {
+  "accessibility": "- `role=\"complementary\"` com `aria-label` ou `aria-labelledby`.\n- Navegação por teclado: Tab/Shift+Tab, setas nas tabs, Enter/Space nas secções.\n- `Esc` fecha o painel e devolve o foco ao elemento que o abriu.\n- Estados expostos via `aria-selected`, `aria-expanded`, `aria-busy`, `aria-disabled`.\n- Foco visível em todos os controlos interativos.",
+  "states": "Default · Hover row · Focus field · Collapsed group · Loading · Disabled",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Slide in/out | transform, opacity | 300ms / 100ms | ease-out |\n| Tab switch | color, underline | 100ms | ease-out |\n| Section collapse | opacity | 160ms | ease-out |\n\nRespeitar `prefers-reduced-motion`.",
+  "anatomy": "1. **Panel container** — invólucro principal (`aside`, `role=\"complementary\"`).\n2. **Header** — título + ações + botão fechar.\n3. **Tabs** — alternância Properties / Styles / Interactions (ou Meta na variante `tabs`).\n4. **Section group** — grupos colapsáveis (General, Layout, Appearance, Advanced).\n5. **Field label** — etiqueta descritiva de cada campo.\n6. **Value / input** — controlos de edição no slot da secção.\n7. **Divider** — separação visual entre secções (`border-top`).\n8. **Close / collapse action** — `×` no header; chevron nas secções."
+ },
+ "libCategory": "containment",
+ "navParent": null
+}

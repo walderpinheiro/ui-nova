@@ -1,0 +1,940 @@
+{
+ "name": "VCard",
+ "slug": "vcard",
+ "category": "superficies",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/containment/VCard/VCard.vue",
+ "typesFile": "src/components/containment/VCard/VCard.types.ts",
+ "storyFile": "src/components/containment/VCard/VCard.stories.ts",
+ "title": "Card",
+ "description": "Contentor flexível para agrupar conteúdo relacionado, ações e metadados de forma clara e escalável. Serve para apresentar informação (produto, métricas), navegar (cartão clicável) e conduzir ações (CTA) em todo o produto, com estrutura unificada e visual moderno.",
+ "tagline": "Flexible content container",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "title",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/containment/VCard/VCard.types.ts",
+   "default": null
+  },
+  {
+   "name": "description",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/containment/VCard/VCard.types.ts",
+   "default": null
+  },
+  {
+   "name": "badge",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Overlay category tag rendered as `VTag` (not `VBadge`). Use `#header-trailing` + `VBadge` for status.",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/containment/VCard/VCard.types.ts",
+   "default": null
+  },
+  {
+   "name": "size",
+   "type": "VCardSize",
+   "expandedType": "VCardSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/containment/VCard/VCard.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "variant",
+   "type": "VCardVariant",
+   "expandedType": "VCardVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "elevated",
+     "outlined",
+     "filled",
+     "interactive"
+    ]
+   },
+   "declaredIn": "src/components/containment/VCard/VCard.types.ts",
+   "default": "\"elevated\"",
+   "defaultValue": "elevated"
+  },
+  {
+   "name": "loading",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/containment/VCard/VCard.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "interactive",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "When true the card becomes keyboard-focusable/actionable (tabindex 0, Enter/Space).",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/containment/VCard/VCard.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "selected",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Controlled selected appearance (check + primary tint). Does not toggle on click;\nthe parent owns selection, matching existing interactive/click behavior.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/containment/VCard/VCard.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "mediaPlacement",
+   "type": "VCardMediaPlacement",
+   "expandedType": "VCardMediaPlacement",
+   "required": false,
+   "description": "Where `#media` sits relative to title/body. Defaults to top (current anatomy).",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "top",
+     "start",
+     "end",
+     "bottom"
+    ]
+   },
+   "declaredIn": "src/components/containment/VCard/VCard.types.ts",
+   "default": "\"top\"",
+   "defaultValue": "top"
+  },
+  {
+   "name": "refineFrame",
+   "type": "VCardRefineFrameStage",
+   "expandedType": "VCardRefineFrameStage",
+   "required": false,
+   "description": "Refine Frame stage for AI media generation without layout shift.",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "queued",
+     "generating",
+     "refining",
+     "complete"
+    ]
+   },
+   "declaredIn": "src/components/containment/VCard/VCard.types.ts",
+   "default": null
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/containment/VCard/VCard.types.ts",
+   "default": null
+  },
+  {
+   "name": "motion",
+   "type": "VMotionLevel",
+   "expandedType": "VMotionLevel",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "expressive",
+     "none"
+    ]
+   },
+   "declaredIn": "src/components/containment/VCard/VCard.types.ts",
+   "default": "V_MOTION_DEFAULT (\"expressive\")",
+   "defaultValue": "expressive"
+  }
+ ],
+ "events": [
+  {
+   "name": "click",
+   "payload": "event: MouseEvent | KeyboardEvent",
+   "description": ""
+  }
+ ],
+ "slots": [
+  {
+   "name": "front",
+   "props": []
+  },
+  {
+   "name": "media",
+   "props": []
+  },
+  {
+   "name": "refine-media",
+   "props": []
+  },
+  {
+   "name": "media-overlay",
+   "props": []
+  },
+  {
+   "name": "badge",
+   "props": []
+  },
+  {
+   "name": "icon",
+   "props": []
+  },
+  {
+   "name": "title",
+   "props": []
+  },
+  {
+   "name": "header-trailing",
+   "props": []
+  },
+  {
+   "name": "description",
+   "props": []
+  },
+  {
+   "name": "default",
+   "props": []
+  },
+  {
+   "name": "back",
+   "props": []
+  },
+  {
+   "name": "avatar-group",
+   "props": []
+  },
+  {
+   "name": "actions",
+   "props": []
+  },
+  {
+   "name": "footer",
+   "props": []
+  },
+  {
+   "name": "caption",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "size": "md",
+  "variant": "elevated",
+  "loading": false,
+  "interactive": false,
+  "selected": false,
+  "mediaPlacement": "top",
+  "motion": "expressive"
+ },
+ "hasModel": false,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo. Props: `title=\"Alpine Pro\"`, `description=\"A modern workspace for brig…\"`.",
+   "args": {
+    "size": "md",
+    "variant": "elevated",
+    "title": "Alpine Pro",
+    "description": "A modern workspace for brighter ideas."
+   },
+   "render": {
+    "template": "<VCard v-bind=\"args\"><p>Card content goes here.</p></VCard>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "elevated",
+      "title": "Alpine Pro",
+      "description": "A modern workspace for brighter ideas."
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Elevated",
+   "name": "Elevated",
+   "description": "Variação **Elevated**. Props: `variant=\"elevated\"`, `title=\"Alpine Pro\"`, `description=\"Robustest with shadow and d…\"`.",
+   "args": {
+    "size": "md",
+    "variant": "elevated",
+    "title": "Alpine Pro",
+    "description": "Robustest with shadow and depth."
+   },
+   "render": {
+    "template": "<VCard v-bind=\"args\"><p>Content.</p></VCard>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "elevated",
+      "title": "Alpine Pro",
+      "description": "Robustest with shadow and depth."
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Outlined",
+   "name": "Outlined",
+   "description": "Variação **Outlined**. Props: `variant=\"outlined\"`, `title=\"Alpine Pro\"`, `description=\"Subtle border for minimal c…\"`.",
+   "args": {
+    "size": "md",
+    "variant": "outlined",
+    "title": "Alpine Pro",
+    "description": "Subtle border for minimal contexts."
+   },
+   "render": {
+    "template": "<VCard v-bind=\"args\"><p>Content.</p></VCard>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "outlined",
+      "title": "Alpine Pro",
+      "description": "Subtle border for minimal contexts."
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Filled",
+   "name": "Filled",
+   "description": "Variação **Preenchido**. Props: `variant=\"filled\"`, `title=\"Alpine Pro\"`, `description=\"Soft background for grouped…\"`.",
+   "args": {
+    "size": "md",
+    "variant": "filled",
+    "title": "Alpine Pro",
+    "description": "Soft background for grouped content."
+   },
+   "render": {
+    "template": "<VCard v-bind=\"args\"><p>Content.</p></VCard>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "filled",
+      "title": "Alpine Pro",
+      "description": "Soft background for grouped content."
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Interactive",
+   "name": "Interactive",
+   "description": "Variação **Interativo**. Props: `variant=\"interactive\"`, `interactive=true`, `title=\"Project Alpha\"`, `description=\"Build what’s next.\"`.",
+   "args": {
+    "size": "md",
+    "variant": "interactive",
+    "interactive": true,
+    "title": "Project Alpha",
+    "description": "Build what’s next."
+   },
+   "render": {
+    "template": "<VCard v-bind=\"args\"><p>Clickable card.</p></VCard>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "interactive",
+      "interactive": true,
+      "title": "Project Alpha",
+      "description": "Build what’s next."
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Variação **Tamanhos**.",
+   "args": {
+    "size": "md",
+    "variant": "elevated"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;gap:16px;align-items:flex-start\">\n  <VCard size=\"sm\" title=\"Small\"><p>Compact for dense layouts.</p></VCard>\n  <VCard size=\"md\" title=\"Medium\"><p>Balanced for most use cases.</p></VCard>\n  <VCard size=\"lg\" title=\"Large\"><p>Spacious for rich content.</p></VCard>\n</div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "WithMedia",
+   "name": "With Media",
+   "description": "Variação **Com Media**. Props: `title=\"Alpine Pro\"`, `description=\"A modern workspace for brig…\"`, `badge=\"Product\"`. Slots usados: `#media`, `#avatar-group`, `#actions`.",
+   "args": {
+    "size": "md",
+    "variant": "elevated",
+    "title": "Alpine Pro",
+    "description": "A modern workspace for brighter ideas.",
+    "badge": "Product"
+   },
+   "render": {
+    "template": "<VCard v-bind=\"args\" style=\"max-width:360px\">\n  <template #media><img :src=\"alpineSrc\" alt=\"Alpine Pro\" /></template>\n  <template #avatar-group>\n    <VGroupAvatar :members=\"members\" :max=\"3\" size=\"sm\" />\n  </template>\n  <template #actions>\n    <VButton variant=\"icon\" aria-label=\"Open\">\n      <VIcon :icon=\"arrowUpRightIcon\" size=\"sm\" />\n    </VButton>\n  </template>\n</VCard>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "elevated",
+      "title": "Alpine Pro",
+      "description": "A modern workspace for brighter ideas.",
+      "badge": "Product"
+     },
+     "alpineSrc": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=480&fit=crop",
+     "arrowUpRightIcon": {
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M6 6H17.5C17.77614 6 18 6.22386 18 6.5V18M7.2 16.8L17.4 6.6\"/>"
+     },
+     "members": [
+      {
+       "initials": "AL",
+       "alt": "Alex"
+      },
+      {
+       "initials": "JM",
+       "alt": "Jamie"
+      },
+      {
+       "initials": "RK",
+       "alt": "Riley"
+      },
+      {
+       "initials": "SA",
+       "alt": "Sam"
+      }
+     ]
+    },
+    "kinds": {
+     "args": "plain",
+     "alpineSrc": "plain",
+     "arrowUpRightIcon": "plain",
+     "members": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {
+     "arrowUpRightIcon": "arrow-up-right"
+    }
+   }
+  },
+  {
+   "key": "Loading",
+   "name": "Loading",
+   "description": "Variação **Carregando**. Props: `loading=true`, `title=\"Loading card\"`.",
+   "args": {
+    "size": "md",
+    "variant": "elevated",
+    "loading": true,
+    "title": "Loading card"
+   },
+   "render": null
+  },
+  {
+   "key": "MediaPlacement",
+   "name": "Media Placement",
+   "description": "Variação **Media Placement**. Slots usados: `#media`, `#icon`.",
+   "args": {
+    "size": "md",
+    "variant": "elevated"
+   },
+   "render": {
+    "template": "<div style=\"display:grid;gap:24px\">\n  <VCard title=\"Top media\" description=\"Default anatomy.\" badge=\"Product\" data-test-id=\"docs-card-media-top\" style=\"max-width:360px\">\n    <template #media><img :src=\"alpineSrc\" alt=\"Lake in the Alps\" /></template>\n  </VCard>\n  <VCard title=\"Media at the end\" description=\"Quote or summary stays on the left.\" media-placement=\"end\" data-test-id=\"docs-card-media-end\" style=\"max-width:720px\">\n    <template #media><img :src=\"portraitSrc\" alt=\"Portrait\" /></template>\n    <p>Use this layout for testimonials and editorials.</p>\n  </VCard>\n  <VCard title=\"Media at the bottom\" description=\"Supporting visual under the copy.\" variant=\"filled\" media-placement=\"bottom\" data-test-id=\"docs-card-media-bottom\" style=\"max-width:420px\">\n    <template #media>\n      <div style=\"display:flex;gap:8px;padding:16px;align-items:center\">\n        <span style=\"width:36px;height:36px;border-radius:var(--v-radius-circle);background:var(--v-color-elevated)\"></span>\n        <span style=\"width:36px;height:36px;border-radius:var(--v-radius-circle);background:var(--v-color-success-soft)\"></span>\n        <VTag size=\"sm\">\n          <template #icon><VIcon :icon=\"V_TAG_PLUS_ICON\" size=\"sm\" /></template>\n          Add Goals\n        </VTag>\n      </div>\n    </template>\n  </VCard>\n</div>",
+    "state": {
+     "alpineSrc": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=480&fit=crop",
+     "portraitSrc": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=720&h=900&fit=crop",
+     "V_TAG_PLUS_ICON": {
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M5 12H19M11.995 19.005V5.005\"/>"
+     }
+    },
+    "kinds": {
+     "alpineSrc": "plain",
+     "portraitSrc": "plain",
+     "V_TAG_PLUS_ICON": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Selected",
+   "name": "Selected",
+   "description": "Variação **Selected**. Props: `title=\"PDF\"`, `description=\"Print ready\"`, `selected=true`, `variant=\"filled\"`, `size=\"sm\"`. Slots usados: `#icon`.",
+   "args": {
+    "size": "sm",
+    "variant": "filled",
+    "title": "PDF",
+    "description": "Print ready",
+    "selected": true
+   },
+   "render": {
+    "template": "<VCard v-bind=\"args\" style=\"max-width:140px\">\n  <template #icon>\n    <span style=\"width:36px;height:36px;border-radius:var(--v-radius-circle);background:var(--v-color-surface);display:inline-flex;align-items:center;justify-content:center\">\n      <VIcon :icon=\"fileIcon\" size=\"sm\" />\n    </span>\n  </template>\n</VCard>",
+    "state": {
+     "args": {
+      "size": "sm",
+      "variant": "filled",
+      "title": "PDF",
+      "description": "Print ready",
+      "selected": true
+     },
+     "fileIcon": {
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M14 2H8C5.79086 2 4 3.79086 4 6V18C4 20.2091 5.79086 22 8 22H16C18.2091 22 20 20.2091 20 18V8L14 2ZM14 2V5C14 6.65685 15.3431 8 17 8H20\"/>"
+     }
+    },
+    "kinds": {
+     "args": "plain",
+     "fileIcon": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {
+     "fileIcon": "file"
+    }
+   }
+  },
+  {
+   "key": "Hero",
+   "name": "Hero",
+   "description": "Variação **Hero**. Slots usados: `#media`, `#avatar-group`, `#actions`, `#footer`.",
+   "args": {
+    "size": "md",
+    "variant": "elevated"
+   },
+   "render": {
+    "template": "<div style=\"display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch\">\n  <VCard title=\"Alpine Pro\" description=\"A modern workspace for brighter ideas.\" badge=\"Product\">\n    <template #media><img :src=\"alpineSrc\" alt=\"Alpine Pro\" /></template>\n    <template #avatar-group>\n      <VGroupAvatar :members=\"members\" :max=\"3\" size=\"sm\" />\n    </template>\n    <template #actions>\n      <VButton variant=\"icon\" aria-label=\"Open\">\n        <VIcon :icon=\"arrowUpRightIcon\" size=\"sm\" />\n      </VButton>\n    </template>\n  </VCard>\n  <VCard title=\"Active Users\" description=\"↑ 12% vs last month\">\n    <p style=\"margin:0;font-size:32px;font-weight:700;letter-spacing:-0.04em\">12,480</p>\n  </VCard>\n  <VCard\n    aria-label=\"Turn ideas into impact\"\n    style=\"background:linear-gradient(160deg, var(--v-color-primary), color-mix(in srgb, var(--v-color-primary) 55%, #0f172a)); color:#fff; border-color:transparent\"\n  >\n    <strong style=\"font-size:22px;line-height:1.25\">Turn ideas into impact.</strong>\n    <p style=\"margin:0;color:rgba(255,255,255,.82)\">Build faster with AI powered workflows.</p>\n    <template #footer>\n      <VButton>Get Started</VButton>\n    </template>\n  </VCard>\n</div>",
+    "state": {
+     "alpineSrc": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&h=480&fit=crop",
+     "arrowUpRightIcon": {
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M6 6H17.5C17.77614 6 18 6.22386 18 6.5V18M7.2 16.8L17.4 6.6\"/>"
+     },
+     "members": [
+      {
+       "initials": "AL",
+       "alt": "Alex"
+      },
+      {
+       "initials": "JM",
+       "alt": "Jamie"
+      },
+      {
+       "initials": "RK",
+       "alt": "Riley"
+      },
+      {
+       "initials": "SA",
+       "alt": "Sam"
+      }
+     ]
+    },
+    "kinds": {
+     "alpineSrc": "plain",
+     "arrowUpRightIcon": "plain",
+     "members": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {
+     "arrowUpRightIcon": "arrow-up-right"
+    }
+   }
+  },
+  {
+   "key": "ExportPanel",
+   "name": "Export panel",
+   "description": "Variação **Export Panel**. Interativo: o estado é mantido na própria story (`v-model`). Slots usados: `#footer`, `#icon`, `#caption`.",
+   "args": {
+    "size": "md",
+    "variant": "elevated"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;justify-content:center;padding:40px 16px;background:var(--v-color-neutral-200);border-radius:24px\">\n  <VCard title=\"Export\" size=\"md\" style=\"width:min(100%,420px)\">\n    <div style=\"display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px\">\n      <VCard\n        v-for=\"item in formats\"\n        :key=\"item.id\"\n        size=\"sm\"\n        :variant=\"format === item.id ? 'filled' : 'outlined'\"\n        :selected=\"format === item.id\"\n        interactive\n        :aria-label=\"item.title\"\n        @click=\"format = item.id\"\n      >\n        <div style=\"display:flex;flex-direction:column;gap:8px;padding-right:12px\">\n          <span style=\"width:32px;height:32px;border-radius:var(--v-radius-circle);background:var(--v-color-surface);display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--v-color-border)\">\n            <VIcon :icon=\"item.icon\" size=\"sm\" />\n          </span>\n          <strong>{{ item.title }}</strong>\n          <span style=\"color:var(--v-color-text-muted);font-size:var(--v-font-size-text-small)\">{{ item.description }}</span>\n        </div>\n      </VCard>\n    </div>\n    <div style=\"display:flex;flex-direction:column;gap:2px\">\n      <VSwitch v-model=\"exhibitIndex\" size=\"sm\" label=\"Include exhibit index\" />\n      <VSwitch v-model=\"citationAppendix\" size=\"sm\" label=\"Add citation appendix\" />\n    </div>\n    <template #footer>\n      <VButton>\n        <template #icon><VIcon :icon=\"checkIcon\" size=\"sm\" /></template>\n        Finalize Demand Letter\n      </VButton>\n    </template>\n    <template #caption>Locks draft v3 and saves it to the case history.</template>\n  </VCard>\n</div>",
+    "state": {
+     "format": "pdf",
+     "exhibitIndex": true,
+     "citationAppendix": true,
+     "formats": [
+      {
+       "id": "pdf",
+       "title": "PDF",
+       "description": "Print ready",
+       "icon": {
+        "width": 24,
+        "height": 24,
+        "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M14 2H8C5.79086 2 4 3.79086 4 6V18C4 20.2091 5.79086 22 8 22H16C18.2091 22 20 20.2091 20 18V8L14 2ZM14 2V5C14 6.65685 15.3431 8 17 8H20\"/>"
+       }
+      },
+      {
+       "id": "docx",
+       "title": "DOCX",
+       "description": "Editable copy",
+       "icon": {
+        "width": 24,
+        "height": 24,
+        "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M14 2H8C5.79086 2 4 3.79086 4 6V18C4 20.2091 5.79086 22 8 22H16C18.2091 22 20 20.2091 20 18V8L14 2ZM14 2V5C14 6.65685 15.3431 8 17 8H20M8 13H12M8 17H16\"/>"
+       }
+      },
+      {
+       "id": "copy",
+       "title": "Copy",
+       "description": "To clipboard",
+       "icon": {
+        "width": 24,
+        "height": 24,
+        "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M15.8284 4C15.4046 2.8015 14.2714 2 13 2H5C3.34315 2 2 3.34315 2 5V13C2 14.2714 2.8015 15.4046 4 15.8284M11 8H19C20.65684 8 22 9.34316 22 11V19C22 20.65684 20.65684 22 19 22H11C9.34316 22 8 20.65684 8 19V11C8 9.34316 9.34316 8 11 8Z\"/>"
+       }
+      }
+     ],
+     "checkIcon": {
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M5 12L9.66667 17L19 7\"/>"
+     }
+    },
+    "kinds": {
+     "format": "ref",
+     "exhibitIndex": "ref",
+     "citationAppendix": "ref",
+     "formats": "plain",
+     "checkIcon": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {
+     "formats.0.icon": "file",
+     "formats.1.icon": "file-text",
+     "formats.2.icon": "copy",
+     "checkIcon": "check"
+    }
+   }
+  },
+  {
+   "key": "FinalReview",
+   "name": "Final review",
+   "description": "Variação **Final Review**. Slots usados: `#header-trailing`, `#icon`.",
+   "args": {
+    "size": "md",
+    "variant": "elevated"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;justify-content:center;padding:40px 16px;background:var(--v-color-neutral-200);border-radius:24px\">\n  <VCard title=\"Final Review\" size=\"md\" style=\"width:min(100%,460px)\">\n    <template #header-trailing>\n      <VBadge variant=\"success\" size=\"sm\">\n        <template #icon><VIcon :icon=\"checkIcon\" size=\"sm\" /></template>\n        Ready\n      </VBadge>\n    </template>\n    <VCard\n      variant=\"filled\"\n      size=\"sm\"\n      style=\"background:color-mix(in srgb, var(--v-color-success-base) 22%, var(--v-color-surface));border-color:transparent\"\n    >\n      <div style=\"display:flex;align-items:center;justify-content:space-between;gap:12px\">\n        <div>\n          <div style=\"font-size:12px;color:var(--v-color-text-muted)\">Demand</div>\n          <div style=\"font-size:28px;font-weight:700;letter-spacing:-0.03em;line-height:1.1\">$125,000</div>\n        </div>\n        <VButton variant=\"icon\" aria-label=\"Open demand\">\n          <VIcon :icon=\"arrowUpRightIcon\" size=\"sm\" />\n        </VButton>\n      </div>\n    </VCard>\n    <div style=\"display:flex;flex-direction:column;gap:14px\">\n      <div style=\"display:flex;align-items:center;gap:12px\">\n        <VAvatar initials=\"JJ\" size=\"md\" />\n        <div>\n          <div style=\"color:var(--v-color-text-muted);font-size:12px\">Client</div>\n          <div style=\"font-weight:600\">James Johnson</div>\n        </div>\n      </div>\n      <div style=\"display:flex;align-items:center;gap:12px\">\n        <span style=\"width:40px;height:40px;border-radius:var(--v-radius-circle);border:1px solid var(--v-color-border);display:inline-flex;align-items:center;justify-content:center\">\n          <VIcon :icon=\"folderIcon\" size=\"sm\" />\n        </span>\n        <div>\n          <div style=\"color:var(--v-color-text-muted);font-size:12px\">Supporting Evidence</div>\n          <div style=\"font-weight:600\">18 documents</div>\n        </div>\n      </div>\n      <div style=\"display:flex;align-items:center;gap:12px\">\n        <span style=\"width:40px;height:40px;border-radius:var(--v-radius-circle);border:1px solid var(--v-color-border);display:inline-flex;align-items:center;justify-content:center\">\n          <VIcon :icon=\"fileTextIcon\" size=\"sm\" />\n        </span>\n        <div>\n          <div style=\"color:var(--v-color-text-muted);font-size:12px\">Citations</div>\n          <div style=\"font-weight:600\">24, all verified</div>\n        </div>\n      </div>\n      <div style=\"display:flex;align-items:center;gap:12px\">\n        <VAvatar :src=\"attorneySrc\" alt=\"Sarah Williams\" size=\"md\" />\n        <div style=\"flex:1;min-width:0\">\n          <div style=\"color:var(--v-color-text-muted);font-size:12px\">Attorney Review</div>\n          <div style=\"font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis\">Completed by Sarah Williams</div>\n        </div>\n        <span style=\"flex-shrink:0\">\n          <VBadge variant=\"success\" size=\"sm\">\n            <template #icon><VIcon :icon=\"checkIcon\" size=\"sm\" /></template>\n            Completed\n          </VBadge>\n        </span>\n      </div>\n    </div>\n  </VCard>\n</div>",
+    "state": {
+     "checkIcon": {
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M5 12L9.66667 17L19 7\"/>"
+     },
+     "folderIcon": {
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M3 7C3 5.3431 4.3431 4 6 4L8.6716 4C9.202 4 9.7107 4.2107 10.0858 4.5858L11.4142 5.9142C11.7893 6.2893 12.298 6.5 12.8284 6.5L18 6.5C19.6569 6.5 21 7.8431 21 9.5L21 17C21 18.6569 19.6569 20 18 20L6 20C4.3431 20 3 18.6569 3 17Z\"/>"
+     },
+     "fileTextIcon": {
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M14 2H8C5.79086 2 4 3.79086 4 6V18C4 20.2091 5.79086 22 8 22H16C18.2091 22 20 20.2091 20 18V8L14 2ZM14 2V5C14 6.65685 15.3431 8 17 8H20M8 13H12M8 17H16\"/>"
+     },
+     "arrowUpRightIcon": {
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M6 6H17.5C17.77614 6 18 6.22386 18 6.5V18M7.2 16.8L17.4 6.6\"/>"
+     },
+     "attorneySrc": "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=160&h=160&fit=crop"
+    },
+    "kinds": {
+     "checkIcon": "plain",
+     "folderIcon": "plain",
+     "fileTextIcon": "plain",
+     "arrowUpRightIcon": "plain",
+     "attorneySrc": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {
+     "checkIcon": "check",
+     "folderIcon": "folder",
+     "fileTextIcon": "file-text",
+     "arrowUpRightIcon": "arrow-up-right"
+    }
+   }
+  },
+  {
+   "key": "FeatureSplit",
+   "name": "Feature split",
+   "description": "Variação **Feature Split**. Slots usados: `#media`, `#icon`.",
+   "args": {
+    "size": "md",
+    "variant": "elevated"
+   },
+   "render": {
+    "template": "<div style=\"display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px\">\n  <VCard\n    variant=\"filled\"\n    size=\"lg\"\n    media-placement=\"bottom\"\n    style=\"min-height:280px\"\n  >\n    <strong style=\"font-size:22px;line-height:1.25;letter-spacing:-0.02em\">Track, plan, and manage your finances effortlessly</strong>\n    <p style=\"margin:0;color:var(--v-color-text-muted)\">Stay on top of your goals with easy-to-use tools that help you create budgets and stick to them.</p>\n    <template #media>\n      <div style=\"display:flex;align-items:center;gap:10px;padding:20px 24px 24px\">\n        <span style=\"width:44px;height:44px;border-radius:var(--v-radius-circle);background:var(--v-color-surface);display:inline-flex;align-items:center;justify-content:center\">\n          <VIcon :icon=\"walletIcon\" size=\"md\" />\n        </span>\n        <span style=\"width:44px;height:44px;border-radius:var(--v-radius-circle);background:var(--v-color-success-soft);color:var(--v-color-success-strong);display:inline-flex;align-items:center;justify-content:center\">\n          <VIcon :icon=\"walletIcon\" size=\"md\" />\n        </span>\n        <VTag size=\"sm\">\n          <template #icon><VIcon :icon=\"V_TAG_PLUS_ICON\" size=\"sm\" /></template>\n          Add Goals\n        </VTag>\n      </div>\n    </template>\n  </VCard>\n  <VCard\n    variant=\"filled\"\n    size=\"lg\"\n    media-placement=\"bottom\"\n    style=\"min-height:280px\"\n  >\n    <strong style=\"font-size:22px;line-height:1.25;letter-spacing:-0.02em\">Personalized analytics to optimize your spending</strong>\n    <p style=\"margin:0;color:var(--v-color-text-muted)\">Gain valuable insights into your financial habits and uncover opportunities to save and invest smarter.</p>\n    <template #media>\n      <div style=\"padding:8px 24px 20px;display:grid;gap:8px\">\n        <div style=\"display:flex;justify-content:space-between;align-items:flex-end;font-size:12px;color:var(--v-color-text-muted)\">\n          <span>Total bill<br /><strong style=\"color:var(--v-color-text);font-size:18px\">$13,245.00</strong></span>\n          <span>$789.00</span>\n        </div>\n        <div style=\"display:flex;align-items:flex-end;gap:8px;height:96px\">\n          <span style=\"flex:1;height:28%;background:var(--v-color-primary);border-radius:6px 6px 0 0;opacity:.45\"></span>\n          <span style=\"flex:1;height:46%;background:var(--v-color-primary);border-radius:6px 6px 0 0;opacity:.55\"></span>\n          <span style=\"flex:1;height:38%;background:var(--v-color-primary);border-radius:6px 6px 0 0;opacity:.4\"></span>\n          <span style=\"flex:1;height:100%;background:var(--v-color-warning-base);border-radius:6px 6px 0 0\"></span>\n        </div>\n      </div>\n    </template>\n  </VCard>\n</div>",
+    "state": {
+     "walletIcon": {
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M5 3L15 3C16.6569 3 18 4.3431 18 6L18 7C19.6569 7 21 8.3431 21 10L21 18C21 19.6569 19.6569 21 18 21L6 21C4.3431 21 3 19.6569 3 18L3 5C3 3.8954 3.8954 3 5 3ZM3 5C3 6.1046 3.8954 7 5 7L18 7M21 12L18 12C16.8954 12 16 12.8954 16 14C16 15.1046 16.8954 16 18 16L21 16\"/>"
+     },
+     "V_TAG_PLUS_ICON": {
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M5 12H19M11.995 19.005V5.005\"/>"
+     }
+    },
+    "kinds": {
+     "walletIcon": "plain",
+     "V_TAG_PLUS_ICON": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {
+     "walletIcon": "wallet"
+    }
+   }
+  },
+  {
+   "key": "GradientCta",
+   "name": "Gradient CTA",
+   "description": "Variação **Gradient Cta**. Slots usados: `#footer`.",
+   "args": {
+    "size": "md",
+    "variant": "elevated"
+   },
+   "render": {
+    "template": "<VCard\n  size=\"lg\"\n  aria-label=\"Get the Payer Mobile App\"\n  style=\"text-align:center;background:linear-gradient(90deg,var(--v-color-warning-soft) 0%,var(--v-color-surface) 42%,var(--v-color-primary-100) 100%);border-color:transparent;box-shadow:none\"\n>\n  <div style=\"display:grid;gap:12px;justify-items:center\">\n    <span style=\"width:48px;height:48px;border-radius:14px;background:var(--v-color-primary);color:#fff;display:inline-flex;align-items:center;justify-content:center\">\n      <VIcon :icon=\"sparklesIcon\" size=\"md\" />\n    </span>\n    <strong style=\"font-size:28px;line-height:1.2;letter-spacing:-0.03em\">Get the Payer Mobile App</strong>\n    <p style=\"margin:0;max-width:32rem;color:var(--v-color-text-muted)\">\n      With this platform, you can access your account anywhere, anytime for balance and so much more\n    </p>\n  </div>\n  <template #footer>\n    <div style=\"display:flex;justify-content:center;width:100%\">\n      <VButton variant=\"secondary\">Download app</VButton>\n    </div>\n  </template>\n</VCard>",
+    "state": {
+     "sparklesIcon": {
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M15.4651 9.1794L16.7409 12.4141C16.8933 12.8006 17.1994 13.1067 17.5859 13.2591L20.8206 14.5349C21.0117 14.6102 21.1372 14.7947 21.1372 15C21.1372 15.2053 21.0117 15.3898 20.8206 15.4651L17.5859 16.7409C17.1994 16.8933 16.8933 17.1994 16.7409 17.5859L15.4651 20.8206C15.3898 21.0117 15.2053 21.1372 15 21.1372C14.7947 21.1372 14.6102 21.0117 14.5349 20.8206L13.2591 17.5859C13.1067 17.1994 12.8006 16.8933 12.4141 16.7409L9.1794 15.4651C8.9883 15.3898 8.8628 15.2053 8.8628 15C8.8628 14.7947 8.9883 14.6102 9.1794 14.5349L12.4141 13.2591C12.8006 13.1067 13.1067 12.8006 13.2591 12.4141L14.5349 9.1794C14.6102 8.9883 14.7947 8.8628 15 8.8628C15.2053 8.8628 15.3898 8.9883 15.4651 9.1794ZM6.7151 3.1794L7.2131 4.4419C7.3655 4.8285 7.6715 5.1345 8.0581 5.2869L9.3206 5.7849C9.5117 5.8602 9.6372 6.0447 9.6372 6.25C9.6372 6.4553 9.5117 6.6398 9.3206 6.7151L8.0581 7.2131C7.6715 7.3655 7.3655 7.6715 7.2131 8.0581L6.7151 9.3206C6.6398 9.5117 6.4553 9.6372 6.25 9.6372C6.0447 9.6372 5.8602 9.5117 5.7849 9.3206L5.2869 8.0581C5.1345 7.6715 4.8285 7.3655 4.4419 7.2131L3.1794 6.7151C2.9883 6.6398 2.8628 6.4553 2.8628 6.25C2.8628 6.0447 2.9883 5.8602 3.1794 5.7849L4.4419 5.2869C4.8285 5.1345 5.1345 4.8285 5.2869 4.4419L5.7849 3.1794C5.8602 2.9883 6.0447 2.8628 6.25 2.8628C6.4553 2.8628 6.6398 2.9883 6.7151 3.1794Z\"/>"
+     }
+    },
+    "kinds": {
+     "sparklesIcon": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {
+     "sparklesIcon": "sparkles"
+    }
+   }
+  },
+  {
+   "key": "TestimonialSlider",
+   "name": "Testimonial slider",
+   "description": "Variação **Testimonial Slider**. Interativo: o estado é mantido na própria story (`v-model`). Slots usados: `#media`, `#media-overlay`.",
+   "args": {
+    "size": "md",
+    "variant": "elevated"
+   },
+   "render": {
+    "template": "<div style=\"display:grid;gap:28px;max-width:960px;padding:8px;background:var(--v-color-surface);border-radius:16px\">\n  <div style=\"display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,40%);gap:28px;align-items:start\">\n    <div>\n      <h2 style=\"margin:0 0 16px;font-size:28px;line-height:1.2;letter-spacing:-0.03em\">\n        {{ slides[index].heading }}\n      </h2>\n      <p style=\"margin:0 0 20px;color:var(--v-color-text-muted);font-size:15px;line-height:1.6\">\n        “ {{ slides[index].quote }} ”\n      </p>\n      <div style=\"display:flex;gap:8px\">\n        <VButton variant=\"icon\" aria-label=\"Previous testimonial\" @click=\"prev\">\n          <VIcon :icon=\"chevronLeftIcon\" size=\"sm\" />\n        </VButton>\n        <VButton variant=\"icon\" aria-label=\"Next testimonial\" @click=\"next\">\n          <VIcon :icon=\"chevronRightIcon\" size=\"sm\" />\n        </VButton>\n      </div>\n    </div>\n    <VCard size=\"sm\">\n      <template #media>\n        <img :src=\"slides[index].photo\" :alt=\"slides[index].name\" style=\"height:280px;object-fit:cover\" />\n      </template>\n      <template #media-overlay>\n        <VCard size=\"sm\">\n          <div style=\"font-weight:600\">{{ slides[index].name }}</div>\n          <div style=\"color:var(--v-color-text-muted);font-size:12px\">{{ slides[index].role }}</div>\n        </VCard>\n      </template>\n    </VCard>\n  </div>\n</div>",
+    "state": {
+     "index": 0,
+     "slides": [
+      {
+       "heading": "10 Million People Trust Us to Protect and Grow Their Finance!",
+       "quote": "As an investor, tracking my portfolio was tough—until this platform. Its detailed analytics provide the insights I need for smarter decisions.",
+       "name": "Aryan Malhotra",
+       "role": "Business Development Executive",
+       "photo": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=720&h=900&fit=crop"
+      },
+      {
+       "heading": "Clarity for every financial decision you make.",
+       "quote": "Budgets, goals, and analytics live in one place. I finally spend less time switching tools and more time acting on the numbers.",
+       "name": "Maya Chen",
+       "role": "Product Lead",
+       "photo": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=720&h=900&fit=crop"
+      }
+     ],
+     "chevronLeftIcon": {
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M15 6L9 12L15 18\"/>"
+     },
+     "chevronRightIcon": {
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M9 6L15 12L9 18\"/>"
+     }
+    },
+    "kinds": {
+     "index": "ref",
+     "slides": "plain",
+     "prev": "plain",
+     "next": "plain",
+     "chevronLeftIcon": "plain",
+     "chevronRightIcon": "plain"
+    },
+    "fns": {
+     "prev": "() => {\n        index.value = (index.value - 1 + slides.length) % slides.length;\n      }",
+     "next": "() => {\n        index.value = (index.value + 1) % slides.length;\n      }"
+    },
+    "aliases": {},
+    "icons": {
+     "chevronLeftIcon": "chevron-left",
+     "chevronRightIcon": "chevron-right"
+    }
+   }
+  },
+  {
+   "key": "RefineFrameQueued",
+   "name": "Refine Frame Queued",
+   "description": "Variação **Refine Frame Queued**. Props: `title=\"Imagem\"`, `description=\"Estágio: queued\"`, `refineFrame=\"queued\"`.",
+   "args": {
+    "size": "md",
+    "variant": "elevated",
+    "title": "Imagem",
+    "description": "Estágio: queued",
+    "refineFrame": "queued"
+   },
+   "render": null
+  },
+  {
+   "key": "RefineFrameGenerating",
+   "name": "Refine Frame Generating",
+   "description": "Variação **Refine Frame Generating**. Props: `title=\"Imagem\"`, `description=\"Estágio: generating\"`, `refineFrame=\"generating\"`.",
+   "args": {
+    "size": "md",
+    "variant": "elevated",
+    "title": "Imagem",
+    "description": "Estágio: generating",
+    "refineFrame": "generating"
+   },
+   "render": null
+  },
+  {
+   "key": "RefineFrameRefining",
+   "name": "Refine Frame Refining",
+   "description": "Variação **Refine Frame Refining**. Props: `title=\"Imagem\"`, `description=\"Estágio: refining\"`, `refineFrame=\"refining\"`.",
+   "args": {
+    "size": "md",
+    "variant": "elevated",
+    "title": "Imagem",
+    "description": "Estágio: refining",
+    "refineFrame": "refining"
+   },
+   "render": null
+  },
+  {
+   "key": "RefineFrameComplete",
+   "name": "Refine Frame Complete",
+   "description": "Variação **Refine Frame Complete**. Props: `title=\"Imagem\"`, `description=\"Estágio: complete\"`, `refineFrame=\"complete\"`.",
+   "args": {
+    "size": "md",
+    "variant": "elevated",
+    "title": "Imagem",
+    "description": "Estágio: complete",
+    "refineFrame": "complete"
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "size": "md",
+  "variant": "elevated",
+  "loading": true,
+  "title": "Loading card"
+ },
+ "docs": {
+  "accessibility": "`<article>` para conteúdo autónomo; cartão interativo com `role=\"button\"` + teclado Enter/Space, foco visível 2px, `aria-selected`/`aria-disabled`/`aria-busy`, imagem com `alt`, seleção nunca só por cor (check ✓).",
+  "states": "Default · Hover (lift + shadow, 150ms) · Focus-visible (anel 2px, 150ms) · Pressed/Active scale(.98, 100ms) · Selected (check + borda primary) · Disabled · Loading (skeleton). Comportamento interativo via variante `interactive` ou prop `interactive` (classe `v-card--actionable`).",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Default → Hover | box-shadow/transform lift | 150ms | ease-out |\n| Hover → Pressed | transform scale(.98) | 100ms | ease-out |\n| Focus | outline/box-shadow ring | 150ms | ease-out |\n\nRespeitar `prefers-reduced-motion`.",
+  "anatomy": ""
+ },
+ "libCategory": "containment",
+ "navParent": null
+}

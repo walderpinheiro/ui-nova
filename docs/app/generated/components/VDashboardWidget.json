@@ -1,0 +1,208 @@
+{
+ "name": "VDashboardWidget",
+ "slug": "vdashboardwidget",
+ "category": "layout",
+ "parent": "VDashboardWidgetGrid",
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/grid/VDashboardWidgetGrid/VDashboardWidget.vue",
+ "typesFile": "src/components/grid/VDashboardWidgetGrid/VDashboardWidgetGrid.types.ts",
+ "storyFile": null,
+ "title": "DashboardWidget",
+ "description": "Widget de uma VDashboardWidgetGrid. Ocupa uma célula (`x`, `y`) com um span (`w` × `h`); a grade resolve colisões e a compactação vertical.",
+ "tagline": "",
+ "usageNotes": "Use sempre dentro de `VDashboardWidgetGrid`. No modo de edição do pai o widget pode ser arrastado e redimensionado. `locked` impede o movimento; `closable` exibe o controle de fechar.",
+ "example": "<script setup lang=\"ts\">\nimport { VDashboardWidgetGrid, VDashboardWidget } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VDashboardWidgetGrid :cols=\"12\" :row-height=\"128\">\n    <VDashboardWidget id=\"revenue\" title=\"Receita total\" :x=\"0\" :y=\"0\" :w=\"4\" :h=\"2\">\n      R$ 84.620\n    </VDashboardWidget>\n  </VDashboardWidgetGrid>\n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "id",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/grid/VDashboardWidgetGrid/VDashboardWidgetGrid.types.ts",
+   "default": null
+  },
+  {
+   "name": "title",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/grid/VDashboardWidgetGrid/VDashboardWidgetGrid.types.ts",
+   "default": null
+  },
+  {
+   "name": "x",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/grid/VDashboardWidgetGrid/VDashboardWidgetGrid.types.ts",
+   "default": "0",
+   "defaultValue": 0
+  },
+  {
+   "name": "y",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/grid/VDashboardWidgetGrid/VDashboardWidgetGrid.types.ts",
+   "default": "0",
+   "defaultValue": 0
+  },
+  {
+   "name": "w",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/grid/VDashboardWidgetGrid/VDashboardWidgetGrid.types.ts",
+   "default": "2",
+   "defaultValue": 2
+  },
+  {
+   "name": "h",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/grid/VDashboardWidgetGrid/VDashboardWidgetGrid.types.ts",
+   "default": "2",
+   "defaultValue": 2
+  },
+  {
+   "name": "locked",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VDashboardWidgetGrid/VDashboardWidgetGrid.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VDashboardWidgetGrid/VDashboardWidgetGrid.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "focused",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VDashboardWidgetGrid/VDashboardWidgetGrid.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "closable",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VDashboardWidgetGrid/VDashboardWidgetGrid.types.ts",
+   "default": "true",
+   "defaultValue": true
+  }
+ ],
+ "events": [
+  {
+   "name": "close",
+   "payload": "",
+   "description": ""
+  },
+  {
+   "name": "move",
+   "payload": "payload: { x: number; y: number }",
+   "description": ""
+  },
+  {
+   "name": "resize",
+   "payload": "payload: { w: number; h: number }",
+   "description": ""
+  }
+ ],
+ "slots": [
+  {
+   "name": "header-actions",
+   "props": []
+  },
+  {
+   "name": "default",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "x": 0,
+  "y": 0,
+  "w": 2,
+  "h": 2,
+  "locked": false,
+  "disabled": false,
+  "focused": false,
+  "closable": true
+ },
+ "hasModel": false,
+ "stories": [],
+ "playgroundArgs": {
+  "id": "revenue",
+  "title": "Receita total",
+  "x": 0,
+  "y": 0,
+  "w": 4,
+  "h": 2
+ },
+ "docs": null,
+ "libCategory": "grid",
+ "navParent": "VDashboardWidgetGrid"
+}

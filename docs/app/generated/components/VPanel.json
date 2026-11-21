@@ -1,0 +1,447 @@
+{
+ "name": "VPanel",
+ "slug": "vpanel",
+ "category": "superficies",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/containment/VPanel/VPanel.vue",
+ "typesFile": "src/components/containment/VPanel/VPanel.types.ts",
+ "storyFile": "src/components/containment/VPanel/VPanel.stories.ts",
+ "title": "Panel",
+ "description": "O `VPanel` é um contentor flexível para agrupar conteúdo relacionado — informação, ações e media — em secções claras e autocontidas. Cabeçalho do poster: **\"Panel — A flexible container for grouped content\"**. Promessa do hero: *\"Panel provides a flexible content container for related information, actions, and media.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "title",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/containment/VPanel/VPanel.types.ts",
+   "default": null
+  },
+  {
+   "name": "description",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/containment/VPanel/VPanel.types.ts",
+   "default": null
+  },
+  {
+   "name": "icon",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/containment/VPanel/VPanel.types.ts",
+   "default": null
+  },
+  {
+   "name": "headingLevel",
+   "type": "VPanelHeadingLevel",
+   "expandedType": "VPanelHeadingLevel",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "2",
+     "3"
+    ]
+   },
+   "declaredIn": "src/components/containment/VPanel/VPanel.types.ts",
+   "default": "\"3\"",
+   "defaultValue": "3"
+  },
+  {
+   "name": "size",
+   "type": "VPanelSize",
+   "expandedType": "VPanelSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/containment/VPanel/VPanel.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "variant",
+   "type": "VPanelVariant",
+   "expandedType": "VPanelVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "elevated",
+     "filled",
+     "default",
+     "bordered"
+    ]
+   },
+   "declaredIn": "src/components/containment/VPanel/VPanel.types.ts",
+   "default": "\"default\"",
+   "defaultValue": "default"
+  },
+  {
+   "name": "open",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Controls visibility. `v-model:open` (primary) — `modelValue` accepted as alias.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/containment/VPanel/VPanel.types.ts",
+   "default": "undefined"
+  },
+  {
+   "name": "modelValue",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/containment/VPanel/VPanel.types.ts",
+   "default": "undefined"
+  },
+  {
+   "name": "interactive",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "When true the panel becomes keyboard-focusable (tabindex 0).",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/containment/VPanel/VPanel.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/containment/VPanel/VPanel.types.ts",
+   "default": null
+  }
+ ],
+ "events": [
+  {
+   "name": "update:open",
+   "payload": "value: boolean",
+   "description": ""
+  },
+  {
+   "name": "update:modelValue",
+   "payload": "value: boolean",
+   "description": ""
+  },
+  {
+   "name": "click",
+   "payload": "event: MouseEvent | KeyboardEvent",
+   "description": ""
+  }
+ ],
+ "slots": [
+  {
+   "name": "icon",
+   "props": []
+  },
+  {
+   "name": "title",
+   "props": []
+  },
+  {
+   "name": "description",
+   "props": []
+  },
+  {
+   "name": "header",
+   "props": []
+  },
+  {
+   "name": "actions",
+   "props": []
+  },
+  {
+   "name": "default",
+   "props": []
+  },
+  {
+   "name": "footer",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "headingLevel": "3",
+  "size": "md",
+  "variant": "default",
+  "interactive": false
+ },
+ "hasModel": true,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo. Props: `title=\"Panel Title\"`, `description=\"Brief description of the pa…\"`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "title": "Panel Title",
+    "description": "Brief description of the panel."
+   },
+   "render": {
+    "template": "<VPanel v-bind=\"args\"><p>Panel content goes here.</p></VPanel>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "default",
+      "title": "Panel Title",
+      "description": "Brief description of the panel."
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Bordered",
+   "name": "Bordered",
+   "description": "Variação **Bordered**. Props: `variant=\"bordered\"`, `title=\"Panel Title\"`, `description=\"Subtle border for separatio…\"`.",
+   "args": {
+    "size": "md",
+    "variant": "bordered",
+    "title": "Panel Title",
+    "description": "Subtle border for separation."
+   },
+   "render": {
+    "template": "<VPanel v-bind=\"args\"><p>Content.</p></VPanel>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "bordered",
+      "title": "Panel Title",
+      "description": "Subtle border for separation."
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Elevated",
+   "name": "Elevated",
+   "description": "Variação **Elevated**. Props: `variant=\"elevated\"`, `title=\"Panel Title\"`, `description=\"Raised surface with shadow.\"`.",
+   "args": {
+    "size": "md",
+    "variant": "elevated",
+    "title": "Panel Title",
+    "description": "Raised surface with shadow."
+   },
+   "render": {
+    "template": "<VPanel v-bind=\"args\"><p>Content.</p></VPanel>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "elevated",
+      "title": "Panel Title",
+      "description": "Raised surface with shadow."
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Filled",
+   "name": "Filled",
+   "description": "Variação **Preenchido**. Props: `variant=\"filled\"`, `title=\"Panel Title\"`, `description=\"Subtle background tint.\"`.",
+   "args": {
+    "size": "md",
+    "variant": "filled",
+    "title": "Panel Title",
+    "description": "Subtle background tint."
+   },
+   "render": {
+    "template": "<VPanel v-bind=\"args\"><p>Content.</p></VPanel>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "filled",
+      "title": "Panel Title",
+      "description": "Subtle background tint."
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Variação **Tamanhos**.",
+   "args": {
+    "size": "md",
+    "variant": "default"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;gap:16px;align-items:flex-start\">\n  <VPanel size=\"sm\" title=\"Small\"><p>Compact content.</p></VPanel>\n  <VPanel size=\"md\" title=\"Medium\"><p>Everyday use.</p></VPanel>\n  <VPanel size=\"lg\" title=\"Large\"><p>Content-heavy sections.</p></VPanel>\n</div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "WithActions",
+   "name": "With Actions",
+   "description": "Variação **Com ações**. Props: `title=\"Project Overview\"`, `description=\"Key information about your …\"`. Slots usados: `#actions`, `#footer`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "title": "Project Overview",
+    "description": "Key information about your project."
+   },
+   "render": {
+    "template": "<VPanel v-bind=\"args\">\n  <template #actions><VButton variant=\"ghost\" size=\"sm\" aria-label=\"Mais ações\">•••</VButton></template>\n  <p>Panel content goes here.</p>\n  <template #footer><VButton variant=\"secondary\">Cancel</VButton><VButton variant=\"primary\">Save changes</VButton></template>\n</VPanel>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "default",
+      "title": "Project Overview",
+      "description": "Key information about your project."
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Interactive",
+   "name": "Interactive",
+   "description": "Variação **Interativo**. Props: `interactive=true`, `title=\"Focusable panel\"`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "interactive": true,
+    "title": "Focusable panel"
+   },
+   "render": null
+  },
+  {
+   "key": "HeadingLevel3",
+   "name": "Heading Level3",
+   "description": "Variação **Heading Level3**. Props: `headingLevel=\"3\"`, `title=\"Painel com h3\"`, `description=\"Use `headingLevel` para man…\"`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "headingLevel": "3",
+    "title": "Painel com h3",
+    "description": "Use `headingLevel` para manter a hierarquia de títulos da página."
+   },
+   "render": null
+  },
+  {
+   "key": "ControlledOpen",
+   "name": "Controlled Open",
+   "description": "Visibilidade controlada com `v-model:open`.",
+   "args": {
+    "size": "md",
+    "variant": "default"
+   },
+   "render": {
+    "template": "<div style=\"display:grid;gap:12px\"><VPanel v-bind=\"args\" v-model:open=\"open\" title=\"Painel controlado\">Conteúdo</VPanel><VButton variant=\"outline\" @click=\"open = !open\">Alternar (open = {{ open }})</VButton></div>",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "default"
+     },
+     "open": true
+    },
+    "kinds": {
+     "args": "plain",
+     "open": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  }
+ ],
+ "playgroundArgs": {
+  "size": "md",
+  "variant": "default",
+  "interactive": true,
+  "title": "Focusable panel"
+ },
+ "docs": {
+  "accessibility": "Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.",
+  "states": "Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | background/transform | 100ms | standard |\n| Focus | outline/box-shadow | 100ms | standard |\n| Enter/Exit | opacity/transform | 160ms | standard |\n\nRespeitar `prefers-reduced-motion`.",
+  "anatomy": ""
+ },
+ "libCategory": "containment",
+ "navParent": null
+}

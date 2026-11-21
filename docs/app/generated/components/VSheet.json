@@ -1,0 +1,622 @@
+{
+ "name": "VSheet",
+ "slug": "vsheet",
+ "category": "overlays",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/containment/VSheet/VSheet.vue",
+ "typesFile": "src/components/containment/VSheet/VSheet.types.ts",
+ "storyFile": "src/components/containment/VSheet/VSheet.stories.ts",
+ "title": "Sheet",
+ "description": "Superfície edge-attached que desliza da borda para tarefas focadas (settings, details, creation flows), sem tirar o usuário do contexto. Light Mode como referência principal.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "open",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Controls visibility. `v-model:open` (primary) — `modelValue` accepted as alias.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/containment/VSheet/VSheet.types.ts",
+   "default": "undefined"
+  },
+  {
+   "name": "modelValue",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/containment/VSheet/VSheet.types.ts",
+   "default": "undefined"
+  },
+  {
+   "name": "side",
+   "type": "VSheetSide",
+   "expandedType": "VSheetSide",
+   "required": false,
+   "description": "Edge the sheet slides in from.",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "top",
+     "bottom",
+     "left",
+     "right"
+    ]
+   },
+   "declaredIn": "src/components/containment/VSheet/VSheet.types.ts",
+   "default": "\"right\"",
+   "defaultValue": "right"
+  },
+  {
+   "name": "size",
+   "type": "VSheetSize",
+   "expandedType": "VSheetSize",
+   "required": false,
+   "description": "Width preset for side sheets (sm 320 / md 480 / lg 640 / xl 800).",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg",
+     "xl"
+    ]
+   },
+   "declaredIn": "src/components/containment/VSheet/VSheet.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "fullHeight",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Immersive full-viewport height (bottom → 100vh; side sheets keep edge-to-edge height).",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/containment/VSheet/VSheet.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "title",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/containment/VSheet/VSheet.types.ts",
+   "default": "undefined"
+  },
+  {
+   "name": "description",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/containment/VSheet/VSheet.types.ts",
+   "default": "undefined"
+  },
+  {
+   "name": "showClose",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/containment/VSheet/VSheet.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "closeLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/containment/VSheet/VSheet.types.ts",
+   "default": "\"Close sheet\"",
+   "defaultValue": "Close sheet"
+  },
+  {
+   "name": "dismissible",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Backdrop click + Escape dismiss the sheet.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/containment/VSheet/VSheet.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/containment/VSheet/VSheet.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "loading",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/containment/VSheet/VSheet.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/containment/VSheet/VSheet.types.ts",
+   "default": "undefined"
+  },
+  {
+   "name": "ariaDescribedby",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/containment/VSheet/VSheet.types.ts",
+   "default": "undefined"
+  },
+  {
+   "name": "rootClass",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Optional root/surface class for composed surfaces (e.g. VDrawer).",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/containment/VSheet/VSheet.types.ts",
+   "default": "undefined"
+  },
+  {
+   "name": "surfaceClass",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/containment/VSheet/VSheet.types.ts",
+   "default": "undefined"
+  },
+  {
+   "name": "testIds",
+   "type": "VSheetTestIds",
+   "expandedType": "VSheetTestIds",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/containment/VSheet/VSheet.types.ts",
+   "default": "undefined"
+  },
+  {
+   "name": "rootDataAttrs",
+   "type": "Record<string, string | undefined>",
+   "expandedType": "Record<string, string | undefined>",
+   "required": false,
+   "description": "Extra data-* attributes on the root wrapper (for composed surfaces like VDrawer).",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/containment/VSheet/VSheet.types.ts",
+   "default": "undefined"
+  }
+ ],
+ "events": [
+  {
+   "name": "update:open",
+   "payload": "value: boolean",
+   "description": ""
+  },
+  {
+   "name": "update:modelValue",
+   "payload": "value: boolean",
+   "description": ""
+  },
+  {
+   "name": "open-change",
+   "payload": "value: boolean",
+   "description": ""
+  },
+  {
+   "name": "close",
+   "payload": "",
+   "description": ""
+  },
+  {
+   "name": "dismiss",
+   "payload": "",
+   "description": ""
+  }
+ ],
+ "slots": [
+  {
+   "name": "title",
+   "props": []
+  },
+  {
+   "name": "header",
+   "props": []
+  },
+  {
+   "name": "description",
+   "props": []
+  },
+  {
+   "name": "actions",
+   "props": []
+  },
+  {
+   "name": "close",
+   "props": []
+  },
+  {
+   "name": "prepend",
+   "props": []
+  },
+  {
+   "name": "default",
+   "props": []
+  },
+  {
+   "name": "footer",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "side": "right",
+  "size": "md",
+  "fullHeight": false,
+  "showClose": true,
+  "closeLabel": "Close sheet",
+  "dismissible": true,
+  "disabled": false,
+  "loading": false
+ },
+ "hasModel": true,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Painel lateral sobre a página, para editar ou detalhar algo sem sair do contexto. Cabeçalho com título, descrição e fechar; ações principais no `#footer`.",
+   "args": {
+    "open": true,
+    "side": "right",
+    "size": "md",
+    "title": "Project settings",
+    "description": "Manage your project details."
+   },
+   "render": {
+    "template": "    <VSheet v-bind=\"args\">\n      \n<VTextInput v-model=\"name\" label=\"Project name\" />\n<VTextarea v-model=\"about\" label=\"Description\" placeholder=\"What is this project about?\" />\n<VSwitch v-model=\"isPublic\" label=\"Visible to everyone in the workspace\" />\n      <template #footer>\n        <VButton variant=\"ghost\">Cancel</VButton>\n        <VButton>Save changes</VButton>\n      </template>\n    </VSheet>",
+    "state": {
+     "args": {
+      "open": true,
+      "side": "right",
+      "size": "md",
+      "title": "Project settings",
+      "description": "Manage your project details."
+     },
+     "name": "Design System",
+     "about": "",
+     "isPublic": true
+    },
+    "kinds": {
+     "args": "plain",
+     "name": "ref",
+     "about": "ref",
+     "isPublic": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Sides",
+   "name": "Sides",
+   "description": "`side`: `right` (padrão), `left`, `bottom` e `top`. Escolha um lado para abrir.",
+   "args": {
+    "open": true,
+    "side": "right",
+    "size": "md",
+    "title": "Project settings",
+    "description": "Manage your project details."
+   },
+   "render": {
+    "template": "<div style=\"display:flex;gap:8px;padding:24px;flex-wrap:wrap\">\n  <VButton variant=\"outline\" @click=\"show('right')\">Right</VButton>\n  <VButton variant=\"outline\" @click=\"show('left')\">Left</VButton>\n  <VButton variant=\"outline\" @click=\"show('bottom')\">Bottom</VButton>\n  <VButton variant=\"outline\" @click=\"show('top')\">Top</VButton>\n</div>\n<VSheet v-model:open=\"open\" :side=\"side\" title=\"Filters\" description=\"Narrow down the results.\">\n  <p style=\"margin:0;color:var(--v-color-text-muted)\">Sheet content.</p>\n</VSheet>",
+    "state": {
+     "open": false,
+     "side": "right"
+    },
+    "kinds": {
+     "open": "ref",
+     "side": "ref",
+     "show": "plain"
+    },
+    "fns": {
+     "show": "(s) => {\n        side.value = s;\n        open.value = true;\n      }"
+    },
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "`size`: `sm` 320px, `md` 480px, `lg` 640px e `xl` 800px. Escolha um tamanho para abrir.",
+   "args": {
+    "open": true,
+    "side": "right",
+    "size": "md",
+    "title": "Project settings",
+    "description": "Manage your project details."
+   },
+   "render": {
+    "template": "<div style=\"display:flex;gap:8px;padding:24px;flex-wrap:wrap\">\n  <VButton variant=\"outline\" @click=\"show('sm')\">Small · 320</VButton>\n  <VButton variant=\"outline\" @click=\"show('md')\">Medium · 480</VButton>\n  <VButton variant=\"outline\" @click=\"show('lg')\">Large · 640</VButton>\n  <VButton variant=\"outline\" @click=\"show('xl')\">Extra large · 800</VButton>\n</div>\n<VSheet v-model:open=\"open\" :size=\"size\" title=\"Sheet size\" :description=\"'size=&quot;' + size + '&quot;'\">\n  <p style=\"margin:0;color:var(--v-color-text-muted)\">Sheet content.</p>\n</VSheet>",
+    "state": {
+     "open": false,
+     "size": "md"
+    },
+    "kinds": {
+     "open": "ref",
+     "size": "ref",
+     "show": "plain"
+    },
+    "fns": {
+     "show": "(s) => {\n        size.value = s;\n        open.value = true;\n      }"
+    },
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "WithHeaderActions",
+   "name": "With Header Actions",
+   "description": "Slot `#actions`: ações extras no cabeçalho, ao lado do fechar (aqui, um `VButton` de ícone).",
+   "args": {
+    "open": true,
+    "side": "right",
+    "size": "md",
+    "title": "Project settings",
+    "description": "Manage your project details."
+   },
+   "render": {
+    "template": "    <VSheet v-bind=\"args\">\n      <template #actions>\n        <VButton variant=\"icon\" size=\"sm\" aria-label=\"More options\"><template #icon><VIcon :icon=\"moreIcon\" size=\"sm\" /></template></VButton>\n      </template>\n      \n<VTextInput v-model=\"name\" label=\"Project name\" />\n<VTextarea v-model=\"about\" label=\"Description\" placeholder=\"What is this project about?\" />\n<VSwitch v-model=\"isPublic\" label=\"Visible to everyone in the workspace\" />\n      <template #footer>\n        <VButton variant=\"ghost\">Cancel</VButton>\n        <VButton>Save changes</VButton>\n      </template>\n    </VSheet>",
+    "state": {
+     "args": {
+      "open": true,
+      "side": "right",
+      "size": "md",
+      "title": "Project settings",
+      "description": "Manage your project details."
+     },
+     "moreIcon": {
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"currentColor\" d=\"M7 12C7 13.1045 6.1045 14 5 14C3.8955 14 3 13.1045 3 12C3 10.8955 3.8955 10 5 10C6.1045 10 7 10.8955 7 12ZM14 12C14 13.1045 13.1045 14 12 14C10.8955 14 10 13.1045 10 12C10 10.8955 10.8955 10 12 10C13.1045 10 14 10.8955 14 12ZM21 12C21 13.1045 20.1045 14 19 14C17.8955 14 17 13.1045 17 12C17 10.8955 17.8955 10 19 10C20.1045 10 21 10.8955 21 12Z\"/>"
+     },
+     "name": "Design System",
+     "about": "",
+     "isPublic": true
+    },
+    "kinds": {
+     "args": "plain",
+     "moreIcon": "plain",
+     "name": "ref",
+     "about": "ref",
+     "isPublic": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {
+     "moreIcon": "more-horizontal"
+    }
+   }
+  },
+  {
+   "key": "FullHeight",
+   "name": "Full Height",
+   "description": "`fullHeight` com `side=\"bottom\"`: ocupa a altura toda, para fluxos imersivos.",
+   "args": {
+    "open": true,
+    "side": "bottom",
+    "size": "md",
+    "title": "Import data",
+    "description": "Map your columns before importing.",
+    "fullHeight": true
+   },
+   "render": {
+    "template": "<VSheet v-bind=\"args\"><p style=\"margin:0;color:var(--v-color-text-muted)\">Sheet content.</p></VSheet>",
+    "state": {
+     "args": {
+      "open": true,
+      "side": "bottom",
+      "size": "md",
+      "title": "Import data",
+      "description": "Map your columns before importing.",
+      "fullHeight": true
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Loading",
+   "name": "Loading",
+   "description": "`loading=true`.",
+   "args": {
+    "open": true,
+    "side": "right",
+    "size": "md",
+    "title": "Project settings",
+    "description": "Manage your project details.",
+    "loading": true
+   },
+   "render": null
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "`disabled=true`.",
+   "args": {
+    "open": true,
+    "side": "right",
+    "size": "md",
+    "title": "Project settings",
+    "description": "Manage your project details.",
+    "disabled": true
+   },
+   "render": null
+  },
+  {
+   "key": "NoCloseButton",
+   "name": "No Close Button",
+   "description": "`showClose=false`: feche por Esc, pelo backdrop ou por uma ação do rodapé.",
+   "args": {
+    "open": true,
+    "side": "right",
+    "size": "md",
+    "title": "Project settings",
+    "description": "Manage your project details.",
+    "showClose": false
+   },
+   "render": null
+  },
+  {
+   "key": "NotDismissible",
+   "name": "Not Dismissible",
+   "description": "`dismissible=false`: backdrop e Esc não fecham; só o botão de fechar ou uma ação.",
+   "args": {
+    "open": true,
+    "side": "right",
+    "size": "md",
+    "title": "Project settings",
+    "description": "Manage your project details.",
+    "dismissible": false
+   },
+   "render": null
+  },
+  {
+   "key": "ControlledOpen",
+   "name": "Controlled Open",
+   "description": "Abertura controlada com `v-model:open`; fecha por Esc, backdrop ou pelo botão.",
+   "args": {
+    "open": true,
+    "side": "right",
+    "size": "md",
+    "title": "Project settings",
+    "description": "Manage your project details."
+   },
+   "render": {
+    "template": "<div style=\"padding:24px\"><VButton @click=\"open = true\">Open sheet</VButton></div>\n<VSheet v-bind=\"args\" v-model:open=\"open\">\n  <p style=\"margin:0;color:var(--v-color-text-muted)\">Sheet content.</p>\n  <template #footer><VButton @click=\"open = false\">Done</VButton></template>\n</VSheet>",
+    "state": {
+     "args": {
+      "open": true,
+      "side": "right",
+      "size": "md",
+      "title": "Project settings",
+      "description": "Manage your project details."
+     },
+     "open": false
+    },
+    "kinds": {
+     "args": "plain",
+     "open": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  }
+ ],
+ "playgroundArgs": {
+  "open": true,
+  "side": "right",
+  "size": "md",
+  "title": "Project settings",
+  "description": "Manage your project details.",
+  "loading": true
+ },
+ "docs": {
+  "accessibility": "Segue o padrão dialog WAI-ARIA: `role=\"dialog\"` + `aria-modal=\"true\"`, título como heading (`h2`) ligado via `aria-labelledby` (+ `aria-describedby` via `description`; `ariaLabel`/`ariaDescribedby` como override), focus-trap dialog padrão (Tab/Shift+Tab circulam presos, foco inicial no primeiro focável), Escape + backdrop dispensável fecham (`dismissible`), retorno de foco ao fechar, backdrop acessível com fechamento por clique.",
+  "states": "`data-state` expõe o ciclo **closed → opening → open → closing** durante transições Vue (`v-sheet-surface`). Interativos internos seguem hover/focus/pressed do sistema. Estados adicionais: **disabled**, **loading**.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Slide in (open) | `transform`/`opacity` | `--v-motion-normal` (≈200ms) | `--v-ease-out` |\n| Slide out (close) | `transform`/`opacity` | `--v-motion-card-hover` (150ms) | `--v-ease-in` |\n| Backdrop fade | `opacity` | `--v-motion-normal` | `--v-ease-out` |\n| Close button focus | `outline` | `--v-motion-fast` | `--v-ease-standard` |\n\nRespeitar `prefers-reduced-motion` (slide/transições neutralizados).",
+  "anatomy": ""
+ },
+ "libCategory": "containment",
+ "navParent": null
+}

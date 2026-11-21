@@ -1,0 +1,537 @@
+{
+ "name": "VNavItem",
+ "slug": "vnavitem",
+ "category": "navegacao",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/navigation/VNavItem/VNavItem.vue",
+ "typesFile": "src/components/navigation/VNavItem/VNavItem.types.ts",
+ "storyFile": "src/components/navigation/VNavItem/VNavItem.stories.ts",
+ "title": "Nav Item",
+ "description": "Componente VueUI Nova para **nav item**, seguindo tokens semânticos e Light Mode como referência principal.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "label",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VNavItem/VNavItem.types.ts",
+   "default": null
+  },
+  {
+   "name": "value",
+   "type": "string | number",
+   "expandedType": "string | number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VNavItem/VNavItem.types.ts",
+   "default": null
+  },
+  {
+   "name": "href",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VNavItem/VNavItem.types.ts",
+   "default": null
+  },
+  {
+   "name": "icon",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VNavItem/VNavItem.types.ts",
+   "default": null
+  },
+  {
+   "name": "badge",
+   "type": "string | number",
+   "expandedType": "string | number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VNavItem/VNavItem.types.ts",
+   "default": null
+  },
+  {
+   "name": "badgeTone",
+   "type": "VNavItemBadgeTone",
+   "expandedType": "VNavItemBadgeTone",
+   "required": false,
+   "description": "`primary` renders the badge as a filled primary pill.",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "primary"
+    ]
+   },
+   "declaredIn": "src/components/navigation/VNavItem/VNavItem.types.ts",
+   "default": null
+  },
+  {
+   "name": "tag",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Small muted pill after the label (e.g. \"Soon\").",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VNavItem/VNavItem.types.ts",
+   "default": null
+  },
+  {
+   "name": "iconColor",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Renders the icon as a colored rounded square (any CSS color).",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VNavItem/VNavItem.types.ts",
+   "default": null
+  },
+  {
+   "name": "ariaControls",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Id of the submenu this item controls (`aria-controls`).",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VNavItem/VNavItem.types.ts",
+   "default": null
+  },
+  {
+   "name": "active",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VNavItem/VNavItem.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VNavItem/VNavItem.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "loading",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VNavItem/VNavItem.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "collapsed",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VNavItem/VNavItem.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "size",
+   "type": "VNavItemSize",
+   "expandedType": "VNavItemSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/navigation/VNavItem/VNavItem.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "variant",
+   "type": "VNavItemVariant",
+   "expandedType": "VNavItemVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "primary",
+     "subtle",
+     "soft",
+     "raised"
+    ]
+   },
+   "declaredIn": "src/components/navigation/VNavItem/VNavItem.types.ts",
+   "default": "\"default\"",
+   "defaultValue": "default"
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VNavItem/VNavItem.types.ts",
+   "default": null
+  },
+  {
+   "name": "dataTestId",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VNavItem/VNavItem.types.ts",
+   "default": null
+  },
+  {
+   "name": "expandable",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VNavItem/VNavItem.types.ts",
+   "default": null
+  },
+  {
+   "name": "expanded",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VNavItem/VNavItem.types.ts",
+   "default": null
+  }
+ ],
+ "events": [
+  {
+   "name": "click",
+   "payload": "event: MouseEvent",
+   "description": ""
+  },
+  {
+   "name": "select",
+   "payload": "payload: { value?: string | number; href?: string }",
+   "description": ""
+  },
+  {
+   "name": "keydown",
+   "payload": "event: KeyboardEvent",
+   "description": ""
+  }
+ ],
+ "slots": [
+  {
+   "name": "icon",
+   "props": []
+  },
+  {
+   "name": "default",
+   "props": []
+  },
+  {
+   "name": "trailing",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "active": false,
+  "disabled": false,
+  "loading": false,
+  "collapsed": false,
+  "size": "md",
+  "variant": "default"
+ },
+ "hasModel": false,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo.",
+   "args": {
+    "label": "Dashboard",
+    "icon": "home",
+    "size": "md",
+    "variant": "default"
+   },
+   "render": null
+  },
+  {
+   "key": "Active",
+   "name": "Active",
+   "description": "Variação **Ativo**. Props: `active=true`, `label=\"Dashboard\"`, `icon=\"home\"`.",
+   "args": {
+    "label": "Dashboard",
+    "icon": "home",
+    "size": "md",
+    "variant": "default",
+    "active": true
+   },
+   "render": null
+  },
+  {
+   "key": "WithBadge",
+   "name": "With Badge",
+   "description": "Variação **Com badge**. Props: `label=\"Projects\"`, `icon=\"projects\"`, `badge=12`.",
+   "args": {
+    "label": "Projects",
+    "icon": "projects",
+    "size": "md",
+    "variant": "default",
+    "badge": 12
+   },
+   "render": null
+  },
+  {
+   "key": "AsLink",
+   "name": "As Link",
+   "description": "Variação **Como link**. Props: `label=\"Settings\"`, `icon=\"settings\"`, `href=\"#settings\"`, `active=false`. Slots usados: `#settings`.",
+   "args": {
+    "label": "Settings",
+    "icon": "settings",
+    "size": "md",
+    "variant": "default",
+    "href": "#settings",
+    "active": false
+   },
+   "render": null
+  },
+  {
+   "key": "Collapsed",
+   "name": "Collapsed",
+   "description": "Variação **Recolhido**. Props: `label=\"Dashboard\"`, `icon=\"home\"`, `collapsed=true`, `ariaLabel=\"Dashboard\"`.",
+   "args": {
+    "label": "Dashboard",
+    "icon": "home",
+    "size": "md",
+    "variant": "default",
+    "collapsed": true,
+    "ariaLabel": "Dashboard"
+   },
+   "render": null
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "Variação **Desabilitado**. Props: `label=\"Analytics\"`, `icon=\"analytics\"`, `disabled=true`.",
+   "args": {
+    "label": "Analytics",
+    "icon": "analytics",
+    "size": "md",
+    "variant": "default",
+    "disabled": true
+   },
+   "render": null
+  },
+  {
+   "key": "Loading",
+   "name": "Loading",
+   "description": "Variação **Carregando**. Props: `label=\"Integrations\"`, `icon=\"integrations\"`, `loading=true`.",
+   "args": {
+    "label": "Integrations",
+    "icon": "integrations",
+    "size": "md",
+    "variant": "default",
+    "loading": true
+   },
+   "render": null
+  },
+  {
+   "key": "SidebarGroup",
+   "name": "Sidebar Group",
+   "description": "Variação **Sidebar grupo**.",
+   "args": {
+    "label": "Dashboard",
+    "icon": "home",
+    "size": "md",
+    "variant": "default"
+   },
+   "render": {
+    "template": "<nav style=\"display:flex;flex-direction:column;gap:4px;width:240px;padding:12px;background:var(--v-color-surface);border:1px solid var(--v-color-border);border-radius:12px;\">\n  <VNavItem label=\"Dashboard\" icon=\"home\" active />\n  <VNavItem label=\"Analytics\" icon=\"analytics\" />\n  <VNavItem label=\"Projects\" icon=\"projects\" badge=\"3\" />\n  <VNavItem label=\"Team\" icon=\"team\" />\n  <VNavItem label=\"Settings\" icon=\"settings\" variant=\"subtle\" />\n</nav>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Variação **Tamanhos**.",
+   "args": {
+    "label": "Dashboard",
+    "icon": "home",
+    "size": "md",
+    "variant": "default"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-direction:column;gap:8px;width:240px;\">\n  <VNavItem size=\"sm\" label=\"Small item\" icon=\"home\" />\n  <VNavItem size=\"md\" label=\"Medium item\" icon=\"home\" active />\n  <VNavItem size=\"lg\" label=\"Large item\" icon=\"home\" />\n</div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Variants",
+   "name": "Variants",
+   "description": "Variação **Variantes**.",
+   "args": {
+    "label": "Dashboard",
+    "icon": "home",
+    "size": "md",
+    "variant": "default"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-direction:column;gap:8px;width:240px;\">\n  <VNavItem variant=\"default\" label=\"Default\" icon=\"home\" />\n  <VNavItem variant=\"primary\" label=\"Primary accent\" icon=\"sparkle\" />\n  <VNavItem variant=\"subtle\" label=\"Subtle muted\" icon=\"settings\" />\n</div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "BadgeTonePrimary",
+   "name": "Badge Tone Primary",
+   "description": "Variação **Badge Tone primária**. Props: `label=\"Inbox\"`, `icon=\"inbox\"`, `badge=8`, `badgeTone=\"primary\"`.",
+   "args": {
+    "label": "Inbox",
+    "icon": "inbox",
+    "size": "md",
+    "variant": "default",
+    "badge": 8,
+    "badgeTone": "primary"
+   },
+   "render": null
+  },
+  {
+   "key": "TagAndIconColor",
+   "name": "Tag And Icon Color",
+   "description": "Variação **Tag e ícone Color**. Props: `label=\"Projeto Atlas\"`, `tag=\"Soon\"`, `iconColor=\"var(--v-color-primary)\"`.",
+   "args": {
+    "label": "Projeto Atlas",
+    "icon": "home",
+    "size": "md",
+    "variant": "default",
+    "tag": "Soon",
+    "iconColor": "var(--v-color-primary)"
+   },
+   "render": null
+  },
+  {
+   "key": "ExpandableExpanded",
+   "name": "Expandable Expanded",
+   "description": "Variação **Expandable expandido**. Props: `label=\"Produtos\"`, `icon=\"folder\"`, `expandable=true`, `expanded=true`, `ariaControls=\"submenu-produtos\"`.",
+   "args": {
+    "label": "Produtos",
+    "icon": "folder",
+    "size": "md",
+    "variant": "default",
+    "expandable": true,
+    "expanded": true,
+    "ariaControls": "submenu-produtos"
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "label": "Dashboard",
+  "icon": "home",
+  "size": "md",
+  "variant": "default"
+ },
+ "docs": {
+  "accessibility": "Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.",
+  "states": "Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | background/transform | 100ms | standard |\n| Focus | outline/box-shadow | 100ms | standard |\n| Enter/Exit | opacity/transform | 160ms | standard |\n\nRespeitar `prefers-reduced-motion`.",
+  "anatomy": ""
+ },
+ "libCategory": "navigation",
+ "navParent": "VSidebar"
+}

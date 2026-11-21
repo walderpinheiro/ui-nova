@@ -1,0 +1,273 @@
+@use '../../_shared/interactive' as *;
+
+.v-snap-grid {
+  --_grid: var(--v-snap-grid-size, 24px);
+  --_line: color-mix(in srgb, var(--v-color-text-muted) 22%, transparent);
+  --_dot: color-mix(in srgb, var(--v-color-primary) 55%, transparent);
+  --_guide: var(--v-color-info-base, var(--v-color-primary));
+  --_sel: var(--v-color-primary);
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: var(--v-snap-grid-height, 320px);
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: var(--v-border-width) solid var(--v-color-border);
+  border-radius: var(--v-radius-lg, var(--v-radius-md));
+  background: var(--v-color-surface);
+  color: var(--v-color-text);
+
+  &--rulers {
+    grid-template-columns: var(--v-snap-grid-ruler, 20px) 1fr;
+    grid-template-rows: var(--v-snap-grid-ruler, 20px) calc(var(--v-snap-grid-height, 320px) - var(--v-snap-grid-ruler, 20px));
+  }
+
+  &__corner {
+    background: var(--v-color-surface-muted);
+    border-right: var(--v-border-width) solid var(--v-color-border);
+    border-bottom: var(--v-border-width) solid var(--v-color-border);
+  }
+
+  &__ruler {
+    position: relative;
+    overflow: hidden;
+    background: var(--v-color-surface-muted);
+    color: var(--v-color-text-muted);
+    font-size: 10px;
+    font-variant-numeric: tabular-nums;
+    user-select: none;
+
+    &--h {
+      border-bottom: var(--v-border-width) solid var(--v-color-border);
+      background-image: linear-gradient(to right, var(--_line) 1px, transparent 1px);
+      background-size: var(--_grid) 30%;
+      background-repeat: repeat-x;
+      background-position: 0 100%;
+    }
+
+    &--v {
+      border-right: var(--v-border-width) solid var(--v-color-border);
+    }
+  }
+
+  &__ruler-track {
+    position: absolute;
+    inset: 0;
+  }
+
+  &__tick {
+    position: absolute;
+    top: 3px;
+    padding-inline-start: 3px;
+    border-inline-start: 1px solid var(--v-color-text-muted);
+    line-height: 1;
+
+    .v-snap-grid__ruler--v & {
+      left: 2px;
+      top: auto;
+      padding: 2px 0 0;
+      border-inline-start: 0;
+      border-top: 1px solid var(--v-color-text-muted);
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+  }
+
+  &__canvas {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    background-color: var(--v-color-surface);
+  }
+
+  &__world {
+    position: relative;
+    min-width: 100%;
+    min-height: 100%;
+    background-image:
+      linear-gradient(to right, var(--_line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--_line) 1px, transparent 1px);
+    background-size: var(--_grid) var(--_grid);
+  }
+
+  &--subtle .v-snap-grid__world {
+    --_line: color-mix(in srgb, var(--v-color-text-muted) 10%, transparent);
+  }
+
+  &--visible .v-snap-grid__world {
+    background-image:
+      radial-gradient(circle at 0 0, var(--_dot) 1.5px, transparent 2px),
+      linear-gradient(to right, var(--_line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--_line) 1px, transparent 1px);
+  }
+
+  // só pontos de encaixe (cruzes discretas), sem linhas
+  &--magnetic .v-snap-grid__world {
+    background-image:
+      linear-gradient(to right, transparent calc(50% - 4px), var(--_dot) calc(50% - 4px), var(--_dot) calc(50% + 4px), transparent calc(50% + 4px)),
+      linear-gradient(to bottom, transparent calc(50% - 4px), var(--_dot) calc(50% - 4px), var(--_dot) calc(50% + 4px), transparent calc(50% + 4px));
+    background-size:
+      calc(var(--_grid) * 2) 1px,
+      1px calc(var(--_grid) * 2);
+    background-position:
+      calc(var(--_grid) * -1) 0,
+      0 calc(var(--_grid) * -1);
+  }
+
+  &--no-grid .v-snap-grid__world {
+    background-image: none;
+  }
+
+  &__object {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    padding: var(--v-space-2);
+    border: var(--v-border-width) solid var(--v-color-border-strong, var(--v-color-border));
+    border-radius: var(--v-radius-sm);
+    background: var(--v-color-elevated, var(--v-color-surface));
+    box-shadow: var(--v-shadow-sm);
+    color: var(--v-color-text);
+    font-size: var(--v-font-size-text-small);
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    transition:
+      transform var(--v-motion-fast) var(--v-ease-out),
+      box-shadow var(--v-motion-fast) var(--v-ease-out),
+      outline-color var(--v-motion-fast) var(--v-ease-out);
+    @include v-focus-ring;
+
+    &:hover:not(.is-disabled) {
+      outline: 1px solid color-mix(in srgb, var(--_sel) 60%, transparent);
+      outline-offset: 1px;
+    }
+
+    &.is-selected {
+      outline: 2px solid var(--_sel);
+      outline-offset: 0;
+      z-index: 2;
+    }
+
+    &.is-dragging {
+      cursor: grabbing;
+      transition: none;
+      box-shadow: var(--v-shadow-md);
+      z-index: 3;
+    }
+
+    &[data-snapping='true'] {
+      outline-style: dashed;
+    }
+
+    &.is-disabled {
+      cursor: not-allowed;
+      border-style: dashed;
+      opacity: var(--v-state-disabled-opacity);
+      filter: grayscale(0.8);
+      box-shadow: none;
+    }
+  }
+
+  &__object-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  &__handle {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border: 1.5px solid var(--_sel);
+    border-radius: 2px;
+    background: var(--v-color-surface);
+    touch-action: none;
+
+    &--nw { top: -5px; left: -5px; cursor: nwse-resize; }
+    &--n { top: -5px; left: calc(50% - 4px); cursor: ns-resize; }
+    &--ne { top: -5px; right: -5px; cursor: nesw-resize; }
+    &--e { top: calc(50% - 4px); right: -5px; cursor: ew-resize; }
+    &--se { bottom: -5px; right: -5px; cursor: nwse-resize; }
+    &--s { bottom: -5px; left: calc(50% - 4px); cursor: ns-resize; }
+    &--sw { bottom: -5px; left: -5px; cursor: nesw-resize; }
+    &--w { top: calc(50% - 4px); left: -5px; cursor: ew-resize; }
+  }
+
+  &__guide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    animation: v-snap-grid-fade var(--v-motion-fast) var(--v-ease-out);
+    z-index: 4;
+
+    &--v {
+      height: 100%;
+      border-left: 1px dashed var(--_guide);
+    }
+
+    &--h {
+      width: 100%;
+      border-top: 1px dashed var(--_guide);
+    }
+  }
+
+  &__tooltip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 3px var(--v-space-2);
+    border-radius: var(--v-radius-sm);
+    background: var(--v-color-text);
+    color: var(--v-color-bg);
+    font-size: var(--v-font-size-caption);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  &__live {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  &--disabled {
+    opacity: var(--v-state-disabled-opacity);
+
+    .v-snap-grid__object {
+      cursor: not-allowed;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .v-snap-grid__object,
+    .v-snap-grid__guide {
+      transition: none;
+      animation: none;
+    }
+  }
+}
+
+@keyframes v-snap-grid-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

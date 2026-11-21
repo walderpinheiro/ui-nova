@@ -1,0 +1,324 @@
+{
+ "name": "VFunnelChart",
+ "slug": "vfunnelchart",
+ "category": "graficos",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/data/VFunnelChart/VFunnelChart.vue",
+ "typesFile": "src/components/data/VFunnelChart/VFunnelChart.types.ts",
+ "storyFile": "src/components/data/VFunnelChart/VFunnelChart.stories.ts",
+ "title": "FunnelChart",
+ "description": "Funil de pipeline em colunas: valor por etapa, cápsula proporcional à maior etapa e taxa de conversão entre etapas.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<VFunnelChart :stages=\"stages\" />",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "stages",
+   "type": "VFunnelStage[]",
+   "expandedType": "VFunnelStage[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/data/VFunnelChart/VFunnelChart.types.ts",
+   "default": null
+  },
+  {
+   "name": "height",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "Capsule height in px.",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/data/VFunnelChart/VFunnelChart.types.ts",
+   "default": "120",
+   "defaultValue": 120
+  },
+  {
+   "name": "showConversion",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Shows the stage-to-stage conversion chip between columns.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/data/VFunnelChart/VFunnelChart.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "tone",
+   "type": "VFunnelChartTone",
+   "expandedType": "VFunnelChartTone",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "primary",
+     "inverse"
+    ]
+   },
+   "declaredIn": "src/components/data/VFunnelChart/VFunnelChart.types.ts",
+   "default": "\"primary\"",
+   "defaultValue": "primary"
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/data/VFunnelChart/VFunnelChart.types.ts",
+   "default": null
+  },
+  {
+   "name": "dataTestId",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/data/VFunnelChart/VFunnelChart.types.ts",
+   "default": null
+  }
+ ],
+ "events": [],
+ "slots": [],
+ "defaults": {
+  "height": 120,
+  "showConversion": true,
+  "tone": "primary"
+ },
+ "hasModel": false,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**.",
+   "args": {
+    "stages": [
+     {
+      "label": "Detected",
+      "value": 182.4,
+      "display": "$182.4K",
+      "caption": "118 claims"
+     },
+     {
+      "label": "Prepared",
+      "value": 96.3,
+      "display": "$96.3K",
+      "caption": "64 claims"
+     },
+     {
+      "label": "Submitted",
+      "value": 71.6,
+      "display": "$71.6K",
+      "caption": "50 claims"
+     },
+     {
+      "label": "Approved",
+      "value": 58.1,
+      "display": "$58.1K",
+      "caption": "41 claims"
+     },
+     {
+      "label": "Paid",
+      "value": 51.3,
+      "display": "$51.3K",
+      "caption": "36 claims"
+     }
+    ],
+    "height": 120,
+    "showConversion": true,
+    "tone": "primary",
+    "ariaLabel": "Recovery pipeline"
+   },
+   "render": null
+  },
+  {
+   "key": "OnGradient",
+   "name": "On Gradient",
+   "description": "Variação **Inverse** sobre gradiente (página Recovery).",
+   "args": {
+    "stages": [
+     {
+      "label": "Detected",
+      "value": 182.4,
+      "display": "$182.4K",
+      "caption": "118 claims"
+     },
+     {
+      "label": "Prepared",
+      "value": 96.3,
+      "display": "$96.3K",
+      "caption": "64 claims"
+     },
+     {
+      "label": "Submitted",
+      "value": 71.6,
+      "display": "$71.6K",
+      "caption": "50 claims"
+     },
+     {
+      "label": "Approved",
+      "value": 58.1,
+      "display": "$58.1K",
+      "caption": "41 claims"
+     },
+     {
+      "label": "Paid",
+      "value": 51.3,
+      "display": "$51.3K",
+      "caption": "36 claims"
+     }
+    ],
+    "height": 120,
+    "showConversion": true,
+    "tone": "inverse",
+    "ariaLabel": "Recovery pipeline"
+   },
+   "render": {
+    "template": "<div style=\"padding:24px 24px 28px;border-radius:20px;background:linear-gradient(120deg,#e0e7ff,#bfdbfe 50%,#93c5fd);\">\n      <VFunnelChart v-bind=\"args\" />\n    </div>",
+    "state": {
+     "args": {
+      "stages": [
+       {
+        "label": "Detected",
+        "value": 182.4,
+        "display": "$182.4K",
+        "caption": "118 claims"
+       },
+       {
+        "label": "Prepared",
+        "value": 96.3,
+        "display": "$96.3K",
+        "caption": "64 claims"
+       },
+       {
+        "label": "Submitted",
+        "value": 71.6,
+        "display": "$71.6K",
+        "caption": "50 claims"
+       },
+       {
+        "label": "Approved",
+        "value": 58.1,
+        "display": "$58.1K",
+        "caption": "41 claims"
+       },
+       {
+        "label": "Paid",
+        "value": 51.3,
+        "display": "$51.3K",
+        "caption": "36 claims"
+       }
+      ],
+      "height": 120,
+      "showConversion": true,
+      "tone": "inverse",
+      "ariaLabel": "Recovery pipeline"
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "ThreeStages",
+   "name": "Three Stages",
+   "description": "Variação **Três etapas** sem conversão.",
+   "args": {
+    "stages": [
+     {
+      "label": "Detected",
+      "value": 182.4,
+      "display": "$182.4K",
+      "caption": "118 claims"
+     },
+     {
+      "label": "Prepared",
+      "value": 96.3,
+      "display": "$96.3K",
+      "caption": "64 claims"
+     },
+     {
+      "label": "Submitted",
+      "value": 71.6,
+      "display": "$71.6K",
+      "caption": "50 claims"
+     }
+    ],
+    "height": 80,
+    "showConversion": false,
+    "tone": "primary",
+    "ariaLabel": "Recovery pipeline"
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "stages": [
+   {
+    "label": "Detected",
+    "value": 182.4,
+    "display": "$182.4K",
+    "caption": "118 claims"
+   },
+   {
+    "label": "Prepared",
+    "value": 96.3,
+    "display": "$96.3K",
+    "caption": "64 claims"
+   },
+   {
+    "label": "Submitted",
+    "value": 71.6,
+    "display": "$71.6K",
+    "caption": "50 claims"
+   },
+   {
+    "label": "Approved",
+    "value": 58.1,
+    "display": "$58.1K",
+    "caption": "41 claims"
+   },
+   {
+    "label": "Paid",
+    "value": 51.3,
+    "display": "$51.3K",
+    "caption": "36 claims"
+   }
+  ],
+  "height": 120,
+  "showConversion": true,
+  "tone": "primary",
+  "ariaLabel": "Recovery pipeline"
+ },
+ "docs": null,
+ "libCategory": "data",
+ "navParent": null
+}

@@ -1,0 +1,1089 @@
+[
+ {
+  "id": "01-formulario-chamado",
+  "file": "01-formulario-chamado.a2ui.json",
+  "title": "Formulário de chamado de suporte",
+  "demonstrates": "`Section` com `footer`, `TextInput`/`Select`/`Textarea`/`Checkbox` com binding em `/form/*`, `@checks` (`required`, `email`, `length`, `and`), `Button` com `action.event` + `userMessage` via `formatString`, depois um `loading`, a troca do `root` por um `Alert` de sucesso com `@accessibility.live` e o `updateDataModel` com o protocolo.",
+  "eventsNote": "`action` `chamado.enviar` com o `context` **já resolvido** e um `error` `VALIDATION_FAILED` (ícone fora de `IconName`).",
+  "messages": [
+   {
+    "version": "1.0",
+    "createSurface": {
+     "surfaceId": "chamado-7f3a",
+     "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+     "components": [
+      {
+       "id": "root",
+       "component": "Section",
+       "title": "Abrir chamado de suporte",
+       "description": "Conte o que aconteceu. Respondemos em até 1 dia útil.",
+       "icon": "help-circle",
+       "variant": "bordered",
+       "child": "form",
+       "footer": [
+        "acoes"
+       ]
+      },
+      {
+       "id": "form",
+       "component": "Column",
+       "gap": "4",
+       "children": [
+        "linha_contato",
+        "categoria",
+        "descricao",
+        "aceite"
+       ]
+      },
+      {
+       "id": "linha_contato",
+       "component": "Row",
+       "gap": "4",
+       "align": "start",
+       "children": [
+        "nome",
+        "email"
+       ]
+      },
+      {
+       "id": "nome",
+       "component": "TextInput",
+       "label": "Nome",
+       "value": {
+        "@path": "/form/nome"
+       },
+       "required": true,
+       "weight": 1,
+       "@checks": [
+        {
+         "condition": {
+          "@call": "required",
+          "args": {
+           "value": {
+            "@path": "/form/nome"
+           }
+          }
+         },
+         "message": "Informe seu nome."
+        }
+       ]
+      },
+      {
+       "id": "email",
+       "component": "TextInput",
+       "label": "E-mail",
+       "type": "email",
+       "leadingIcon": "mail",
+       "placeholder": "voce@empresa.com",
+       "value": {
+        "@path": "/form/email"
+       },
+       "required": true,
+       "weight": 1,
+       "@checks": [
+        {
+         "condition": {
+          "@call": "email",
+          "args": {
+           "value": {
+            "@path": "/form/email"
+           }
+          }
+         },
+         "message": "Use um e-mail válido."
+        }
+       ]
+      },
+      {
+       "id": "categoria",
+       "component": "Select",
+       "label": "Categoria",
+       "placeholder": "Selecione",
+       "options": [
+        {
+         "value": "acesso",
+         "label": "Acesso e login"
+        },
+        {
+         "value": "cobranca",
+         "label": "Cobrança"
+        },
+        {
+         "value": "bug",
+         "label": "Erro no produto"
+        },
+        {
+         "value": "outro",
+         "label": "Outro"
+        }
+       ],
+       "value": {
+        "@path": "/form/categoria"
+       },
+       "@checks": [
+        {
+         "condition": {
+          "@call": "required",
+          "args": {
+           "value": {
+            "@path": "/form/categoria"
+           }
+          }
+         },
+         "message": "Escolha uma categoria."
+        }
+       ]
+      },
+      {
+       "id": "descricao",
+       "component": "Textarea",
+       "label": "Descrição",
+       "helperText": "Inclua passos para reproduzir, se for um erro.",
+       "rows": 5,
+       "counter": 1000,
+       "value": {
+        "@path": "/form/descricao"
+       },
+       "@checks": [
+        {
+         "condition": {
+          "@call": "length",
+          "args": {
+           "value": {
+            "@path": "/form/descricao"
+           },
+           "min": 20,
+           "max": 1000
+          }
+         },
+         "message": "Descreva com pelo menos 20 caracteres."
+        }
+       ]
+      },
+      {
+       "id": "aceite",
+       "component": "Checkbox",
+       "label": "Autorizo o acesso temporário à minha conta para diagnóstico",
+       "value": {
+        "@path": "/form/autorizaAcesso"
+       }
+      },
+      {
+       "id": "acoes",
+       "component": "Row",
+       "justify": "end",
+       "gap": "3",
+       "children": [
+        "cancelar",
+        "enviar"
+       ]
+      },
+      {
+       "id": "cancelar",
+       "component": "Button",
+       "variant": "ghost",
+       "child": "cancelar_txt",
+       "action": {
+        "event": {
+         "name": "chamado.cancelar",
+         "context": {}
+        }
+       }
+      },
+      {
+       "id": "cancelar_txt",
+       "component": "Text",
+       "text": "Cancelar"
+      },
+      {
+       "id": "enviar",
+       "component": "Button",
+       "variant": "primary",
+       "child": "enviar_txt",
+       "@checks": [
+        {
+         "condition": {
+          "@call": "and",
+          "args": {
+           "values": [
+            {
+             "@call": "required",
+             "args": {
+              "value": {
+               "@path": "/form/nome"
+              }
+             }
+            },
+            {
+             "@call": "email",
+             "args": {
+              "value": {
+               "@path": "/form/email"
+              }
+             }
+            },
+            {
+             "@call": "required",
+             "args": {
+              "value": {
+               "@path": "/form/categoria"
+              }
+             }
+            },
+            {
+             "@call": "length",
+             "args": {
+              "value": {
+               "@path": "/form/descricao"
+              },
+              "min": 20
+             }
+            }
+           ]
+          }
+         },
+         "message": "Preencha os campos obrigatórios."
+        }
+       ],
+       "action": {
+        "event": {
+         "name": "chamado.enviar",
+         "userMessage": {
+          "@call": "formatString",
+          "args": {
+           "value": "Enviar chamado de ${/form/nome} (${/form/categoria})"
+          }
+         },
+         "context": {
+          "nome": {
+           "@path": "/form/nome"
+          },
+          "email": {
+           "@path": "/form/email"
+          },
+          "categoria": {
+           "@path": "/form/categoria"
+          },
+          "descricao": {
+           "@path": "/form/descricao"
+          },
+          "autorizaAcesso": {
+           "@path": "/form/autorizaAcesso"
+          }
+         }
+        }
+       }
+      },
+      {
+       "id": "enviar_txt",
+       "component": "Text",
+       "text": "Enviar chamado"
+      }
+     ],
+     "dataModel": {
+      "form": {
+       "nome": "",
+       "email": "",
+       "categoria": "",
+       "descricao": "",
+       "autorizaAcesso": false
+      }
+     }
+    }
+   },
+   {
+    "version": "1.0",
+    "updateComponents": {
+     "surfaceId": "chamado-7f3a",
+     "components": [
+      {
+       "id": "enviar",
+       "component": "Button",
+       "variant": "primary",
+       "loading": true,
+       "child": "enviar_txt",
+       "action": {
+        "event": {
+         "name": "chamado.enviar",
+         "context": {}
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "version": "1.0",
+    "updateComponents": {
+     "surfaceId": "chamado-7f3a",
+     "components": [
+      {
+       "id": "root",
+       "component": "Section",
+       "title": "Abrir chamado de suporte",
+       "icon": "help-circle",
+       "variant": "bordered",
+       "child": "sucesso"
+      },
+      {
+       "id": "sucesso",
+       "component": "Alert",
+       "variant": "success",
+       "title": {
+        "@call": "formatString",
+        "args": {
+         "value": "Chamado ${/chamado/protocolo} aberto"
+        }
+       },
+       "description": "Você receberá a resposta por e-mail.",
+       "@accessibility": {
+        "live": "polite"
+       }
+      }
+     ]
+    }
+   },
+   {
+    "version": "1.0",
+    "updateDataModel": {
+     "surfaceId": "chamado-7f3a",
+     "path": "/chamado",
+     "value": {
+      "protocolo": "SUP-20931"
+     }
+    }
+   }
+  ],
+  "events": [
+   {
+    "version": "1.0",
+    "action": {
+     "name": "chamado.enviar",
+     "surfaceId": "chamado-7f3a",
+     "sourceComponentId": "enviar",
+     "timestamp": "2026-11-15T14:32:08.512Z",
+     "userMessage": "Enviar chamado de Ana Souza (acesso)",
+     "context": {
+      "nome": "Ana Souza",
+      "email": "ana.souza@example.com",
+      "categoria": "acesso",
+      "descricao": "Depois de trocar a senha, o login com SSO volta para a tela inicial sem erro.",
+      "autorizaAcesso": true
+     }
+    }
+   },
+   {
+    "version": "1.0",
+    "error": {
+     "code": "VALIDATION_FAILED",
+     "surfaceId": "chamado-7f3a",
+     "path": "/components/3/leadingIcon",
+     "message": "leadingIcon \"envelope\" não está em IconName do catálogo https://ui-nova.example.com/a2ui/catalog/v1.json"
+    }
+   }
+  ]
+ },
+ {
+  "id": "02-dashboard-vendas",
+  "file": "02-dashboard-vendas.a2ui.json",
+  "title": "Dashboard de vendas",
+  "demonstrates": "`sendDataModel: false`, `CardGrid` responsivo (`cols` por breakpoint), `StatCard` com `formatCurrency`/`formatNumber`, `weight` (flex) em `Card`, `BarList`/`DescriptionList`/`Table` alimentados por `@path`, botão de ícone com `@accessibility.label`, atualizações parciais (`/kpis` e `/canais/0/value`).",
+  "eventsNote": "",
+  "messages": [
+   {
+    "version": "1.0",
+    "createSurface": {
+     "surfaceId": "vendas-q4-01",
+     "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+     "sendDataModel": false,
+     "components": [
+      {
+       "id": "root",
+       "component": "Column",
+       "gap": "6",
+       "children": [
+        "cabecalho",
+        "kpis",
+        "linha_detalhes",
+        "tabela_sec"
+       ]
+      },
+      {
+       "id": "cabecalho",
+       "component": "Row",
+       "justify": "spaceBetween",
+       "children": [
+        "titulo",
+        "filtros"
+       ]
+      },
+      {
+       "id": "filtros",
+       "component": "Row",
+       "gap": "2",
+       "children": [
+        "periodo",
+        "atualizar"
+       ]
+      },
+      {
+       "id": "titulo",
+       "component": "Text",
+       "variant": "h2",
+       "text": "Vendas — 4º trimestre"
+      },
+      {
+       "id": "periodo",
+       "component": "SegmentedControl",
+       "options": [
+        {
+         "value": "30d",
+         "label": "30 dias"
+        },
+        {
+         "value": "90d",
+         "label": "90 dias"
+        },
+        {
+         "value": "ytd",
+         "label": "Ano"
+        }
+       ],
+       "value": {
+        "@path": "/filtro/periodo"
+       },
+       "@accessibility": {
+        "label": "Período"
+       }
+      },
+      {
+       "id": "atualizar",
+       "component": "Button",
+       "variant": "icon",
+       "child": "atualizar_icone",
+       "@accessibility": {
+        "label": "Atualizar com o período escolhido"
+       },
+       "action": {
+        "event": {
+         "name": "dashboard.trocarPeriodo",
+         "context": {
+          "periodo": {
+           "@path": "/filtro/periodo"
+          }
+         }
+        }
+       }
+      },
+      {
+       "id": "atualizar_icone",
+       "component": "Icon",
+       "icon": "redo"
+      },
+      {
+       "id": "kpis",
+       "component": "CardGrid",
+       "cols": {
+        "default": 1,
+        "sm": 2,
+        "lg": 4
+       },
+       "children": [
+        "kpi_receita",
+        "kpi_pedidos",
+        "kpi_ticket",
+        "kpi_churn"
+       ]
+      },
+      {
+       "id": "kpi_receita",
+       "component": "StatCard",
+       "label": "Receita",
+       "icon": "dollar-sign",
+       "value": {
+        "@call": "formatCurrency",
+        "args": {
+         "value": {
+          "@path": "/kpis/receita"
+         },
+         "currency": "BRL"
+        }
+       },
+       "delta": "+12,4%",
+       "trend": "up",
+       "deltaCaption": "vs. trimestre anterior"
+      },
+      {
+       "id": "kpi_pedidos",
+       "component": "StatCard",
+       "label": "Pedidos",
+       "icon": "receipt",
+       "value": {
+        "@call": "formatNumber",
+        "args": {
+         "value": {
+          "@path": "/kpis/pedidos"
+         }
+        }
+       },
+       "delta": "+3,1%",
+       "trend": "up"
+      },
+      {
+       "id": "kpi_ticket",
+       "component": "StatCard",
+       "label": "Ticket médio",
+       "icon": "wallet",
+       "value": {
+        "@call": "formatCurrency",
+        "args": {
+         "value": {
+          "@path": "/kpis/ticket"
+         },
+         "currency": "BRL"
+        }
+       },
+       "delta": "-1,8%",
+       "trend": "down"
+      },
+      {
+       "id": "kpi_churn",
+       "component": "StatCard",
+       "label": "Churn",
+       "icon": "trending",
+       "value": {
+        "@path": "/kpis/churnTexto"
+       },
+       "trend": "neutral",
+       "caption": "Média mensal"
+      },
+      {
+       "id": "linha_detalhes",
+       "component": "Row",
+       "gap": "6",
+       "align": "stretch",
+       "children": [
+        "card_canais",
+        "card_resumo"
+       ]
+      },
+      {
+       "id": "card_canais",
+       "component": "Card",
+       "title": "Receita por canal",
+       "variant": "outlined",
+       "weight": 2,
+       "child": "barras_canais"
+      },
+      {
+       "id": "barras_canais",
+       "component": "BarList",
+       "unit": "%",
+       "emphasis": "max",
+       "items": {
+        "@path": "/canais"
+       }
+      },
+      {
+       "id": "card_resumo",
+       "component": "Card",
+       "title": "Resumo",
+       "variant": "outlined",
+       "weight": 1,
+       "child": "resumo"
+      },
+      {
+       "id": "resumo",
+       "component": "DescriptionList",
+       "layout": "inline",
+       "dividers": true,
+       "items": {
+        "@path": "/resumo"
+       }
+      },
+      {
+       "id": "tabela_sec",
+       "component": "Section",
+       "title": "Maiores contas",
+       "headingLevel": "3",
+       "child": "tabela"
+      },
+      {
+       "id": "tabela",
+       "component": "Table",
+       "variant": "striped",
+       "size": "compact",
+       "columns": [
+        {
+         "key": "name",
+         "label": "Conta",
+         "sortable": true
+        },
+        {
+         "key": "owner",
+         "label": "Responsável",
+         "priority": 2
+        },
+        {
+         "key": "status",
+         "label": "Status",
+         "cell": "status"
+        },
+        {
+         "key": "mrr",
+         "label": "MRR",
+         "sortable": true
+        }
+       ],
+       "rows": {
+        "@path": "/contas"
+       },
+       "pageSize": 5,
+       "total": {
+        "@path": "/contasTotal"
+       },
+       "rowAction": {
+        "event": {
+         "name": "dashboard.abrirConta",
+         "context": {
+          "origem": "tabela-maiores-contas"
+         }
+        }
+       }
+      }
+     ],
+     "dataModel": {
+      "filtro": {
+       "periodo": "90d"
+      },
+      "kpis": {
+       "receita": 1843200,
+       "pedidos": 9412,
+       "ticket": 195.84,
+       "churnTexto": "2,3%"
+      },
+      "canais": [
+       {
+        "label": "Inbound",
+        "value": 41,
+        "display": "41%"
+       },
+       {
+        "label": "Parcerias",
+        "value": 27,
+        "display": "27%"
+       },
+       {
+        "label": "Outbound",
+        "value": 19,
+        "display": "19%"
+       },
+       {
+        "label": "Marketplace",
+        "value": 13,
+        "display": "13%"
+       }
+      ],
+      "resumo": [
+       {
+        "label": "Novos clientes",
+        "value": 312
+       },
+       {
+        "label": "Expansões",
+        "value": 87
+       },
+       {
+        "label": "Cancelamentos",
+        "value": 41,
+        "hint": "Concentrados em planos mensais"
+       }
+      ],
+      "contas": [
+       {
+        "id": "c-101",
+        "name": "Atlas Logística",
+        "owner": "R. Lima",
+        "status": "active",
+        "mrr": "R$ 48.900"
+       },
+       {
+        "id": "c-102",
+        "name": "Prisma Saúde",
+        "owner": "J. Prado",
+        "status": "in-review",
+        "mrr": "R$ 41.250"
+       },
+       {
+        "id": "c-103",
+        "name": "Vértice Energia",
+        "owner": "M. Reis",
+        "status": "active",
+        "mrr": "R$ 37.800"
+       }
+      ],
+      "contasTotal": 128
+     }
+    }
+   },
+   {
+    "version": "1.0",
+    "updateDataModel": {
+     "surfaceId": "vendas-q4-01",
+     "path": "/kpis",
+     "value": {
+      "receita": 612400,
+      "pedidos": 3120,
+      "ticket": 196.28,
+      "churnTexto": "2,1%"
+     }
+    }
+   },
+   {
+    "version": "1.0",
+    "updateDataModel": {
+     "surfaceId": "vendas-q4-01",
+     "path": "/canais/0/value",
+     "value": 44
+    }
+   }
+  ],
+  "events": []
+ },
+ {
+  "id": "03-integracoes-template-modal",
+  "file": "03-integracoes-template-modal.a2ui.json",
+  "title": "Lista de integrações + FAQ + confirmação",
+  "demonstrates": "`Tabs` com valor ligado, `List` com **template** (`{componentId, path}`) e paths **relativos** (`nome`, `ativa`), `Switch` ligado dentro do template, `Accordion`/`AccordionItem` (`allowedParents`), `Modal` de confirmação destrutiva com `open` ligado e `confirmAction`/`cancelAction`, remoção de item com `updateDataModel` `value: null`.",
+  "eventsNote": "`integracao.pedirRemocao` (de dentro do template: `context` resolvido no item) e `integracao.remover` (do Modal).",
+  "messages": [
+   {
+    "version": "1.0",
+    "createSurface": {
+     "surfaceId": "integracoes-c21",
+     "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+     "components": [
+      {
+       "id": "root",
+       "component": "Card",
+       "title": "Integrações",
+       "description": "Conecte ferramentas ao seu workspace.",
+       "variant": "outlined",
+       "child": "abas"
+      },
+      {
+       "id": "abas",
+       "component": "Tabs",
+       "variant": "underline",
+       "value": {
+        "@path": "/ui/aba"
+       },
+       "tabs": [
+        {
+         "value": "conectadas",
+         "label": "Conectadas",
+         "icon": "plug",
+         "child": "lista"
+        },
+        {
+         "value": "ajuda",
+         "label": "Perguntas frequentes",
+         "icon": "help",
+         "child": "faq"
+        }
+       ]
+      },
+      {
+       "id": "lista",
+       "component": "List",
+       "dividers": true,
+       "gap": "3",
+       "children": {
+        "componentId": "item_integracao",
+        "path": "/integracoes"
+       }
+      },
+      {
+       "id": "item_integracao",
+       "component": "Row",
+       "justify": "spaceBetween",
+       "children": [
+        "item_info",
+        "item_controles"
+       ]
+      },
+      {
+       "id": "item_info",
+       "component": "Column",
+       "gap": "1",
+       "children": [
+        "item_nome",
+        "item_desc"
+       ]
+      },
+      {
+       "id": "item_nome",
+       "component": "Text",
+       "fontWeight": "semibold",
+       "text": {
+        "@path": "nome"
+       }
+      },
+      {
+       "id": "item_desc",
+       "component": "Text",
+       "variant": "body-small",
+       "tone": "muted",
+       "text": {
+        "@path": "descricao"
+       }
+      },
+      {
+       "id": "item_controles",
+       "component": "Row",
+       "gap": "3",
+       "children": [
+        "item_status",
+        "item_ativa",
+        "item_remover"
+       ]
+      },
+      {
+       "id": "item_status",
+       "component": "Badge",
+       "variant": "subtle",
+       "text": {
+        "@path": "statusTexto"
+       }
+      },
+      {
+       "id": "item_ativa",
+       "component": "Switch",
+       "label": "Ativa",
+       "value": {
+        "@path": "ativa"
+       }
+      },
+      {
+       "id": "item_remover",
+       "component": "Button",
+       "variant": "icon",
+       "child": "item_remover_icone",
+       "@accessibility": {
+        "label": {
+         "@call": "formatString",
+         "args": {
+          "value": "Remover ${nome}"
+         }
+        }
+       },
+       "action": {
+        "event": {
+         "name": "integracao.pedirRemocao",
+         "context": {
+          "id": {
+           "@path": "id"
+          },
+          "nome": {
+           "@path": "nome"
+          }
+         }
+        }
+       }
+      },
+      {
+       "id": "item_remover_icone",
+       "component": "Icon",
+       "icon": "trash"
+      },
+      {
+       "id": "faq",
+       "component": "Accordion",
+       "variant": "divided",
+       "children": [
+        "faq_1",
+        "faq_2"
+       ]
+      },
+      {
+       "id": "faq_1",
+       "component": "AccordionItem",
+       "value": "dados",
+       "title": "Quais dados a integração acessa?",
+       "child": "faq_1_txt"
+      },
+      {
+       "id": "faq_1_txt",
+       "component": "Text",
+       "text": "Somente os escopos listados na tela de autorização do provedor."
+      },
+      {
+       "id": "faq_2",
+       "component": "AccordionItem",
+       "value": "remover",
+       "title": "O que acontece ao remover?",
+       "child": "faq_2_txt"
+      },
+      {
+       "id": "faq_2_txt",
+       "component": "Text",
+       "text": "Os tokens são revogados na hora; o histórico importado é mantido por 30 dias."
+      },
+      {
+       "id": "confirmar",
+       "component": "Modal",
+       "variant": "confirmation",
+       "intent": "destructive",
+       "size": "sm",
+       "title": {
+        "@call": "formatString",
+        "args": {
+         "value": "Remover ${/ui/remocao/nome}?"
+        }
+       },
+       "description": "Os tokens de acesso serão revogados imediatamente.",
+       "confirmText": "Remover",
+       "cancelText": "Cancelar",
+       "open": {
+        "@path": "/ui/remocao/aberto"
+       },
+       "confirmAction": {
+        "event": {
+         "name": "integracao.remover",
+         "context": {
+          "id": {
+           "@path": "/ui/remocao/id"
+          }
+         }
+        }
+       },
+       "cancelAction": {
+        "event": {
+         "name": "integracao.cancelarRemocao",
+         "context": {
+          "id": {
+           "@path": "/ui/remocao/id"
+          }
+         }
+        }
+       }
+      }
+     ],
+     "dataModel": {
+      "ui": {
+       "aba": "conectadas",
+       "remocao": {
+        "aberto": false,
+        "id": null,
+        "nome": ""
+       }
+      },
+      "integracoes": [
+       {
+        "id": "slack",
+        "nome": "Slack",
+        "descricao": "Notificações em canais",
+        "statusTexto": "Sincronizado",
+        "ativa": true
+       },
+       {
+        "id": "drive",
+        "nome": "Google Drive",
+        "descricao": "Anexos de documentos",
+        "statusTexto": "Há 2 h",
+        "ativa": true
+       },
+       {
+        "id": "jira",
+        "nome": "Jira",
+        "descricao": "Abertura de tickets",
+        "statusTexto": "Pausada",
+        "ativa": false
+       }
+      ]
+     }
+    }
+   },
+   {
+    "version": "1.0",
+    "updateComponents": {
+     "surfaceId": "integracoes-c21",
+     "components": [
+      {
+       "id": "root",
+       "component": "Card",
+       "title": "Integrações",
+       "description": "Conecte ferramentas ao seu workspace.",
+       "variant": "outlined",
+       "child": "conteudo"
+      },
+      {
+       "id": "conteudo",
+       "component": "Column",
+       "gap": "4",
+       "children": [
+        "abas",
+        "confirmar"
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "version": "1.0",
+    "updateDataModel": {
+     "surfaceId": "integracoes-c21",
+     "path": "/ui/remocao",
+     "value": {
+      "aberto": true,
+      "id": "jira",
+      "nome": "Jira"
+     }
+    }
+   },
+   {
+    "version": "1.0",
+    "updateDataModel": {
+     "surfaceId": "integracoes-c21",
+     "path": "/integracoes/2",
+     "value": null
+    }
+   },
+   {
+    "version": "1.0",
+    "updateDataModel": {
+     "surfaceId": "integracoes-c21",
+     "path": "/ui/remocao/aberto",
+     "value": false
+    }
+   }
+  ],
+  "events": [
+   {
+    "version": "1.0",
+    "action": {
+     "name": "integracao.pedirRemocao",
+     "surfaceId": "integracoes-c21",
+     "sourceComponentId": "item_remover",
+     "timestamp": "2026-11-15T15:02:41.090Z",
+     "context": {
+      "id": "jira",
+      "nome": "Jira"
+     }
+    }
+   },
+   {
+    "version": "1.0",
+    "action": {
+     "name": "integracao.remover",
+     "surfaceId": "integracoes-c21",
+     "sourceComponentId": "confirmar",
+     "timestamp": "2026-11-15T15:02:47.318Z",
+     "context": {
+      "id": "jira"
+     }
+    }
+   }
+  ]
+ }
+]

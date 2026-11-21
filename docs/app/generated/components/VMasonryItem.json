@@ -1,0 +1,141 @@
+{
+ "name": "VMasonryItem",
+ "slug": "vmasonryitem",
+ "category": "layout",
+ "parent": "VMasonryGrid",
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/grid/VMasonryGrid/VMasonryItem.vue",
+ "typesFile": "src/components/grid/VMasonryGrid/VMasonryGrid.types.ts",
+ "storyFile": null,
+ "title": "MasonryItem",
+ "description": "Tile de uma VMasonryGrid: mídia, título, categoria e metadados numa célula de altura variável. O pai organiza as colunas sem buracos.",
+ "tagline": "",
+ "usageNotes": "Use o slot `media` para a imagem ou um bloco visual; `meta` complementa o rodapé. `likes` e `category` alimentam o chrome padrão quando você não substitui os slots.",
+ "example": "<script setup lang=\"ts\">\nimport { VMasonryGrid, VMasonryItem } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VMasonryGrid :cols=\"3\" :gap=\"6\">\n    <VMasonryItem id=\"mountains\" title=\"Montanhas\" category=\"Natureza\" :likes=\"342\">\n      <template #media>\n        <div style=\"height: 180px; background: var(--v-color-info-soft)\" />\n      </template>\n    </VMasonryItem>\n  </VMasonryGrid>\n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "id",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/grid/VMasonryGrid/VMasonryGrid.types.ts",
+   "default": null
+  },
+  {
+   "name": "title",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/grid/VMasonryGrid/VMasonryGrid.types.ts",
+   "default": null
+  },
+  {
+   "name": "category",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/grid/VMasonryGrid/VMasonryGrid.types.ts",
+   "default": null
+  },
+  {
+   "name": "selected",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VMasonryGrid/VMasonryGrid.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "interactive",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VMasonryGrid/VMasonryGrid.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "likes",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/grid/VMasonryGrid/VMasonryGrid.types.ts",
+   "default": null
+  }
+ ],
+ "events": [
+  {
+   "name": "click",
+   "payload": "event: MouseEvent | KeyboardEvent",
+   "description": ""
+  },
+  {
+   "name": "select",
+   "payload": "selected: boolean",
+   "description": ""
+  }
+ ],
+ "slots": [
+  {
+   "name": "media",
+   "props": []
+  },
+  {
+   "name": "meta",
+   "props": []
+  },
+  {
+   "name": "default",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "selected": false,
+  "interactive": true
+ },
+ "hasModel": false,
+ "stories": [],
+ "playgroundArgs": {
+  "id": "mountains",
+  "title": "Montanhas serenas",
+  "category": "Natureza",
+  "likes": 342
+ },
+ "docs": null,
+ "libCategory": "grid",
+ "navParent": "VMasonryGrid"
+}

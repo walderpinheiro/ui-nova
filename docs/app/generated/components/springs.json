@@ -1,0 +1,81 @@
+{
+ "name": "springs",
+ "slug": "springs",
+ "category": "composables",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "kind": "module",
+ "source": "src/motion/springs.ts",
+ "title": "Springs",
+ "description": "Utilitários de mola amortecida, sem DOM: um passo de integração (`springStep`), presets (`snappy`, `bouncy`, `critical`) e leituras visuais derivadas do progresso.",
+ "usageNotes": "Para animar um número reativo na interface, prefira `useSpringValue`, que já chama `springStep` a cada frame e respeita `prefers-reduced-motion`. Esta API serve quando você mesmo conduz o loop ou precisa dos presets/leituras.",
+ "example": "import { springStep, SPRING_PRESETS } from 'vueui-nova-kit'\n\nlet value = 0\nlet velocity = 0\nconst target = 1\nfunction tick() {\n  const step = springStep(value, target, velocity, 180, 18)\n  value = step.value\n  velocity = step.velocity\n}",
+ "returns": [
+  {
+   "name": "springStep",
+   "type": "(current, target, velocity, stiffness?, damping?, dt?) => { value, velocity }",
+   "description": "Avança um frame da mola amortecida."
+  },
+  {
+   "name": "SPRING_PRESETS",
+   "type": "{ snappy, bouncy, critical }",
+   "description": "Presets com visualDuration e bounce."
+  },
+  {
+   "name": "zetaFromBounce",
+   "type": "(bounce: number) => number",
+   "description": "Converte bounce no fator de amortecimento ζ."
+  },
+  {
+   "name": "springReadings",
+   "type": "(t, doneOpacity?, strikeLag?) => leituras visuais",
+   "description": "Escala, opacidade e offset derivados do progresso da mola."
+  }
+ ],
+ "demo": true,
+ "api": [
+  {
+   "kind": "type",
+   "name": "SpringConfig",
+   "signature": "export interface SpringConfig {\n  visualDuration: number\n  bounce: number\n}",
+   "description": "",
+   "exported": true
+  },
+  {
+   "kind": "const",
+   "name": "SPRING_PRESETS",
+   "signature": "SPRING_PRESETS = { snappy: { visualDuration: 0.16, bounce: 0.1 }, bouncy: { visualDuration: 0.2, bounce: 0.35 }, critical: { visualDuration: 0.24, bounce: 0 }, } as const satisfies Record<string, SpringConfig>",
+   "description": "Presets snappy, bouncy e critical (visualDuration e bounce).",
+   "exported": true
+  },
+  {
+   "kind": "function",
+   "name": "springStep",
+   "signature": "springStep(current: number, target: number, velocity: number, stiffness = 180, damping = 18, dt = 1 / 60): { value: number; velocity: number }",
+   "description": "Um passo de mola amortecida (sem dependências externas).",
+   "exported": true
+  },
+  {
+   "kind": "function",
+   "name": "zetaFromBounce",
+   "signature": "zetaFromBounce(bounce: number): number",
+   "description": "Converte o bounce de um preset no amortecimento ζ.",
+   "exported": true
+  },
+  {
+   "kind": "function",
+   "name": "springReadings",
+   "signature": "springReadings(t: number, doneOpacity = 0.62, strikeLag = 0.12): { fillScale: number boxScale: number tickOffset: number wordOpacity: number ruleScale: number }",
+   "description": "Leituras visuais (fillScale, boxScale, tickOffset, wordOpacity, ruleScale) a partir do progresso t.",
+   "exported": true
+  }
+ ],
+ "props": [],
+ "events": [],
+ "slots": [],
+ "stories": [],
+ "playgroundArgs": {},
+ "libCategory": "motion",
+ "navParent": null
+}

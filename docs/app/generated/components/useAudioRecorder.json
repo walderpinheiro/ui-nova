@@ -1,0 +1,84 @@
+{
+ "name": "useAudioRecorder",
+ "slug": "useaudiorecorder",
+ "category": "composables",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "kind": "module",
+ "source": "src/composables/useAudioRecorder.ts",
+ "title": "useAudioRecorder",
+ "description": "Captura de microfone para o VAudioRecorder: status, tempo, níveis (0–1) e o `blob` gravado via MediaRecorder.",
+ "usageNotes": "Ligue `status` à prop `state` do `VAudioRecorder` (começa em `idle` antes da primeira tomada). Trate permissão negada e navegadores sem `MediaRecorder` com `isAudioRecordingSupported()` e o `error` devolvido.",
+ "example": "<script setup lang=\"ts\">\nimport { VAudioRecorder, useAudioRecorder } from 'vueui-nova-kit'\n\nconst rec = useAudioRecorder()\n</script>\n\n<template>\n  <VAudioRecorder\n    v-if=\"rec.status.value !== 'idle'\"\n    :state=\"rec.status.value\"\n    :elapsed=\"rec.elapsed.value\"\n    :duration=\"rec.duration.value\"\n    :levels=\"rec.levels.value\"\n    @pause=\"rec.pause\"\n    @resume=\"rec.resume\"\n    @save=\"rec.save\"\n    @play=\"rec.play\"\n    @stop=\"rec.stop\"\n    @discard=\"rec.discard\"\n  />\n</template>",
+ "returns": [
+  {
+   "name": "status",
+   "type": "Ref<'idle' | 'recording' | 'paused' | 'ready' | 'playing'>",
+   "description": "Estado da captura; ligue à prop `state` do VAudioRecorder."
+  },
+  {
+   "name": "elapsed",
+   "type": "Ref<number>",
+   "description": "Segundos da tomada atual."
+  },
+  {
+   "name": "duration",
+   "type": "Ref<number>",
+   "description": "Duração do áudio salvo."
+  },
+  {
+   "name": "levels",
+   "type": "Ref<number[]>",
+   "description": "Amostras de amplitude 0–1 para a waveform."
+  },
+  {
+   "name": "blob",
+   "type": "Ref<Blob | null>",
+   "description": "Arquivo gravado após `save`."
+  },
+  {
+   "name": "error",
+   "type": "Ref<string | null>",
+   "description": "Falha de permissão ou de suporte do navegador."
+  }
+ ],
+ "demo": true,
+ "api": [
+  {
+   "kind": "type",
+   "name": "AudioRecorderStatus",
+   "signature": "export type AudioRecorderStatus = 'idle' | 'recording' | 'paused' | 'ready' | 'playing'",
+   "description": "",
+   "exported": true
+  },
+  {
+   "kind": "type",
+   "name": "UseAudioRecorderOptions",
+   "signature": "export interface UseAudioRecorderOptions {\n  \n  sampleRate?: number\n  mimeType?: string\n}",
+   "description": "",
+   "exported": true
+  },
+  {
+   "kind": "function",
+   "name": "isAudioRecordingSupported",
+   "signature": "isAudioRecordingSupported()",
+   "description": "Indica se o ambiente atual expõe MediaRecorder e getUserMedia.",
+   "exported": true
+  },
+  {
+   "kind": "function",
+   "name": "useAudioRecorder",
+   "signature": "useAudioRecorder(options: UseAudioRecorderOptions = {})",
+   "description": "Inicia a captura via getUserMedia + MediaRecorder e devolve estado reativo para o VAudioRecorder.",
+   "exported": true
+  }
+ ],
+ "props": [],
+ "events": [],
+ "slots": [],
+ "stories": [],
+ "playgroundArgs": {},
+ "libCategory": "motion",
+ "navParent": null
+}

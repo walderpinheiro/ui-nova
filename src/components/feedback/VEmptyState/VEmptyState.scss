@@ -1,0 +1,131 @@
+.v-empty-state {
+  @apply flex flex-col items-center text-center font-sans;
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--v-space-12) var(--v-space-4);
+  color: var(--v-color-text);
+  background: transparent;
+  border-radius: var(--v-radius-lg);
+  font-family: var(--v-font-family-sans);
+
+  &--compact {
+    padding: var(--v-space-6) var(--v-space-3);
+    gap: var(--v-space-2);
+  }
+
+  &--sm {
+    padding-block: var(--v-space-6);
+
+    .v-empty-state__illustration {
+      width: var(--v-space-16);
+      height: var(--v-space-16);
+    }
+
+    .v-empty-state__title {
+      font-size: var(--v-font-size-text-medium);
+      line-height: var(--v-line-height-text-medium);
+    }
+  }
+
+  &--lg {
+    padding-block: var(--v-space-16);
+
+    .v-empty-state__illustration {
+      width: calc(var(--v-space-16) + var(--v-space-8));
+      height: calc(var(--v-space-16) + var(--v-space-8));
+    }
+
+    .v-empty-state__title {
+      font-size: var(--v-font-size-heading-small);
+      line-height: var(--v-line-height-heading-small);
+    }
+  }
+
+  &--no-illustration {
+    .v-empty-state__illustration {
+      width: auto;
+      height: auto;
+      margin-bottom: var(--v-space-2);
+    }
+
+    .v-empty-state__icon {
+      width: var(--v-space-8);
+      height: var(--v-space-8);
+      background: transparent;
+      box-shadow: none;
+    }
+  }
+
+  &--disabled {
+    opacity: var(--v-state-disabled-opacity);
+    pointer-events: none;
+  }
+
+  &__illustration {
+    @apply inline-flex items-center justify-center;
+    width: calc(var(--v-space-16) + var(--v-space-4));
+    height: calc(var(--v-space-16) + var(--v-space-4));
+    margin-bottom: var(--v-space-4);
+    transition:
+      opacity var(--v-motion-normal) var(--v-ease-out),
+      transform var(--v-motion-slow) var(--v-ease-out);
+  }
+
+  &__icon {
+    @apply inline-flex items-center justify-center;
+    width: 100%;
+    height: 100%;
+    color: var(--v-color-primary-text);
+    background: color-mix(in srgb, var(--v-color-primary) 12%, var(--v-color-surface));
+    border-radius: var(--v-radius-lg);
+    box-shadow: var(--v-shadow-sm);
+  }
+
+  &__content {
+    @apply flex flex-col items-center;
+    gap: var(--v-space-2);
+    max-width: 28rem;
+
+    > * {
+      transition: opacity var(--v-motion-normal) var(--v-ease-out);
+    }
+
+    > *:nth-child(2) { transition-delay: var(--v-motion-fast); }
+    > *:nth-child(3) { transition-delay: var(--v-motion-normal); }
+  }
+
+  &__title {
+    @apply font-semibold;
+    margin: 0;
+    color: var(--v-color-text);
+    font-size: var(--v-font-size-text-large);
+    line-height: var(--v-line-height-text-large);
+  }
+
+  &__description {
+    margin: 0;
+    color: var(--v-color-text-muted);
+    font-size: var(--v-font-size-text-medium);
+    line-height: var(--v-line-height-text-medium);
+  }
+
+  &__actions {
+    margin-top: var(--v-space-2);
+    transition-delay: var(--v-motion-slow);
+  }
+
+  // O loader e um VSpinner; a animacao e o reduced-motion vem do proprio componente.
+  &__loader {
+    @apply inline-block;
+    margin-top: var(--v-space-3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v-empty-state,
+  .v-empty-state__illustration,
+  .v-empty-state__content > * {
+    transition: none;
+    animation: none;
+  }
+}

@@ -1,0 +1,626 @@
+{
+ "name": "VBarChart",
+ "slug": "vbarchart",
+ "category": "graficos",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/data/VBarChart/VBarChart.vue",
+ "typesFile": "src/components/data/VBarChart/VBarChart.types.ts",
+ "storyFile": "src/components/data/VBarChart/VBarChart.stories.ts",
+ "title": "BarChart",
+ "description": "Gráfico de barras verticais leve (sem dependências) para tendências curtas — barras em cápsula com destaque na barra ativa, como no hero do Clawback.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<VBarChart :data=\"months\" v-model:active=\"month\" interactive />",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "data",
+   "type": "VBarChartDatum[]",
+   "expandedType": "VBarChartDatum[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/data/VBarChart/VBarChart.types.ts",
+   "default": null
+  },
+  {
+   "name": "active",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "Index of the emphasized bar (`v-model:active`). Defaults to the last bar; `-1` emphasizes none.",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/data/VBarChart/VBarChart.types.ts",
+   "default": "undefined"
+  },
+  {
+   "name": "height",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "Plot height in px (labels excluded).",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/data/VBarChart/VBarChart.types.ts",
+   "default": "120",
+   "defaultValue": 120
+  },
+  {
+   "name": "variant",
+   "type": "VBarChartVariant",
+   "expandedType": "VBarChartVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "pill",
+     "solid"
+    ]
+   },
+   "declaredIn": "src/components/data/VBarChart/VBarChart.types.ts",
+   "default": "\"pill\"",
+   "defaultValue": "pill"
+  },
+  {
+   "name": "tone",
+   "type": "VBarChartTone",
+   "expandedType": "VBarChartTone",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "primary",
+     "neutral",
+     "inverse"
+    ]
+   },
+   "declaredIn": "src/components/data/VBarChart/VBarChart.types.ts",
+   "default": "\"primary\"",
+   "defaultValue": "primary"
+  },
+  {
+   "name": "showValue",
+   "type": "VBarChartValueMode",
+   "expandedType": "VBarChartValueMode",
+   "required": false,
+   "description": "Which bars show their value above them.",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "none",
+     "active",
+     "all"
+    ]
+   },
+   "declaredIn": "src/components/data/VBarChart/VBarChart.types.ts",
+   "default": "\"active\"",
+   "defaultValue": "active"
+  },
+  {
+   "name": "showLabels",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/data/VBarChart/VBarChart.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "interactive",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Bars become buttons that set `active` on click/focus.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/data/VBarChart/VBarChart.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "max",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/data/VBarChart/VBarChart.types.ts",
+   "default": null
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/data/VBarChart/VBarChart.types.ts",
+   "default": null
+  },
+  {
+   "name": "dataTestId",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/data/VBarChart/VBarChart.types.ts",
+   "default": null
+  }
+ ],
+ "events": [
+  {
+   "name": "update:active",
+   "payload": "index: number",
+   "description": ""
+  },
+  {
+   "name": "select",
+   "payload": "datum: VBarChartDatum, index: number",
+   "description": ""
+  }
+ ],
+ "slots": [],
+ "defaults": {
+  "height": 120,
+  "variant": "pill",
+  "tone": "primary",
+  "showValue": "active",
+  "showLabels": true,
+  "interactive": false
+ },
+ "hasModel": false,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Destaca a última barra.",
+   "args": {
+    "data": [
+     {
+      "label": "Jan",
+      "value": 22,
+      "display": "$22K"
+     },
+     {
+      "label": "Feb",
+      "value": 26,
+      "display": "$26K"
+     },
+     {
+      "label": "Mar",
+      "value": 24,
+      "display": "$24K"
+     },
+     {
+      "label": "Apr",
+      "value": 31,
+      "display": "$31K"
+     },
+     {
+      "label": "May",
+      "value": 35,
+      "display": "$35K"
+     },
+     {
+      "label": "Jun",
+      "value": 40,
+      "display": "$40K"
+     },
+     {
+      "label": "Jul",
+      "value": 46,
+      "display": "$46K"
+     },
+     {
+      "label": "Aug",
+      "value": 58,
+      "display": "$58K"
+     },
+     {
+      "label": "Sep",
+      "value": 84.6,
+      "display": "$84.6K"
+     }
+    ],
+    "height": 120,
+    "variant": "pill",
+    "tone": "primary",
+    "showValue": "active",
+    "showLabels": true,
+    "interactive": false
+   },
+   "render": null
+  },
+  {
+   "key": "Interactive",
+   "name": "Interactive",
+   "description": "Variação **Interativa** com `v-model:active`: clique/foque uma barra.",
+   "args": {
+    "data": [
+     {
+      "label": "Jan",
+      "value": 22,
+      "display": "$22K"
+     },
+     {
+      "label": "Feb",
+      "value": 26,
+      "display": "$26K"
+     },
+     {
+      "label": "Mar",
+      "value": 24,
+      "display": "$24K"
+     },
+     {
+      "label": "Apr",
+      "value": 31,
+      "display": "$31K"
+     },
+     {
+      "label": "May",
+      "value": 35,
+      "display": "$35K"
+     },
+     {
+      "label": "Jun",
+      "value": 40,
+      "display": "$40K"
+     },
+     {
+      "label": "Jul",
+      "value": 46,
+      "display": "$46K"
+     },
+     {
+      "label": "Aug",
+      "value": 58,
+      "display": "$58K"
+     },
+     {
+      "label": "Sep",
+      "value": 84.6,
+      "display": "$84.6K"
+     }
+    ],
+    "height": 120,
+    "variant": "pill",
+    "tone": "primary",
+    "showValue": "active",
+    "showLabels": true,
+    "interactive": false
+   },
+   "render": {
+    "template": "<div>\n      <VBarChart v-bind=\"args\" v-model:active=\"active\" interactive />\n      <p style=\"margin-top:12px;font:12px var(--v-font-family-sans);color:var(--v-color-text-muted)\">Ativo: {{ args.data[active]?.label }}</p>\n    </div>",
+    "state": {
+     "args": {
+      "data": [
+       {
+        "label": "Jan",
+        "value": 22,
+        "display": "$22K"
+       },
+       {
+        "label": "Feb",
+        "value": 26,
+        "display": "$26K"
+       },
+       {
+        "label": "Mar",
+        "value": 24,
+        "display": "$24K"
+       },
+       {
+        "label": "Apr",
+        "value": 31,
+        "display": "$31K"
+       },
+       {
+        "label": "May",
+        "value": 35,
+        "display": "$35K"
+       },
+       {
+        "label": "Jun",
+        "value": 40,
+        "display": "$40K"
+       },
+       {
+        "label": "Jul",
+        "value": 46,
+        "display": "$46K"
+       },
+       {
+        "label": "Aug",
+        "value": 58,
+        "display": "$58K"
+       },
+       {
+        "label": "Sep",
+        "value": 84.6,
+        "display": "$84.6K"
+       }
+      ],
+      "height": 120,
+      "variant": "pill",
+      "tone": "primary",
+      "showValue": "active",
+      "showLabels": true,
+      "interactive": false
+     },
+     "active": 8
+    },
+    "kinds": {
+     "args": "plain",
+     "active": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "InverseOnGradient",
+   "name": "Inverse On Gradient",
+   "description": "Variação **Inverse** sobre gradiente (hero do Clawback/Carrier).",
+   "args": {
+    "data": [
+     {
+      "label": "Jan",
+      "value": 22,
+      "display": "$22K"
+     },
+     {
+      "label": "Feb",
+      "value": 26,
+      "display": "$26K"
+     },
+     {
+      "label": "Mar",
+      "value": 24,
+      "display": "$24K"
+     },
+     {
+      "label": "Apr",
+      "value": 31,
+      "display": "$31K"
+     },
+     {
+      "label": "May",
+      "value": 35,
+      "display": "$35K"
+     },
+     {
+      "label": "Jun",
+      "value": 40,
+      "display": "$40K"
+     },
+     {
+      "label": "Jul",
+      "value": 46,
+      "display": "$46K"
+     },
+     {
+      "label": "Aug",
+      "value": 58,
+      "display": "$58K"
+     },
+     {
+      "label": "Sep",
+      "value": 84.6,
+      "display": "$84.6K"
+     }
+    ],
+    "height": 120,
+    "variant": "pill",
+    "tone": "inverse",
+    "showValue": "active",
+    "showLabels": true,
+    "interactive": false
+   },
+   "render": {
+    "template": "<div style=\"padding:24px;border-radius:20px;background:linear-gradient(135deg,#c7d7fe,#7aa2f7);\">\n      <VBarChart v-bind=\"args\" />\n    </div>",
+    "state": {
+     "args": {
+      "data": [
+       {
+        "label": "Jan",
+        "value": 22,
+        "display": "$22K"
+       },
+       {
+        "label": "Feb",
+        "value": 26,
+        "display": "$26K"
+       },
+       {
+        "label": "Mar",
+        "value": 24,
+        "display": "$24K"
+       },
+       {
+        "label": "Apr",
+        "value": 31,
+        "display": "$31K"
+       },
+       {
+        "label": "May",
+        "value": 35,
+        "display": "$35K"
+       },
+       {
+        "label": "Jun",
+        "value": 40,
+        "display": "$40K"
+       },
+       {
+        "label": "Jul",
+        "value": 46,
+        "display": "$46K"
+       },
+       {
+        "label": "Aug",
+        "value": 58,
+        "display": "$58K"
+       },
+       {
+        "label": "Sep",
+        "value": 84.6,
+        "display": "$84.6K"
+       }
+      ],
+      "height": 120,
+      "variant": "pill",
+      "tone": "inverse",
+      "showValue": "active",
+      "showLabels": true,
+      "interactive": false
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "SolidNeutral",
+   "name": "Solid Neutral",
+   "description": "Variação **Sólida neutra** com todos os valores.",
+   "args": {
+    "data": [
+     {
+      "label": "Apr",
+      "value": 31,
+      "display": "$31K"
+     },
+     {
+      "label": "May",
+      "value": 35,
+      "display": "$35K"
+     },
+     {
+      "label": "Jun",
+      "value": 40,
+      "display": "$40K"
+     },
+     {
+      "label": "Jul",
+      "value": 46,
+      "display": "$46K"
+     },
+     {
+      "label": "Aug",
+      "value": 58,
+      "display": "$58K"
+     },
+     {
+      "label": "Sep",
+      "value": 84.6,
+      "display": "$84.6K"
+     }
+    ],
+    "height": 100,
+    "variant": "solid",
+    "tone": "neutral",
+    "showValue": "all",
+    "showLabels": true,
+    "interactive": false
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "data": [
+   {
+    "label": "Jan",
+    "value": 22,
+    "display": "$22K"
+   },
+   {
+    "label": "Feb",
+    "value": 26,
+    "display": "$26K"
+   },
+   {
+    "label": "Mar",
+    "value": 24,
+    "display": "$24K"
+   },
+   {
+    "label": "Apr",
+    "value": 31,
+    "display": "$31K"
+   },
+   {
+    "label": "May",
+    "value": 35,
+    "display": "$35K"
+   },
+   {
+    "label": "Jun",
+    "value": 40,
+    "display": "$40K"
+   },
+   {
+    "label": "Jul",
+    "value": 46,
+    "display": "$46K"
+   },
+   {
+    "label": "Aug",
+    "value": 58,
+    "display": "$58K"
+   },
+   {
+    "label": "Sep",
+    "value": 84.6,
+    "display": "$84.6K"
+   }
+  ],
+  "height": 120,
+  "variant": "pill",
+  "tone": "primary",
+  "showValue": "active",
+  "showLabels": true,
+  "interactive": false
+ },
+ "docs": null,
+ "libCategory": "data",
+ "navParent": null
+}

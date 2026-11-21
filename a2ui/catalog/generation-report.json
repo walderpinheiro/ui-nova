@@ -1,0 +1,759 @@
+{
+  "icons": 127,
+  "components": [
+    {
+      "name": "VIcon",
+      "a2ui": "Icon",
+      "props": 3
+    },
+    {
+      "name": "VKbd",
+      "a2ui": "Kbd",
+      "props": 3
+    },
+    {
+      "name": "VTag",
+      "a2ui": "Tag",
+      "props": 11
+    },
+    {
+      "name": "VButton",
+      "a2ui": "Button",
+      "props": 9
+    },
+    {
+      "name": "VTextInput",
+      "a2ui": "TextInput",
+      "props": 19
+    },
+    {
+      "name": "VTextarea",
+      "a2ui": "Textarea",
+      "props": 15
+    },
+    {
+      "name": "VNumberInput",
+      "a2ui": "NumberInput",
+      "props": 16
+    },
+    {
+      "name": "VSelect",
+      "a2ui": "Select",
+      "props": 9
+    },
+    {
+      "name": "VRadioGroup",
+      "a2ui": "RadioGroup",
+      "props": 10
+    },
+    {
+      "name": "VCheckbox",
+      "a2ui": "Checkbox",
+      "props": 10
+    },
+    {
+      "name": "VSwitch",
+      "a2ui": "Switch",
+      "props": 6
+    },
+    {
+      "name": "VSlider",
+      "a2ui": "Slider",
+      "props": 13
+    },
+    {
+      "name": "VDatePicker",
+      "a2ui": "DatePicker",
+      "props": 13
+    },
+    {
+      "name": "VSegmentedControl",
+      "a2ui": "SegmentedControl",
+      "props": 7
+    },
+    {
+      "name": "VTagInput",
+      "a2ui": "TagInput",
+      "props": 15
+    },
+    {
+      "name": "VSearchField",
+      "a2ui": "SearchField",
+      "props": 14
+    },
+    {
+      "name": "VDateRangePicker",
+      "a2ui": "DateRangePicker",
+      "props": 13
+    },
+    {
+      "name": "VTimeRange",
+      "a2ui": "TimeRange",
+      "props": 11
+    },
+    {
+      "name": "VColorPicker",
+      "a2ui": "ColorPicker",
+      "props": 9
+    },
+    {
+      "name": "VPasswordInput",
+      "a2ui": "PasswordInput",
+      "props": 14
+    },
+    {
+      "name": "VOtpInput",
+      "a2ui": "OtpInput",
+      "props": 15
+    },
+    {
+      "name": "VTabs",
+      "a2ui": "Tabs",
+      "props": 7
+    },
+    {
+      "name": "VStepper",
+      "a2ui": "Stepper",
+      "props": 8
+    },
+    {
+      "name": "VBreadcrumb",
+      "a2ui": "Breadcrumb",
+      "props": 6
+    },
+    {
+      "name": "VPagination",
+      "a2ui": "Pagination",
+      "props": 18
+    },
+    {
+      "name": "VActionList",
+      "a2ui": "ActionList",
+      "props": 7
+    },
+    {
+      "name": "VDropdownMenu",
+      "a2ui": "DropdownMenu",
+      "props": 14
+    },
+    {
+      "name": "VTreeNavigation",
+      "a2ui": "TreeNavigation",
+      "props": 11
+    },
+    {
+      "name": "VCard",
+      "a2ui": "Card",
+      "props": 12
+    },
+    {
+      "name": "VSection",
+      "a2ui": "Section",
+      "props": 10
+    },
+    {
+      "name": "VPanel",
+      "a2ui": "Panel",
+      "props": 12
+    },
+    {
+      "name": "VSheet",
+      "a2ui": "Sheet",
+      "props": 15
+    },
+    {
+      "name": "VDialog",
+      "a2ui": "Modal",
+      "props": 18
+    },
+    {
+      "name": "VDrawer",
+      "a2ui": "Drawer",
+      "props": 16
+    },
+    {
+      "name": "VAlert",
+      "a2ui": "Alert",
+      "props": 10
+    },
+    {
+      "name": "VBanner",
+      "a2ui": "Banner",
+      "props": 15
+    },
+    {
+      "name": "VBadge",
+      "a2ui": "Badge",
+      "props": 11
+    },
+    {
+      "name": "VProgress",
+      "a2ui": "Progress",
+      "props": 7
+    },
+    {
+      "name": "VSpinner",
+      "a2ui": "Spinner",
+      "props": 7
+    },
+    {
+      "name": "VSkeleton",
+      "a2ui": "Skeleton",
+      "props": 6
+    },
+    {
+      "name": "VEmptyState",
+      "a2ui": "EmptyState",
+      "props": 11
+    },
+    {
+      "name": "VStatusMark",
+      "a2ui": "StatusMark",
+      "props": 4
+    },
+    {
+      "name": "VAgentChip",
+      "a2ui": "AgentChip",
+      "props": 6
+    },
+    {
+      "name": "VThoughtLine",
+      "a2ui": "ThoughtLine",
+      "props": 5
+    },
+    {
+      "name": "VAccordion",
+      "a2ui": "Accordion",
+      "props": 8
+    },
+    {
+      "name": "VAccordionItem",
+      "a2ui": "AccordionItem",
+      "props": 5
+    },
+    {
+      "name": "VToast",
+      "a2ui": "Toast",
+      "props": 12
+    },
+    {
+      "name": "VTooltip",
+      "a2ui": "Tooltip",
+      "props": 9
+    },
+    {
+      "name": "VNotificationItem",
+      "a2ui": "NotificationItem",
+      "props": 17
+    },
+    {
+      "name": "VStatCard",
+      "a2ui": "StatCard",
+      "props": 13
+    },
+    {
+      "name": "VDescriptionList",
+      "a2ui": "DescriptionList",
+      "props": 7
+    },
+    {
+      "name": "VTimeline",
+      "a2ui": "Timeline",
+      "props": 4
+    },
+    {
+      "name": "VBarList",
+      "a2ui": "BarList",
+      "props": 8
+    },
+    {
+      "name": "VBarChart",
+      "a2ui": "BarChart",
+      "props": 11
+    },
+    {
+      "name": "VFunnelChart",
+      "a2ui": "FunnelChart",
+      "props": 5
+    },
+    {
+      "name": "VDiffStat",
+      "a2ui": "DiffStat",
+      "props": 6
+    },
+    {
+      "name": "VDateTile",
+      "a2ui": "DateTile",
+      "props": 7
+    },
+    {
+      "name": "VFlowPath",
+      "a2ui": "FlowPath",
+      "props": 4
+    },
+    {
+      "name": "VTable",
+      "a2ui": "Table",
+      "props": 12
+    },
+    {
+      "name": "VAvatar",
+      "a2ui": "Avatar",
+      "props": 10
+    },
+    {
+      "name": "VGroupAvatar",
+      "a2ui": "GroupAvatar",
+      "props": 5
+    },
+    {
+      "name": "VImageGallery",
+      "a2ui": "ImageGallery",
+      "props": 10
+    },
+    {
+      "name": "VCardGrid",
+      "a2ui": "CardGrid",
+      "props": 5
+    },
+    {
+      "name": "VAutoLayoutGrid",
+      "a2ui": "AutoLayoutGrid",
+      "props": 8
+    },
+    {
+      "name": "VAutoLayoutGridItem",
+      "a2ui": "AutoLayoutGridItem",
+      "props": 8
+    },
+    {
+      "name": "VMasonryGrid",
+      "a2ui": "MasonryGrid",
+      "props": 7
+    },
+    {
+      "name": "VMasonryItem",
+      "a2ui": "MasonryItem",
+      "props": 8
+    },
+    {
+      "name": "VDashboardRow",
+      "a2ui": "DashboardRow",
+      "props": 13
+    },
+    {
+      "name": "VDashboardColumn",
+      "a2ui": "DashboardColumn",
+      "props": 11
+    },
+    {
+      "name": "VWidgetCell",
+      "a2ui": "WidgetCell",
+      "props": 30
+    },
+    {
+      "name": "VThumbnailGrid",
+      "a2ui": "ThumbnailGrid",
+      "props": 10
+    }
+  ],
+  "excludedNonSerializable": {
+    "VTagInput": [
+      "validateTag"
+    ],
+    "VTreeNavigation": [
+      "loadChildren"
+    ]
+  },
+  "excludedByDecision": {
+    "VKbd": [
+      "dataTestId"
+    ],
+    "VTag": [
+      "leaving",
+      "ariaLabel",
+      "dataTestId",
+      "removeTestId"
+    ],
+    "VButton": [
+      "type",
+      "ariaLabel",
+      "motion",
+      "microInteraction",
+      "undoWindow",
+      "holdDuration",
+      "favoriteCount"
+    ],
+    "VTextInput": [
+      "modelValue",
+      "name",
+      "id",
+      "autocomplete"
+    ],
+    "VTextarea": [
+      "modelValue",
+      "name",
+      "id"
+    ],
+    "VNumberInput": [
+      "modelValue",
+      "name",
+      "id",
+      "motion"
+    ],
+    "VSelect": [
+      "modelValue",
+      "leadingIcon",
+      "clearValue",
+      "id",
+      "motion",
+      "teleport"
+    ],
+    "VRadioGroup": [
+      "modelValue",
+      "name",
+      "id",
+      "motion"
+    ],
+    "VCheckbox": [
+      "modelValue",
+      "motion",
+      "strikeThrough",
+      "doneOpacity",
+      "name",
+      "id",
+      "value",
+      "linkHref",
+      "linkLabel"
+    ],
+    "VSwitch": [
+      "modelValue",
+      "name",
+      "id",
+      "showIcon",
+      "ariaLabel",
+      "motion"
+    ],
+    "VSlider": [
+      "modelValue",
+      "ariaLabel",
+      "id",
+      "motion",
+      "trackBackground"
+    ],
+    "VDatePicker": [
+      "modelValue",
+      "range",
+      "rangeValue",
+      "disabledDates",
+      "eventDates",
+      "preset",
+      "presets"
+    ],
+    "VSegmentedControl": [
+      "modelValue",
+      "ariaLabel",
+      "motion"
+    ],
+    "VTagInput": [
+      "modelValue",
+      "ariaLabel",
+      "id"
+    ],
+    "VSearchField": [
+      "modelValue",
+      "shortcut",
+      "shortcutKeys",
+      "name",
+      "id",
+      "autocomplete",
+      "ariaLabel",
+      "inputTestId",
+      "clearTestId",
+      "shortcutTestId",
+      "extraInputAttrs"
+    ],
+    "VDateRangePicker": [
+      "modelValue",
+      "presets",
+      "disabledDates"
+    ],
+    "VTimeRange": [
+      "start",
+      "end",
+      "dataTestId"
+    ],
+    "VColorPicker": [
+      "modelValue",
+      "recentColors",
+      "selected"
+    ],
+    "VPasswordInput": [
+      "modelValue",
+      "name",
+      "id",
+      "autocomplete"
+    ],
+    "VOtpInput": [
+      "modelValue",
+      "ariaLabel",
+      "id",
+      "motion"
+    ],
+    "VTabs": [
+      "modelValue",
+      "items",
+      "panels",
+      "ariaLabel"
+    ],
+    "VStepper": [
+      "modelValue",
+      "ariaLabel"
+    ],
+    "VBreadcrumb": [
+      "ariaLabel"
+    ],
+    "VPagination": [
+      "modelValue",
+      "pageSize",
+      "ariaLabel"
+    ],
+    "VActionList": [
+      "ariaLabel",
+      "dataTestId"
+    ],
+    "VDropdownMenu": [
+      "modelValue",
+      "value",
+      "ariaLabel",
+      "teleport"
+    ],
+    "VTreeNavigation": [
+      "active",
+      "expandedKeys",
+      "iconField",
+      "lazy",
+      "ariaLabel"
+    ],
+    "VCard": [
+      "badge",
+      "mediaPlacement",
+      "refineFrame",
+      "ariaLabel",
+      "motion"
+    ],
+    "VSection": [
+      "ariaLabel"
+    ],
+    "VPanel": [
+      "open",
+      "modelValue",
+      "ariaLabel"
+    ],
+    "VSheet": [
+      "open",
+      "modelValue",
+      "disabled",
+      "ariaLabel",
+      "ariaDescribedby",
+      "rootClass",
+      "surfaceClass",
+      "testIds",
+      "rootDataAttrs"
+    ],
+    "VDialog": [
+      "modelValue",
+      "open",
+      "disabled",
+      "ariaLabel",
+      "ariaDescribedby"
+    ],
+    "VDrawer": [
+      "modelValue",
+      "open",
+      "disabled",
+      "ariaLabel",
+      "ariaDescribedby"
+    ],
+    "VAlert": [
+      "modelValue",
+      "ariaLabel"
+    ],
+    "VBanner": [
+      "modelValue",
+      "ariaLabel"
+    ],
+    "VBadge": [
+      "interactive",
+      "removable",
+      "leaving",
+      "selected",
+      "ariaLabel",
+      "removeLabel",
+      "animate",
+      "dataTestId",
+      "removeTestId"
+    ],
+    "VProgress": [
+      "ariaLabel",
+      "dataTestId"
+    ],
+    "VSpinner": [
+      "color",
+      "inheritColor",
+      "ariaLabel",
+      "paused",
+      "latticeSize",
+      "verb",
+      "resolved"
+    ],
+    "VSkeleton": [
+      "paused",
+      "ariaLabel"
+    ],
+    "VEmptyState": [
+      "ariaLabel"
+    ],
+    "VStatusMark": [
+      "motion"
+    ],
+    "VAgentChip": [
+      "motion",
+      "ariaLabel"
+    ],
+    "VThoughtLine": [
+      "motion",
+      "ariaLabel"
+    ],
+    "VAccordion": [
+      "modelValue",
+      "ariaLabel"
+    ],
+    "VAccordionItem": [
+      "id",
+      "ariaLabel"
+    ],
+    "VToast": [
+      "ariaLabel",
+      "modelValue",
+      "motion"
+    ],
+    "VTooltip": [
+      "ariaLabel",
+      "motion",
+      "warmGroup",
+      "open"
+    ],
+    "VNotificationItem": [
+      "unread",
+      "showMenu",
+      "ariaLabel",
+      "menuLabel"
+    ],
+    "VStatCard": [
+      "dataTestId"
+    ],
+    "VDescriptionList": [
+      "ariaLabel",
+      "dataTestId"
+    ],
+    "VTimeline": [
+      "ariaLabel",
+      "dataTestId"
+    ],
+    "VBarList": [
+      "ariaLabel",
+      "dataTestId"
+    ],
+    "VBarChart": [
+      "ariaLabel",
+      "dataTestId"
+    ],
+    "VFunnelChart": [
+      "ariaLabel",
+      "dataTestId"
+    ],
+    "VDiffStat": [
+      "dataTestId"
+    ],
+    "VDateTile": [
+      "dataTestId"
+    ],
+    "VFlowPath": [
+      "ariaLabel",
+      "dataTestId"
+    ],
+    "VTable": [
+      "rowActions",
+      "selectable",
+      "multiple",
+      "selected",
+      "sort",
+      "search",
+      "showToolbar",
+      "showActions",
+      "expandedRow",
+      "dataTestId"
+    ],
+    "VAvatar": [
+      "selectable",
+      "selected",
+      "ariaLabel",
+      "dataTestId"
+    ],
+    "VGroupAvatar": [
+      "dataTestId"
+    ],
+    "VImageGallery": [
+      "modelValue",
+      "dataTestId"
+    ],
+    "VCardGrid": [
+      "ariaLabel"
+    ],
+    "VAutoLayoutGrid": [
+      "behavior",
+      "ariaLabel"
+    ],
+    "VAutoLayoutGridItem": [
+      "id",
+      "dragging"
+    ],
+    "VMasonryGrid": [
+      "ariaLabel"
+    ],
+    "VMasonryItem": [
+      "id"
+    ],
+    "VDashboardRow": [
+      "selectable",
+      "selected",
+      "dropTarget",
+      "ariaLabel"
+    ],
+    "VDashboardColumn": [
+      "width",
+      "minWidth",
+      "maxWidth",
+      "resizable",
+      "collapsed",
+      "draggable",
+      "droppable",
+      "dropTarget",
+      "dropLabel",
+      "addLabel",
+      "selected",
+      "ariaLabel"
+    ],
+    "VWidgetCell": [
+      "footerHref",
+      "draggable",
+      "selected",
+      "ariaLabel"
+    ],
+    "VThumbnailGrid": [
+      "modelValue",
+      "ariaLabel"
+    ]
+  }
+}

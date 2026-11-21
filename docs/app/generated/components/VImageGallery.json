@@ -1,0 +1,739 @@
+{
+ "name": "VImageGallery",
+ "slug": "vimagegallery",
+ "category": "midia",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/images/VImageGallery/VImageGallery.vue",
+ "typesFile": "src/components/images/VImageGallery/VImageGallery.types.ts",
+ "storyFile": "src/components/images/VImageGallery/VImageGallery.stories.ts",
+ "title": "ImageGallery",
+ "description": "Exibir coleções de imagens num layout limpo e flexível, com apresentação por miniaturas, seleção (simples ou múltipla) e pré-visualização expandida (lightbox) com animações suaves. Casos de uso citados: portfólios, showcases de produto e media libraries. Combina três capacidades: apresentação visual, seleção e expansão.",
+ "tagline": "Visual collection and preview",
+ "usageNotes": "",
+ "example": "<template>\n  <VImageGallery\n    :images=\"images\"\n    layout=\"grid\"\n    :selectable=\"true\"\n    :multiple=\"true\"\n    @select=\"onSelect\"\n  />\n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "images",
+   "type": "VGalleryImage[]",
+   "expandedType": "VGalleryImage[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/images/VImageGallery/VImageGallery.types.ts",
+   "default": "[]",
+   "defaultValue": []
+  },
+  {
+   "name": "layout",
+   "type": "VImageGalleryLayout",
+   "expandedType": "VImageGalleryLayout",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "grid",
+     "masonry",
+     "carousel"
+    ]
+   },
+   "declaredIn": "src/components/images/VImageGallery/VImageGallery.types.ts",
+   "default": "\"grid\"",
+   "defaultValue": "grid"
+  },
+  {
+   "name": "size",
+   "type": "VImageGallerySize",
+   "expandedType": "VImageGallerySize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/images/VImageGallery/VImageGallery.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "selectable",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/images/VImageGallery/VImageGallery.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "multiple",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/images/VImageGallery/VImageGallery.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "modelValue",
+   "type": "number[]",
+   "expandedType": "number[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/images/VImageGallery/VImageGallery.types.ts",
+   "default": null
+  },
+  {
+   "name": "loading",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/images/VImageGallery/VImageGallery.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "columns",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/images/VImageGallery/VImageGallery.types.ts",
+   "default": null
+  },
+  {
+   "name": "dataTestId",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/images/VImageGallery/VImageGallery.types.ts",
+   "default": null
+  }
+ ],
+ "events": [
+  {
+   "name": "select",
+   "payload": "{ indices: number[]; image: { src: string; alt: string } }",
+   "description": ""
+  },
+  {
+   "name": "update:modelValue",
+   "payload": "number[]",
+   "description": ""
+  },
+  {
+   "name": "open",
+   "payload": "number",
+   "description": ""
+  },
+  {
+   "name": "close",
+   "payload": "",
+   "description": ""
+  }
+ ],
+ "slots": [
+  {
+   "name": "lightbox",
+   "props": [
+    "image"
+   ]
+  }
+ ],
+ "defaults": {
+  "images": [],
+  "layout": "grid",
+  "size": "md",
+  "selectable": false,
+  "multiple": false,
+  "loading": false
+ },
+ "hasModel": true,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo.",
+   "args": {
+    "images": [
+     {
+      "src": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=400&fit=crop",
+      "alt": "Mountain lake"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1613395877344-13d4a8e0d49c?w=400&h=400&fit=crop",
+      "alt": "Santorini"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=400&h=400&fit=crop",
+      "alt": "Desert palm"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1552053831-71594a27632d?w=400&h=400&fit=crop",
+      "alt": "Golden retriever"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400&h=400&fit=crop",
+      "alt": "Forest"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=400&fit=crop",
+      "alt": "Beach"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1522383225653-ed111181a951?w=400&h=400&fit=crop",
+      "alt": "Cherry blossom"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=400&h=400&fit=crop",
+      "alt": "City building"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400&h=400&fit=crop",
+      "alt": "Mountain valley"
+     }
+    ],
+    "layout": "grid",
+    "size": "md",
+    "selectable": true,
+    "multiple": true
+   },
+   "render": null
+  },
+  {
+   "key": "Hero",
+   "name": "Hero",
+   "description": "Variação **Hero**. Props: `layout=\"grid\"`, `selectable=true`, `multiple=true`.",
+   "args": {
+    "images": [
+     {
+      "src": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=400&fit=crop",
+      "alt": "Mountain lake"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1613395877344-13d4a8e0d49c?w=400&h=400&fit=crop",
+      "alt": "Santorini"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=400&h=400&fit=crop",
+      "alt": "Desert palm"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1552053831-71594a27632d?w=400&h=400&fit=crop",
+      "alt": "Golden retriever"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400&h=400&fit=crop",
+      "alt": "Forest"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=400&fit=crop",
+      "alt": "Beach"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1522383225653-ed111181a951?w=400&h=400&fit=crop",
+      "alt": "Cherry blossom"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=400&h=400&fit=crop",
+      "alt": "City building"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400&h=400&fit=crop",
+      "alt": "Mountain valley"
+     }
+    ],
+    "layout": "grid",
+    "size": "md",
+    "selectable": true,
+    "multiple": true
+   },
+   "render": null
+  },
+  {
+   "key": "Variants",
+   "name": "Variants",
+   "description": "Variação **Variantes**.",
+   "args": {
+    "images": [
+     {
+      "src": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=400&fit=crop",
+      "alt": "Mountain lake"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1613395877344-13d4a8e0d49c?w=400&h=400&fit=crop",
+      "alt": "Santorini"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=400&h=400&fit=crop",
+      "alt": "Desert palm"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1552053831-71594a27632d?w=400&h=400&fit=crop",
+      "alt": "Golden retriever"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400&h=400&fit=crop",
+      "alt": "Forest"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=400&fit=crop",
+      "alt": "Beach"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1522383225653-ed111181a951?w=400&h=400&fit=crop",
+      "alt": "Cherry blossom"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=400&h=400&fit=crop",
+      "alt": "City building"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400&h=400&fit=crop",
+      "alt": "Mountain valley"
+     }
+    ],
+    "layout": "grid",
+    "size": "md",
+    "selectable": true,
+    "multiple": true
+   },
+   "render": {
+    "template": "<div style=\"display:grid;gap:24px\">\n  <VImageGallery :images=\"images\" layout=\"grid\" data-test-id=\"docs-image-gallery-variant-grid\" />\n  <VImageGallery :images=\"images.slice(0,6)\" layout=\"masonry\" data-test-id=\"docs-image-gallery-variant-masonry\" />\n  <VImageGallery :images=\"images\" layout=\"carousel\" data-test-id=\"docs-image-gallery-variant-carousel\" />\n  <VImageGallery :images=\"images\" layout=\"grid\" selectable multiple data-test-id=\"docs-image-gallery-variant-selectable\" />\n</div>",
+    "state": {
+     "images": [
+      {
+       "src": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=400&fit=crop",
+       "alt": "Mountain lake"
+      },
+      {
+       "src": "https://images.unsplash.com/photo-1613395877344-13d4a8e0d49c?w=400&h=400&fit=crop",
+       "alt": "Santorini"
+      },
+      {
+       "src": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=400&h=400&fit=crop",
+       "alt": "Desert palm"
+      },
+      {
+       "src": "https://images.unsplash.com/photo-1552053831-71594a27632d?w=400&h=400&fit=crop",
+       "alt": "Golden retriever"
+      },
+      {
+       "src": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400&h=400&fit=crop",
+       "alt": "Forest"
+      },
+      {
+       "src": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=400&fit=crop",
+       "alt": "Beach"
+      },
+      {
+       "src": "https://images.unsplash.com/photo-1522383225653-ed111181a951?w=400&h=400&fit=crop",
+       "alt": "Cherry blossom"
+      },
+      {
+       "src": "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=400&h=400&fit=crop",
+       "alt": "City building"
+      },
+      {
+       "src": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400&h=400&fit=crop",
+       "alt": "Mountain valley"
+      }
+     ]
+    },
+    "kinds": {
+     "images": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Variação **Tamanhos**.",
+   "args": {
+    "images": [
+     {
+      "src": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=400&fit=crop",
+      "alt": "Mountain lake"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1613395877344-13d4a8e0d49c?w=400&h=400&fit=crop",
+      "alt": "Santorini"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=400&h=400&fit=crop",
+      "alt": "Desert palm"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1552053831-71594a27632d?w=400&h=400&fit=crop",
+      "alt": "Golden retriever"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400&h=400&fit=crop",
+      "alt": "Forest"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=400&fit=crop",
+      "alt": "Beach"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1522383225653-ed111181a951?w=400&h=400&fit=crop",
+      "alt": "Cherry blossom"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=400&h=400&fit=crop",
+      "alt": "City building"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400&h=400&fit=crop",
+      "alt": "Mountain valley"
+     }
+    ],
+    "layout": "grid",
+    "size": "md",
+    "selectable": true,
+    "multiple": true
+   },
+   "render": {
+    "template": "<div style=\"display:grid;gap:24px\">\n  <VImageGallery :images=\"images.slice(0,3)\" size=\"sm\" data-test-id=\"docs-image-gallery-size-sm\" />\n  <VImageGallery :images=\"images.slice(0,3)\" size=\"md\" data-test-id=\"docs-image-gallery-size-md\" />\n  <VImageGallery :images=\"images.slice(0,3)\" size=\"lg\" data-test-id=\"docs-image-gallery-size-lg\" />\n</div>",
+    "state": {
+     "images": [
+      {
+       "src": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=400&fit=crop",
+       "alt": "Mountain lake"
+      },
+      {
+       "src": "https://images.unsplash.com/photo-1613395877344-13d4a8e0d49c?w=400&h=400&fit=crop",
+       "alt": "Santorini"
+      },
+      {
+       "src": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=400&h=400&fit=crop",
+       "alt": "Desert palm"
+      },
+      {
+       "src": "https://images.unsplash.com/photo-1552053831-71594a27632d?w=400&h=400&fit=crop",
+       "alt": "Golden retriever"
+      },
+      {
+       "src": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400&h=400&fit=crop",
+       "alt": "Forest"
+      },
+      {
+       "src": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=400&fit=crop",
+       "alt": "Beach"
+      },
+      {
+       "src": "https://images.unsplash.com/photo-1522383225653-ed111181a951?w=400&h=400&fit=crop",
+       "alt": "Cherry blossom"
+      },
+      {
+       "src": "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=400&h=400&fit=crop",
+       "alt": "City building"
+      },
+      {
+       "src": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400&h=400&fit=crop",
+       "alt": "Mountain valley"
+      }
+     ]
+    },
+    "kinds": {
+     "images": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "States",
+   "name": "States",
+   "description": "Variação **Estados**.",
+   "args": {
+    "images": [
+     {
+      "src": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=400&fit=crop",
+      "alt": "Mountain lake"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1613395877344-13d4a8e0d49c?w=400&h=400&fit=crop",
+      "alt": "Santorini"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=400&h=400&fit=crop",
+      "alt": "Desert palm"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1552053831-71594a27632d?w=400&h=400&fit=crop",
+      "alt": "Golden retriever"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400&h=400&fit=crop",
+      "alt": "Forest"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=400&fit=crop",
+      "alt": "Beach"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1522383225653-ed111181a951?w=400&h=400&fit=crop",
+      "alt": "Cherry blossom"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=400&h=400&fit=crop",
+      "alt": "City building"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400&h=400&fit=crop",
+      "alt": "Mountain valley"
+     }
+    ],
+    "layout": "grid",
+    "size": "md",
+    "selectable": true,
+    "multiple": true
+   },
+   "render": {
+    "template": "<div style=\"display:grid;gap:24px;max-width:420px\">\n  <VImageGallery :images=\"images.slice(0,1)\" data-test-id=\"docs-image-gallery-state-default\" />\n  <VImageGallery :images=\"images.slice(0,1)\" selectable :model-value=\"[0]\" data-test-id=\"docs-image-gallery-state-selected\" />\n  <VImageGallery :images=\"[]\" data-test-id=\"docs-image-gallery-state-empty\" />\n</div>",
+    "state": {
+     "images": [
+      {
+       "src": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=400&fit=crop",
+       "alt": "Mountain lake"
+      },
+      {
+       "src": "https://images.unsplash.com/photo-1613395877344-13d4a8e0d49c?w=400&h=400&fit=crop",
+       "alt": "Santorini"
+      },
+      {
+       "src": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=400&h=400&fit=crop",
+       "alt": "Desert palm"
+      },
+      {
+       "src": "https://images.unsplash.com/photo-1552053831-71594a27632d?w=400&h=400&fit=crop",
+       "alt": "Golden retriever"
+      },
+      {
+       "src": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400&h=400&fit=crop",
+       "alt": "Forest"
+      },
+      {
+       "src": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=400&fit=crop",
+       "alt": "Beach"
+      },
+      {
+       "src": "https://images.unsplash.com/photo-1522383225653-ed111181a951?w=400&h=400&fit=crop",
+       "alt": "Cherry blossom"
+      },
+      {
+       "src": "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=400&h=400&fit=crop",
+       "alt": "City building"
+      },
+      {
+       "src": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400&h=400&fit=crop",
+       "alt": "Mountain valley"
+      }
+     ]
+    },
+    "kinds": {
+     "images": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Loading",
+   "name": "Loading",
+   "description": "Variação **Carregando**. Props: `loading=true`.",
+   "args": {
+    "images": [
+     {
+      "src": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=400&fit=crop",
+      "alt": "Mountain lake"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1613395877344-13d4a8e0d49c?w=400&h=400&fit=crop",
+      "alt": "Santorini"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=400&h=400&fit=crop",
+      "alt": "Desert palm"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1552053831-71594a27632d?w=400&h=400&fit=crop",
+      "alt": "Golden retriever"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400&h=400&fit=crop",
+      "alt": "Forest"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=400&fit=crop",
+      "alt": "Beach"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1522383225653-ed111181a951?w=400&h=400&fit=crop",
+      "alt": "Cherry blossom"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=400&h=400&fit=crop",
+      "alt": "City building"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400&h=400&fit=crop",
+      "alt": "Mountain valley"
+     }
+    ],
+    "layout": "grid",
+    "size": "md",
+    "selectable": true,
+    "multiple": true,
+    "loading": true
+   },
+   "render": null
+  },
+  {
+   "key": "Columns",
+   "name": "Columns",
+   "description": "Variação **Columns**. Props: `columns=2`.",
+   "args": {
+    "images": [
+     {
+      "src": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=400&fit=crop",
+      "alt": "Mountain lake"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1613395877344-13d4a8e0d49c?w=400&h=400&fit=crop",
+      "alt": "Santorini"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=400&h=400&fit=crop",
+      "alt": "Desert palm"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1552053831-71594a27632d?w=400&h=400&fit=crop",
+      "alt": "Golden retriever"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400&h=400&fit=crop",
+      "alt": "Forest"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=400&fit=crop",
+      "alt": "Beach"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1522383225653-ed111181a951?w=400&h=400&fit=crop",
+      "alt": "Cherry blossom"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=400&h=400&fit=crop",
+      "alt": "City building"
+     },
+     {
+      "src": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400&h=400&fit=crop",
+      "alt": "Mountain valley"
+     }
+    ],
+    "layout": "grid",
+    "size": "md",
+    "selectable": true,
+    "multiple": true,
+    "columns": 2
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "images": [
+   {
+    "src": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=400&fit=crop",
+    "alt": "Mountain lake"
+   },
+   {
+    "src": "https://images.unsplash.com/photo-1613395877344-13d4a8e0d49c?w=400&h=400&fit=crop",
+    "alt": "Santorini"
+   },
+   {
+    "src": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=400&h=400&fit=crop",
+    "alt": "Desert palm"
+   },
+   {
+    "src": "https://images.unsplash.com/photo-1552053831-71594a27632d?w=400&h=400&fit=crop",
+    "alt": "Golden retriever"
+   },
+   {
+    "src": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400&h=400&fit=crop",
+    "alt": "Forest"
+   },
+   {
+    "src": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=400&fit=crop",
+    "alt": "Beach"
+   },
+   {
+    "src": "https://images.unsplash.com/photo-1522383225653-ed111181a951?w=400&h=400&fit=crop",
+    "alt": "Cherry blossom"
+   },
+   {
+    "src": "https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=400&h=400&fit=crop",
+    "alt": "City building"
+   },
+   {
+    "src": "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400&h=400&fit=crop",
+    "alt": "Mountain valley"
+   }
+  ],
+  "layout": "grid",
+  "size": "md",
+  "selectable": true,
+  "multiple": true
+ },
+ "docs": {
+  "accessibility": "1. **ARIA compliant (role=\"list\" and role=\"listitem\")** — contentor com `role=\"list\"`, cada miniatura com `role=\"listitem\"` (ou `option` quando selecionável com `aria-selected`).\n2. **Keyboard navigation (Tab, Arrow keys)** — Tab alcança miniaturas e controlos da lightbox; setas navegam na grelha e entre imagens.\n3. **Screen reader friendly (alt text support)** — cada imagem exige `alt` descritivo; lightbox anuncia \"Image n of total\" via `aria-live`/label.\n4. **Focus visible** — anel de foco azul sempre visível via `:focus-visible`, nunca removido sem substituto.\n5. **Supports selection with ARIA states** — seleção exposta com `aria-selected`/`aria-pressed`/`aria-checked`; indicar `aria-multiselectable` quando múltipla.\n6. **High contrast and reduced motion support** — overlay/indicador com contraste suficiente em alto contraste; `prefers-reduced-motion` desativa zoom/fade.\n\nAlvos de toque mínimos 44×44px para fechar/setas/filmstrip; Escape fecha sempre a lightbox."
+ },
+ "libCategory": "images",
+ "navParent": null
+}

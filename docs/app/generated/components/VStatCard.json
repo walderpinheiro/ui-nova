@@ -1,0 +1,461 @@
+{
+ "name": "VStatCard",
+ "slug": "vstatcard",
+ "category": "graficos",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/data/VStatCard/VStatCard.vue",
+ "typesFile": "src/components/data/VStatCard/VStatCard.types.ts",
+ "storyFile": "src/components/data/VStatCard/VStatCard.stories.ts",
+ "title": "StatCard",
+ "description": "Cartão de KPI: rótulo, valor em destaque, variação com tendência e métricas secundárias. Slots: `header-trailing` (ex.: seletor de período), `value-trailing`, default (gráfico) e `footer`.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<VStatCard label=\"Recovered this month\" value=\"$84,620\" delta=\"14.8%\" delta-caption=\"vs $73,710 in August\" />",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "label",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/data/VStatCard/VStatCard.types.ts",
+   "default": null
+  },
+  {
+   "name": "value",
+   "type": "string | number",
+   "expandedType": "string | number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/data/VStatCard/VStatCard.types.ts",
+   "default": null
+  },
+  {
+   "name": "caption",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Muted line under the value (e.g. \"Average, last 30 days\").",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/data/VStatCard/VStatCard.types.ts",
+   "default": null
+  },
+  {
+   "name": "delta",
+   "type": "string | number",
+   "expandedType": "string | number",
+   "required": false,
+   "description": "Delta pill content, e.g. `14.8%` or `-3`. Trend is inferred from the sign when `trend` is omitted.",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/data/VStatCard/VStatCard.types.ts",
+   "default": null
+  },
+  {
+   "name": "trend",
+   "type": "VStatCardTrend",
+   "expandedType": "VStatCardTrend",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "neutral",
+     "up",
+     "down"
+    ]
+   },
+   "declaredIn": "src/components/data/VStatCard/VStatCard.types.ts",
+   "default": null
+  },
+  {
+   "name": "deltaCaption",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Text after the delta pill (e.g. \"vs $73,710 in August\").",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/data/VStatCard/VStatCard.types.ts",
+   "default": null
+  },
+  {
+   "name": "icon",
+   "type": "IconifyIcon",
+   "expandedType": "IconifyIcon",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/data/VStatCard/VStatCard.types.ts",
+   "default": null
+  },
+  {
+   "name": "stats",
+   "type": "VStatCardStat[]",
+   "expandedType": "VStatCardStat[]",
+   "required": false,
+   "description": "Secondary metrics rendered in a row below a divider.",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/data/VStatCard/VStatCard.types.ts",
+   "default": null
+  },
+  {
+   "name": "size",
+   "type": "VStatCardSize",
+   "expandedType": "VStatCardSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/data/VStatCard/VStatCard.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "variant",
+   "type": "VStatCardVariant",
+   "expandedType": "VStatCardVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "elevated",
+     "outlined",
+     "tinted",
+     "plain"
+    ]
+   },
+   "declaredIn": "src/components/data/VStatCard/VStatCard.types.ts",
+   "default": "\"outlined\"",
+   "defaultValue": "outlined"
+  },
+  {
+   "name": "loading",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/data/VStatCard/VStatCard.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "loadingLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Accessible name of the loading skeleton (screen readers). Default: `Loading`.",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/data/VStatCard/VStatCard.types.ts",
+   "default": null
+  },
+  {
+   "name": "dataTestId",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/data/VStatCard/VStatCard.types.ts",
+   "default": null
+  }
+ ],
+ "events": [],
+ "slots": [
+  {
+   "name": "label",
+   "props": []
+  },
+  {
+   "name": "header-trailing",
+   "props": []
+  },
+  {
+   "name": "value",
+   "props": []
+  },
+  {
+   "name": "value-trailing",
+   "props": []
+  },
+  {
+   "name": "default",
+   "props": []
+  },
+  {
+   "name": "footer",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "size": "md",
+  "variant": "outlined",
+  "loading": false
+ },
+ "hasModel": false,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Use a aba **Controls** para experimentar as props ao vivo.",
+   "args": {
+    "label": "Runs on this edge",
+    "value": "1,842",
+    "caption": "Last 24 hours",
+    "size": "md",
+    "variant": "outlined"
+   },
+   "render": null
+  },
+  {
+   "key": "WithDelta",
+   "name": "With Delta",
+   "description": "Variação **Com variação**. Props: `delta=\"14.8%\"`, `delta-caption`.",
+   "args": {
+    "label": "Recovered this month",
+    "value": "$84,620",
+    "size": "md",
+    "variant": "outlined",
+    "delta": "14.8%",
+    "deltaCaption": "vs $73,710 in August"
+   },
+   "render": null
+  },
+  {
+   "key": "NegativeDelta",
+   "name": "Negative Delta",
+   "description": "Variação **Queda**. Delta negativo infere `trend=\"down\"`.",
+   "args": {
+    "label": "Success rate",
+    "value": "82.2%",
+    "size": "md",
+    "variant": "outlined",
+    "delta": "-3.1%",
+    "deltaCaption": "vs last week"
+   },
+   "render": null
+  },
+  {
+   "key": "KpiRow",
+   "name": "Kpi Row",
+   "description": "Variação **Linha de KPIs** (página Evidence): `variant=\"plain\"` separados por divisores.",
+   "args": {
+    "label": "Runs on this edge",
+    "value": "1,842",
+    "caption": "Last 24 hours",
+    "size": "md",
+    "variant": "outlined"
+   },
+   "render": {
+    "template": "<div style=\"display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:860px;\">\n      <VStatCard variant=\"plain\" label=\"Open\" value=\"7\" caption=\"$10,240 in claims\" />\n      <VStatCard variant=\"plain\" label=\"Overdue\" value=\"2\" caption=\"$5,120 in claims\">\n        <template #value-trailing><VBadge size=\"sm\" variant=\"danger\" dot>Nudge today</VBadge></template>\n      </VStatCard>\n      <VStatCard variant=\"plain\" label=\"Answered in\" value=\"1.4 days\" caption=\"Average, last 30 days\" />\n      <VStatCard variant=\"plain\" label=\"Answered\" value=\"94%\" caption=\"Last 30 days\" />\n    </div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "EdgeHealthGrid",
+   "name": "Edge Health Grid",
+   "description": "Variação **Grade 2×2** (Edge health): `size=\"sm\"`, `variant=\"tinted\"`.",
+   "args": {
+    "label": "Runs on this edge",
+    "value": "1,842",
+    "caption": "Last 24 hours",
+    "size": "md",
+    "variant": "outlined"
+   },
+   "render": {
+    "template": "<div style=\"display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-width:360px;\">\n      <VStatCard size=\"sm\" variant=\"tinted\" label=\"Runs on this edge\" value=\"1,842\" />\n      <VStatCard size=\"sm\" variant=\"tinted\" label=\"Success rate\" value=\"82.2%\" />\n      <VStatCard size=\"sm\" variant=\"tinted\" label=\"Avg latency\" value=\"190 ms\" />\n      <VStatCard size=\"sm\" variant=\"tinted\" label=\"Context complete\" value=\"1,714\" />\n    </div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "HeroWithStats",
+   "name": "Hero With Stats",
+   "description": "Variação **Hero** (Clawback): `size=\"lg\"`, `variant=\"elevated\"`, `icon`, seletor em `#header-trailing` e `stats` com pontos coloridos.",
+   "args": {
+    "label": "Runs on this edge",
+    "value": "1,842",
+    "caption": "Last 24 hours",
+    "size": "md",
+    "variant": "outlined"
+   },
+   "render": {
+    "template": "<div style=\"max-width:420px;\">\n      <VStatCard size=\"lg\" variant=\"elevated\" :icon=\"walletIcon\" label=\"Recovered this month\" value=\"$84,620\"\n        delta=\"14.8%\" delta-caption=\"vs $73,710 in August\" :stats=\"stats\">\n        <template #header-trailing><VButton size=\"sm\" variant=\"secondary\">September</VButton></template>\n      </VStatCard>\n    </div>",
+    "state": {
+     "walletIcon": {
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M5 3L15 3C16.6569 3 18 4.3431 18 6L18 7C19.6569 7 21 8.3431 21 10L21 18C21 19.6569 19.6569 21 18 21L6 21C4.3431 21 3 19.6569 3 18L3 5C3 3.8954 3.8954 3 5 3ZM3 5C3 6.1046 3.8954 7 5 7L18 7M21 12L18 12C16.8954 12 16 12.8954 16 14C16 15.1046 16.8954 16 18 16L21 16\"/>"
+     },
+     "stats": [
+      {
+       "label": "Pending",
+       "value": "$31.2K",
+       "caption": "22 claims",
+       "color": "var(--v-color-info-base)"
+      },
+      {
+       "label": "At risk",
+       "value": "$12.4K",
+       "caption": "5 claims",
+       "color": "var(--v-color-warning-base)"
+      },
+      {
+       "label": "Denied",
+       "value": "$8.7K",
+       "caption": "7 claims",
+       "color": "var(--v-color-error-base)"
+      }
+     ]
+    },
+    "kinds": {
+     "walletIcon": "plain",
+     "stats": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {
+     "walletIcon": "wallet"
+    }
+   }
+  },
+  {
+   "key": "WithChart",
+   "name": "With Chart",
+   "description": "Variação **Com gráfico no slot default**: `VBarChart` dentro do cartão.",
+   "args": {
+    "label": "Runs on this edge",
+    "value": "1,842",
+    "caption": "Last 24 hours",
+    "size": "md",
+    "variant": "outlined"
+   },
+   "render": {
+    "template": "<div style=\"max-width:420px;\">\n      <VStatCard label=\"Recovered in 2026\" value=\"$428,650\" caption=\"212 claims paid · 78% recovery rate\">\n        <VBarChart :data=\"data\" :height=\"96\" />\n      </VStatCard>\n    </div>",
+    "state": {
+     "data": [
+      {
+       "label": "Jan",
+       "value": 20
+      },
+      {
+       "label": "Feb",
+       "value": 34
+      },
+      {
+       "label": "Mar",
+       "value": 48
+      },
+      {
+       "label": "Apr",
+       "value": 44
+      },
+      {
+       "label": "May",
+       "value": 58
+      },
+      {
+       "label": "Jun",
+       "value": 72
+      },
+      {
+       "label": "Jul",
+       "value": 68
+      },
+      {
+       "label": "Aug",
+       "value": 82
+      },
+      {
+       "label": "Sep",
+       "value": 96
+      }
+     ]
+    },
+    "kinds": {
+     "data": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Loading",
+   "name": "Loading",
+   "description": "Variação **Carregando**. Props: `loading`, `loading-label` (nome acessível do skeleton; padrão `Loading`, traduza no seu app).",
+   "args": {
+    "label": "Runs on this edge",
+    "value": "1,842",
+    "caption": "Last 24 hours",
+    "size": "md",
+    "variant": "outlined",
+    "loading": true,
+    "loadingLabel": "Carregando métricas"
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "label": "Runs on this edge",
+  "value": "1,842",
+  "caption": "Last 24 hours",
+  "size": "md",
+  "variant": "outlined"
+ },
+ "docs": null,
+ "libCategory": "data",
+ "navParent": null
+}

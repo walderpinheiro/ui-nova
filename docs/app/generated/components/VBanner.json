@@ -1,0 +1,405 @@
+{
+ "name": "VBanner",
+ "slug": "vbanner",
+ "category": "feedback",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/feedback/VBanner/VBanner.vue",
+ "typesFile": "src/components/feedback/VBanner/VBanner.types.ts",
+ "storyFile": "src/components/feedback/VBanner/VBanner.stories.ts",
+ "title": "VBanner",
+ "description": "Faixa de aviso **da página ou do app**: ocupa a largura toda no topo, sem cantos arredondados nem sombra, em uma linha compacta (título + descrição) com as ações à direita. Use texto curto e reserve banners para informação de alto valor.",
+ "tagline": "A flexible banner component for important messages, alerts, and contextual information.",
+ "usageNotes": "",
+ "example": "<VBanner\n  variant=\"info\"\n  title=\"New version available\"\n  description=\"A new version of VueUI Nova is available.\"\n  closable\n  @close=\"handleClose\"\n>\n  <template #action>\n    <VButton size=\"sm\">Update now</VButton>\n  </template>\n</VBanner>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "modelValue",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Controls visibility when the banner is used with v-model.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VBanner/VBanner.types.ts",
+   "default": "null as unknown as boolean"
+  },
+  {
+   "name": "title",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VBanner/VBanner.types.ts",
+   "default": null
+  },
+  {
+   "name": "description",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VBanner/VBanner.types.ts",
+   "default": null
+  },
+  {
+   "name": "variant",
+   "type": "VBannerVariant",
+   "expandedType": "VBannerVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "neutral",
+     "warning",
+     "success",
+     "error",
+     "info"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VBanner/VBanner.types.ts",
+   "default": "\"info\"",
+   "defaultValue": "info"
+  },
+  {
+   "name": "size",
+   "type": "VBannerSize",
+   "expandedType": "VBannerSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VBanner/VBanner.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "closable",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VBanner/VBanner.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "closeOnEscape",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VBanner/VBanner.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VBanner/VBanner.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "loading",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VBanner/VBanner.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VBanner/VBanner.types.ts",
+   "default": null
+  },
+  {
+   "name": "dismissLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VBanner/VBanner.types.ts",
+   "default": "\"Dismiss banner\"",
+   "defaultValue": "Dismiss banner"
+  },
+  {
+   "name": "dismissedText",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VBanner/VBanner.types.ts",
+   "default": "\"Banner dismissed\"",
+   "defaultValue": "Banner dismissed"
+  }
+ ],
+ "events": [
+  {
+   "name": "update:modelValue",
+   "payload": "value: boolean",
+   "description": ""
+  },
+  {
+   "name": "close",
+   "payload": "",
+   "description": ""
+  }
+ ],
+ "slots": [
+  {
+   "name": "icon",
+   "props": []
+  },
+  {
+   "name": "title",
+   "props": []
+  },
+  {
+   "name": "description",
+   "props": []
+  },
+  {
+   "name": "default",
+   "props": []
+  },
+  {
+   "name": "action",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "variant": "info",
+  "size": "md",
+  "closable": false,
+  "closeOnEscape": true,
+  "disabled": false,
+  "loading": false,
+  "dismissLabel": "Dismiss banner",
+  "dismissedText": "Banner dismissed"
+ },
+ "hasModel": true,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Aviso da **página ou do app**: faixa de ponta a ponta no topo, uma linha compacta (título + descrição), ações à direita. Para mensagens dentro do conteúdo use o `VAlert`.",
+   "args": {
+    "variant": "info",
+    "size": "md",
+    "title": "Scheduled maintenance",
+    "description": "The workspace will be read-only on Sunday from 02:00 to 03:00 UTC.",
+    "closable": true
+   },
+   "render": {
+    "template": "<div :style=\"page\">\n  <VBanner v-bind=\"args\">\n    <template #action><VButton size=\"sm\" variant=\"outline\">View status</VButton></template>\n  </VBanner>\n  <div :style=\"body\" />\n</div>",
+    "state": {
+     "args": {
+      "variant": "info",
+      "size": "md",
+      "title": "Scheduled maintenance",
+      "description": "The workspace will be read-only on Sunday from 02:00 to 03:00 UTC.",
+      "closable": true
+     },
+     "page": "min-height:320px;background:var(--v-color-bg);",
+     "body": "margin:24px;height:220px;border:1px dashed var(--v-color-border);border-radius:12px;"
+    },
+    "kinds": {
+     "args": "plain",
+     "page": "plain",
+     "body": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Variants",
+   "name": "Variants",
+   "description": "`info`, `success`, `warning`, `error` e `neutral` (anúncio de produto, com ícone de megafone).",
+   "args": {
+    "variant": "info",
+    "size": "md",
+    "title": "Scheduled maintenance",
+    "description": "The workspace will be read-only on Sunday from 02:00 to 03:00 UTC.",
+    "closable": true
+   },
+   "render": {
+    "template": "<div :style=\"page + 'display:grid;gap:16px;padding-block:16px'\">\n  <VBanner variant=\"info\" title=\"Scheduled maintenance\" description=\"Read-only on Sunday, 02:00–03:00 UTC.\" closable />\n  <VBanner variant=\"success\" title=\"You're all set\" description=\"Your domain is verified and live.\" closable />\n  <VBanner variant=\"warning\" title=\"Your trial ends in 3 days\" description=\"Add a payment method to keep your projects.\" closable>\n    <template #action><VButton size=\"sm\" variant=\"outline\">Add payment</VButton></template>\n  </VBanner>\n  <VBanner variant=\"error\" title=\"Sync is paused\" description=\"We couldn't reach your Git provider.\" closable>\n    <template #action><VButton size=\"sm\" variant=\"outline\">Retry</VButton></template>\n  </VBanner>\n  <VBanner variant=\"neutral\" title=\"New: AI summaries\" description=\"Every thread now gets a summary.\" closable>\n    <template #action><VButton size=\"sm\">Try it</VButton></template>\n  </VBanner>\n</div>",
+    "state": {
+     "page": "min-height:320px;background:var(--v-color-bg);"
+    },
+    "kinds": {
+     "page": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "`sm` (36px), `md` (44px, padrão) e `lg` (52px).",
+   "args": {
+    "variant": "info",
+    "size": "md",
+    "title": "Scheduled maintenance",
+    "description": "The workspace will be read-only on Sunday from 02:00 to 03:00 UTC.",
+    "closable": true
+   },
+   "render": {
+    "template": "<div :style=\"page + 'display:grid;gap:16px;padding-block:16px'\">\n  <VBanner size=\"sm\" title=\"Small banner\" description=\"Compact, for dense app chrome.\" closable />\n  <VBanner size=\"md\" title=\"Medium banner\" description=\"Default height.\" closable />\n  <VBanner size=\"lg\" title=\"Large banner\" description=\"More presence for important notices.\" closable />\n</div>",
+    "state": {
+     "page": "min-height:320px;background:var(--v-color-bg);"
+    },
+    "kinds": {
+     "page": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "States",
+   "name": "States",
+   "description": "Carregando (`loading`), desabilitado (`disabled`) e o marcador exibido depois de dispensar (`dismissedText`).",
+   "args": {
+    "variant": "info",
+    "size": "md",
+    "title": "Scheduled maintenance",
+    "description": "The workspace will be read-only on Sunday from 02:00 to 03:00 UTC.",
+    "closable": true
+   },
+   "render": {
+    "template": "<div :style=\"page + 'display:grid;gap:16px;padding-block:16px'\">\n  <VBanner title=\"Publishing your changes\" description=\"This usually takes a few seconds.\" loading />\n  <VBanner title=\"Disabled banner\" description=\"Actions are unavailable.\" disabled closable />\n  <VBanner :model-value=\"false\" dismissed-text=\"Banner dismissed\" />\n</div>",
+    "state": {
+     "page": "min-height:320px;background:var(--v-color-bg);"
+    },
+    "kinds": {
+     "page": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "CloseOnEscape",
+   "name": "Close On Escape",
+   "description": "Com foco no banner, `Esc` o dispensa (`closeOnEscape=true`, padrão).",
+   "args": {
+    "variant": "info",
+    "size": "md",
+    "title": "Scheduled maintenance",
+    "description": "The workspace will be read-only on Sunday from 02:00 to 03:00 UTC.",
+    "closable": true,
+    "closeOnEscape": true
+   },
+   "render": null
+  },
+  {
+   "key": "ControlledVModel",
+   "name": "Controlled VModel",
+   "description": "Visibilidade controlada com `v-model`.",
+   "args": {
+    "variant": "info",
+    "size": "md",
+    "title": "Scheduled maintenance",
+    "description": "The workspace will be read-only on Sunday from 02:00 to 03:00 UTC.",
+    "closable": true
+   },
+   "render": {
+    "template": "<div :style=\"page\">\n  <VBanner v-model=\"open\" closable title=\"Controlled banner\" description=\"Dismiss it and bring it back with the button.\" />\n  <div style=\"padding:24px\"><VButton v-if=\"!open\" size=\"sm\" variant=\"outline\" @click=\"open = true\">Show banner again</VButton></div>\n</div>",
+    "state": {
+     "open": true,
+     "page": "min-height:320px;background:var(--v-color-bg);"
+    },
+    "kinds": {
+     "open": "ref",
+     "page": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  }
+ ],
+ "playgroundArgs": {
+  "variant": "info",
+  "size": "md",
+  "title": "Scheduled maintenance",
+  "description": "The workspace will be read-only on Sunday from 02:00 to 03:00 UTC.",
+  "closable": true,
+  "closeOnEscape": true
+ },
+ "docs": {
+  "accessibility": "- Mensagem anunciada por role semântico e `aria-live` apropriado.\n- Ícone padrão é decorativo; o texto permanece sempre disponível para leitores de ecrã.\n- Ações e dismiss usam elementos nativos, com Enter/Space e foco visível.\n- `Escape` fecha banners dispensáveis, sem capturar o foco.\n- O dismiss tem área mínima `--v-button-min-target` e move o foco para o próximo elemento focável quando possível.",
+  "states": "`disabled` remove a interação e reduz a opacidade. `loading` anuncia atividade, mantém a anatomia e impede o dismiss. `closable` mostra o botão de dispensa. `Escape` dispensa quando o banner é fechável; a transição deixa um placeholder \"Banner dismissed\".",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Entrada | `opacity`, `transform` | `--v-motion-normal` | `--v-ease-out` |\n| Dismiss | `opacity`, `transform` | `--v-motion-fast` | `--v-ease-in` |\n| Hover / press do dismiss | `background`, `color`, `transform` | `--v-motion-fast` / `--v-motion-press` | `--v-ease-out` |\n\n`prefers-reduced-motion: reduce` remove transições, animações e deslocamento.",
+  "anatomy": "- **Icon** — glifo de 16px na cor da variante: `info`, `circle-check`, `triangle-alert`, `circle-alert` e `megaphone` (neutral, anúncio de produto); substituível pelo slot `icon`.\n- **Title** — título curto, via `title` ou slot `title`.\n- **Description** — contexto opcional, via `description` ou slot `description`.\n- **Action(s)** — conteúdo interativo no slot `action`.\n- **Dismiss** — botão de fechar opcional (ícone `x`).\n- **Container** — fundo `*-soft` da variante e uma linha inferior; sem raio e sem sombra. Alturas: `sm` 36px, `md` 44px, `lg` 52px."
+ },
+ "libCategory": "feedback",
+ "navParent": null
+}

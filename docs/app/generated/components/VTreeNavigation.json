@@ -1,0 +1,1040 @@
+{
+ "name": "VTreeNavigation",
+ "slug": "vtreenavigation",
+ "category": "navegacao",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/navigation/VTreeNavigation/VTreeNavigation.vue",
+ "typesFile": "src/components/navigation/VTreeNavigation/VTreeNavigation.types.ts",
+ "storyFile": "src/components/navigation/VTreeNavigation/VTreeNavigation.stories.ts",
+ "title": "Tree Navigation",
+ "description": "Explorador hierárquico expansível para file systems, settings, documentação e qualquer conteúdo nested.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\nimport { VTreeNavigation } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VTreeNavigation size=\"md\" variant=\"file\" showCounts active=\"vueui-nova\" />\n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "active",
+   "type": "string | string[]",
+   "expandedType": "string | string[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/navigation/VTreeNavigation/VTreeNavigation.types.ts",
+   "default": null
+  },
+  {
+   "name": "expandedKeys",
+   "type": "string[]",
+   "expandedType": "string[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/navigation/VTreeNavigation/VTreeNavigation.types.ts",
+   "default": null
+  },
+  {
+   "name": "items",
+   "type": "VTreeNavigationItem[]",
+   "expandedType": "VTreeNavigationItem[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/navigation/VTreeNavigation/VTreeNavigation.types.ts",
+   "default": null
+  },
+  {
+   "name": "multiple",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VTreeNavigation/VTreeNavigation.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "showCounts",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VTreeNavigation/VTreeNavigation.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "iconField",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VTreeNavigation/VTreeNavigation.types.ts",
+   "default": "\"icon\"",
+   "defaultValue": "icon"
+  },
+  {
+   "name": "lazy",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VTreeNavigation/VTreeNavigation.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "loadChildren",
+   "type": "(node: VTreeNavigationItem) => Promise<VTreeNavigationItem[]>",
+   "expandedType": "((node: VTreeNavigationItem) => Promise<VTreeNavigationItem[]>)",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "none"
+   },
+   "declaredIn": "src/components/navigation/VTreeNavigation/VTreeNavigation.types.ts",
+   "default": null
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VTreeNavigation/VTreeNavigation.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "loading",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VTreeNavigation/VTreeNavigation.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "size",
+   "type": "VTreeNavigationSize",
+   "expandedType": "VTreeNavigationSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/navigation/VTreeNavigation/VTreeNavigation.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "variant",
+   "type": "VTreeNavigationVariant | 'default' | 'primary' | 'subtle'",
+   "expandedType": "\"default\" | \"primary\" | \"subtle\" | VTreeNavigationVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "primary",
+     "subtle",
+     "settings",
+     "file",
+     "documentation",
+     "simple"
+    ]
+   },
+   "declaredIn": "src/components/navigation/VTreeNavigation/VTreeNavigation.types.ts",
+   "default": "\"file\"",
+   "defaultValue": "file"
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VTreeNavigation/VTreeNavigation.types.ts",
+   "default": null
+  }
+ ],
+ "events": [
+  {
+   "name": "update:active",
+   "payload": "value: string | string[]",
+   "description": ""
+  },
+  {
+   "name": "update:expandedKeys",
+   "payload": "value: string[]",
+   "description": ""
+  },
+  {
+   "name": "select",
+   "payload": "value: string | string[]",
+   "description": ""
+  }
+ ],
+ "slots": [
+  {
+   "name": "default",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "multiple": false,
+  "showCounts": true,
+  "iconField": "icon",
+  "lazy": false,
+  "disabled": false,
+  "loading": false,
+  "size": "md",
+  "variant": "file"
+ },
+ "hasModel": false,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo.",
+   "args": {
+    "size": "md",
+    "variant": "file",
+    "showCounts": true,
+    "items": [
+     {
+      "key": "workspace",
+      "label": "Workspace",
+      "icon": "folder",
+      "count": 12,
+      "children": [
+       {
+        "key": "projects",
+        "label": "Projects",
+        "icon": "folder",
+        "count": 8,
+        "children": [
+         {
+          "key": "vueui-nova",
+          "label": "vueui-nova",
+          "icon": "folder",
+          "count": 3
+         },
+         {
+          "key": "marketing",
+          "label": "marketing",
+          "icon": "folder",
+          "count": 2
+         },
+         {
+          "key": "design-system",
+          "label": "design-system",
+          "icon": "folder",
+          "count": 3
+         }
+        ]
+       },
+       {
+        "key": "resources",
+        "label": "Resources",
+        "icon": "folder"
+       },
+       {
+        "key": "documentation",
+        "label": "Documentation",
+        "icon": "book",
+        "children": [
+         {
+          "key": "getting-started",
+          "label": "Getting Started",
+          "icon": "doc"
+         },
+         {
+          "key": "components",
+          "label": "Components",
+          "icon": "doc",
+          "count": 24
+         },
+         {
+          "key": "guides",
+          "label": "Guides",
+          "icon": "doc",
+          "count": 12
+         },
+         {
+          "key": "changelog",
+          "label": "Changelog",
+          "icon": "doc",
+          "count": 5
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "key": "trash",
+      "label": "Trash",
+      "icon": "trash",
+      "count": 4
+     }
+    ],
+    "active": "vueui-nova"
+   },
+   "render": null
+  },
+  {
+   "key": "FileTree",
+   "name": "File Tree",
+   "description": "Variação **File Tree**. Props: `variant=\"file\"`, `active=\"work\"`.",
+   "args": {
+    "size": "md",
+    "variant": "file",
+    "showCounts": true,
+    "items": [
+     {
+      "key": "documents",
+      "label": "Documents",
+      "icon": "folder",
+      "children": [
+       {
+        "key": "photos",
+        "label": "Photos",
+        "icon": "folder"
+       },
+       {
+        "key": "work",
+        "label": "Work",
+        "icon": "folder"
+       }
+      ]
+     },
+     {
+      "key": "notes",
+      "label": "Notes.txt",
+      "icon": "file"
+     }
+    ],
+    "active": "work",
+    "expandedKeys": [
+     "documents"
+    ]
+   },
+   "render": null
+  },
+  {
+   "key": "SettingsTree",
+   "name": "Settings Tree",
+   "description": "Variação **Settings Tree**. Props: `variant=\"settings\"`, `active=\"appearance\"`, `showCounts=false`.",
+   "args": {
+    "size": "md",
+    "variant": "settings",
+    "showCounts": false,
+    "items": [
+     {
+      "key": "appearance",
+      "label": "Appearance",
+      "icon": "settings"
+     },
+     {
+      "key": "notifications",
+      "label": "Notifications",
+      "icon": "settings"
+     },
+     {
+      "key": "privacy",
+      "label": "Privacy",
+      "icon": "settings"
+     },
+     {
+      "key": "advanced",
+      "label": "Advanced",
+      "icon": "settings"
+     }
+    ],
+    "active": "appearance"
+   },
+   "render": null
+  },
+  {
+   "key": "DocumentationTree",
+   "name": "Documentation Tree",
+   "description": "Variação **Documentation Tree**. Props: `variant=\"documentation\"`, `active=\"components\"`, `showCounts=false`.",
+   "args": {
+    "size": "md",
+    "variant": "documentation",
+    "showCounts": false,
+    "items": [
+     {
+      "key": "introduction",
+      "label": "Introduction",
+      "icon": "book"
+     },
+     {
+      "key": "components",
+      "label": "Components",
+      "icon": "book"
+     },
+     {
+      "key": "guides",
+      "label": "Guides",
+      "icon": "book"
+     },
+     {
+      "key": "api-reference",
+      "label": "API Reference",
+      "icon": "book"
+     }
+    ],
+    "active": "components"
+   },
+   "render": null
+  },
+  {
+   "key": "SimpleTree",
+   "name": "Simple Tree",
+   "description": "Variação **Simple Tree**. Props: `variant=\"simple\"`, `active=\"home\"`, `showCounts=false`.",
+   "args": {
+    "size": "md",
+    "variant": "simple",
+    "showCounts": false,
+    "items": [
+     {
+      "key": "home",
+      "label": "Home",
+      "icon": "home"
+     },
+     {
+      "key": "about",
+      "label": "About",
+      "icon": "star"
+     },
+     {
+      "key": "services",
+      "label": "Services",
+      "icon": "star"
+     },
+     {
+      "key": "contact",
+      "label": "Contact",
+      "icon": "contact"
+     }
+    ],
+    "active": "home"
+   },
+   "render": null
+  },
+  {
+   "key": "Small",
+   "name": "Small",
+   "description": "Variação **Pequeno**. Props: `size=\"sm\"`.",
+   "args": {
+    "size": "sm",
+    "variant": "file",
+    "showCounts": true,
+    "items": [
+     {
+      "key": "workspace",
+      "label": "Workspace",
+      "icon": "folder",
+      "count": 12,
+      "children": [
+       {
+        "key": "projects",
+        "label": "Projects",
+        "icon": "folder",
+        "count": 8,
+        "children": [
+         {
+          "key": "vueui-nova",
+          "label": "vueui-nova",
+          "icon": "folder",
+          "count": 3
+         },
+         {
+          "key": "marketing",
+          "label": "marketing",
+          "icon": "folder",
+          "count": 2
+         },
+         {
+          "key": "design-system",
+          "label": "design-system",
+          "icon": "folder",
+          "count": 3
+         }
+        ]
+       },
+       {
+        "key": "resources",
+        "label": "Resources",
+        "icon": "folder"
+       },
+       {
+        "key": "documentation",
+        "label": "Documentation",
+        "icon": "book",
+        "children": [
+         {
+          "key": "getting-started",
+          "label": "Getting Started",
+          "icon": "doc"
+         },
+         {
+          "key": "components",
+          "label": "Components",
+          "icon": "doc",
+          "count": 24
+         },
+         {
+          "key": "guides",
+          "label": "Guides",
+          "icon": "doc",
+          "count": 12
+         },
+         {
+          "key": "changelog",
+          "label": "Changelog",
+          "icon": "doc",
+          "count": 5
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "key": "trash",
+      "label": "Trash",
+      "icon": "trash",
+      "count": 4
+     }
+    ],
+    "active": "vueui-nova"
+   },
+   "render": null
+  },
+  {
+   "key": "Large",
+   "name": "Large",
+   "description": "Variação **Grande**. Props: `size=\"lg\"`.",
+   "args": {
+    "size": "lg",
+    "variant": "file",
+    "showCounts": true,
+    "items": [
+     {
+      "key": "workspace",
+      "label": "Workspace",
+      "icon": "folder",
+      "count": 12,
+      "children": [
+       {
+        "key": "projects",
+        "label": "Projects",
+        "icon": "folder",
+        "count": 8,
+        "children": [
+         {
+          "key": "vueui-nova",
+          "label": "vueui-nova",
+          "icon": "folder",
+          "count": 3
+         },
+         {
+          "key": "marketing",
+          "label": "marketing",
+          "icon": "folder",
+          "count": 2
+         },
+         {
+          "key": "design-system",
+          "label": "design-system",
+          "icon": "folder",
+          "count": 3
+         }
+        ]
+       },
+       {
+        "key": "resources",
+        "label": "Resources",
+        "icon": "folder"
+       },
+       {
+        "key": "documentation",
+        "label": "Documentation",
+        "icon": "book",
+        "children": [
+         {
+          "key": "getting-started",
+          "label": "Getting Started",
+          "icon": "doc"
+         },
+         {
+          "key": "components",
+          "label": "Components",
+          "icon": "doc",
+          "count": 24
+         },
+         {
+          "key": "guides",
+          "label": "Guides",
+          "icon": "doc",
+          "count": 12
+         },
+         {
+          "key": "changelog",
+          "label": "Changelog",
+          "icon": "doc",
+          "count": 5
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "key": "trash",
+      "label": "Trash",
+      "icon": "trash",
+      "count": 4
+     }
+    ],
+    "active": "vueui-nova"
+   },
+   "render": null
+  },
+  {
+   "key": "Multiple",
+   "name": "Multiple",
+   "description": "Variação **Múltiplo**. Props: `multiple=true`.",
+   "args": {
+    "size": "md",
+    "variant": "file",
+    "showCounts": true,
+    "items": [
+     {
+      "key": "workspace",
+      "label": "Workspace",
+      "icon": "folder",
+      "count": 12,
+      "children": [
+       {
+        "key": "projects",
+        "label": "Projects",
+        "icon": "folder",
+        "count": 8,
+        "children": [
+         {
+          "key": "vueui-nova",
+          "label": "vueui-nova",
+          "icon": "folder",
+          "count": 3
+         },
+         {
+          "key": "marketing",
+          "label": "marketing",
+          "icon": "folder",
+          "count": 2
+         },
+         {
+          "key": "design-system",
+          "label": "design-system",
+          "icon": "folder",
+          "count": 3
+         }
+        ]
+       },
+       {
+        "key": "resources",
+        "label": "Resources",
+        "icon": "folder"
+       },
+       {
+        "key": "documentation",
+        "label": "Documentation",
+        "icon": "book",
+        "children": [
+         {
+          "key": "getting-started",
+          "label": "Getting Started",
+          "icon": "doc"
+         },
+         {
+          "key": "components",
+          "label": "Components",
+          "icon": "doc",
+          "count": 24
+         },
+         {
+          "key": "guides",
+          "label": "Guides",
+          "icon": "doc",
+          "count": 12
+         },
+         {
+          "key": "changelog",
+          "label": "Changelog",
+          "icon": "doc",
+          "count": 5
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "key": "trash",
+      "label": "Trash",
+      "icon": "trash",
+      "count": 4
+     }
+    ],
+    "active": [
+     "vueui-nova",
+     "components"
+    ],
+    "multiple": true
+   },
+   "render": null
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "Variação **Desabilitado**. Props: `disabled=true`.",
+   "args": {
+    "size": "md",
+    "variant": "file",
+    "showCounts": true,
+    "items": [
+     {
+      "key": "workspace",
+      "label": "Workspace",
+      "icon": "folder",
+      "count": 12,
+      "children": [
+       {
+        "key": "projects",
+        "label": "Projects",
+        "icon": "folder",
+        "count": 8,
+        "children": [
+         {
+          "key": "vueui-nova",
+          "label": "vueui-nova",
+          "icon": "folder",
+          "count": 3
+         },
+         {
+          "key": "marketing",
+          "label": "marketing",
+          "icon": "folder",
+          "count": 2
+         },
+         {
+          "key": "design-system",
+          "label": "design-system",
+          "icon": "folder",
+          "count": 3
+         }
+        ]
+       },
+       {
+        "key": "resources",
+        "label": "Resources",
+        "icon": "folder"
+       },
+       {
+        "key": "documentation",
+        "label": "Documentation",
+        "icon": "book",
+        "children": [
+         {
+          "key": "getting-started",
+          "label": "Getting Started",
+          "icon": "doc"
+         },
+         {
+          "key": "components",
+          "label": "Components",
+          "icon": "doc",
+          "count": 24
+         },
+         {
+          "key": "guides",
+          "label": "Guides",
+          "icon": "doc",
+          "count": 12
+         },
+         {
+          "key": "changelog",
+          "label": "Changelog",
+          "icon": "doc",
+          "count": 5
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "key": "trash",
+      "label": "Trash",
+      "icon": "trash",
+      "count": 4
+     }
+    ],
+    "active": "vueui-nova",
+    "disabled": true
+   },
+   "render": null
+  },
+  {
+   "key": "Loading",
+   "name": "Loading",
+   "description": "Variação **Carregando**. Props: `loading=true`.",
+   "args": {
+    "size": "md",
+    "variant": "file",
+    "showCounts": true,
+    "items": [
+     {
+      "key": "workspace",
+      "label": "Workspace",
+      "icon": "folder",
+      "count": 12,
+      "children": [
+       {
+        "key": "projects",
+        "label": "Projects",
+        "icon": "folder",
+        "count": 8,
+        "children": [
+         {
+          "key": "vueui-nova",
+          "label": "vueui-nova",
+          "icon": "folder",
+          "count": 3
+         },
+         {
+          "key": "marketing",
+          "label": "marketing",
+          "icon": "folder",
+          "count": 2
+         },
+         {
+          "key": "design-system",
+          "label": "design-system",
+          "icon": "folder",
+          "count": 3
+         }
+        ]
+       },
+       {
+        "key": "resources",
+        "label": "Resources",
+        "icon": "folder"
+       },
+       {
+        "key": "documentation",
+        "label": "Documentation",
+        "icon": "book",
+        "children": [
+         {
+          "key": "getting-started",
+          "label": "Getting Started",
+          "icon": "doc"
+         },
+         {
+          "key": "components",
+          "label": "Components",
+          "icon": "doc",
+          "count": 24
+         },
+         {
+          "key": "guides",
+          "label": "Guides",
+          "icon": "doc",
+          "count": 12
+         },
+         {
+          "key": "changelog",
+          "label": "Changelog",
+          "icon": "doc",
+          "count": 5
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "key": "trash",
+      "label": "Trash",
+      "icon": "trash",
+      "count": 4
+     }
+    ],
+    "active": "vueui-nova",
+    "loading": true
+   },
+   "render": null
+  },
+  {
+   "key": "LazyChildren",
+   "name": "Lazy Children",
+   "description": "Variação **Lazy Children**. Props: `lazy=true`, `active=\"root\"`.",
+   "args": {
+    "size": "md",
+    "variant": "file",
+    "showCounts": true,
+    "items": [
+     {
+      "key": "root",
+      "label": "Raiz (carrega filhos ao expandir)",
+      "lazy": true,
+      "children": []
+     }
+    ],
+    "active": "root",
+    "lazy": true
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "size": "md",
+  "variant": "file",
+  "showCounts": true,
+  "items": [
+   {
+    "key": "workspace",
+    "label": "Workspace",
+    "icon": "folder",
+    "count": 12,
+    "children": [
+     {
+      "key": "projects",
+      "label": "Projects",
+      "icon": "folder",
+      "count": 8,
+      "children": [
+       {
+        "key": "vueui-nova",
+        "label": "vueui-nova",
+        "icon": "folder",
+        "count": 3
+       },
+       {
+        "key": "marketing",
+        "label": "marketing",
+        "icon": "folder",
+        "count": 2
+       },
+       {
+        "key": "design-system",
+        "label": "design-system",
+        "icon": "folder",
+        "count": 3
+       }
+      ]
+     },
+     {
+      "key": "resources",
+      "label": "Resources",
+      "icon": "folder"
+     },
+     {
+      "key": "documentation",
+      "label": "Documentation",
+      "icon": "book",
+      "children": [
+       {
+        "key": "getting-started",
+        "label": "Getting Started",
+        "icon": "doc"
+       },
+       {
+        "key": "components",
+        "label": "Components",
+        "icon": "doc",
+        "count": 24
+       },
+       {
+        "key": "guides",
+        "label": "Guides",
+        "icon": "doc",
+        "count": 12
+       },
+       {
+        "key": "changelog",
+        "label": "Changelog",
+        "icon": "doc",
+        "count": 5
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "trash",
+    "label": "Trash",
+    "icon": "trash",
+    "count": 4
+   }
+  ],
+  "active": "vueui-nova"
+ },
+ "docs": {
+  "accessibility": "- `role=\"tree\"` no container, `role=\"treeitem\"` nos nós\n- `aria-expanded`, `aria-selected`, `aria-level`\n- Teclado: Arrow keys, Enter, Space, Home, End\n- Foco visível com `--v-tree-focus-ring-*`\n- Suporta seleção single e multiple (`aria-multiselectable`)",
+  "states": "Collapsed · Expanded · Hover · Focus-visible · Selected · Disabled · Loading (lazy children)",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Expand | height/opacity/chevron | 200ms | ease-out |\n| Collapse | height/opacity/chevron | 200ms | ease-in |\n| Hover | background | 200ms | ease-out |\n| Focus | outline | 200ms | ease-out |\n\nRespeitar `prefers-reduced-motion`.",
+  "anatomy": "1. **Toggle** — chevron que expande/colapsa o nó\n2. **Node icon** — ícone do tipo (pasta, documento, engrenagem…)\n3. **Label** — texto do nó\n4. **Count badge** — pill opcional com contagem de filhos\n5. **Children** — nós aninhados com indentação (`--v-tree-indent-size`)"
+ },
+ "libCategory": "navigation",
+ "navParent": null
+}

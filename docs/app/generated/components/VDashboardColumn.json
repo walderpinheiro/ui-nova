@@ -1,0 +1,661 @@
+{
+ "name": "VDashboardColumn",
+ "slug": "vdashboardcolumn",
+ "category": "layout",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/grid/VDashboardColumn/VDashboardColumn.vue",
+ "typesFile": "src/components/grid/VDashboardColumn/VDashboardColumn.types.ts",
+ "storyFile": "src/components/grid/VDashboardColumn/VDashboardColumn.stories.ts",
+ "title": "DashboardColumn",
+ "description": "`VDashboardColumn` é o primitivo de coluna do dashboard: empilha widgets na vertical com cabeçalho opcional (ícone, título, grip e menu …).",
+ "tagline": "Coluna do dashboard que empilha widgets, com cabeçalho, recolhimento, redimensionamento e zona de largada.",
+ "usageNotes": "Coloque as colunas lado a lado num container flex (com `flex-wrap` para telas estreitas). `variant=\"fluid\"` divide o espaço; `fixed` usa `size` ou `v-model:width`. Com `resizable`, a borda direita é um separador operável por ponteiro e por setas (Shift acelera, Home/End vão aos limites). `variant=\"collapsible\"` + `v-model:collapsed` mostra o botão com `aria-expanded`. Com `droppable`, arrastar sobre a coluna revela a zona de largada e soltar emite `drop` (anunciado num `aria-live`).",
+ "example": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { VDashboardColumn, VStatCard } from 'vueui-nova-kit'\n\nconst collapsed = ref(false)\n</script>\n\n<template>\n  <div style=\"display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start\">\n    <VDashboardColumn title=\"Visão geral\" variant=\"collapsible\" v-model:collapsed=\"collapsed\" menu>\n      <VStatCard label=\"Usuários\" value=\"12.486\" delta=\"+12%\" size=\"sm\" />\n      <VStatCard label=\"Sessões\" value=\"8.421\" delta=\"+8%\" size=\"sm\" />\n    </VDashboardColumn>\n    <VDashboardColumn title=\"Conversões\" variant=\"fluid\" droppable @drop=\"onDrop\">\n      <VStatCard label=\"Conversão\" value=\"3,6%\" delta=\"+0,8%\" size=\"sm\" />\n    </VDashboardColumn>\n  </div>\n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "title",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Título do cabeçalho da coluna (também é o nome acessível da região).",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/grid/VDashboardColumn/VDashboardColumn.types.ts",
+   "default": null
+  },
+  {
+   "name": "icon",
+   "type": "IconifyIcon",
+   "expandedType": "IconifyIcon",
+   "required": false,
+   "description": "Ícone opcional antes do título.",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/grid/VDashboardColumn/VDashboardColumn.types.ts",
+   "default": null
+  },
+  {
+   "name": "variant",
+   "type": "VDashboardColumnVariant",
+   "expandedType": "VDashboardColumnVariant",
+   "required": false,
+   "description": "Comportamento: `fixed` (largura em px), `fluid` (preenche o espaço), `collapsible` (vira um trilho) ou `sticky` (fica visível na rolagem).",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "collapsible",
+     "fixed",
+     "fluid",
+     "sticky"
+    ]
+   },
+   "declaredIn": "src/components/grid/VDashboardColumn/VDashboardColumn.types.ts",
+   "default": "\"fixed\"",
+   "defaultValue": "fixed"
+  },
+  {
+   "name": "size",
+   "type": "VDashboardColumnSize",
+   "expandedType": "VDashboardColumnSize",
+   "required": false,
+   "description": "Largura predefinida: `narrow` 240px, `medium` 300px, `wide` 400px.",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "wide",
+     "medium",
+     "narrow"
+    ]
+   },
+   "declaredIn": "src/components/grid/VDashboardColumn/VDashboardColumn.types.ts",
+   "default": "\"medium\"",
+   "defaultValue": "medium"
+  },
+  {
+   "name": "width",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "Largura em px (`v-model:width`). Sobrepõe `size`; atualizada ao redimensionar.",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/grid/VDashboardColumn/VDashboardColumn.types.ts",
+   "default": null
+  },
+  {
+   "name": "minWidth",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "Largura mínima ao redimensionar (px).",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/grid/VDashboardColumn/VDashboardColumn.types.ts",
+   "default": "200",
+   "defaultValue": 200
+  },
+  {
+   "name": "maxWidth",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "Largura máxima ao redimensionar (px).",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/grid/VDashboardColumn/VDashboardColumn.types.ts",
+   "default": "560",
+   "defaultValue": 560
+  },
+  {
+   "name": "resizable",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Mostra a borda de redimensionamento (ponteiro e setas do teclado).",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VDashboardColumn/VDashboardColumn.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "collapsed",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Estado recolhido (`v-model:collapsed`). Só tem efeito com `variant=\"collapsible\"`.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VDashboardColumn/VDashboardColumn.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "stickyTop",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "Distância do topo (px) quando `variant=\"sticky\"`.",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/grid/VDashboardColumn/VDashboardColumn.types.ts",
+   "default": "0",
+   "defaultValue": 0
+  },
+  {
+   "name": "draggable",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Mostra o grip de arrastar no cabeçalho (para builders).",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VDashboardColumn/VDashboardColumn.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "menu",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Mostra o botão de mais ações (…) no cabeçalho.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VDashboardColumn/VDashboardColumn.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "droppable",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Aceita widgets arrastados (HTML5 drag and drop) e revela a zona de largada.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VDashboardColumn/VDashboardColumn.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "dropTarget",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Força a zona de largada visível (pré-visualização de inserção).",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VDashboardColumn/VDashboardColumn.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "dropLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Texto da zona de largada.",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/grid/VDashboardColumn/VDashboardColumn.types.ts",
+   "default": "\"Solte o widget aqui\"",
+   "defaultValue": "Solte o widget aqui"
+  },
+  {
+   "name": "addLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Rótulo do botão de adicionar na zona de largada. Vazio esconde o botão.",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/grid/VDashboardColumn/VDashboardColumn.types.ts",
+   "default": "\"Adicionar widget\"",
+   "defaultValue": "Adicionar widget"
+  },
+  {
+   "name": "selected",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Estado selecionado (anel de destaque).",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VDashboardColumn/VDashboardColumn.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Desativa interação.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VDashboardColumn/VDashboardColumn.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Nome acessível quando não há título.",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/grid/VDashboardColumn/VDashboardColumn.types.ts",
+   "default": null
+  }
+ ],
+ "events": [
+  {
+   "name": "update:collapsed",
+   "payload": "collapsed: boolean",
+   "description": ""
+  },
+  {
+   "name": "update:width",
+   "payload": "width: number",
+   "description": ""
+  },
+  {
+   "name": "drop",
+   "payload": "event: DragEvent",
+   "description": "Um item foi solto na coluna."
+  },
+  {
+   "name": "add",
+   "payload": "",
+   "description": "O botão de adicionar da zona de largada foi acionado."
+  },
+  {
+   "name": "menu",
+   "payload": "event: MouseEvent",
+   "description": "O botão de mais ações (…) foi acionado."
+  }
+ ],
+ "slots": [
+  {
+   "name": "header",
+   "props": []
+  },
+  {
+   "name": "header-actions",
+   "props": []
+  },
+  {
+   "name": "default",
+   "props": []
+  },
+  {
+   "name": "footer",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "variant": "fixed",
+  "size": "medium",
+  "minWidth": 200,
+  "maxWidth": 560,
+  "resizable": false,
+  "collapsed": false,
+  "stickyTop": 0,
+  "draggable": false,
+  "menu": false,
+  "droppable": false,
+  "dropTarget": false,
+  "dropLabel": "Solte o widget aqui",
+  "addLabel": "Adicionar widget",
+  "selected": false,
+  "disabled": false
+ },
+ "hasModel": false,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Coluna `fixed` de 300px com cabeçalho (grip, título e menu …) e dois widgets empilhados. Use **Controls** para trocar `variant`, `size` e os estados.",
+   "args": {
+    "title": "Visão geral",
+    "variant": "fixed",
+    "size": "medium",
+    "menu": true,
+    "draggable": true,
+    "resizable": false,
+    "dropTarget": false,
+    "selected": false,
+    "disabled": false
+   },
+   "render": {
+    "template": "<VDashboardColumn v-bind=\"args\">\n  <VStatCard label=\"Usuários\" value=\"12.486\" delta=\"+12%\" delta-caption=\"vs. mês passado\" :icon=\"usersIcon\" size=\"sm\" variant=\"elevated\" />\n  <VStatCard label=\"Sessões\" value=\"8.421\" delta=\"+8%\" delta-caption=\"vs. mês passado\" :icon=\"arrowUpRightIcon\" size=\"sm\" variant=\"elevated\" />\n</VDashboardColumn>",
+    "state": {
+     "args": {
+      "title": "Visão geral",
+      "variant": "fixed",
+      "size": "medium",
+      "menu": true,
+      "draggable": true,
+      "resizable": false,
+      "dropTarget": false,
+      "selected": false,
+      "disabled": false
+     },
+     "usersIcon": {
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M8 14H10C13.3137 14 16 16.6863 16 20C16 20.5523 15.5523 21 15 21H3C2.44772 21 2 20.5523 2 20C2 16.6863 4.68629 14 8 14ZM9 4C10.6569 4 12 5.34315 12 7C12 8.65685 10.6569 10 9 10C7.34315 10 6 8.65685 6 7C6 5.34315 7.34315 4 9 4ZM16 4C17.6569 4 19 5.34315 19 7C19 8.65685 17.6569 10 16 10M18.3333 14.4713C20.554 15.409 22 17.589 22 20C22 20.5523 21.5523 21 21 21\"/>"
+     },
+     "arrowUpRightIcon": {
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M6 6H17.5C17.77614 6 18 6.22386 18 6.5V18M7.2 16.8L17.4 6.6\"/>"
+     }
+    },
+    "kinds": {
+     "args": "plain",
+     "usersIcon": "plain",
+     "arrowUpRightIcon": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {
+     "usersIcon": "users",
+     "arrowUpRightIcon": "arrow-up-right"
+    }
+   }
+  },
+  {
+   "key": "InContext",
+   "name": "In Context",
+   "description": "Dashboard real com três colunas lado a lado (Visão geral, Engajamento e Conversões). As colunas `fluid` dividem o espaço; em telas estreitas a linha quebra e cada coluna ocupa a largura toda.",
+   "args": {
+    "title": "Visão geral",
+    "variant": "fixed",
+    "size": "medium",
+    "menu": true,
+    "draggable": true,
+    "resizable": false,
+    "dropTarget": false,
+    "selected": false,
+    "disabled": false
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start\">\n  <VDashboardColumn variant=\"fluid\" title=\"Visão geral\" draggable menu style=\"min-width:240px\">\n    <VStatCard label=\"Usuários\" value=\"12.486\" delta=\"+12%\" :icon=\"usersIcon\" size=\"sm\" variant=\"elevated\" />\n    <VStatCard label=\"Sessões\" value=\"8.421\" delta=\"+8%\" :icon=\"arrowUpRightIcon\" size=\"sm\" variant=\"elevated\" />\n  </VDashboardColumn>\n  <VDashboardColumn variant=\"fluid\" title=\"Engajamento\" draggable menu style=\"min-width:240px\">\n    <VStatCard label=\"Ativos por dia\" value=\"4.329\" delta=\"+16%\" :icon=\"usersIcon\" size=\"sm\" variant=\"elevated\" />\n    <VBarList :items=\"pages\" aria-label=\"Páginas mais vistas\" />\n  </VDashboardColumn>\n  <VDashboardColumn variant=\"fluid\" title=\"Conversões\" draggable menu style=\"min-width:240px\">\n    <VStatCard label=\"Conversão\" value=\"3,6%\" delta=\"+0,8%\" :icon=\"checkIcon\" size=\"sm\" variant=\"elevated\" />\n    <VStatCard label=\"Cadastros\" value=\"892\" delta=\"+20%\" :icon=\"usersIcon\" size=\"sm\" variant=\"elevated\" />\n  </VDashboardColumn>\n</div>",
+    "state": {
+     "usersIcon": {
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M8 14H10C13.3137 14 16 16.6863 16 20C16 20.5523 15.5523 21 15 21H3C2.44772 21 2 20.5523 2 20C2 16.6863 4.68629 14 8 14ZM9 4C10.6569 4 12 5.34315 12 7C12 8.65685 10.6569 10 9 10C7.34315 10 6 8.65685 6 7C6 5.34315 7.34315 4 9 4ZM16 4C17.6569 4 19 5.34315 19 7C19 8.65685 17.6569 10 16 10M18.3333 14.4713C20.554 15.409 22 17.589 22 20C22 20.5523 21.5523 21 21 21\"/>"
+     },
+     "arrowUpRightIcon": {
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M6 6H17.5C17.77614 6 18 6.22386 18 6.5V18M7.2 16.8L17.4 6.6\"/>"
+     },
+     "checkIcon": {
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M5 12L9.66667 17L19 7\"/>"
+     },
+     "pages": [
+      {
+       "label": "/dashboard",
+       "value": 42
+      },
+      {
+       "label": "/produtos",
+       "value": 28
+      },
+      {
+       "label": "/docs",
+       "value": 18
+      }
+     ]
+    },
+    "kinds": {
+     "usersIcon": "plain",
+     "arrowUpRightIcon": "plain",
+     "checkIcon": "plain",
+     "pages": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {
+     "usersIcon": "users",
+     "arrowUpRightIcon": "arrow-up-right",
+     "checkIcon": "check"
+    }
+   }
+  },
+  {
+   "key": "Variants",
+   "name": "Variants",
+   "description": "**fixed** (largura em px), **fluid** (preenche o espaço), **collapsible** (recolhe para um trilho pelo botão do cabeçalho, com `aria-expanded`) e **sticky** (fica visível na rolagem, com topo destacado).",
+   "args": {
+    "title": "Visão geral",
+    "variant": "fixed",
+    "size": "medium",
+    "menu": true,
+    "draggable": true,
+    "resizable": false,
+    "dropTarget": false,
+    "selected": false,
+    "disabled": false
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start\">\n  <VDashboardColumn data-test-id=\"docs-dashboard-column-variant-fixed\" variant=\"fixed\" size=\"narrow\" title=\"Fixa\"><div :style=\"block\" /><div :style=\"block\" /></VDashboardColumn>\n  <VDashboardColumn data-test-id=\"docs-dashboard-column-variant-fluid\" variant=\"fluid\" title=\"Fluida\" style=\"min-width:220px\"><div :style=\"block\" /><div :style=\"block\" /></VDashboardColumn>\n  <VDashboardColumn data-test-id=\"docs-dashboard-column-variant-collapsible\" variant=\"collapsible\" size=\"narrow\" title=\"Recolhível\" v-model:collapsed=\"collapsed\"><div :style=\"block\" /><div :style=\"block\" /></VDashboardColumn>\n  <VDashboardColumn data-test-id=\"docs-dashboard-column-variant-sticky\" variant=\"sticky\" size=\"narrow\" title=\"Fixa no topo\"><div :style=\"block\" /><div :style=\"block\" /></VDashboardColumn>\n</div>",
+    "state": {
+     "block": "height:72px;border-radius:10px;background:var(--v-color-surface);border:1px solid var(--v-color-border)",
+     "collapsed": false
+    },
+    "kinds": {
+     "block": "plain",
+     "collapsed": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Larguras predefinidas: `narrow` (240px), `medium` (300px, padrão) e `wide` (400px). Em containers menores a coluna nunca passa de 100% da largura.",
+   "args": {
+    "title": "Visão geral",
+    "variant": "fixed",
+    "size": "medium",
+    "menu": true,
+    "draggable": true,
+    "resizable": false,
+    "dropTarget": false,
+    "selected": false,
+    "disabled": false
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start\">\n  <VDashboardColumn v-for=\"s in sizes\" :key=\"s\" :data-test-id=\"'docs-dashboard-column-size-' + s\" :size=\"s\" :title=\"s\"><div :style=\"block\" /></VDashboardColumn>\n</div>",
+    "state": {
+     "block": "height:72px;border-radius:10px;background:var(--v-color-surface);border:1px solid var(--v-color-border)",
+     "sizes": [
+      "narrow",
+      "medium",
+      "wide"
+     ]
+    },
+    "kinds": {
+     "block": "plain",
+     "sizes": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "States",
+   "name": "States",
+   "description": "Estados: **padrão**, **zona de largada** (`dropTarget`, com botão `+`), **selecionada**, **redimensionável** (foque a borda direita e use as setas; Shift acelera, Home/End vão aos limites), **recolhida** e **desativada**.",
+   "args": {
+    "title": "Visão geral",
+    "variant": "fixed",
+    "size": "medium",
+    "menu": true,
+    "draggable": true,
+    "resizable": false,
+    "dropTarget": false,
+    "selected": false,
+    "disabled": false
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start\">\n  <VDashboardColumn data-test-id=\"docs-dashboard-column-state-default\" size=\"narrow\" title=\"Padrão\"><div :style=\"block\" /></VDashboardColumn>\n  <VDashboardColumn data-test-id=\"docs-dashboard-column-state-drop\" size=\"narrow\" title=\"Zona de largada\" drop-target><div :style=\"block\" /></VDashboardColumn>\n  <VDashboardColumn data-test-id=\"docs-dashboard-column-state-selected\" size=\"narrow\" title=\"Selecionada\" selected><div :style=\"block\" /></VDashboardColumn>\n  <VDashboardColumn data-test-id=\"docs-dashboard-column-state-resizing\" v-model:width=\"width\" :min-width=\"200\" :max-width=\"360\" resizable :title=\"'Largura ' + width + 'px'\"><div :style=\"block\" /></VDashboardColumn>\n  <VDashboardColumn data-test-id=\"docs-dashboard-column-state-collapsed\" variant=\"collapsible\" collapsed title=\"Recolhida\"><div :style=\"block\" /></VDashboardColumn>\n  <VDashboardColumn data-test-id=\"docs-dashboard-column-state-disabled\" size=\"narrow\" title=\"Desativada\" disabled><div :style=\"block\" /></VDashboardColumn>\n</div>",
+    "state": {
+     "block": "height:72px;border-radius:10px;background:var(--v-color-surface);border:1px solid var(--v-color-border)",
+     "width": 260
+    },
+    "kinds": {
+     "block": "plain",
+     "width": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "DragAndDrop",
+   "name": "Drag And Drop",
+   "description": "Com `droppable`, arrastar um elemento (HTML5 drag and drop) sobre a coluna revela a zona de largada; ao soltar, a coluna emite `drop` e anuncia a inserção num `aria-live`. Aqui o widget arrastado é movido entre as colunas.",
+   "args": {
+    "title": "Visão geral",
+    "variant": "fixed",
+    "size": "medium",
+    "menu": true,
+    "draggable": true,
+    "resizable": false,
+    "dropTarget": false,
+    "selected": false,
+    "disabled": false
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start\">\n  <VDashboardColumn v-for=\"(items, key) in cols\" :key=\"key\" droppable size=\"narrow\" :title=\"key === 'a' ? 'Financeiro' : 'Clientes'\" :add-label=\"''\" @drop=\"drop(key)\">\n    <div v-for=\"i in items\" :key=\"i\" draggable=\"true\" @dragstart=\"start(key, i, $event)\" style=\"padding:14px;border-radius:10px;border:1px solid var(--v-color-border);background:var(--v-color-surface);cursor:grab\">{{ i }}</div>\n  </VDashboardColumn>\n</div>",
+    "state": {
+     "cols": {
+      "a": [
+       "Receita",
+       "Pedidos"
+      ],
+      "b": [
+       "Retenção"
+      ]
+     },
+     "block": "height:72px;border-radius:10px;background:var(--v-color-surface);border:1px solid var(--v-color-border)"
+    },
+    "kinds": {
+     "cols": "ref",
+     "start": "plain",
+     "drop": "plain",
+     "block": "plain"
+    },
+    "fns": {
+     "start": "(from, item, e) => {\n        dragging = { from, item };\n        e.dataTransfer?.setData(\"text/plain\", item);\n      }",
+     "drop": "(to) => {\n        if (!dragging || dragging.from === to) return;\n        cols.value[dragging.from] = cols.value[dragging.from].filter((i) => i !== dragging.item);\n        cols.value[to] = [...cols.value[to], dragging.item];\n        dragging = null;\n      }"
+    },
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Wide",
+   "name": "Wide",
+   "description": "Tamanho **wide** (400px).",
+   "args": {
+    "title": "Visão geral",
+    "variant": "fixed",
+    "size": "wide",
+    "menu": true,
+    "draggable": true,
+    "resizable": false,
+    "dropTarget": false,
+    "selected": false,
+    "disabled": false
+   },
+   "render": null
+  },
+  {
+   "key": "Collapsible",
+   "name": "Collapsible",
+   "description": "Variante **collapsible**: o botão do cabeçalho alterna o trilho recolhido (`v-model:collapsed`).",
+   "args": {
+    "title": "Visão geral",
+    "variant": "collapsible",
+    "size": "medium",
+    "menu": true,
+    "draggable": true,
+    "resizable": false,
+    "dropTarget": false,
+    "selected": false,
+    "disabled": false
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "title": "Visão geral",
+  "variant": "fixed",
+  "size": "wide",
+  "menu": true,
+  "draggable": true,
+  "resizable": false,
+  "dropTarget": false,
+  "selected": false,
+  "disabled": false
+ },
+ "docs": {
+  "accessibility": "1. **Keyboard navigation (Tab, Arrow keys)** — foco sequencial e por setas entre coluna e widgets.\n2. **Resizable via keyboard (Arrow keys)** — handle de resize operável por setas com foco visível.\n3. **Proper ARIA labels and roles** — `role=\"region\"`/`aria-label` da coluna, `aria-grabbed`/`aria-dropeffect` ou padrão DnD equivalente.\n4. **Drop zone announced to screen readers** — zona de largada anunciada via `aria-live`.\n5. **Focus visible on interactive elements** — anel de foco em header, handles, botão de collapse e `+`.\n6. **Works with screen readers (NVDA, VoiceOver)** — compatível com leitores citados.\n7. **Maintains logical tab order** — ordem de tab = ordem visual (header → widgets → handles).\n8. **Sufficient color contrast for indicators** — indicadores de drop/resize/selecção com contraste suficiente."
+ },
+ "libCategory": "grid",
+ "navParent": null
+}

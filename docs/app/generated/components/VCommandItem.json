@@ -1,0 +1,387 @@
+{
+ "name": "VCommandItem",
+ "slug": "vcommanditem",
+ "category": "navegacao",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/navigation/VCommandItem/VCommandItem.vue",
+ "typesFile": "src/components/navigation/VCommandItem/VCommandItem.types.ts",
+ "storyFile": "src/components/navigation/VCommandItem/VCommandItem.stories.ts",
+ "title": "Command Item",
+ "description": "Componente VueUI Nova para **command item**, seguindo tokens semânticos e Light Mode como referência principal.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "id",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VCommandItem/VCommandItem.types.ts",
+   "default": null
+  },
+  {
+   "name": "label",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VCommandItem/VCommandItem.types.ts",
+   "default": null
+  },
+  {
+   "name": "icon",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VCommandItem/VCommandItem.types.ts",
+   "default": null
+  },
+  {
+   "name": "shortcut",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VCommandItem/VCommandItem.types.ts",
+   "default": null
+  },
+  {
+   "name": "selected",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VCommandItem/VCommandItem.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VCommandItem/VCommandItem.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "loading",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VCommandItem/VCommandItem.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "size",
+   "type": "VCommandItemSize",
+   "expandedType": "VCommandItemSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/navigation/VCommandItem/VCommandItem.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "variant",
+   "type": "VCommandItemVariant",
+   "expandedType": "VCommandItemVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "primary",
+     "subtle"
+    ]
+   },
+   "declaredIn": "src/components/navigation/VCommandItem/VCommandItem.types.ts",
+   "default": "\"default\"",
+   "defaultValue": "default"
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VCommandItem/VCommandItem.types.ts",
+   "default": null
+  },
+  {
+   "name": "dataTestId",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VCommandItem/VCommandItem.types.ts",
+   "default": null
+  },
+  {
+   "name": "domId",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VCommandItem/VCommandItem.types.ts",
+   "default": null
+  }
+ ],
+ "events": [
+  {
+   "name": "click",
+   "payload": "event: MouseEvent",
+   "description": ""
+  },
+  {
+   "name": "select",
+   "payload": "payload: { id?: string; label?: string }",
+   "description": ""
+  }
+ ],
+ "slots": [
+  {
+   "name": "icon",
+   "props": []
+  },
+  {
+   "name": "default",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "selected": false,
+  "disabled": false,
+  "loading": false,
+  "size": "md",
+  "variant": "default"
+ },
+ "hasModel": false,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo.",
+   "args": {
+    "id": "open-settings",
+    "label": "Open settings",
+    "icon": "settings",
+    "shortcut": "⌘,",
+    "size": "md",
+    "variant": "default"
+   },
+   "render": null
+  },
+  {
+   "key": "Selected",
+   "name": "Selected",
+   "description": "Variação **Selected**. Props: `selected=true`.",
+   "args": {
+    "id": "open-settings",
+    "label": "Open settings",
+    "icon": "settings",
+    "shortcut": "⌘,",
+    "size": "md",
+    "variant": "default",
+    "selected": true
+   },
+   "render": null
+  },
+  {
+   "key": "WithoutShortcut",
+   "name": "Without Shortcut",
+   "description": "Variação **Sem Shortcut**. Props: `label=\"View documentation\"`, `icon=\"document\"`.",
+   "args": {
+    "id": "open-settings",
+    "label": "View documentation",
+    "icon": "document",
+    "size": "md",
+    "variant": "default"
+   },
+   "render": null
+  },
+  {
+   "key": "WithoutIcon",
+   "name": "Without Icon",
+   "description": "Variação **Sem ícone**. Props: `label=\"Plain command\"`, `shortcut=\"↵\"`.",
+   "args": {
+    "id": "open-settings",
+    "label": "Plain command",
+    "shortcut": "↵",
+    "size": "md",
+    "variant": "default"
+   },
+   "render": null
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "Variação **Desabilitado**. Props: `disabled=true`.",
+   "args": {
+    "id": "open-settings",
+    "label": "Open settings",
+    "icon": "settings",
+    "shortcut": "⌘,",
+    "size": "md",
+    "variant": "default",
+    "disabled": true
+   },
+   "render": null
+  },
+  {
+   "key": "Loading",
+   "name": "Loading",
+   "description": "Variação **Carregando**. Props: `loading=true`.",
+   "args": {
+    "id": "open-settings",
+    "label": "Open settings",
+    "icon": "settings",
+    "shortcut": "⌘,",
+    "size": "md",
+    "variant": "default",
+    "loading": true
+   },
+   "render": null
+  },
+  {
+   "key": "PaletteList",
+   "name": "Palette List",
+   "description": "Variação **Palette List**.",
+   "args": {
+    "id": "open-settings",
+    "label": "Open settings",
+    "icon": "settings",
+    "shortcut": "⌘,",
+    "size": "md",
+    "variant": "default"
+   },
+   "render": {
+    "template": "<div role=\"listbox\" style=\"width:360px;padding:8px;border:1px solid var(--v-color-border);border-radius:12px;background:var(--v-color-surface);\">\n  <VCommandItem id=\"settings\" label=\"Open settings\" icon=\"settings\" shortcut=\"⌘,\" selected />\n  <VCommandItem id=\"docs\" label=\"View documentation\" icon=\"document\" shortcut=\"⌘D\" />\n  <VCommandItem id=\"home\" label=\"Go to dashboard\" icon=\"home\" shortcut=\"⌘H\" />\n  <VCommandItem id=\"disabled\" label=\"Disabled action\" icon=\"moon\" disabled />\n</div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Variação **Tamanhos**.",
+   "args": {
+    "id": "open-settings",
+    "label": "Open settings",
+    "icon": "settings",
+    "shortcut": "⌘,",
+    "size": "md",
+    "variant": "default"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-direction:column;gap:4px;width:360px;\">\n  <VCommandItem size=\"sm\" label=\"Small command\" icon=\"search\" shortcut=\"⌘K\" />\n  <VCommandItem size=\"md\" label=\"Medium command\" icon=\"search\" shortcut=\"⌘K\" selected />\n  <VCommandItem size=\"lg\" label=\"Large command\" icon=\"search\" shortcut=\"⌘K\" />\n</div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Variants",
+   "name": "Variants",
+   "description": "Variação **Variantes**.",
+   "args": {
+    "id": "open-settings",
+    "label": "Open settings",
+    "icon": "settings",
+    "shortcut": "⌘,",
+    "size": "md",
+    "variant": "default"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-direction:column;gap:4px;width:360px;\">\n  <VCommandItem variant=\"default\" label=\"Default item\" icon=\"bolt\" shortcut=\"⌘1\" />\n  <VCommandItem variant=\"primary\" label=\"Primary accent\" icon=\"plus\" shortcut=\"⌘2\" selected />\n  <VCommandItem variant=\"subtle\" label=\"Subtle item\" icon=\"clock\" shortcut=\"⌘3\" />\n</div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  }
+ ],
+ "playgroundArgs": {
+  "id": "open-settings",
+  "label": "Open settings",
+  "icon": "settings",
+  "shortcut": "⌘,",
+  "size": "md",
+  "variant": "default"
+ },
+ "docs": {
+  "accessibility": "Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.",
+  "states": "Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | background/transform | 100ms | standard |\n| Focus | outline/box-shadow | 100ms | standard |\n| Enter/Exit | opacity/transform | 160ms | standard |\n\nRespeitar `prefers-reduced-motion`.",
+  "anatomy": ""
+ },
+ "libCategory": "navigation",
+ "navParent": "VCommandPalette"
+}

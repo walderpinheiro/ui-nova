@@ -1,0 +1,27 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import './VDateTile.scss'
+import { mountVDateTile } from './mountVDateTile'
+import type { VDateTileProps } from './VDateTile.types'
+
+const props = withDefaults(defineProps<VDateTileProps>(), {
+  size: 'md',
+  tone: 'neutral',
+})
+
+const config = computed(() => mountVDateTile(props))
+</script>
+
+<template>
+  <time
+    class="v-date-tile"
+    :class="[`v-date-tile--${config.size}`, `v-date-tile--${config.tone}`]"
+    :datetime="config.datetime"
+    :data-test-id="dataTestId ?? 'v-date-tile'"
+  >
+    <span class="v-date-tile__month" aria-hidden="true" data-test-id="v-date-tile-month">{{ config.month }}</span>
+    <span class="v-date-tile__day" aria-hidden="true" data-test-id="v-date-tile-day">{{ config.day }}</span>
+    <!-- nome acessível: <time> não aceita aria-label sem role, então a data por extenso vai em texto oculto -->
+    <span class="v-date-tile__sr" data-test-id="v-date-tile-label">{{ config.label }}</span>
+  </time>
+</template>

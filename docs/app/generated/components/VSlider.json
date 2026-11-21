@@ -1,0 +1,480 @@
+{
+ "name": "VSlider",
+ "slug": "vslider",
+ "category": "formularios",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/form/VSlider/VSlider.vue",
+ "typesFile": "src/components/form/VSlider/VSlider.types.ts",
+ "storyFile": "src/components/form/VSlider/VSlider.stories.ts",
+ "title": "Slider",
+ "description": "Controlo deslizante para selecionar valores numéricos ou intervalos, com suporte a marcos, orientação vertical e acessibilidade por teclado.",
+ "tagline": "A slider component for selecting numeric values or ranges.",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "modelValue",
+   "type": "VSliderModelValue",
+   "expandedType": "VSliderModelValue",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/form/VSlider/VSlider.types.ts",
+   "default": "0",
+   "defaultValue": 0
+  },
+  {
+   "name": "min",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/form/VSlider/VSlider.types.ts",
+   "default": "0",
+   "defaultValue": 0
+  },
+  {
+   "name": "max",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/form/VSlider/VSlider.types.ts",
+   "default": "100",
+   "defaultValue": 100
+  },
+  {
+   "name": "step",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/form/VSlider/VSlider.types.ts",
+   "default": "1",
+   "defaultValue": 1
+  },
+  {
+   "name": "range",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VSlider/VSlider.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "marks",
+   "type": "number[] | Record<number, string>",
+   "expandedType": "number[] | Record<number, string>",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/form/VSlider/VSlider.types.ts",
+   "default": null
+  },
+  {
+   "name": "orientation",
+   "type": "VSliderOrientation",
+   "expandedType": "VSliderOrientation",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "vertical",
+     "horizontal"
+    ]
+   },
+   "declaredIn": "src/components/form/VSlider/VSlider.types.ts",
+   "default": "\"horizontal\"",
+   "defaultValue": "horizontal"
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VSlider/VSlider.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "size",
+   "type": "VSliderSize",
+   "expandedType": "VSliderSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/form/VSlider/VSlider.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "showValue",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VSlider/VSlider.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "showTooltip",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VSlider/VSlider.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "snapToMarks",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VSlider/VSlider.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VSlider/VSlider.types.ts",
+   "default": null
+  },
+  {
+   "name": "id",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VSlider/VSlider.types.ts",
+   "default": null
+  },
+  {
+   "name": "motion",
+   "type": "VMotionLevel",
+   "expandedType": "VMotionLevel",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "expressive",
+     "none"
+    ]
+   },
+   "declaredIn": "src/components/form/VSlider/VSlider.types.ts",
+   "default": "V_MOTION_DEFAULT (\"expressive\")",
+   "defaultValue": "expressive"
+  },
+  {
+   "name": "trackBackground",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Fundo do track (ex.: gradiente do hue no VColorPicker). Aplicado inline sobre o token neutro.",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VSlider/VSlider.types.ts",
+   "default": null
+  }
+ ],
+ "events": [
+  {
+   "name": "update:modelValue",
+   "payload": "value: number | [number, number]",
+   "description": ""
+  },
+  {
+   "name": "change",
+   "payload": "value: number | [number, number]",
+   "description": ""
+  }
+ ],
+ "slots": [],
+ "defaults": {
+  "modelValue": 0,
+  "min": 0,
+  "max": 100,
+  "step": 1,
+  "range": false,
+  "orientation": "horizontal",
+  "disabled": false,
+  "size": "md",
+  "showValue": true,
+  "showTooltip": true,
+  "snapToMarks": false,
+  "motion": "expressive"
+ },
+ "hasModel": true,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo. Props: `modelValue=40`, `ariaLabel=\"Volume\"`.",
+   "args": {
+    "modelValue": 40,
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "size": "md",
+    "ariaLabel": "Volume"
+   },
+   "render": null
+  },
+  {
+   "key": "Range",
+   "name": "Range",
+   "description": "Variação **Range**. Props: `range=true`.",
+   "args": {
+    "modelValue": [
+     20,
+     80
+    ],
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "size": "md",
+    "range": true
+   },
+   "render": null
+  },
+  {
+   "key": "WithMarks",
+   "name": "With Marks",
+   "description": "Variação **Com Marks**. Props: `modelValue=50`.",
+   "args": {
+    "modelValue": 50,
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "size": "md",
+    "marks": [
+     0,
+     25,
+     50,
+     75,
+     100
+    ]
+   },
+   "render": null
+  },
+  {
+   "key": "Vertical",
+   "name": "Vertical",
+   "description": "Variação **Vertical**. Props: `orientation=\"vertical\"`, `modelValue=75`, `ariaLabel=\"Brightness\"`.",
+   "args": {
+    "modelValue": 75,
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "size": "md",
+    "orientation": "vertical",
+    "ariaLabel": "Brightness"
+   },
+   "render": null
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "Variação **Desabilitado**. Props: `disabled=true`, `modelValue=30`.",
+   "args": {
+    "modelValue": 30,
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "size": "md",
+    "disabled": true
+   },
+   "render": null
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Variação **Tamanhos**.",
+   "args": {
+    "modelValue": 40,
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "size": "md"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-direction:column;gap:24px;max-width:420px\">\n  <VSlider size=\"sm\" :model-value=\"40\" aria-label=\"Small slider\" />\n  <VSlider size=\"md\" :model-value=\"40\" aria-label=\"Medium slider\" />\n  <VSlider size=\"lg\" :model-value=\"40\" aria-label=\"Large slider\" />\n</div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Interactive",
+   "name": "Interactive",
+   "description": "Variação **Interativo**. Interativo: o estado é mantido na própria story (`v-model`).",
+   "args": {
+    "modelValue": 40,
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "size": "md"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-direction:column;gap:24px;max-width:420px\">\n  <VSlider v-model=\"value\" aria-label=\"Volume\" />\n  <VSlider v-model=\"range\" range aria-label=\"Price range\" />\n</div>",
+    "state": {
+     "value": 80,
+     "range": [
+      20,
+      80
+     ]
+    },
+    "kinds": {
+     "value": "ref",
+     "range": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "ShowValueTooltip",
+   "name": "Show Value Tooltip",
+   "description": "Variação **Show Value Tooltip**. Props: `modelValue=40`, `showValue=true`, `showTooltip=true`.",
+   "args": {
+    "modelValue": 40,
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "size": "md",
+    "showValue": true,
+    "showTooltip": true
+   },
+   "render": null
+  },
+  {
+   "key": "SnapToMarks",
+   "name": "Snap To Marks",
+   "description": "Variação **Snap para Marks**. Props: `modelValue=50`, `snapToMarks=true`, `step=1`.",
+   "args": {
+    "modelValue": 50,
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "size": "md",
+    "marks": [
+     0,
+     25,
+     50,
+     75,
+     100
+    ],
+    "snapToMarks": true
+   },
+   "render": null
+  },
+  {
+   "key": "TrackBackground",
+   "name": "Track Background",
+   "description": "Variação **Track Background**. Props: `trackBackground` (ex.: gradiente do hue usado pelo VColorPicker).",
+   "args": {
+    "modelValue": 120,
+    "min": 0,
+    "max": 360,
+    "step": 1,
+    "size": "md",
+    "ariaLabel": "Hue",
+    "trackBackground": "linear-gradient(90deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00)"
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "modelValue": 40,
+  "min": 0,
+  "max": 100,
+  "step": 1,
+  "size": "md",
+  "ariaLabel": "Volume"
+ },
+ "docs": {
+  "accessibility": "`role=\"slider\"`, `aria-valuenow`/`aria-valuetext`, `aria-orientation`, suporte a Arrow/Home/End/PageUp/PageDown, área de acerto mínima 44×44px.",
+  "states": "Default · Hover · Focus-visible · Dragging · Disabled.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Thumb hover/focus | box-shadow | 100ms | ease-out |\n| Tooltip | opacity/scale | 100ms | ease-out |\n| Drag | transform | 100ms | ease-out |\n\nRespeitar `prefers-reduced-motion`.",
+  "anatomy": ""
+ },
+ "libCategory": "form",
+ "navParent": null
+}

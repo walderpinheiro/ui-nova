@@ -1,0 +1,662 @@
+{
+ "name": "VDrawer",
+ "slug": "vdrawer",
+ "category": "overlays",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/feedback/VDrawer/VDrawer.vue",
+ "typesFile": "src/components/feedback/VDrawer/VDrawer.types.ts",
+ "storyFile": "src/components/feedback/VDrawer/VDrawer.stories.ts",
+ "title": "Drawer",
+ "description": "Painel contextual slide-in que revela detalhes e ações sem tirar o usuário da página atual. Usar para detalhes, settings, filtros ou fluxos de criação mantendo o contexto. Promessa hero: \"Reveal details without leaving context. A slide-in panel for every moment.\" Pilares: Contextual (keep users in flow without navigation), Flexible (supports multiple sizes and content), Versatile (details, forms, settings).",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "modelValue",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Controlled visibility (`v-model`).",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VDrawer/VDrawer.types.ts",
+   "default": "undefined"
+  },
+  {
+   "name": "open",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Alias for `modelValue` (`v-model:open`).",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VDrawer/VDrawer.types.ts",
+   "default": "undefined"
+  },
+  {
+   "name": "title",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VDrawer/VDrawer.types.ts",
+   "default": "undefined"
+  },
+  {
+   "name": "placement",
+   "type": "VDrawerPlacement",
+   "expandedType": "VDrawerPlacement",
+   "required": false,
+   "description": "Edge the drawer slides in from (design poster default: right).",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "top",
+     "bottom",
+     "left",
+     "right"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VDrawer/VDrawer.types.ts",
+   "default": "\"right\"",
+   "defaultValue": "right"
+  },
+  {
+   "name": "side",
+   "type": "VDrawerPlacement",
+   "expandedType": "VDrawerPlacement",
+   "required": false,
+   "description": "Alias for `placement`.",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "top",
+     "bottom",
+     "left",
+     "right"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VDrawer/VDrawer.types.ts",
+   "default": null
+  },
+  {
+   "name": "size",
+   "type": "VDrawerSize",
+   "expandedType": "VDrawerSize",
+   "required": false,
+   "description": "Width preset for side drawers (sm 320 / md 480 / lg 640).",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VDrawer/VDrawer.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "width",
+   "type": "VDrawerSize",
+   "expandedType": "VDrawerSize",
+   "required": false,
+   "description": "Alias for `size` from the design doc code snippet (`width=\"md\"`).",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VDrawer/VDrawer.types.ts",
+   "default": null
+  },
+  {
+   "name": "showClose",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VDrawer/VDrawer.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "dismissible",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Backdrop click and Escape dismiss the drawer.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VDrawer/VDrawer.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VDrawer/VDrawer.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "loading",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VDrawer/VDrawer.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VDrawer/VDrawer.types.ts",
+   "default": "undefined"
+  },
+  {
+   "name": "ariaDescribedby",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VDrawer/VDrawer.types.ts",
+   "default": "undefined"
+  },
+  {
+   "name": "closeLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VDrawer/VDrawer.types.ts",
+   "default": "\"Close drawer\"",
+   "defaultValue": "Close drawer"
+  },
+  {
+   "name": "variant",
+   "type": "VDrawerVariant",
+   "expandedType": "VDrawerVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "primary",
+     "subtle"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VDrawer/VDrawer.types.ts",
+   "default": null
+  }
+ ],
+ "events": [
+  {
+   "name": "update:modelValue",
+   "payload": "value: boolean",
+   "description": ""
+  },
+  {
+   "name": "update:open",
+   "payload": "value: boolean",
+   "description": ""
+  },
+  {
+   "name": "open-change",
+   "payload": "value: boolean",
+   "description": ""
+  },
+  {
+   "name": "close",
+   "payload": "",
+   "description": ""
+  },
+  {
+   "name": "dismiss",
+   "payload": "",
+   "description": ""
+  }
+ ],
+ "slots": [
+  {
+   "name": "tabs",
+   "props": []
+  },
+  {
+   "name": "actions",
+   "props": []
+  },
+  {
+   "name": "default",
+   "props": []
+  },
+  {
+   "name": "footer",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "placement": "right",
+  "size": "md",
+  "showClose": true,
+  "dismissible": true,
+  "disabled": false,
+  "loading": false,
+  "closeLabel": "Close drawer"
+ },
+ "hasModel": true,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "",
+   "args": {
+    "title": "Project details",
+    "placement": "right",
+    "size": "md",
+    "modelValue": false
+   },
+   "render": {
+    "template": "<VButton data-test-id=\"drawer-trigger-open\" @click=\"isOpen = true\">Open drawer</VButton>\n<VDrawer v-bind=\"args\" v-model=\"isOpen\">\n  <p>A modern marketing website for Acme Inc.</p>\n  <template #footer>\n    <VButton variant=\"ghost\" data-test-id=\"drawer-action-cancel\" @click=\"isOpen = false\">Cancel</VButton>\n    <VButton data-test-id=\"drawer-action-save\" @click=\"isOpen = false\">Save</VButton>\n  </template>\n</VDrawer>",
+    "state": {
+     "args": {
+      "title": "Project details",
+      "placement": "right",
+      "size": "md",
+      "modelValue": false
+     },
+     "isOpen": false
+    },
+    "kinds": {
+     "args": "plain",
+     "isOpen": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Left",
+   "name": "Left",
+   "description": "",
+   "args": {
+    "title": "Filters",
+    "placement": "left",
+    "size": "md",
+    "modelValue": false
+   },
+   "render": {
+    "template": "<VButton data-test-id=\"drawer-trigger-open\" @click=\"isOpen = true\">Open drawer</VButton>\n<VDrawer v-bind=\"args\" v-model=\"isOpen\">\n  <p>A modern marketing website for Acme Inc.</p>\n  <template #footer>\n    <VButton variant=\"ghost\" data-test-id=\"drawer-action-cancel\" @click=\"isOpen = false\">Cancel</VButton>\n    <VButton data-test-id=\"drawer-action-save\" @click=\"isOpen = false\">Save</VButton>\n  </template>\n</VDrawer>",
+    "state": {
+     "args": {
+      "title": "Filters",
+      "placement": "left",
+      "size": "md",
+      "modelValue": false
+     },
+     "isOpen": false
+    },
+    "kinds": {
+     "args": "plain",
+     "isOpen": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Top",
+   "name": "Top",
+   "description": "",
+   "args": {
+    "title": "Notifications",
+    "placement": "top",
+    "size": "md",
+    "modelValue": false
+   },
+   "render": {
+    "template": "<VButton data-test-id=\"drawer-trigger-open\" @click=\"isOpen = true\">Open drawer</VButton>\n<VDrawer v-bind=\"args\" v-model=\"isOpen\">\n  <p>A modern marketing website for Acme Inc.</p>\n  <template #footer>\n    <VButton variant=\"ghost\" data-test-id=\"drawer-action-cancel\" @click=\"isOpen = false\">Cancel</VButton>\n    <VButton data-test-id=\"drawer-action-save\" @click=\"isOpen = false\">Save</VButton>\n  </template>\n</VDrawer>",
+    "state": {
+     "args": {
+      "title": "Notifications",
+      "placement": "top",
+      "size": "md",
+      "modelValue": false
+     },
+     "isOpen": false
+    },
+    "kinds": {
+     "args": "plain",
+     "isOpen": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Bottom",
+   "name": "Bottom",
+   "description": "",
+   "args": {
+    "title": "Quick actions",
+    "placement": "bottom",
+    "size": "md",
+    "modelValue": false
+   },
+   "render": {
+    "template": "<VButton data-test-id=\"drawer-trigger-open\" @click=\"isOpen = true\">Open drawer</VButton>\n<VDrawer v-bind=\"args\" v-model=\"isOpen\">\n  <p>A modern marketing website for Acme Inc.</p>\n  <template #footer>\n    <VButton variant=\"ghost\" data-test-id=\"drawer-action-cancel\" @click=\"isOpen = false\">Cancel</VButton>\n    <VButton data-test-id=\"drawer-action-save\" @click=\"isOpen = false\">Save</VButton>\n  </template>\n</VDrawer>",
+    "state": {
+     "args": {
+      "title": "Quick actions",
+      "placement": "bottom",
+      "size": "md",
+      "modelValue": false
+     },
+     "isOpen": false
+    },
+    "kinds": {
+     "args": "plain",
+     "isOpen": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Small",
+   "name": "Small",
+   "description": "",
+   "args": {
+    "title": "Compact drawer",
+    "placement": "right",
+    "size": "sm",
+    "modelValue": false
+   },
+   "render": {
+    "template": "<VButton data-test-id=\"drawer-trigger-open\" @click=\"isOpen = true\">Open drawer</VButton>\n<VDrawer v-bind=\"args\" v-model=\"isOpen\">\n  <p>A modern marketing website for Acme Inc.</p>\n  <template #footer>\n    <VButton variant=\"ghost\" data-test-id=\"drawer-action-cancel\" @click=\"isOpen = false\">Cancel</VButton>\n    <VButton data-test-id=\"drawer-action-save\" @click=\"isOpen = false\">Save</VButton>\n  </template>\n</VDrawer>",
+    "state": {
+     "args": {
+      "title": "Compact drawer",
+      "placement": "right",
+      "size": "sm",
+      "modelValue": false
+     },
+     "isOpen": false
+    },
+    "kinds": {
+     "args": "plain",
+     "isOpen": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Large",
+   "name": "Large",
+   "description": "",
+   "args": {
+    "title": "Complex drawer",
+    "placement": "right",
+    "size": "lg",
+    "modelValue": false
+   },
+   "render": {
+    "template": "<VButton data-test-id=\"drawer-trigger-open\" @click=\"isOpen = true\">Open drawer</VButton>\n<VDrawer v-bind=\"args\" v-model=\"isOpen\">\n  <p>A modern marketing website for Acme Inc.</p>\n  <template #footer>\n    <VButton variant=\"ghost\" data-test-id=\"drawer-action-cancel\" @click=\"isOpen = false\">Cancel</VButton>\n    <VButton data-test-id=\"drawer-action-save\" @click=\"isOpen = false\">Save</VButton>\n  </template>\n</VDrawer>",
+    "state": {
+     "args": {
+      "title": "Complex drawer",
+      "placement": "right",
+      "size": "lg",
+      "modelValue": false
+     },
+     "isOpen": false
+    },
+    "kinds": {
+     "args": "plain",
+     "isOpen": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Closed",
+   "name": "Closed",
+   "description": "Variação **Fechado**. Props: `modelValue=false`.",
+   "args": {
+    "title": "Project details",
+    "placement": "right",
+    "size": "md",
+    "modelValue": false
+   },
+   "render": null
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "",
+   "args": {
+    "title": "Project details",
+    "placement": "right",
+    "size": "md",
+    "modelValue": false,
+    "disabled": true
+   },
+   "render": {
+    "template": "<VButton data-test-id=\"drawer-trigger-open\" @click=\"isOpen = true\">Open drawer</VButton>\n<VDrawer v-bind=\"args\" v-model=\"isOpen\">\n  <p>A modern marketing website for Acme Inc.</p>\n  <template #footer>\n    <VButton variant=\"ghost\" data-test-id=\"drawer-action-cancel\" @click=\"isOpen = false\">Cancel</VButton>\n    <VButton data-test-id=\"drawer-action-save\" @click=\"isOpen = false\">Save</VButton>\n  </template>\n</VDrawer>",
+    "state": {
+     "args": {
+      "title": "Project details",
+      "placement": "right",
+      "size": "md",
+      "modelValue": false,
+      "disabled": true
+     },
+     "isOpen": false
+    },
+    "kinds": {
+     "args": "plain",
+     "isOpen": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Loading",
+   "name": "Loading",
+   "description": "",
+   "args": {
+    "title": "Project details",
+    "placement": "right",
+    "size": "md",
+    "modelValue": false,
+    "loading": true
+   },
+   "render": {
+    "template": "<VButton data-test-id=\"drawer-trigger-open\" @click=\"isOpen = true\">Open drawer</VButton>\n<VDrawer v-bind=\"args\" v-model=\"isOpen\">\n  <p>A modern marketing website for Acme Inc.</p>\n  <template #footer>\n    <VButton variant=\"ghost\" data-test-id=\"drawer-action-cancel\" @click=\"isOpen = false\">Cancel</VButton>\n    <VButton data-test-id=\"drawer-action-save\" @click=\"isOpen = false\">Save</VButton>\n  </template>\n</VDrawer>",
+    "state": {
+     "args": {
+      "title": "Project details",
+      "placement": "right",
+      "size": "md",
+      "modelValue": false,
+      "loading": true
+     },
+     "isOpen": false
+    },
+    "kinds": {
+     "args": "plain",
+     "isOpen": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Interactive",
+   "name": "Interactive",
+   "description": "Variação **Interativo**. Interativo: o estado é mantido na própria story (`v-model`). Slots usados: `#footer`.",
+   "args": {
+    "title": "Project details",
+    "placement": "right",
+    "size": "md"
+   },
+   "render": {
+    "template": "<VButton data-test-id=\"drawer-trigger-open\" @click=\"isOpen = true\">Try Drawer</VButton>\n<VDrawer v-model=\"isOpen\" title=\"Project details\" placement=\"right\" size=\"md\">\n  <p>Reveal details without leaving context.</p>\n  <template #footer>\n    <VButton variant=\"ghost\" data-test-id=\"drawer-action-cancel\" @click=\"isOpen = false\">Cancel</VButton>\n    <VButton data-test-id=\"drawer-action-save\" @click=\"isOpen = false\">Save</VButton>\n  </template>\n</VDrawer>",
+    "state": {
+     "isOpen": false
+    },
+    "kinds": {
+     "isOpen": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "PlacementLeftViaSide",
+   "name": "Placement Left Via Side",
+   "description": "Variação **Placement Left Via Side**. Props: `open=true`, `side=\"left\"`, `title=\"Drawer à esquerda\"`.",
+   "args": {
+    "title": "Drawer à esquerda",
+    "placement": "right",
+    "size": "md",
+    "open": true,
+    "side": "left"
+   },
+   "render": null
+  },
+  {
+   "key": "PlacementTop",
+   "name": "Placement Top",
+   "description": "Variação **Placement Top**. Props: `open=true`, `placement=\"top\"`, `title=\"Drawer no topo\"`.",
+   "args": {
+    "title": "Drawer no topo",
+    "placement": "top",
+    "size": "md",
+    "open": true
+   },
+   "render": null
+  },
+  {
+   "key": "WidthLarge",
+   "name": "Width Large",
+   "description": "Variação **Largura grande**. Props: `open=true`, `width=\"lg\"`, `title=\"Largura lg\"`.",
+   "args": {
+    "title": "Largura lg",
+    "placement": "right",
+    "size": "md",
+    "open": true,
+    "width": "lg"
+   },
+   "render": null
+  },
+  {
+   "key": "NoCloseButton",
+   "name": "No Close Button",
+   "description": "Variação **Sem Close Button**. Props: `open=true`, `showClose=false`, `title=\"Sem botão de fechar\"`.",
+   "args": {
+    "title": "Sem botão de fechar",
+    "placement": "right",
+    "size": "md",
+    "open": true,
+    "showClose": false
+   },
+   "render": null
+  },
+  {
+   "key": "NotDismissible",
+   "name": "Not Dismissible",
+   "description": "Variação **Not Dismissible**. Props: `open=true`, `dismissible=false`, `title=\"Não dispensável\"`.",
+   "args": {
+    "title": "Não dispensável",
+    "placement": "right",
+    "size": "md",
+    "open": true,
+    "dismissible": false
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "title": "Project details",
+  "placement": "right",
+  "size": "md",
+  "modelValue": false
+ },
+ "docs": {
+  "accessibility": "Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.",
+  "states": "Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | background/transform | 100ms | standard |\n| Focus | outline/box-shadow | 100ms | standard |\n| Enter/Exit | opacity/transform | 160ms | standard |\n\nRespeitar `prefers-reduced-motion`.",
+  "anatomy": ""
+ },
+ "libCategory": "feedback",
+ "navParent": null
+}

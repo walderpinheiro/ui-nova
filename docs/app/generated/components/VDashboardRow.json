@@ -1,0 +1,513 @@
+{
+ "name": "VDashboardRow",
+ "slug": "vdashboardrow",
+ "category": "layout",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/grid/VDashboardRow/VDashboardRow.vue",
+ "typesFile": "src/components/grid/VDashboardRow/VDashboardRow.types.ts",
+ "storyFile": "src/components/grid/VDashboardRow/VDashboardRow.stories.ts",
+ "title": "DashboardRow",
+ "description": "`VDashboardRow` é o primitivo de fileira do dashboard: alinha, distribui e espaça filhos arbitrários (KPIs, filtros, ações) e quebra a linha em telas pequenas.",
+ "tagline": "Fileira do dashboard que alinha, distribui e espaça seções na horizontal, com quebra responsiva.",
+ "usageNotes": "Use `variant=\"split\"` com `title`/`subtitle` e o slot `actions` para cabeçalhos de seção, e `variant=\"wrap\"` (ou `wrap`) para fileiras de KPIs que devem quebrar em telas pequenas. `as=\"section\"` transforma o título num h2 que nomeia a região. `selectable` + `v-model:selected` deixa a fileira alternável por clique, Enter ou Espaço (cliques em botões internos não alternam); `dropTarget` mostra o indicador de largada.",
+ "example": "<script setup lang=\"ts\">\nimport { VButton, VDashboardRow, VStatCard } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VDashboardRow as=\"section\" variant=\"split\" title=\"Análise do produto\" subtitle=\"Últimos 30 dias\" divider wrap>\n    <template #actions>\n      <VButton size=\"sm\" variant=\"secondary\">Filtros</VButton>\n      <VButton size=\"sm\">Exportar</VButton>\n    </template>\n  </VDashboardRow>\n  <VDashboardRow variant=\"wrap\" align=\"stretch\" aria-label=\"Indicadores\">\n    <VStatCard label=\"Usuários\" value=\"12.568\" delta=\"+12%\" style=\"flex: 1 1 200px\" />\n    <VStatCard label=\"Receita\" value=\"R$ 28.430\" delta=\"+16%\" style=\"flex: 1 1 200px\" />\n  </VDashboardRow>\n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "variant",
+   "type": "VDashboardRowVariant",
+   "expandedType": "VDashboardRowVariant",
+   "required": false,
+   "description": "Layout: `standard` (espaço uniforme), `dense` (gap compacto), `split` (conteúdo à esquerda, ações à direita) ou `wrap` (quebra em telas pequenas).",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "standard",
+     "dense",
+     "split",
+     "wrap"
+    ]
+   },
+   "declaredIn": "src/components/grid/VDashboardRow/VDashboardRow.types.ts",
+   "default": "\"standard\"",
+   "defaultValue": "standard"
+  },
+  {
+   "name": "gap",
+   "type": "VDashboardRowGap",
+   "expandedType": "VDashboardRowGap",
+   "required": false,
+   "description": "Espaço entre os itens: `compact` 8px, `medium` 16px, `spacious` 24px. `dense` força `compact`.",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "compact",
+     "medium",
+     "spacious"
+    ]
+   },
+   "declaredIn": "src/components/grid/VDashboardRow/VDashboardRow.types.ts",
+   "default": null
+  },
+  {
+   "name": "align",
+   "type": "VDashboardRowAlign",
+   "expandedType": "VDashboardRowAlign",
+   "required": false,
+   "description": "Alinhamento vertical dos itens (`align-items`).",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "start",
+     "end",
+     "center",
+     "stretch",
+     "baseline"
+    ]
+   },
+   "declaredIn": "src/components/grid/VDashboardRow/VDashboardRow.types.ts",
+   "default": null
+  },
+  {
+   "name": "justify",
+   "type": "VDashboardRowJustify",
+   "expandedType": "VDashboardRowJustify",
+   "required": false,
+   "description": "Distribuição horizontal (`justify-content`). Default `between` em `split`, `start` nos demais.",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "start",
+     "end",
+     "center",
+     "between",
+     "around",
+     "evenly"
+    ]
+   },
+   "declaredIn": "src/components/grid/VDashboardRow/VDashboardRow.types.ts",
+   "default": null
+  },
+  {
+   "name": "wrap",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Força a quebra de linha. `variant=\"wrap\"` já liga a quebra.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VDashboardRow/VDashboardRow.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "divider",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Exibe o separador inferior opcional.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VDashboardRow/VDashboardRow.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "title",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Título da fileira (vira heading quando `as=\"section\"`).",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/grid/VDashboardRow/VDashboardRow.types.ts",
+   "default": null
+  },
+  {
+   "name": "subtitle",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Subtítulo exibido sob o título.",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/grid/VDashboardRow/VDashboardRow.types.ts",
+   "default": null
+  },
+  {
+   "name": "as",
+   "type": "VDashboardRowTag",
+   "expandedType": "VDashboardRowTag",
+   "required": false,
+   "description": "Elemento raiz. `section` usa o título como nome acessível.",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "div",
+     "section"
+    ]
+   },
+   "declaredIn": "src/components/grid/VDashboardRow/VDashboardRow.types.ts",
+   "default": "\"div\"",
+   "defaultValue": "div"
+  },
+  {
+   "name": "selectable",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Torna a fileira selecionável (foco, Enter/Espaço e clique alternam `selected`).",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VDashboardRow/VDashboardRow.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "selected",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Estado selecionado (`v-model:selected`).",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VDashboardRow/VDashboardRow.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "dropTarget",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Mostra o indicador tracejado de largada (drag target).",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VDashboardRow/VDashboardRow.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Desativa hover, seleção e interação.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/grid/VDashboardRow/VDashboardRow.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Nome acessível quando não há título.",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/grid/VDashboardRow/VDashboardRow.types.ts",
+   "default": null
+  }
+ ],
+ "events": [
+  {
+   "name": "update:selected",
+   "payload": "selected: boolean",
+   "description": ""
+  }
+ ],
+ "slots": [
+  {
+   "name": "title",
+   "props": []
+  },
+  {
+   "name": "default",
+   "props": []
+  },
+  {
+   "name": "actions",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "variant": "standard",
+  "wrap": false,
+  "divider": false,
+  "as": "div",
+  "selectable": false,
+  "selected": false,
+  "dropTarget": false,
+  "disabled": false
+ },
+ "hasModel": false,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Cabeçalho de seção no padrão **split**: título e subtítulo à esquerda, ações (`slot actions`) à direita. Com `wrap`, as ações descem para a linha de baixo quando falta espaço.",
+   "args": {
+    "variant": "split",
+    "gap": "medium",
+    "title": "Análise do produto",
+    "subtitle": "Desempenho e engajamento dos últimos 30 dias.",
+    "wrap": true,
+    "divider": false
+   },
+   "render": {
+    "template": "<VDashboardRow v-bind=\"args\">\n  <template #actions>\n    <VButton size=\"sm\" variant=\"secondary\">Últimos 30 dias</VButton>\n    <VButton size=\"sm\" variant=\"secondary\">Filtros</VButton>\n    <VButton size=\"sm\">Exportar</VButton>\n  </template>\n</VDashboardRow>",
+    "state": {
+     "args": {
+      "variant": "split",
+      "gap": "medium",
+      "title": "Análise do produto",
+      "subtitle": "Desempenho e engajamento dos últimos 30 dias.",
+      "wrap": true,
+      "divider": false
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "InContext",
+   "name": "In Context",
+   "description": "Header típico de dashboard: uma fileira `split` com divisor e, abaixo, uma fileira `wrap` com quatro `VStatCard`. Em telas estreitas os KPIs quebram para novas linhas sem rolagem horizontal.",
+   "args": {
+    "variant": "split",
+    "gap": "medium",
+    "title": "Análise do produto",
+    "subtitle": "Desempenho e engajamento dos últimos 30 dias.",
+    "wrap": true,
+    "divider": false
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-direction:column;gap:16px\">\n  <VDashboardRow as=\"section\" variant=\"split\" title=\"Análise do produto\" subtitle=\"Desempenho e engajamento dos usuários.\" divider wrap>\n    <template #actions>\n      <VButton size=\"sm\" variant=\"secondary\">Filtros</VButton>\n      <VButton size=\"sm\">Exportar</VButton>\n    </template>\n  </VDashboardRow>\n  <VDashboardRow variant=\"wrap\" gap=\"medium\" align=\"stretch\" aria-label=\"Indicadores\">\n    <VStatCard v-for=\"k in kpis\" :key=\"k.id\" :data-test-id=\"'v-dashboard-row-item-' + k.id\" style=\"flex:1 1 200px\" :label=\"k.label\" :value=\"k.value\" :delta=\"k.delta\" delta-caption=\"vs. período anterior\" :icon=\"k.icon\" size=\"sm\" variant=\"outlined\" />\n  </VDashboardRow>\n</div>",
+    "state": {
+     "kpis": [
+      {
+       "id": "users",
+       "label": "Usuários",
+       "value": "12.568",
+       "delta": "+12%",
+       "icon": {
+        "width": 24,
+        "height": 24,
+        "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M8 14H10C13.3137 14 16 16.6863 16 20C16 20.5523 15.5523 21 15 21H3C2.44772 21 2 20.5523 2 20C2 16.6863 4.68629 14 8 14ZM9 4C10.6569 4 12 5.34315 12 7C12 8.65685 10.6569 10 9 10C7.34315 10 6 8.65685 6 7C6 5.34315 7.34315 4 9 4ZM16 4C17.6569 4 19 5.34315 19 7C19 8.65685 17.6569 10 16 10M18.3333 14.4713C20.554 15.409 22 17.589 22 20C22 20.5523 21.5523 21 21 21\"/>"
+       }
+      },
+      {
+       "id": "sessions",
+       "label": "Sessões ativas",
+       "value": "4.320",
+       "delta": "+8%",
+       "icon": {
+        "width": 24,
+        "height": 24,
+        "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M6 6H17.5C17.77614 6 18 6.22386 18 6.5V18M7.2 16.8L17.4 6.6\"/>"
+       }
+      },
+      {
+       "id": "conversion",
+       "label": "Conversão",
+       "value": "3,24%",
+       "delta": "+2%",
+       "icon": {
+        "width": 24,
+        "height": 24,
+        "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M5 12L9.66667 17L19 7\"/>"
+       }
+      },
+      {
+       "id": "revenue",
+       "label": "Receita",
+       "value": "R$ 28.430",
+       "delta": "+16%",
+       "icon": {
+        "width": 24,
+        "height": 24,
+        "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M5 3L15 3C16.6569 3 18 4.3431 18 6L18 7C19.6569 7 21 8.3431 21 10L21 18C21 19.6569 19.6569 21 18 21L6 21C4.3431 21 3 19.6569 3 18L3 5C3 3.8954 3.8954 3 5 3ZM3 5C3 6.1046 3.8954 7 5 7L18 7M21 12L18 12C16.8954 12 16 12.8954 16 14C16 15.1046 16.8954 16 18 16L21 16\"/>"
+       }
+      }
+     ]
+    },
+    "kinds": {
+     "kpis": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {
+     "kpis.0.icon": "users",
+     "kpis.1.icon": "arrow-up-right",
+     "kpis.2.icon": "check",
+     "kpis.3.icon": "wallet"
+    }
+   }
+  },
+  {
+   "key": "Variants",
+   "name": "Variants",
+   "description": "As quatro variantes: **standard** (espaço uniforme), **dense** (gap compacto), **split** (conteúdo à esquerda e ações à direita) e **wrap** (quebra automática).",
+   "args": {
+    "variant": "split",
+    "gap": "medium",
+    "title": "Análise do produto",
+    "subtitle": "Desempenho e engajamento dos últimos 30 dias.",
+    "wrap": true,
+    "divider": false
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-direction:column;gap:20px\">\n  <div v-for=\"v in variants\" :key=\"v\" :data-test-id=\"'docs-dashboard-row-variant-' + v\">\n    <p style=\"margin:0 0 6px;font-size:12px;color:var(--v-color-text-muted)\">{{ v }}</p>\n    <VDashboardRow :variant=\"v\" :aria-label=\"'Fileira ' + v\">\n      <div v-for=\"n in (v === 'wrap' ? 6 : 4)\" :key=\"n\" :style=\"tile\">Item {{ n }}</div>\n      <template v-if=\"v === 'split'\" #actions><VButton size=\"sm\" variant=\"secondary\">Ações</VButton></template>\n    </VDashboardRow>\n  </div>\n</div>",
+    "state": {
+     "tile": "flex:1 1 140px;min-height:56px;padding:12px 14px;border-radius:12px;border:1px solid var(--v-color-border);background:var(--v-color-surface);font-size:13px;color:var(--v-color-text)",
+     "variants": [
+      "standard",
+      "dense",
+      "split",
+      "wrap"
+     ]
+    },
+    "kinds": {
+     "tile": "plain",
+     "variants": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Espaçamento predefinido entre itens: `compact` (8px), `medium` (16px, padrão) e `spacious` (24px), todos da escala `--v-space-*`.",
+   "args": {
+    "variant": "split",
+    "gap": "medium",
+    "title": "Análise do produto",
+    "subtitle": "Desempenho e engajamento dos últimos 30 dias.",
+    "wrap": true,
+    "divider": false
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-direction:column;gap:20px\">\n  <div v-for=\"g in gaps\" :key=\"g\" :data-test-id=\"'docs-dashboard-row-size-' + g\">\n    <p style=\"margin:0 0 6px;font-size:12px;color:var(--v-color-text-muted)\">{{ g }}</p>\n    <VDashboardRow :gap=\"g\" :aria-label=\"'Gap ' + g\">\n      <div v-for=\"n in 4\" :key=\"n\" :style=\"tile\">Item {{ n }}</div>\n    </VDashboardRow>\n  </div>\n</div>",
+    "state": {
+     "tile": "flex:1 1 140px;min-height:56px;padding:12px 14px;border-radius:12px;border:1px solid var(--v-color-border);background:var(--v-color-surface);font-size:13px;color:var(--v-color-text)",
+     "gaps": [
+      "compact",
+      "medium",
+      "spacious"
+     ]
+    },
+    "kinds": {
+     "tile": "plain",
+     "gaps": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "States",
+   "name": "States",
+   "description": "Estados de fileiras interativas: **padrão**, **selecionada** (`selectable` + `v-model:selected`, alterna com clique, Enter ou Espaço), **alvo de largada** (`dropTarget`, indicador tracejado) e **desativada** (`disabled`). Passe o mouse sobre a primeira para ver o realce de hover.",
+   "args": {
+    "variant": "split",
+    "gap": "medium",
+    "title": "Análise do produto",
+    "subtitle": "Desempenho e engajamento dos últimos 30 dias.",
+    "wrap": true,
+    "divider": false
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-direction:column;gap:16px\">\n  <VDashboardRow data-test-id=\"docs-dashboard-row-state-default\" selectable v-model:selected=\"hover\" title=\"Padrão e hover\" gap=\"compact\">\n    <div v-for=\"n in 3\" :key=\"n\" :style=\"tile\">Item {{ n }}</div>\n  </VDashboardRow>\n  <VDashboardRow data-test-id=\"docs-dashboard-row-state-selected\" selectable v-model:selected=\"selected\" title=\"Selecionada\" gap=\"compact\">\n    <div v-for=\"n in 3\" :key=\"n\" :style=\"tile\">Item {{ n }}</div>\n  </VDashboardRow>\n  <VDashboardRow data-test-id=\"docs-dashboard-row-state-drag-target\" drop-target title=\"Alvo de largada\" gap=\"compact\">\n    <div v-for=\"n in 3\" :key=\"n\" :style=\"tile\">Item {{ n }}</div>\n  </VDashboardRow>\n  <VDashboardRow data-test-id=\"docs-dashboard-row-state-disabled\" disabled title=\"Desativada\" gap=\"compact\">\n    <div v-for=\"n in 3\" :key=\"n\" :style=\"tile\">Item {{ n }}</div>\n  </VDashboardRow>\n</div>",
+    "state": {
+     "tile": "flex:1 1 140px;min-height:56px;padding:12px 14px;border-radius:12px;border:1px solid var(--v-color-border);background:var(--v-color-surface);font-size:13px;color:var(--v-color-text)",
+     "selected": true,
+     "hover": false
+    },
+    "kinds": {
+     "tile": "plain",
+     "selected": "ref",
+     "hover": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Dense",
+   "name": "Dense",
+   "description": "Variante **dense**: força o gap `compact` para layouts apertados.",
+   "args": {
+    "variant": "dense",
+    "gap": "medium",
+    "title": "Filtros rápidos",
+    "wrap": true,
+    "divider": false
+   },
+   "render": null
+  },
+  {
+   "key": "WithDivider",
+   "name": "With Divider",
+   "description": "Separador inferior opcional (`divider`) para marcar o fim do cabeçalho de seção.",
+   "args": {
+    "variant": "split",
+    "gap": "medium",
+    "title": "Análise do produto",
+    "subtitle": "Desempenho e engajamento dos últimos 30 dias.",
+    "wrap": true,
+    "divider": true
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "variant": "dense",
+  "gap": "medium",
+  "title": "Filtros rápidos",
+  "subtitle": "Desempenho e engajamento dos últimos 30 dias.",
+  "wrap": true,
+  "divider": false
+ },
+ "docs": {
+  "accessibility": "1. **Supports keyboard navigation** — filhos focáveis alcançáveis por Tab.\n2. **Maintains logical tab order** — ordem de tab = ordem visual da fileira.\n3. **Visible focus indicator** — anel de foco visível via `:focus-visible`.\n4. **Works with screen readers** — ordem de leitura = ordem DOM/visual.\n5. **Uses semantic container (div/section)** — `<div>` ou `<section>` com heading quando a fileira for secção.\n6. **Sufficient color contrast for interactive states** — estados Hover/Selected/Drag target com contraste suficiente.\n7. **Responsive and readable at 200% zoom** — legível e utilizável com zoom de 200% (wrap evita corte horizontal)."
+ },
+ "libCategory": "grid",
+ "navParent": null
+}

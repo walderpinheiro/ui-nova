@@ -1,0 +1,434 @@
+{
+ "name": "VOtpInput",
+ "slug": "votpinput",
+ "category": "formularios",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/form/VOtpInput/VOtpInput.vue",
+ "typesFile": "src/components/form/VOtpInput/VOtpInput.types.ts",
+ "storyFile": "src/components/form/VOtpInput/VOtpInput.stories.ts",
+ "title": "OTP Input",
+ "description": "Campo de código de verificação com input lógico único, slots visuais, colar código completo e auto-submit.",
+ "tagline": "A one-time password / verification code input for secure authentication flows.",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "modelValue",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VOtpInput/VOtpInput.types.ts",
+   "default": "\"\"",
+   "defaultValue": ""
+  },
+  {
+   "name": "length",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/form/VOtpInput/VOtpInput.types.ts",
+   "default": "6",
+   "defaultValue": 6
+  },
+  {
+   "name": "masked",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VOtpInput/VOtpInput.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "autoSubmit",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VOtpInput/VOtpInput.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VOtpInput/VOtpInput.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "errorMessage",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VOtpInput/VOtpInput.types.ts",
+   "default": null
+  },
+  {
+   "name": "success",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VOtpInput/VOtpInput.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "size",
+   "type": "VOtpInputSize",
+   "expandedType": "VOtpInputSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/form/VOtpInput/VOtpInput.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "separatorIndex",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/form/VOtpInput/VOtpInput.types.ts",
+   "default": null
+  },
+  {
+   "name": "helperText",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VOtpInput/VOtpInput.types.ts",
+   "default": null
+  },
+  {
+   "name": "resendLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VOtpInput/VOtpInput.types.ts",
+   "default": "\"Resend code\"",
+   "defaultValue": "Resend code"
+  },
+  {
+   "name": "resendCooldown",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/form/VOtpInput/VOtpInput.types.ts",
+   "default": "0",
+   "defaultValue": 0
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VOtpInput/VOtpInput.types.ts",
+   "default": "\"Verification code\"",
+   "defaultValue": "Verification code"
+  },
+  {
+   "name": "id",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VOtpInput/VOtpInput.types.ts",
+   "default": null
+  },
+  {
+   "name": "motion",
+   "type": "VMotionLevel",
+   "expandedType": "VMotionLevel",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "expressive",
+     "none"
+    ]
+   },
+   "declaredIn": "src/components/form/VOtpInput/VOtpInput.types.ts",
+   "default": "V_MOTION_DEFAULT (\"expressive\")",
+   "defaultValue": "expressive"
+  }
+ ],
+ "events": [
+  {
+   "name": "update:modelValue",
+   "payload": "value: string",
+   "description": ""
+  },
+  {
+   "name": "complete",
+   "payload": "value: string",
+   "description": ""
+  },
+  {
+   "name": "resend",
+   "payload": "",
+   "description": ""
+  },
+  {
+   "name": "focus",
+   "payload": "payload: FocusEvent",
+   "description": ""
+  },
+  {
+   "name": "blur",
+   "payload": "payload: FocusEvent",
+   "description": ""
+  }
+ ],
+ "slots": [],
+ "defaults": {
+  "modelValue": "",
+  "length": 6,
+  "masked": false,
+  "autoSubmit": false,
+  "disabled": false,
+  "success": false,
+  "size": "md",
+  "resendLabel": "Resend code",
+  "resendCooldown": 0,
+  "ariaLabel": "Verification code",
+  "motion": "expressive"
+ },
+ "hasModel": true,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo. Props: `modelValue=\"240186\"`.",
+   "args": {
+    "length": 6,
+    "size": "md",
+    "ariaLabel": "Verification code",
+    "modelValue": "240186"
+   },
+   "render": null
+  },
+  {
+   "key": "FourDigits",
+   "name": "Four Digits",
+   "description": "Variação **Four Digits**. Props: `length=4`, `modelValue=\"1234\"`.",
+   "args": {
+    "length": 4,
+    "size": "md",
+    "ariaLabel": "Verification code",
+    "modelValue": "1234"
+   },
+   "render": null
+  },
+  {
+   "key": "Masked",
+   "name": "Masked",
+   "description": "Variação **Masked**. Props: `masked=true`, `modelValue=\"123456\"`.",
+   "args": {
+    "length": 6,
+    "size": "md",
+    "ariaLabel": "Verification code",
+    "masked": true,
+    "modelValue": "123456"
+   },
+   "render": null
+  },
+  {
+   "key": "Error",
+   "name": "Error",
+   "description": "Variação **Erro**. Props: `modelValue=\"123\"`, `errorMessage=\"Invalid verification code\"`.",
+   "args": {
+    "length": 6,
+    "size": "md",
+    "ariaLabel": "Verification code",
+    "modelValue": "123",
+    "errorMessage": "Invalid verification code"
+   },
+   "render": null
+  },
+  {
+   "key": "Success",
+   "name": "Success",
+   "description": "Variação **Sucesso**. Props: `modelValue=\"240186\"`, `success=true`.",
+   "args": {
+    "length": 6,
+    "size": "md",
+    "ariaLabel": "Verification code",
+    "modelValue": "240186",
+    "success": true
+   },
+   "render": null
+  },
+  {
+   "key": "WithResend",
+   "name": "With Resend",
+   "description": "Variação **Com Resend**. Props: `helperText=\"Didn't receive the code?\"`, `resendLabel=\"Resend code\"`, `resendCooldown=23`.",
+   "args": {
+    "length": 6,
+    "size": "md",
+    "ariaLabel": "Verification code",
+    "helperText": "Didn't receive the code?",
+    "resendLabel": "Resend code",
+    "resendCooldown": 23
+   },
+   "render": null
+  },
+  {
+   "key": "Interactive",
+   "name": "Interactive",
+   "description": "Variação **Interativo**. Interativo: o estado é mantido na própria story (`v-model`).",
+   "args": {
+    "length": 6,
+    "size": "md",
+    "ariaLabel": "Verification code"
+   },
+   "render": {
+    "template": "<VOtpInput\n  v-model=\"code\"\n  auto-submit\n  helper-text=\"We've sent a 6-digit code to alex@company.com.\"\n  resend-label=\"Resend code\"\n  :resend-cooldown=\"23\"\n  @complete=\"onComplete\"\n/>",
+    "state": {
+     "code": ""
+    },
+    "kinds": {
+     "code": "ref",
+     "onComplete": "plain"
+    },
+    "fns": {
+     "onComplete": "(value) => {\n        console.log(\"complete\", value);\n      }"
+    },
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "AutoSubmit",
+   "name": "Auto Submit",
+   "description": "Variação **Auto Submit**. Props: `length=6`, `autoSubmit=true`, `helperText=\"Envia ao completar os 6 díg…\"`.",
+   "args": {
+    "length": 6,
+    "size": "md",
+    "ariaLabel": "Verification code",
+    "autoSubmit": true,
+    "helperText": "Envia ao completar os 6 dígitos"
+   },
+   "render": null
+  },
+  {
+   "key": "SeparatorIndex",
+   "name": "Separator Index",
+   "description": "Variação **Separator Index**. Props: `length=6`, `separatorIndex=3`.",
+   "args": {
+    "length": 6,
+    "size": "md",
+    "ariaLabel": "Verification code",
+    "separatorIndex": 3
+   },
+   "render": null
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "Variação **Desabilitado**. Props: `length=6`, `disabled=true`, `modelValue=\"123\"`.",
+   "args": {
+    "length": 6,
+    "size": "md",
+    "ariaLabel": "Verification code",
+    "disabled": true,
+    "modelValue": "123"
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "length": 6,
+  "size": "md",
+  "ariaLabel": "Verification code",
+  "modelValue": "240186"
+ },
+ "docs": {
+  "accessibility": "Input lógico único com `inputmode=\"numeric\"` e `autocomplete=\"one-time-code\"`, slots `aria-hidden`, erro com `role=\"alert\"`.",
+  "states": "Empty · Active · Filled · Error · Success · Disabled.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Focus ring | box-shadow | 100ms | ease-out |\n| Error | translateX shake | 280ms | ease-out |\n| Success | opacity | 100ms | ease-out |\n\nRespeitar `prefers-reduced-motion`.",
+  "anatomy": ""
+ },
+ "libCategory": "form",
+ "navParent": null
+}

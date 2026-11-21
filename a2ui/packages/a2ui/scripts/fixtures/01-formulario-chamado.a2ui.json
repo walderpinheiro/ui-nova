@@ -1,0 +1,206 @@
+[
+  {
+    "version": "1.0",
+    "createSurface": {
+      "surfaceId": "chamado-7f3a",
+      "catalogId": "https://ui-nova.example.com/a2ui/catalog/v1.json",
+      "components": [
+        {
+          "id": "root",
+          "component": "Section",
+          "title": "Abrir chamado de suporte",
+          "description": "Conte o que aconteceu. Respondemos em até 1 dia útil.",
+          "icon": "help-circle",
+          "variant": "bordered",
+          "child": "form",
+          "footer": ["acoes"]
+        },
+        {
+          "id": "form",
+          "component": "Column",
+          "gap": "4",
+          "children": ["linha_contato", "categoria", "descricao", "aceite"]
+        },
+        {
+          "id": "linha_contato",
+          "component": "Row",
+          "gap": "4",
+          "align": "start",
+          "children": ["nome", "email"]
+        },
+        {
+          "id": "nome",
+          "component": "TextInput",
+          "label": "Nome",
+          "value": { "@path": "/form/nome" },
+          "required": true,
+          "weight": 1,
+          "@checks": [
+            {
+              "condition": { "@call": "required", "args": { "value": { "@path": "/form/nome" } } },
+              "message": "Informe seu nome."
+            }
+          ]
+        },
+        {
+          "id": "email",
+          "component": "TextInput",
+          "label": "E-mail",
+          "type": "email",
+          "leadingIcon": "mail",
+          "placeholder": "voce@empresa.com",
+          "value": { "@path": "/form/email" },
+          "required": true,
+          "weight": 1,
+          "@checks": [
+            {
+              "condition": { "@call": "email", "args": { "value": { "@path": "/form/email" } } },
+              "message": "Use um e-mail válido."
+            }
+          ]
+        },
+        {
+          "id": "categoria",
+          "component": "Select",
+          "label": "Categoria",
+          "placeholder": "Selecione",
+          "options": [
+            { "value": "acesso", "label": "Acesso e login" },
+            { "value": "cobranca", "label": "Cobrança" },
+            { "value": "bug", "label": "Erro no produto" },
+            { "value": "outro", "label": "Outro" }
+          ],
+          "value": { "@path": "/form/categoria" },
+          "@checks": [
+            {
+              "condition": { "@call": "required", "args": { "value": { "@path": "/form/categoria" } } },
+              "message": "Escolha uma categoria."
+            }
+          ]
+        },
+        {
+          "id": "descricao",
+          "component": "Textarea",
+          "label": "Descrição",
+          "helperText": "Inclua passos para reproduzir, se for um erro.",
+          "rows": 5,
+          "counter": 1000,
+          "value": { "@path": "/form/descricao" },
+          "@checks": [
+            {
+              "condition": {
+                "@call": "length",
+                "args": { "value": { "@path": "/form/descricao" }, "min": 20, "max": 1000 }
+              },
+              "message": "Descreva com pelo menos 20 caracteres."
+            }
+          ]
+        },
+        {
+          "id": "aceite",
+          "component": "Checkbox",
+          "label": "Autorizo o acesso temporário à minha conta para diagnóstico",
+          "value": { "@path": "/form/autorizaAcesso" }
+        },
+        {
+          "id": "acoes",
+          "component": "Row",
+          "justify": "end",
+          "gap": "3",
+          "children": ["cancelar", "enviar"]
+        },
+        {
+          "id": "cancelar",
+          "component": "Button",
+          "variant": "ghost",
+          "child": "cancelar_txt",
+          "action": { "event": { "name": "chamado.cancelar", "context": {} } }
+        },
+        { "id": "cancelar_txt", "component": "Text", "text": "Cancelar" },
+        {
+          "id": "enviar",
+          "component": "Button",
+          "variant": "primary",
+          "child": "enviar_txt",
+          "@checks": [
+            {
+              "condition": {
+                "@call": "and",
+                "args": {
+                  "values": [
+                    { "@call": "required", "args": { "value": { "@path": "/form/nome" } } },
+                    { "@call": "email", "args": { "value": { "@path": "/form/email" } } },
+                    { "@call": "required", "args": { "value": { "@path": "/form/categoria" } } },
+                    { "@call": "length", "args": { "value": { "@path": "/form/descricao" }, "min": 20 } }
+                  ]
+                }
+              },
+              "message": "Preencha os campos obrigatórios."
+            }
+          ],
+          "action": {
+            "event": {
+              "name": "chamado.enviar",
+              "userMessage": {
+                "@call": "formatString",
+                "args": { "value": "Enviar chamado de ${/form/nome} (${/form/categoria})" }
+              },
+              "context": {
+                "nome": { "@path": "/form/nome" },
+                "email": { "@path": "/form/email" },
+                "categoria": { "@path": "/form/categoria" },
+                "descricao": { "@path": "/form/descricao" },
+                "autorizaAcesso": { "@path": "/form/autorizaAcesso" }
+              }
+            }
+          }
+        },
+        { "id": "enviar_txt", "component": "Text", "text": "Enviar chamado" }
+      ],
+      "dataModel": {
+        "form": { "nome": "", "email": "", "categoria": "", "descricao": "", "autorizaAcesso": false }
+      }
+    }
+  },
+  {
+    "version": "1.0",
+    "updateComponents": {
+      "surfaceId": "chamado-7f3a",
+      "components": [
+        { "id": "enviar", "component": "Button", "variant": "primary", "loading": true, "child": "enviar_txt", "action": { "event": { "name": "chamado.enviar", "context": {} } } }
+      ]
+    }
+  },
+  {
+    "version": "1.0",
+    "updateComponents": {
+      "surfaceId": "chamado-7f3a",
+      "components": [
+        {
+          "id": "root",
+          "component": "Section",
+          "title": "Abrir chamado de suporte",
+          "icon": "help-circle",
+          "variant": "bordered",
+          "child": "sucesso"
+        },
+        {
+          "id": "sucesso",
+          "component": "Alert",
+          "variant": "success",
+          "title": { "@call": "formatString", "args": { "value": "Chamado ${/chamado/protocolo} aberto" } },
+          "description": "Você receberá a resposta por e-mail.",
+          "@accessibility": { "live": "polite" }
+        }
+      ]
+    }
+  },
+  {
+    "version": "1.0",
+    "updateDataModel": {
+      "surfaceId": "chamado-7f3a",
+      "path": "/chamado",
+      "value": { "protocolo": "SUP-20931" }
+    }
+  }
+]

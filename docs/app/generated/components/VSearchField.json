@@ -1,0 +1,508 @@
+{
+ "name": "VSearchField",
+ "slug": "vsearchfield",
+ "category": "formularios",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/form/VSearchField/VSearchField.vue",
+ "typesFile": "src/components/form/VSearchField/VSearchField.types.ts",
+ "storyFile": "src/components/form/VSearchField/VSearchField.stories.ts",
+ "title": "Search Field",
+ "description": "Campo de busca com ícone, clear, atalho ⌘K, sugestões e loading.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "modelValue",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VSearchField/VSearchField.types.ts",
+   "default": "\"\"",
+   "defaultValue": ""
+  },
+  {
+   "name": "label",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VSearchField/VSearchField.types.ts",
+   "default": null
+  },
+  {
+   "name": "placeholder",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VSearchField/VSearchField.types.ts",
+   "default": null
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VSearchField/VSearchField.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "loading",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VSearchField/VSearchField.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "size",
+   "type": "VSearchFieldSize",
+   "expandedType": "VSearchFieldSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/form/VSearchField/VSearchField.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "variant",
+   "type": "VSearchFieldVariant",
+   "expandedType": "VSearchFieldVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "standard",
+     "shortcut",
+     "command"
+    ]
+   },
+   "declaredIn": "src/components/form/VSearchField/VSearchField.types.ts",
+   "default": null
+  },
+  {
+   "name": "shortcut",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VSearchField/VSearchField.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "shortcutKeys",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VSearchField/VSearchField.types.ts",
+   "default": null
+  },
+  {
+   "name": "clearable",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VSearchField/VSearchField.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "clearLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VSearchField/VSearchField.types.ts",
+   "default": null
+  },
+  {
+   "name": "suggestions",
+   "type": "VSearchFieldSuggestion[]",
+   "expandedType": "VSearchFieldSuggestion[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/form/VSearchField/VSearchField.types.ts",
+   "default": "[]",
+   "defaultValue": []
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VSearchField/VSearchField.types.ts",
+   "default": null
+  },
+  {
+   "name": "id",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VSearchField/VSearchField.types.ts",
+   "default": null
+  },
+  {
+   "name": "autocomplete",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VSearchField/VSearchField.types.ts",
+   "default": null
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VSearchField/VSearchField.types.ts",
+   "default": null
+  },
+  {
+   "name": "inputTestId",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "data-test-id do <input> (padrão 'v-searchfield-input').",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VSearchField/VSearchField.types.ts",
+   "default": null
+  },
+  {
+   "name": "clearTestId",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "data-test-id do botão limpar (padrão 'v-searchfield-clear').",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VSearchField/VSearchField.types.ts",
+   "default": null
+  },
+  {
+   "name": "shortcutTestId",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "data-test-id do atalho (padrão 'v-searchfield-shortcut').",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VSearchField/VSearchField.types.ts",
+   "default": null
+  },
+  {
+   "name": "extraInputAttrs",
+   "type": "Record<string, unknown>",
+   "expandedType": "Record<string, unknown>",
+   "required": false,
+   "description": "Atributos extras aplicados ao <input> por último (aria-*, class, data-test-id, value...). Retrocompatível: ausente = sem efeito.",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/form/VSearchField/VSearchField.types.ts",
+   "default": null
+  }
+ ],
+ "events": [
+  {
+   "name": "update:modelValue",
+   "payload": "value: string",
+   "description": ""
+  },
+  {
+   "name": "clear",
+   "payload": "",
+   "description": ""
+  },
+  {
+   "name": "search",
+   "payload": "value: string",
+   "description": ""
+  },
+  {
+   "name": "select",
+   "payload": "suggestion: import('./VSearchField.types').VSearchFieldSuggestion",
+   "description": ""
+  },
+  {
+   "name": "focus",
+   "payload": "payload: FocusEvent",
+   "description": ""
+  },
+  {
+   "name": "blur",
+   "payload": "payload: FocusEvent",
+   "description": ""
+  },
+  {
+   "name": "shortcut",
+   "payload": "",
+   "description": ""
+  }
+ ],
+ "slots": [
+  {
+   "name": "icon",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "modelValue": "",
+  "disabled": false,
+  "loading": false,
+  "size": "md",
+  "shortcut": false,
+  "clearable": true,
+  "suggestions": []
+ },
+ "hasModel": true,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo. Props: `label=\"Search\"`, `placeholder=\"Search for anything...\"`.",
+   "args": {
+    "size": "md",
+    "placeholder": "Search for anything...",
+    "clearable": true,
+    "label": "Search"
+   },
+   "render": null
+  },
+  {
+   "key": "WithShortcut",
+   "name": "With Shortcut",
+   "description": "Variação **Com Shortcut**. Props: `variant=\"shortcut\"`, `shortcut=true`, `placeholder=\"Search or jump to...\"`.",
+   "args": {
+    "size": "md",
+    "placeholder": "Search or jump to...",
+    "clearable": true,
+    "variant": "shortcut",
+    "shortcut": true
+   },
+   "render": null
+  },
+  {
+   "key": "Command",
+   "name": "Command",
+   "description": "Variação **Command**. Props: `variant=\"command\"`, `shortcut=true`, `placeholder=\"Type a command or search...\"`.",
+   "args": {
+    "size": "md",
+    "placeholder": "Type a command or search...",
+    "clearable": true,
+    "variant": "command",
+    "shortcut": true
+   },
+   "render": null
+  },
+  {
+   "key": "WithSuggestions",
+   "name": "With Suggestions",
+   "description": "Variação **Com Suggestions**. Interativo: o estado é mantido na própria story (`v-model`).",
+   "args": {
+    "size": "md",
+    "placeholder": "Search products, docs, or anything...",
+    "clearable": true
+   },
+   "render": {
+    "template": "<VSearchField\n  v-model=\"query\"\n  label=\"Search\"\n  placeholder=\"Search products, docs, or anything...\"\n  :suggestions=\"suggestions\"\n/>",
+    "state": {
+     "query": "Vue",
+     "suggestions": [
+      {
+       "value": "vue",
+       "label": "vue",
+       "category": "Search suggestion"
+      },
+      {
+       "value": "Vue components",
+       "label": "Vue components",
+       "category": "Documentation"
+      },
+      {
+       "value": "vue-router",
+       "label": "vue-router",
+       "category": "Package"
+      },
+      {
+       "value": "Vue CLI",
+       "label": "Vue CLI",
+       "category": "Command"
+      }
+     ]
+    },
+    "kinds": {
+     "query": "ref",
+     "suggestions": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Loading",
+   "name": "Loading",
+   "description": "Variação **Carregando**. Props: `label=\"Search\"`, `modelValue=\"Vue\"`, `loading=true`, `placeholder=\"Searching...\"`.",
+   "args": {
+    "size": "md",
+    "placeholder": "Searching...",
+    "clearable": true,
+    "label": "Search",
+    "modelValue": "Vue",
+    "loading": true
+   },
+   "render": null
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "Variação **Desabilitado**. Props: `label=\"Search\"`, `placeholder=\"Search for anything...\"`, `disabled=true`.",
+   "args": {
+    "size": "md",
+    "placeholder": "Search for anything...",
+    "clearable": true,
+    "label": "Search",
+    "disabled": true
+   },
+   "render": null
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Variação **Tamanhos**.",
+   "args": {
+    "size": "md",
+    "placeholder": "Search products, docs, or anything...",
+    "clearable": true
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-direction:column;gap:16px;max-width:480px\">\n  <VSearchField size=\"sm\" label=\"Small\" placeholder=\"Search...\" />\n  <VSearchField size=\"md\" label=\"Medium\" placeholder=\"Search...\" />\n  <VSearchField size=\"lg\" label=\"Large\" placeholder=\"Search...\" />\n</div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "CustomShortcutKeys",
+   "name": "Custom Shortcut Keys",
+   "description": "Variação **Personalizado Shortcut Keys**. Props: `variant=\"shortcut\"`, `shortcut=true`, `shortcutKeys=\"Ctrl K\"`.",
+   "args": {
+    "size": "md",
+    "placeholder": "Search products, docs, or anything...",
+    "clearable": true,
+    "variant": "shortcut",
+    "shortcut": true,
+    "shortcutKeys": "Ctrl K"
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "size": "md",
+  "placeholder": "Search for anything...",
+  "clearable": true,
+  "label": "Search"
+ },
+ "docs": {
+  "accessibility": "Checklist literal (\"Accessibility — Inclusive by design\"):\n\n- Minimum hit target — 44 × 44px.\n- Labelled with accessible name — aria-label or `<label>`.\n- Keyboard navigation — Tab, Esc to close.\n- Clear action announced — aria-label=\"Clear search\".\n- Suggestions use listbox — role=\"listbox\" + aria-activedescendant.\n- Focus visible — Clear focus indicator.\n- High contrast support — Validated (WCAG AA).\n- Disabled state — aria-disabled=\"true\".",
+  "states": "Default · Hover · Focus · Typing · With value · Suggestions open · Loading · Disabled.",
+  "motion": "Hover 120ms · focus ring 120ms · painel fade+slide 160ms · clear fade/scale 100ms.",
+  "anatomy": ""
+ },
+ "libCategory": "form",
+ "navParent": null
+}

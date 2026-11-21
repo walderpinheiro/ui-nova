@@ -1,0 +1,595 @@
+{
+ "name": "VNotificationCenter",
+ "slug": "vnotificationcenter",
+ "category": "feedback",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/feedback/VNotificationCenter/VNotificationCenter.vue",
+ "typesFile": "src/components/feedback/VNotificationCenter/VNotificationCenter.types.ts",
+ "storyFile": "src/components/feedback/VNotificationCenter/VNotificationCenter.stories.ts",
+ "title": "Notification Center",
+ "description": "Centro de notificações in-app para mensagens, alertas e atualizações sem sair do fluxo de trabalho. Agrupa e filtra notificações (tabs All/Unread/Mentions/Updates), sinaliza não-lidas com badge e pontos, oferece gestão rápida (\"Mark all as read\", \"View all notifications →\") e agrupa por tempo (\"Today\", \"Yesterday\").",
+ "tagline": "A flexible notification center for in-app messages, alerts, and updates.",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "modelValue",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VNotificationCenter/VNotificationCenter.types.ts",
+   "default": null
+  },
+  {
+   "name": "notifications",
+   "type": "VNotificationCenterItem[]",
+   "expandedType": "VNotificationCenterItem[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/feedback/VNotificationCenter/VNotificationCenter.types.ts",
+   "default": "[]",
+   "defaultValue": []
+  },
+  {
+   "name": "size",
+   "type": "VNotificationCenterSize",
+   "expandedType": "VNotificationCenterSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VNotificationCenter/VNotificationCenter.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "variant",
+   "type": "VNotificationCenterVariant",
+   "expandedType": "VNotificationCenterVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "compact",
+     "feed",
+     "grouped",
+     "drawer"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VNotificationCenter/VNotificationCenter.types.ts",
+   "default": "\"default\"",
+   "defaultValue": "default"
+  },
+  {
+   "name": "placement",
+   "type": "VNotificationCenterPlacement",
+   "expandedType": "VNotificationCenterPlacement",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "bottom-end",
+     "bottom-start",
+     "top-end",
+     "top-start"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VNotificationCenter/VNotificationCenter.types.ts",
+   "default": "\"bottom-end\"",
+   "defaultValue": "bottom-end"
+  },
+  {
+   "name": "activeTab",
+   "type": "VNotificationCenterTab",
+   "expandedType": "VNotificationCenterTab",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "all",
+     "unread",
+     "mentions",
+     "updates"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VNotificationCenter/VNotificationCenter.types.ts",
+   "default": "\"all\"",
+   "defaultValue": "all"
+  },
+  {
+   "name": "searchQuery",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VNotificationCenter/VNotificationCenter.types.ts",
+   "default": "\"\"",
+   "defaultValue": ""
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VNotificationCenter/VNotificationCenter.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "loading",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VNotificationCenter/VNotificationCenter.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VNotificationCenter/VNotificationCenter.types.ts",
+   "default": null
+  },
+  {
+   "name": "triggerLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VNotificationCenter/VNotificationCenter.types.ts",
+   "default": null
+  },
+  {
+   "name": "headerTitle",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VNotificationCenter/VNotificationCenter.types.ts",
+   "default": null
+  },
+  {
+   "name": "markAllLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VNotificationCenter/VNotificationCenter.types.ts",
+   "default": null
+  },
+  {
+   "name": "viewAllLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VNotificationCenter/VNotificationCenter.types.ts",
+   "default": null
+  },
+  {
+   "name": "emptyLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VNotificationCenter/VNotificationCenter.types.ts",
+   "default": null
+  },
+  {
+   "name": "closeLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VNotificationCenter/VNotificationCenter.types.ts",
+   "default": null
+  },
+  {
+   "name": "motion",
+   "type": "VMotionLevel",
+   "expandedType": "VMotionLevel",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "expressive",
+     "none"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VNotificationCenter/VNotificationCenter.types.ts",
+   "default": "V_MOTION_DEFAULT (\"expressive\")",
+   "defaultValue": "expressive"
+  },
+  {
+   "name": "expressiveLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Expressive pill label shown when the bell toggle is open.",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VNotificationCenter/VNotificationCenter.types.ts",
+   "default": null
+  }
+ ],
+ "events": [
+  {
+   "name": "update:modelValue",
+   "payload": "value: boolean",
+   "description": ""
+  },
+  {
+   "name": "mark-all-read",
+   "payload": "",
+   "description": ""
+  },
+  {
+   "name": "view-all",
+   "payload": "",
+   "description": ""
+  },
+  {
+   "name": "item-click",
+   "payload": "id: string",
+   "description": ""
+  },
+  {
+   "name": "update:activeTab",
+   "payload": "value: VNotificationCenterTab",
+   "description": ""
+  },
+  {
+   "name": "update:searchQuery",
+   "payload": "value: string",
+   "description": ""
+  }
+ ],
+ "slots": [],
+ "defaults": {
+  "notifications": [],
+  "size": "md",
+  "variant": "default",
+  "placement": "bottom-end",
+  "activeTab": "all",
+  "searchQuery": "",
+  "disabled": false,
+  "loading": false,
+  "motion": "expressive"
+ },
+ "hasModel": true,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "notifications": [
+     {
+      "id": "1",
+      "title": "Design file shared with you",
+      "preview": "Sarah shared \"Landing Page v2.fig\" with you.",
+      "time": "2m ago",
+      "unread": true,
+      "group": "Today",
+      "tab": "mentions"
+     },
+     {
+      "id": "2",
+      "title": "Build completed",
+      "preview": "Deploy preview is ready for review.",
+      "time": "5h ago",
+      "unread": false,
+      "group": "Yesterday",
+      "tab": "updates"
+     }
+    ]
+   },
+   "render": null
+  },
+  {
+   "key": "Grouped",
+   "name": "Grouped",
+   "description": "Variação **Grouped**. Props: `variant=\"grouped\"`.",
+   "args": {
+    "size": "md",
+    "variant": "grouped",
+    "notifications": [
+     {
+      "id": "1",
+      "title": "Design file shared with you",
+      "preview": "Sarah shared \"Landing Page v2.fig\" with you.",
+      "time": "2m ago",
+      "unread": true,
+      "group": "Today",
+      "tab": "mentions"
+     },
+     {
+      "id": "2",
+      "title": "Build completed",
+      "preview": "Deploy preview is ready for review.",
+      "time": "5h ago",
+      "unread": false,
+      "group": "Yesterday",
+      "tab": "updates"
+     }
+    ]
+   },
+   "render": null
+  },
+  {
+   "key": "Feed",
+   "name": "Feed",
+   "description": "Variação **Feed**. Props: `variant=\"feed\"`.",
+   "args": {
+    "size": "md",
+    "variant": "feed",
+    "notifications": [
+     {
+      "id": "1",
+      "title": "Design file shared with you",
+      "preview": "Sarah shared \"Landing Page v2.fig\" with you.",
+      "time": "2m ago",
+      "unread": true,
+      "group": "Today",
+      "tab": "mentions"
+     },
+     {
+      "id": "2",
+      "title": "Build completed",
+      "preview": "Deploy preview is ready for review.",
+      "time": "5h ago",
+      "unread": false,
+      "group": "Yesterday",
+      "tab": "updates"
+     }
+    ]
+   },
+   "render": null
+  },
+  {
+   "key": "OpenByDefault",
+   "name": "Open By Default",
+   "description": "Variação **Aberto por padrão**. Interativo: o estado é mantido na própria story (`v-model`).",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "notifications": [
+     {
+      "id": "1",
+      "title": "Design file shared with you",
+      "preview": "Sarah shared \"Landing Page v2.fig\" with you.",
+      "time": "2m ago",
+      "unread": true,
+      "group": "Today",
+      "tab": "mentions"
+     },
+     {
+      "id": "2",
+      "title": "Build completed",
+      "preview": "Deploy preview is ready for review.",
+      "time": "5h ago",
+      "unread": false,
+      "group": "Yesterday",
+      "tab": "updates"
+     }
+    ]
+   },
+   "render": {
+    "template": "<VNotificationCenter v-bind=\"args\" v-model=\"open\" variant=\"grouped\" />",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "default",
+      "notifications": [
+       {
+        "id": "1",
+        "title": "Design file shared with you",
+        "preview": "Sarah shared \"Landing Page v2.fig\" with you.",
+        "time": "2m ago",
+        "unread": true,
+        "group": "Today",
+        "tab": "mentions"
+       },
+       {
+        "id": "2",
+        "title": "Build completed",
+        "preview": "Deploy preview is ready for review.",
+        "time": "5h ago",
+        "unread": false,
+        "group": "Yesterday",
+        "tab": "updates"
+       }
+      ]
+     },
+     "open": true
+    },
+    "kinds": {
+     "args": "plain",
+     "open": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Loading",
+   "name": "Loading",
+   "description": "Variação **Carregando**. Props: `loading=true`, `variant=\"grouped\"`. Interativo: o estado é mantido na própria story (`v-model`).",
+   "args": {
+    "size": "md",
+    "variant": "grouped",
+    "notifications": [
+     {
+      "id": "1",
+      "title": "Design file shared with you",
+      "preview": "Sarah shared \"Landing Page v2.fig\" with you.",
+      "time": "2m ago",
+      "unread": true,
+      "group": "Today",
+      "tab": "mentions"
+     },
+     {
+      "id": "2",
+      "title": "Build completed",
+      "preview": "Deploy preview is ready for review.",
+      "time": "5h ago",
+      "unread": false,
+      "group": "Yesterday",
+      "tab": "updates"
+     }
+    ],
+    "loading": true
+   },
+   "render": {
+    "template": "<VNotificationCenter v-bind=\"args\" v-model=\"open\" />",
+    "state": {
+     "args": {
+      "size": "md",
+      "variant": "grouped",
+      "notifications": [
+       {
+        "id": "1",
+        "title": "Design file shared with you",
+        "preview": "Sarah shared \"Landing Page v2.fig\" with you.",
+        "time": "2m ago",
+        "unread": true,
+        "group": "Today",
+        "tab": "mentions"
+       },
+       {
+        "id": "2",
+        "title": "Build completed",
+        "preview": "Deploy preview is ready for review.",
+        "time": "5h ago",
+        "unread": false,
+        "group": "Yesterday",
+        "tab": "updates"
+       }
+      ],
+      "loading": true
+     },
+     "open": true
+    },
+    "kinds": {
+     "args": "plain",
+     "open": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  }
+ ],
+ "playgroundArgs": {
+  "size": "md",
+  "variant": "default",
+  "notifications": [
+   {
+    "id": "1",
+    "title": "Design file shared with you",
+    "preview": "Sarah shared \"Landing Page v2.fig\" with you.",
+    "time": "2m ago",
+    "unread": true,
+    "group": "Today",
+    "tab": "mentions"
+   },
+   {
+    "id": "2",
+    "title": "Build completed",
+    "preview": "Deploy preview is ready for review.",
+    "time": "5h ago",
+    "unread": false,
+    "group": "Yesterday",
+    "tab": "updates"
+   }
+  ]
+ },
+ "docs": {
+  "accessibility": "Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.",
+  "states": "Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | background/transform | 100ms | standard |\n| Focus | outline/box-shadow | 100ms | standard |\n| Enter/Exit | opacity/transform | 160ms | standard |\n\nRespeitar `prefers-reduced-motion`.",
+  "anatomy": "Root → optional leading visual → content/slot → optional actions/feedback."
+ },
+ "libCategory": "feedback",
+ "navParent": null
+}

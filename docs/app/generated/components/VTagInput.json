@@ -1,0 +1,521 @@
+{
+ "name": "VTagInput",
+ "slug": "vtaginput",
+ "category": "formularios",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/form/VTagInput/VTagInput.vue",
+ "typesFile": "src/components/form/VTagInput/VTagInput.types.ts",
+ "storyFile": "src/components/form/VTagInput/VTagInput.stories.ts",
+ "title": "Tag Input",
+ "description": "Campo para adicionar, editar e remover tags com sugestões, validação e suporte a colar listas. Cada token é um `VTag` (`variant=\"soft\"`, removível) — não um `VBadge`.",
+ "tagline": "A component for entering, editing, and removing tags or chips.",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "modelValue",
+   "type": "string[]",
+   "expandedType": "string[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/form/VTagInput/VTagInput.types.ts",
+   "default": "[]",
+   "defaultValue": []
+  },
+  {
+   "name": "suggestions",
+   "type": "string[]",
+   "expandedType": "string[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/form/VTagInput/VTagInput.types.ts",
+   "default": "[]",
+   "defaultValue": []
+  },
+  {
+   "name": "placeholder",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VTagInput/VTagInput.types.ts",
+   "default": "\"Add a tag…\"",
+   "defaultValue": "Add a tag…"
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Nome acessível do campo (padrão: o placeholder ou \"Tags\")",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VTagInput/VTagInput.types.ts",
+   "default": null
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VTagInput/VTagInput.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "readonly",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VTagInput/VTagInput.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "closable",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VTagInput/VTagInput.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "multiline",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VTagInput/VTagInput.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "maxTags",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/form/VTagInput/VTagInput.types.ts",
+   "default": null
+  },
+  {
+   "name": "delimiters",
+   "type": "VTagInputDelimiter[]",
+   "expandedType": "VTagInputDelimiter[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/form/VTagInput/VTagInput.types.ts",
+   "default": "['enter', 'comma']",
+   "defaultValue": [
+    "enter",
+    "comma"
+   ]
+  },
+  {
+   "name": "allowDuplicates",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VTagInput/VTagInput.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "validateTag",
+   "type": "(tag: string) => boolean",
+   "expandedType": "((tag: string) => boolean)",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "none"
+   },
+   "declaredIn": "src/components/form/VTagInput/VTagInput.types.ts",
+   "default": null
+  },
+  {
+   "name": "id",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VTagInput/VTagInput.types.ts",
+   "default": null
+  },
+  {
+   "name": "size",
+   "type": "VTagInputSize",
+   "expandedType": "VTagInputSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/form/VTagInput/VTagInput.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "emptyText",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VTagInput/VTagInput.types.ts",
+   "default": "\"No tags yet.\"",
+   "defaultValue": "No tags yet."
+  }
+ ],
+ "events": [
+  {
+   "name": "update:modelValue",
+   "payload": "value: string[]",
+   "description": ""
+  },
+  {
+   "name": "add",
+   "payload": "tag: string",
+   "description": ""
+  },
+  {
+   "name": "remove",
+   "payload": "tag: string",
+   "description": ""
+  },
+  {
+   "name": "focus",
+   "payload": "payload: FocusEvent",
+   "description": ""
+  },
+  {
+   "name": "blur",
+   "payload": "payload: FocusEvent",
+   "description": ""
+  }
+ ],
+ "slots": [],
+ "defaults": {
+  "modelValue": [],
+  "suggestions": [],
+  "placeholder": "Add a tag…",
+  "disabled": false,
+  "readonly": false,
+  "closable": true,
+  "multiline": false,
+  "delimiters": [
+   "enter",
+   "comma"
+  ],
+  "allowDuplicates": false,
+  "size": "md",
+  "emptyText": "No tags yet."
+ },
+ "hasModel": true,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo.",
+   "args": {
+    "placeholder": "Add a tag…",
+    "size": "md",
+    "modelValue": [
+     "Design",
+     "UI"
+    ]
+   },
+   "render": null
+  },
+  {
+   "key": "WithSuggestions",
+   "name": "With Suggestions",
+   "description": "Variação **Com Suggestions**.",
+   "args": {
+    "placeholder": "Add a tag…",
+    "size": "md",
+    "modelValue": [
+     "vue"
+    ],
+    "suggestions": [
+     "vue",
+     "vue3",
+     "vue-router",
+     "vuex",
+     "vueuse"
+    ]
+   },
+   "render": null
+  },
+  {
+   "key": "Readonly",
+   "name": "Readonly",
+   "description": "Variação **Somente leitura**. Props: `readonly=true`.",
+   "args": {
+    "placeholder": "Add a tag…",
+    "size": "md",
+    "modelValue": [
+     "Vue",
+     "Components"
+    ],
+    "readonly": true
+   },
+   "render": null
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "Variação **Desabilitado**. Props: `disabled=true`.",
+   "args": {
+    "placeholder": "Add a tag…",
+    "size": "md",
+    "modelValue": [
+     "Tag"
+    ],
+    "disabled": true
+   },
+   "render": null
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Variação **Tamanhos**.",
+   "args": {
+    "placeholder": "Add a tag…",
+    "size": "md"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-direction:column;gap:16px;max-width:420px\">\n  <VTagInput size=\"sm\" :model-value=\"['Tag']\" />\n  <VTagInput size=\"md\" :model-value=\"['Tag']\" />\n  <VTagInput size=\"lg\" :model-value=\"['Tag']\" />\n</div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Interactive",
+   "name": "Interactive",
+   "description": "Variação **Interativo**. Interativo: o estado é mantido na própria story (`v-model`).",
+   "args": {
+    "placeholder": "Add a tag…",
+    "size": "md"
+   },
+   "render": {
+    "template": "<VTagInput\n  v-model=\"tags\"\n  :suggestions=\"suggestions\"\n  placeholder=\"Add a tag…\"\n/>",
+    "state": {
+     "tags": [
+      "design",
+      "component",
+      "ui"
+     ],
+     "suggestions": [
+      "vue",
+      "vue3",
+      "vue-router",
+      "vuex",
+      "vueuse",
+      "component",
+      "composable",
+      "configuration"
+     ]
+    },
+    "kinds": {
+     "tags": "ref",
+     "suggestions": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "MaxTags",
+   "name": "Max Tags",
+   "description": "Variação **Max Tags**. Props: `maxTags=3`, `placeholder=\"Máx. 3 tags\"`.",
+   "args": {
+    "placeholder": "Máx. 3 tags",
+    "size": "md",
+    "modelValue": [
+     "vue",
+     "ui"
+    ],
+    "maxTags": 3
+   },
+   "render": null
+  },
+  {
+   "key": "Delimiters",
+   "name": "Delimiters",
+   "description": "Variação **Delimiters**. Props: `placeholder=\"Enter, vírgula ou Tab\"`.",
+   "args": {
+    "placeholder": "Enter, vírgula ou Tab",
+    "size": "md",
+    "modelValue": [],
+    "delimiters": [
+     "enter",
+     "comma",
+     "tab"
+    ]
+   },
+   "render": null
+  },
+  {
+   "key": "AllowDuplicates",
+   "name": "Allow Duplicates",
+   "description": "Variação **Allow Duplicates**. Props: `allowDuplicates=true`.",
+   "args": {
+    "placeholder": "Add a tag…",
+    "size": "md",
+    "modelValue": [
+     "vue",
+     "vue"
+    ],
+    "allowDuplicates": true
+   },
+   "render": null
+  },
+  {
+   "key": "ValidateTag",
+   "name": "Validate Tag",
+   "description": "Variação **Validate Tag**. Props: `placeholder=\"Somente e-mails\"`.",
+   "args": {
+    "placeholder": "Somente e-mails",
+    "size": "md",
+    "modelValue": [
+     "a@b.com"
+    ]
+   },
+   "render": null
+  },
+  {
+   "key": "EmptyText",
+   "name": "Empty Text",
+   "description": "Variação **Vazio texto**. Props: `readonly=true`, `emptyText=\"Nenhuma tag\"`.",
+   "args": {
+    "placeholder": "Add a tag…",
+    "size": "md",
+    "modelValue": [],
+    "readonly": true,
+    "emptyText": "Nenhuma tag"
+   },
+   "render": null
+  },
+  {
+   "key": "Closable",
+   "name": "Closable",
+   "description": "Variação **Closable**. Props: `closable=true`.",
+   "args": {
+    "placeholder": "Add a tag…",
+    "size": "md",
+    "modelValue": [
+     "vue",
+     "storybook"
+    ],
+    "closable": true
+   },
+   "render": null
+  },
+  {
+   "key": "Multiline",
+   "name": "Multiline",
+   "description": "Variação **Multiline**. Props: `multiline=true`.",
+   "args": {
+    "placeholder": "Add a tag…",
+    "size": "md",
+    "modelValue": [
+     "um",
+     "dois",
+     "três",
+     "quatro",
+     "cinco",
+     "seis",
+     "sete",
+     "oito"
+    ],
+    "multiline": true
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "placeholder": "Add a tag…",
+  "size": "md",
+  "modelValue": [
+   "Design",
+   "UI"
+  ]
+ },
+ "docs": {
+  "accessibility": "Combobox com `aria-expanded`, remove com `aria-label`, `aria-live` para adições/remoções, navegação por teclado.",
+  "states": "Empty · Typing · Focus · Hover tag · Selected suggestion · Disabled · Read-only.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Chip add | transform/opacity | 150ms | ease-out |\n| Chip remove | transform/opacity | 120ms | ease-out |\n| Suggestions | translateY/opacity | 200ms | ease-out |\n\nRespeitar `prefers-reduced-motion`.",
+  "anatomy": ""
+ },
+ "libCategory": "form",
+ "navParent": null
+}

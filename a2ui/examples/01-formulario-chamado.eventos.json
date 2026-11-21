@@ -1,0 +1,28 @@
+[
+  {
+    "version": "1.0",
+    "action": {
+      "name": "chamado.enviar",
+      "surfaceId": "chamado-7f3a",
+      "sourceComponentId": "enviar",
+      "timestamp": "2026-11-15T14:32:08.512Z",
+      "userMessage": "Enviar chamado de Ana Souza (acesso)",
+      "context": {
+        "nome": "Ana Souza",
+        "email": "ana.souza@example.com",
+        "categoria": "acesso",
+        "descricao": "Depois de trocar a senha, o login com SSO volta para a tela inicial sem erro.",
+        "autorizaAcesso": true
+      }
+    }
+  },
+  {
+    "version": "1.0",
+    "error": {
+      "code": "VALIDATION_FAILED",
+      "surfaceId": "chamado-7f3a",
+      "path": "/components/3/leadingIcon",
+      "message": "leadingIcon \"envelope\" não está em IconName do catálogo https://ui-nova.example.com/a2ui/catalog/v1.json"
+    }
+  }
+]

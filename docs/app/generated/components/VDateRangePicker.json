@@ -1,0 +1,371 @@
+{
+ "name": "VDateRangePicker",
+ "slug": "vdaterangepicker",
+ "category": "selecao",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/form/VDateRangePicker/VDateRangePicker.vue",
+ "typesFile": "src/components/form/VDateRangePicker/VDateRangePicker.types.ts",
+ "storyFile": "src/components/form/VDateRangePicker/VDateRangePicker.stories.ts",
+ "title": "Date Range Picker",
+ "description": "Seleção de intervalo start-end com calendário duplo, presets e ações Apply/Cancel.",
+ "tagline": "A start-and-end date selection component for reporting, booking, and filtering workflows.",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "modelValue",
+   "type": "VDateRangeValue | null",
+   "expandedType": "VDateRangeValue | null",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/form/VDateRangePicker/VDateRangePicker.types.ts",
+   "default": "null"
+  },
+  {
+   "name": "variant",
+   "type": "VDateRangePickerVariant",
+   "expandedType": "VDateRangePickerVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "compact",
+     "inline",
+     "presets",
+     "with-time"
+    ]
+   },
+   "declaredIn": "src/components/form/VDateRangePicker/VDateRangePicker.types.ts",
+   "default": "\"default\"",
+   "defaultValue": "default"
+  },
+  {
+   "name": "size",
+   "type": "VDateRangePickerSize",
+   "expandedType": "VDateRangePickerSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/form/VDateRangePicker/VDateRangePicker.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VDateRangePicker/VDateRangePicker.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "placeholder",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VDateRangePicker/VDateRangePicker.types.ts",
+   "default": null
+  },
+  {
+   "name": "label",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VDateRangePicker/VDateRangePicker.types.ts",
+   "default": null
+  },
+  {
+   "name": "format",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VDateRangePicker/VDateRangePicker.types.ts",
+   "default": null
+  },
+  {
+   "name": "compactFormat",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VDateRangePicker/VDateRangePicker.types.ts",
+   "default": null
+  },
+  {
+   "name": "enableTime",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VDateRangePicker/VDateRangePicker.types.ts",
+   "default": null
+  },
+  {
+   "name": "presets",
+   "type": "VDateRangePickerPreset[]",
+   "expandedType": "VDateRangePickerPreset[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/form/VDateRangePicker/VDateRangePicker.types.ts",
+   "default": null
+  },
+  {
+   "name": "min",
+   "type": "Date",
+   "expandedType": "Date",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/form/VDateRangePicker/VDateRangePicker.types.ts",
+   "default": null
+  },
+  {
+   "name": "max",
+   "type": "Date",
+   "expandedType": "Date",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/form/VDateRangePicker/VDateRangePicker.types.ts",
+   "default": null
+  },
+  {
+   "name": "disabledDates",
+   "type": "Date[]",
+   "expandedType": "Date[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/form/VDateRangePicker/VDateRangePicker.types.ts",
+   "default": null
+  }
+ ],
+ "events": [
+  {
+   "name": "update:modelValue",
+   "payload": "value: import('./VDateRangePicker.types').VDateRangeValue | null",
+   "description": ""
+  },
+  {
+   "name": "change",
+   "payload": "value: import('./VDateRangePicker.types').VDateRangeValue | null",
+   "description": ""
+  },
+  {
+   "name": "open-change",
+   "payload": "value: boolean",
+   "description": ""
+  },
+  {
+   "name": "apply",
+   "payload": "value: import('./VDateRangePicker.types').VDateRangeValue | null",
+   "description": ""
+  },
+  {
+   "name": "cancel",
+   "payload": "",
+   "description": ""
+  }
+ ],
+ "slots": [],
+ "defaults": {
+  "variant": "default",
+  "size": "md",
+  "disabled": false
+ },
+ "hasModel": true,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo.",
+   "args": {
+    "size": "md",
+    "placeholder": "Select date range",
+    "modelValue": {
+     "start": "2024-04-01T03:00:00.000Z",
+     "end": "2024-04-30T03:00:00.000Z"
+    }
+   },
+   "render": null
+  },
+  {
+   "key": "WithPresets",
+   "name": "With Presets",
+   "description": "Variação **Com presets**. Props: `variant=\"presets\"`.",
+   "args": {
+    "size": "md",
+    "placeholder": "Select date range",
+    "variant": "presets"
+   },
+   "render": null
+  },
+  {
+   "key": "Compact",
+   "name": "Compact",
+   "description": "Variação **Compact**. Props: `variant=\"compact\"`.",
+   "args": {
+    "size": "md",
+    "placeholder": "Select date range",
+    "variant": "compact",
+    "modelValue": {
+     "start": "2024-04-01T03:00:00.000Z",
+     "end": "2024-04-30T03:00:00.000Z"
+    }
+   },
+   "render": null
+  },
+  {
+   "key": "WithTime",
+   "name": "With Time",
+   "description": "Variação **Com Time**. Props: `variant=\"with-time\"`, `enableTime=true`.",
+   "args": {
+    "size": "md",
+    "placeholder": "Select date range",
+    "variant": "with-time",
+    "enableTime": true,
+    "modelValue": {
+     "start": "2024-04-01T13:00:00.000Z",
+     "end": "2024-04-05T21:00:00.000Z"
+    }
+   },
+   "render": null
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Variação **Tamanhos**.",
+   "args": {
+    "size": "md",
+    "placeholder": "Select date range"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-direction:column;gap:16px;\">\n  <VDateRangePicker size=\"sm\" />\n  <VDateRangePicker size=\"md\" />\n  <VDateRangePicker size=\"lg\" />\n</div>",
+    "state": {},
+    "kinds": {},
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "FormatCompact",
+   "name": "Format Compact",
+   "description": "Variação **Format Compact**. Props: `variant=\"compact\"`, `format=\"DD/MM/YYYY\"`, `compactFormat=\"DD/MM\"`, `label=\"Período\"`.",
+   "args": {
+    "size": "md",
+    "placeholder": "Select date range",
+    "variant": "compact",
+    "format": "DD/MM/YYYY",
+    "compactFormat": "DD/MM",
+    "label": "Período"
+   },
+   "render": null
+  },
+  {
+   "key": "MinMaxDisabledDates",
+   "name": "Min Max Disabled Dates",
+   "description": "Variação **Min Max desabilitado Dates**. Props: `label=\"Período\"`.",
+   "args": {
+    "size": "md",
+    "placeholder": "Select date range",
+    "label": "Período",
+    "min": "2026-06-05T03:00:00.000Z",
+    "max": "2026-06-25T03:00:00.000Z",
+    "disabledDates": [
+     "2026-06-10T03:00:00.000Z"
+    ]
+   },
+   "render": null
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "Variação **Desabilitado**. Props: `disabled=true`, `label=\"Período\"`.",
+   "args": {
+    "size": "md",
+    "placeholder": "Select date range",
+    "disabled": true,
+    "label": "Período"
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "size": "md",
+  "placeholder": "Select date range",
+  "modelValue": {
+   "start": "2024-04-01T03:00:00.000Z",
+   "end": "2024-04-30T03:00:00.000Z"
+  }
+ },
+ "docs": {
+  "accessibility": "1. **Keyboard range selection (Tab, Arrow keys, Enter)** — fluxo completo por teclado: abrir, navegar dias, confirmar.\n2. **Announces selected date range to screen readers** — start/end anunciados via `aria-live` a cada mudança e no Apply.\n3. **Logical focus order (input → calendar → actions)** — foco segue campo → calendário → presets → Cancel → Apply.\n4. **Clear and descriptive labels** — `label` + placeholder `Select date range`; ícone decorativo com `aria-hidden`.\n5. **Disabled dates are properly announced** — dias indisponíveis com `aria-disabled=\"true\"` e anúncio \"indisponível\".\n6. **Meets WCAG 2.1 AA contrast requirements** — texto, dias selecionados (branco sobre `#6366F1`) e labels dentro do mínimo AA.",
+  "states": "",
+  "motion": "",
+  "anatomy": ""
+ },
+ "libCategory": "form",
+ "navParent": null
+}

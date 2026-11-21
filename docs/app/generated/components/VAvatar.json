@@ -1,0 +1,866 @@
+{
+ "name": "VAvatar",
+ "slug": "vavatar",
+ "category": "midia",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/images/VAvatar/VAvatar.vue",
+ "typesFile": "src/components/images/VAvatar/VAvatar.types.ts",
+ "storyFile": "src/components/images/VAvatar/VAvatar.stories.ts",
+ "title": "Avatar",
+ "description": "Representar pessoas, times ou entidades: ajuda a reconhecer \"quem é quem\", mostra presença (online/busy) e dá toque humano ao produto. Hero: \"PRIMARY ACTION — Show people, teams, and presence. Avatars bring your product to life.\" Três atributos: **Recognizable** (pessoas, times e marcas), **Flexible** (imagens, iniciais e ícones), **Expressive** (estados de presença e uso contextual). Anotação: \"Real people.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<VAvatar src=\"/images/jane.jpg\" alt=\"Jane Doe\" size=\"md\"\n  status=\"online\" badge=\"pro\" />",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "src",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/images/VAvatar/VAvatar.types.ts",
+   "default": null
+  },
+  {
+   "name": "alt",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/images/VAvatar/VAvatar.types.ts",
+   "default": null
+  },
+  {
+   "name": "initials",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/images/VAvatar/VAvatar.types.ts",
+   "default": null
+  },
+  {
+   "name": "size",
+   "type": "VAvatarSize",
+   "expandedType": "VAvatarSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg",
+     "xl",
+     "xs"
+    ]
+   },
+   "declaredIn": "src/components/images/VAvatar/VAvatar.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "shape",
+   "type": "VAvatarShape",
+   "expandedType": "VAvatarShape",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "circle",
+     "square"
+    ]
+   },
+   "declaredIn": "src/components/images/VAvatar/VAvatar.types.ts",
+   "default": "\"circle\"",
+   "defaultValue": "circle"
+  },
+  {
+   "name": "status",
+   "type": "VAvatarStatus",
+   "expandedType": "VAvatarStatus",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "online",
+     "busy",
+     "offline"
+    ]
+   },
+   "declaredIn": "src/components/images/VAvatar/VAvatar.types.ts",
+   "default": null
+  },
+  {
+   "name": "badge",
+   "type": "VAvatarBadge",
+   "expandedType": "VAvatarBadge",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "pro",
+     "selected",
+     "check"
+    ]
+   },
+   "declaredIn": "src/components/images/VAvatar/VAvatar.types.ts",
+   "default": null
+  },
+  {
+   "name": "selectable",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/images/VAvatar/VAvatar.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "selected",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/images/VAvatar/VAvatar.types.ts",
+   "default": null
+  },
+  {
+   "name": "loading",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/images/VAvatar/VAvatar.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "decorative",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/images/VAvatar/VAvatar.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/images/VAvatar/VAvatar.types.ts",
+   "default": null
+  },
+  {
+   "name": "dataTestId",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/images/VAvatar/VAvatar.types.ts",
+   "default": null
+  }
+ ],
+ "events": [
+  {
+   "name": "click",
+   "payload": "MouseEvent",
+   "description": ""
+  },
+  {
+   "name": "select",
+   "payload": "MouseEvent",
+   "description": ""
+  },
+  {
+   "name": "update:selected",
+   "payload": "boolean",
+   "description": ""
+  }
+ ],
+ "slots": [],
+ "defaults": {
+  "size": "md",
+  "shape": "circle",
+  "selectable": false,
+  "loading": false,
+  "decorative": false
+ },
+ "hasModel": false,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo. Props: `alt=\"Jane Doe\"`, `status=\"online\"`.",
+   "args": {
+    "size": "md",
+    "shape": "circle",
+    "src": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=128&h=128&fit=crop",
+    "alt": "Jane Doe",
+    "status": "online"
+   },
+   "render": null
+  },
+  {
+   "key": "Hero",
+   "name": "Hero",
+   "description": "Variação **Hero**.",
+   "args": {
+    "size": "md",
+    "shape": "circle"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;gap:16px;align-items:center;flex-wrap:wrap\">\n  <VAvatar :src=\"src\" alt=\"Jane Doe\" status=\"online\" />\n  <VGroupAvatar :members=\"group\" :max=\"2\" />\n  <VAvatar :src=\"src\" alt=\"Busy user\" status=\"busy\" />\n  <VAvatar initials=\"JD\" alt=\"Jane Doe\" />\n</div>",
+    "state": {
+     "src": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=128&h=128&fit=crop",
+     "group": [
+      {
+       "src": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=128&h=128&fit=crop",
+       "alt": "A"
+      },
+      {
+       "src": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=128&h=128&fit=crop",
+       "alt": "B"
+      },
+      {
+       "src": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=128&h=128&fit=crop",
+       "alt": "C"
+      },
+      {
+       "src": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=128&h=128&fit=crop",
+       "alt": "D"
+      },
+      {
+       "src": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=128&h=128&fit=crop",
+       "alt": "E"
+      }
+     ]
+    },
+    "kinds": {
+     "src": "plain",
+     "group": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Variants",
+   "name": "Variants",
+   "description": "Variação **Variantes**.",
+   "args": {
+    "size": "md",
+    "shape": "circle"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;gap:16px;align-items:center;flex-wrap:wrap\">\n  <VAvatar :src=\"src\" alt=\"Photo\" />\n  <VAvatar initials=\"JD\" alt=\"Jane Doe\" />\n  <VAvatar alt=\"Icon fallback\" />\n  <VGroupAvatar :members=\"group\" :max=\"2\" />\n  <VGroupAvatar :members=\"team\" :max=\"3\" />\n  <VAvatar :src=\"src\" alt=\"Pro\" badge=\"pro\" />\n  <VAvatar :src=\"src\" alt=\"Square\" shape=\"square\" />\n</div>",
+    "state": {
+     "src": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=128&h=128&fit=crop",
+     "group": [
+      {
+       "src": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=128&h=128&fit=crop"
+      },
+      {
+       "src": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=128&h=128&fit=crop"
+      },
+      {
+       "initials": "C"
+      },
+      {
+       "initials": "D"
+      },
+      {
+       "initials": "E"
+      }
+     ],
+     "team": [
+      {
+       "initials": "A"
+      },
+      {
+       "initials": "B"
+      },
+      {
+       "initials": "C"
+      }
+     ]
+    },
+    "kinds": {
+     "src": "plain",
+     "group": "plain",
+     "team": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Variação **Tamanhos**.",
+   "args": {
+    "size": "md",
+    "shape": "circle"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;gap:12px;align-items:center\">\n  <VAvatar :src=\"src\" alt=\"XS\" size=\"xs\" status=\"online\" />\n  <VAvatar :src=\"src\" alt=\"SM\" size=\"sm\" status=\"online\" />\n  <VAvatar :src=\"src\" alt=\"MD\" size=\"md\" status=\"online\" />\n  <VAvatar :src=\"src\" alt=\"LG\" size=\"lg\" status=\"online\" />\n  <VAvatar :src=\"src\" alt=\"XL\" size=\"xl\" status=\"online\" />\n</div>",
+    "state": {
+     "src": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=128&h=128&fit=crop"
+    },
+    "kinds": {
+     "src": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "States",
+   "name": "States",
+   "description": "Variação **Estados**.",
+   "args": {
+    "size": "md",
+    "shape": "circle"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;gap:12px;align-items:center;flex-wrap:wrap\">\n  <VAvatar :src=\"src\" alt=\"Default\" />\n  <VAvatar :src=\"src\" alt=\"Selectable\" selectable />\n  <VAvatar :src=\"src\" alt=\"Selected\" selectable selected />\n  <VAvatar :src=\"src\" alt=\"Online\" status=\"online\" />\n  <VAvatar :src=\"src\" alt=\"Busy\" status=\"busy\" />\n  <VAvatar alt=\"Loading\" loading />\n  <VAvatar initials=\"JD\" alt=\"Fallback\" />\n</div>",
+    "state": {
+     "src": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=128&h=128&fit=crop"
+    },
+    "kinds": {
+     "src": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Selectable",
+   "name": "Selectable",
+   "description": "Variação **Selectable**. Props: `initials=\"AC\"`, `selectable=true`, `selected=true`.",
+   "args": {
+    "size": "md",
+    "shape": "circle",
+    "initials": "AC",
+    "selectable": true,
+    "selected": true
+   },
+   "render": null
+  },
+  {
+   "key": "Loading",
+   "name": "Loading",
+   "description": "Variação **Carregando**. Props: `initials=\"AC\"`, `loading=true`.",
+   "args": {
+    "size": "md",
+    "shape": "circle",
+    "initials": "AC",
+    "loading": true
+   },
+   "render": null
+  },
+  {
+   "key": "Overflow",
+   "name": "Overflow",
+   "description": "Variação **Overflow**. Contador \"+N\" em pílula (`border-radius: var(--v-radius-pill)`), com largura mínima do avatar e padding horizontal para acomodar números longos como \"+128\". Props: `members` com 130 itens, `max=2` (exibe \"+128\").",
+   "args": {
+    "size": "md",
+    "shape": "circle"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;gap:16px;align-items:center;flex-wrap:wrap\">\n  <VGroupAvatar :members=\"many\" :max=\"2\" />\n  <VGroupAvatar :members=\"few\" :max=\"2\" />\n</div>",
+    "state": {
+     "many": [
+      {
+       "initials": "0"
+      },
+      {
+       "initials": "1"
+      },
+      {
+       "initials": "2"
+      },
+      {
+       "initials": "3"
+      },
+      {
+       "initials": "4"
+      },
+      {
+       "initials": "5"
+      },
+      {
+       "initials": "6"
+      },
+      {
+       "initials": "7"
+      },
+      {
+       "initials": "8"
+      },
+      {
+       "initials": "9"
+      },
+      {
+       "initials": "10"
+      },
+      {
+       "initials": "11"
+      },
+      {
+       "initials": "12"
+      },
+      {
+       "initials": "13"
+      },
+      {
+       "initials": "14"
+      },
+      {
+       "initials": "15"
+      },
+      {
+       "initials": "16"
+      },
+      {
+       "initials": "17"
+      },
+      {
+       "initials": "18"
+      },
+      {
+       "initials": "19"
+      },
+      {
+       "initials": "20"
+      },
+      {
+       "initials": "21"
+      },
+      {
+       "initials": "22"
+      },
+      {
+       "initials": "23"
+      },
+      {
+       "initials": "24"
+      },
+      {
+       "initials": "25"
+      },
+      {
+       "initials": "0"
+      },
+      {
+       "initials": "1"
+      },
+      {
+       "initials": "2"
+      },
+      {
+       "initials": "3"
+      },
+      {
+       "initials": "4"
+      },
+      {
+       "initials": "5"
+      },
+      {
+       "initials": "6"
+      },
+      {
+       "initials": "7"
+      },
+      {
+       "initials": "8"
+      },
+      {
+       "initials": "9"
+      },
+      {
+       "initials": "10"
+      },
+      {
+       "initials": "11"
+      },
+      {
+       "initials": "12"
+      },
+      {
+       "initials": "13"
+      },
+      {
+       "initials": "14"
+      },
+      {
+       "initials": "15"
+      },
+      {
+       "initials": "16"
+      },
+      {
+       "initials": "17"
+      },
+      {
+       "initials": "18"
+      },
+      {
+       "initials": "19"
+      },
+      {
+       "initials": "20"
+      },
+      {
+       "initials": "21"
+      },
+      {
+       "initials": "22"
+      },
+      {
+       "initials": "23"
+      },
+      {
+       "initials": "24"
+      },
+      {
+       "initials": "25"
+      },
+      {
+       "initials": "0"
+      },
+      {
+       "initials": "1"
+      },
+      {
+       "initials": "2"
+      },
+      {
+       "initials": "3"
+      },
+      {
+       "initials": "4"
+      },
+      {
+       "initials": "5"
+      },
+      {
+       "initials": "6"
+      },
+      {
+       "initials": "7"
+      },
+      {
+       "initials": "8"
+      },
+      {
+       "initials": "9"
+      },
+      {
+       "initials": "10"
+      },
+      {
+       "initials": "11"
+      },
+      {
+       "initials": "12"
+      },
+      {
+       "initials": "13"
+      },
+      {
+       "initials": "14"
+      },
+      {
+       "initials": "15"
+      },
+      {
+       "initials": "16"
+      },
+      {
+       "initials": "17"
+      },
+      {
+       "initials": "18"
+      },
+      {
+       "initials": "19"
+      },
+      {
+       "initials": "20"
+      },
+      {
+       "initials": "21"
+      },
+      {
+       "initials": "22"
+      },
+      {
+       "initials": "23"
+      },
+      {
+       "initials": "24"
+      },
+      {
+       "initials": "25"
+      },
+      {
+       "initials": "0"
+      },
+      {
+       "initials": "1"
+      },
+      {
+       "initials": "2"
+      },
+      {
+       "initials": "3"
+      },
+      {
+       "initials": "4"
+      },
+      {
+       "initials": "5"
+      },
+      {
+       "initials": "6"
+      },
+      {
+       "initials": "7"
+      },
+      {
+       "initials": "8"
+      },
+      {
+       "initials": "9"
+      },
+      {
+       "initials": "10"
+      },
+      {
+       "initials": "11"
+      },
+      {
+       "initials": "12"
+      },
+      {
+       "initials": "13"
+      },
+      {
+       "initials": "14"
+      },
+      {
+       "initials": "15"
+      },
+      {
+       "initials": "16"
+      },
+      {
+       "initials": "17"
+      },
+      {
+       "initials": "18"
+      },
+      {
+       "initials": "19"
+      },
+      {
+       "initials": "20"
+      },
+      {
+       "initials": "21"
+      },
+      {
+       "initials": "22"
+      },
+      {
+       "initials": "23"
+      },
+      {
+       "initials": "24"
+      },
+      {
+       "initials": "25"
+      },
+      {
+       "initials": "0"
+      },
+      {
+       "initials": "1"
+      },
+      {
+       "initials": "2"
+      },
+      {
+       "initials": "3"
+      },
+      {
+       "initials": "4"
+      },
+      {
+       "initials": "5"
+      },
+      {
+       "initials": "6"
+      },
+      {
+       "initials": "7"
+      },
+      {
+       "initials": "8"
+      },
+      {
+       "initials": "9"
+      },
+      {
+       "initials": "10"
+      },
+      {
+       "initials": "11"
+      },
+      {
+       "initials": "12"
+      },
+      {
+       "initials": "13"
+      },
+      {
+       "initials": "14"
+      },
+      {
+       "initials": "15"
+      },
+      {
+       "initials": "16"
+      },
+      {
+       "initials": "17"
+      },
+      {
+       "initials": "18"
+      },
+      {
+       "initials": "19"
+      },
+      {
+       "initials": "20"
+      },
+      {
+       "initials": "21"
+      },
+      {
+       "initials": "22"
+      },
+      {
+       "initials": "23"
+      },
+      {
+       "initials": "24"
+      },
+      {
+       "initials": "25"
+      }
+     ],
+     "few": [
+      {
+       "initials": "A"
+      },
+      {
+       "initials": "B"
+      },
+      {
+       "initials": "C"
+      }
+     ]
+    },
+    "kinds": {
+     "many": "plain",
+     "few": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Decorative",
+   "name": "Decorative",
+   "description": "Variação **Decorative**. Props: `initials=\"AC\"`, `decorative=true`.",
+   "args": {
+    "size": "md",
+    "shape": "circle",
+    "initials": "AC",
+    "decorative": true
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "size": "md",
+  "shape": "circle",
+  "src": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=128&h=128&fit=crop",
+  "alt": "Jane Doe",
+  "status": "online"
+ },
+ "docs": {
+  "accessibility": "Tabela Accessibility (\"Inclusive by design\", 8 linhas):\n\n- Alternative text — \"Use descriptive alt text\" (`alt=\"Jane Doe\"`).\n- Initials fallback — \"Show initials when no image\" (nunca caixa vazia).\n- Status indicator — \"Not the only means of conveying status\" (dot + texto).\n- Keyboard support — \"Focusable and selectable\".\n- Screen reader — \"Meaningful labels (e.g. 'Jane Doe, online')\"\n  (`aria-label`, `role=\"img\"`/botão conforme o caso).\n- Color contrast — \"Meets WCAG 2.1 AA (≥ 4.5:1)\" (iniciais/ícone sobre fundo).\n- Non-color cues — \"Use icons / text in addition to color\".\n- Reduced motion — \"Respects user preference\".\n- Foco sempre visível via `:focus-visible`; avatar puramente decorativo =\n  `aria-hidden=\"true\"` + `alt=\"\"`."
+ },
+ "libCategory": "images",
+ "navParent": null
+}

@@ -1,0 +1,327 @@
+{
+ "name": "VSwitch",
+ "slug": "vswitch",
+ "category": "formularios",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/form/VSwitch/VSwitch.vue",
+ "typesFile": "src/components/form/VSwitch/VSwitch.types.ts",
+ "storyFile": "src/components/form/VSwitch/VSwitch.stories.ts",
+ "title": "Switch",
+ "description": "Toggle binário on/off para configurações e preferências, com thumb animado e suporte a label/descrição.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "modelValue",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VSwitch/VSwitch.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "label",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VSwitch/VSwitch.types.ts",
+   "default": null
+  },
+  {
+   "name": "description",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VSwitch/VSwitch.types.ts",
+   "default": null
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VSwitch/VSwitch.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "size",
+   "type": "VSwitchSize",
+   "expandedType": "VSwitchSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/form/VSwitch/VSwitch.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "name",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VSwitch/VSwitch.types.ts",
+   "default": null
+  },
+  {
+   "name": "id",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VSwitch/VSwitch.types.ts",
+   "default": null
+  },
+  {
+   "name": "showIcon",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/form/VSwitch/VSwitch.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/form/VSwitch/VSwitch.types.ts",
+   "default": null
+  },
+  {
+   "name": "motion",
+   "type": "VMotionLevel",
+   "expandedType": "VMotionLevel",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "expressive",
+     "none"
+    ]
+   },
+   "declaredIn": "src/components/form/VSwitch/VSwitch.types.ts",
+   "default": "V_MOTION_DEFAULT (\"expressive\")",
+   "defaultValue": "expressive"
+  }
+ ],
+ "events": [
+  {
+   "name": "update:modelValue",
+   "payload": "value: boolean",
+   "description": ""
+  },
+  {
+   "name": "change",
+   "payload": "value: boolean",
+   "description": ""
+  }
+ ],
+ "slots": [
+  {
+   "name": "label",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "modelValue": false,
+  "disabled": false,
+  "size": "md",
+  "showIcon": false,
+  "motion": "expressive"
+ },
+ "hasModel": true,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo.",
+   "args": {
+    "size": "md"
+   },
+   "render": null
+  },
+  {
+   "key": "On",
+   "name": "On",
+   "description": "Variação **Em**. Props: `modelValue=true`.",
+   "args": {
+    "size": "md",
+    "modelValue": true
+   },
+   "render": null
+  },
+  {
+   "key": "Labeled",
+   "name": "Labeled",
+   "description": "Variação **Labeled**. Props: `modelValue=true`, `label=\"Enable notifications\"`, `description=\"Get product updates and tip…\"`.",
+   "args": {
+    "size": "md",
+    "modelValue": true,
+    "label": "Enable notifications",
+    "description": "Get product updates and tips."
+   },
+   "render": null
+  },
+  {
+   "key": "SettingsRow",
+   "name": "Settings Row",
+   "description": "Variação **Settings Row**. Props: `modelValue=true`, `label=\"Dark mode\"`, `description=\"A more comfortable viewing …\"`, `showIcon=true`.",
+   "args": {
+    "size": "md",
+    "modelValue": true,
+    "label": "Dark mode",
+    "description": "A more comfortable viewing experience.",
+    "showIcon": true
+   },
+   "render": null
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "Variação **Desabilitado**. Props: `modelValue=true`, `disabled=true`, `label=\"Disabled switch\"`, `description=\"Cannot be changed.\"`.",
+   "args": {
+    "size": "md",
+    "modelValue": true,
+    "disabled": true,
+    "label": "Disabled switch",
+    "description": "Cannot be changed."
+   },
+   "render": null
+  },
+  {
+   "key": "Sizes",
+   "name": "Sizes",
+   "description": "Variação **Tamanhos**. Interativo: o estado é mantido na própria story (`v-model`).",
+   "args": {
+    "size": "md"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-direction:column;gap:16px;max-width:420px\">\n  <VSwitch v-model=\"sm\" size=\"sm\" label=\"Small switch\" />\n  <VSwitch v-model=\"md\" size=\"md\" label=\"Medium switch\" />\n  <VSwitch v-model=\"lg\" size=\"lg\" label=\"Large switch\" />\n</div>",
+    "state": {
+     "sm": true,
+     "md": false,
+     "lg": true
+    },
+    "kinds": {
+     "sm": "ref",
+     "md": "ref",
+     "lg": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "States",
+   "name": "States",
+   "description": "Variação **Estados**. Interativo: o estado é mantido na própria story (`v-model`).",
+   "args": {
+    "size": "md"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;gap:24px;align-items:center;flex-wrap:wrap\">\n  <VSwitch v-model=\"off\" aria-label=\"Switch off\" />\n  <VSwitch v-model=\"on\" aria-label=\"Switch on\" />\n  <VSwitch :model-value=\"false\" disabled aria-label=\"Disabled off\" />\n  <VSwitch :model-value=\"true\" disabled aria-label=\"Disabled on\" />\n</div>",
+    "state": {
+     "off": false,
+     "on": true
+    },
+    "kinds": {
+     "off": "ref",
+     "on": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Interactive",
+   "name": "Interactive",
+   "description": "Variação **Interativo**. Estado mantido via `v-model` (ref no `setup`), com ícone de tema.",
+   "args": {
+    "size": "md"
+   },
+   "render": {
+    "template": "<VSwitch v-model=\"dark\" label=\"Dark mode\" description=\"A more comfortable viewing experience.\" showIcon />",
+    "state": {
+     "dark": false
+    },
+    "kinds": {
+     "dark": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  }
+ ],
+ "playgroundArgs": {
+  "size": "md"
+ },
+ "docs": {
+  "accessibility": "`role=\"switch\"`, Space/Enter para alternar, label visível, foco com anel de 2px, opacidade no disabled, área mínima 44×24px.",
+  "states": "Off · Hover Off · Focus Off · On · Hover On · Focus On · Pressed · Disabled Off · Disabled On.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Toggle | transform/background | 160ms | standard |\n| Hover | box-shadow/tint | 100ms | ease-out |\n| Focus ring | box-shadow | 120ms | ease-out |\n| Pressed | thumb scale | 70ms | ease-in |\n\nRespeitar `prefers-reduced-motion`.",
+  "anatomy": ""
+ },
+ "libCategory": "form",
+ "navParent": null
+}

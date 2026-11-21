@@ -1,0 +1,282 @@
+{
+ "name": "VSwipeRow",
+ "slug": "vswiperow",
+ "category": "acoes",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/navigation/VSwipeRow/VSwipeRow.vue",
+ "typesFile": "src/components/navigation/VSwipeRow/VSwipeRow.types.ts",
+ "storyFile": "src/components/navigation/VSwipeRow/VSwipeRow.stories.ts",
+ "title": "SwipeRow",
+ "description": "Linha com ações reveladas por **swipe horizontal** (arraste o conteúdo para a esquerda; as ações ficam à direita, então arrastar para a direita é bloqueado). Teclado: **Seta esquerda** revela as ações, **Seta direita**/**Esc** fecha; clicar fora também fecha. Emite `action` com a ação clicada.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<VSwipeRow :actions=\"[{ key: 'delete', label: 'Excluir', intent: 'destructive' }]\" @action=\"onAction\">\n  Mensagem da caixa de entrada\n</VSwipeRow>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "actions",
+   "type": "VSwipeRowAction[]",
+   "expandedType": "VSwipeRowAction[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/navigation/VSwipeRow/VSwipeRow.types.ts",
+   "default": "[]",
+   "defaultValue": []
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VSwipeRow/VSwipeRow.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "motion",
+   "type": "VMotionLevel",
+   "expandedType": "VMotionLevel",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "expressive",
+     "none"
+    ]
+   },
+   "declaredIn": "src/components/navigation/VSwipeRow/VSwipeRow.types.ts",
+   "default": "V_MOTION_DEFAULT (\"expressive\")",
+   "defaultValue": "expressive"
+  }
+ ],
+ "events": [
+  {
+   "name": "action",
+   "payload": "payload: VSwipeRowAction",
+   "description": ""
+  }
+ ],
+ "slots": [
+  {
+   "name": "default",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "actions": [],
+  "disabled": false,
+  "motion": "expressive"
+ },
+ "hasModel": false,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo.",
+   "args": {
+    "actions": [
+     {
+      "key": "archive",
+      "label": "Arquivar"
+     },
+     {
+      "key": "delete",
+      "label": "Excluir",
+      "intent": "destructive"
+     }
+    ],
+    "disabled": false,
+    "motion": "expressive"
+   },
+   "render": {
+    "template": "<VSwipeRow v-bind=\"args\">\n      <div style=\"padding:16px;background:var(--v-color-surface);color:var(--v-color-text);\">Mensagem da caixa de entrada</div>\n    </VSwipeRow>",
+    "state": {
+     "args": {
+      "actions": [
+       {
+        "key": "archive",
+        "label": "Arquivar"
+       },
+       {
+        "key": "delete",
+        "label": "Excluir",
+        "intent": "destructive"
+       }
+      ],
+      "disabled": false,
+      "motion": "expressive"
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "Variação **Desabilitado**. Props: `disabled=true`.",
+   "args": {
+    "actions": [
+     {
+      "key": "archive",
+      "label": "Arquivar"
+     },
+     {
+      "key": "delete",
+      "label": "Excluir",
+      "intent": "destructive"
+     }
+    ],
+    "disabled": true,
+    "motion": "expressive"
+   },
+   "render": {
+    "template": "<VSwipeRow v-bind=\"args\">\n      <div style=\"padding:16px;background:var(--v-color-surface);color:var(--v-color-text);\">Mensagem da caixa de entrada</div>\n    </VSwipeRow>",
+    "state": {
+     "args": {
+      "actions": [
+       {
+        "key": "archive",
+        "label": "Arquivar"
+       },
+       {
+        "key": "delete",
+        "label": "Excluir",
+        "intent": "destructive"
+       }
+      ],
+      "disabled": true,
+      "motion": "expressive"
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "SingleAction",
+   "name": "Single Action",
+   "description": "Variação **Single Action**.",
+   "args": {
+    "actions": [
+     {
+      "key": "delete",
+      "label": "Excluir",
+      "intent": "destructive"
+     }
+    ],
+    "disabled": false,
+    "motion": "expressive"
+   },
+   "render": {
+    "template": "<VSwipeRow v-bind=\"args\">\n      <div style=\"padding:16px;background:var(--v-color-surface);color:var(--v-color-text);\">Mensagem da caixa de entrada</div>\n    </VSwipeRow>",
+    "state": {
+     "args": {
+      "actions": [
+       {
+        "key": "delete",
+        "label": "Excluir",
+        "intent": "destructive"
+       }
+      ],
+      "disabled": false,
+      "motion": "expressive"
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "NoMotion",
+   "name": "No Motion",
+   "description": "Variação **Sem movimento**. Props: `motion=\"none\"`.",
+   "args": {
+    "actions": [
+     {
+      "key": "archive",
+      "label": "Arquivar"
+     },
+     {
+      "key": "delete",
+      "label": "Excluir",
+      "intent": "destructive"
+     }
+    ],
+    "disabled": false,
+    "motion": "none"
+   },
+   "render": {
+    "template": "<VSwipeRow v-bind=\"args\">\n      <div style=\"padding:16px;background:var(--v-color-surface);color:var(--v-color-text);\">Mensagem da caixa de entrada</div>\n    </VSwipeRow>",
+    "state": {
+     "args": {
+      "actions": [
+       {
+        "key": "archive",
+        "label": "Arquivar"
+       },
+       {
+        "key": "delete",
+        "label": "Excluir",
+        "intent": "destructive"
+       }
+      ],
+      "disabled": false,
+      "motion": "none"
+     }
+    },
+    "kinds": {
+     "args": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  }
+ ],
+ "playgroundArgs": {
+  "actions": [
+   {
+    "key": "archive",
+    "label": "Arquivar"
+   },
+   {
+    "key": "delete",
+    "label": "Excluir",
+    "intent": "destructive"
+   }
+  ],
+  "disabled": false,
+  "motion": "expressive"
+ },
+ "docs": null,
+ "libCategory": "navigation",
+ "navParent": null
+}

@@ -1,0 +1,47 @@
+// Estilo compartilhado de opção de listbox (VSelect, VSearchField, VTagInput, VInspectorPanel).
+// Um único destaque: a opção ativa (teclado ou hover) é marcada com [data-active="true"].
+// A opção selecionada é marcada com [aria-selected="true"] (peso + check; o check é do componente dono).
+// Usa apenas tokens --v-* existentes; nenhum tempo literal.
+
+@mixin v-listbox-option($height: var(--v-dropdown-height-md), $padding-x: var(--v-space-3)) {
+  @apply flex items-center w-full text-left duration-fast ease-out cursor-pointer;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--v-space-2);
+  width: 100%;
+  min-height: $height;
+  padding-inline: calc(#{$padding-x} - var(--v-space-1));
+  margin: 0;
+  border: 0;
+  border-radius: var(--v-radius-sm);
+  background: transparent;
+  color: var(--v-color-text);
+  font-size: var(--v-font-size-text-medium);
+  line-height: var(--v-line-height-text-medium);
+  font-family: var(--v-font-family-sans);
+  cursor: pointer;
+  transition:
+    background var(--v-motion-fast) var(--v-ease-out),
+    color var(--v-motion-fast) var(--v-ease-out);
+
+  &[data-active='true'] {
+    background: var(--v-dropdown-hover-bg);
+  }
+
+  &:focus-visible {
+    outline: var(--v-focus-ring-width) solid var(--v-color-focus);
+    outline-offset: calc(var(--v-focus-ring-offset) * -1);
+  }
+
+  &[aria-selected='true'] {
+    color: var(--v-color-primary-text);
+    font-weight: var(--v-font-weight-medium, 500);
+  }
+
+  &[aria-disabled='true'] {
+    opacity: var(--v-state-disabled-opacity);
+    pointer-events: none;
+    cursor: not-allowed;
+  }
+}

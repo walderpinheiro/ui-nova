@@ -1,0 +1,65 @@
+{
+ "name": "usePointerDrag",
+ "slug": "usepointerdrag",
+ "category": "composables",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "kind": "module",
+ "source": "src/composables/usePointerDrag.ts",
+ "title": "usePointerDrag",
+ "description": "Arraste por ponteiro em um elemento, com eixo (`x`, `y` ou ambos), limites, rubber band e velocidade no `pointerup`.",
+ "usageNotes": "Passe um `ref` do elemento e ligue `onPointerDown`, `onPointerMove` e `onPointerUp`. Com `rubberBand` e `min`/`max`, o offset resiste além dos limites. `onCommit` recebe o deslocamento e a velocidade no fim do gesto.",
+ "example": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { usePointerDrag } from 'vueui-nova-kit'\n\nconst el = ref<HTMLElement | null>(null)\nconst { offset, dragging, onPointerDown, onPointerMove, onPointerUp } = usePointerDrag(el, {\n  axis: 'x',\n  min: -80,\n  max: 80,\n  rubberBand: true,\n})\n</script>\n\n<template>\n  <div\n    ref=\"el\"\n    @pointerdown=\"onPointerDown\"\n    @pointermove=\"onPointerMove\"\n    @pointerup=\"onPointerUp\"\n    :style=\"{ transform: `translateX(${offset}px)` }\"\n  >\n    Arraste\n  </div>\n</template>",
+ "returns": [
+  {
+   "name": "offset",
+   "type": "Ref<number>",
+   "description": "Deslocamento atual no eixo escolhido."
+  },
+  {
+   "name": "dragging",
+   "type": "Ref<boolean>",
+   "description": "True enquanto o ponteiro estiver capturado."
+  },
+  {
+   "name": "onPointerDown / Move / Up",
+   "type": "(event: PointerEvent) => void",
+   "description": "Handlers para ligar no elemento."
+  },
+  {
+   "name": "snapFromVelocity",
+   "type": "typeof snapFromVelocity",
+   "description": "O mesmo helper de `gestures`, para decidir se o gesto completa."
+  },
+  {
+   "name": "reset",
+   "type": "() => void",
+   "description": "Zera offset, velocidade e o estado de arraste."
+  }
+ ],
+ "demo": true,
+ "api": [
+  {
+   "kind": "type",
+   "name": "PointerDragOptions",
+   "signature": "export interface PointerDragOptions {\n  axis?: 'x' | 'y' | 'both'\n  min?: number\n  max?: number\n  rubberBand?: boolean\n  onCommit?: (offset: number, velocity: number) => void\n  onUpdate?: (offset: number, velocity: number) => void\n}",
+   "description": "",
+   "exported": true
+  },
+  {
+   "kind": "function",
+   "name": "usePointerDrag",
+   "signature": "usePointerDrag(elementRef: Ref<HTMLElement | null>, options: PointerDragOptions = {})",
+   "description": "Liga listeners de ponteiro a um elemento e expõe offset, velocidade e helpers de commit.",
+   "exported": true
+  }
+ ],
+ "props": [],
+ "events": [],
+ "slots": [],
+ "stories": [],
+ "playgroundArgs": {},
+ "libCategory": "motion",
+ "navParent": null
+}

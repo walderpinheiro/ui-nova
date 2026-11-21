@@ -1,0 +1,813 @@
+{
+ "name": "VDialog",
+ "slug": "vdialog",
+ "category": "overlays",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/feedback/VDialog/VDialog.vue",
+ "typesFile": "src/components/feedback/VDialog/VDialog.types.ts",
+ "storyFile": "src/components/feedback/VDialog/VDialog.stories.ts",
+ "title": "Dialog",
+ "description": "Superfície modal temporária para informação crítica, decisões e tarefas focadas. O backdrop reduz a distração e o container mantém o conteúdo, descrição e ações organizados.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<VDialog v-model=\"isOpen\" title=\"Turn on notifications?\" description=\"Get notified about product updates, new features, and important activity.\">\n  <p>Supporting content goes here.</p>\n  <template #actions>\n    <VButton variant=\"ghost\" @click=\"isOpen = false\">Not now</VButton>\n    <VButton @click=\"enableNotifications\">Enable notifications</VButton>\n  </template>\n</VDialog>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "modelValue",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Controlled visibility for the native `v-model` contract.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VDialog/VDialog.types.ts",
+   "default": "undefined"
+  },
+  {
+   "name": "open",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "`open` is an explicit alias for consumers that prefer `v-model:open`.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VDialog/VDialog.types.ts",
+   "default": "undefined"
+  },
+  {
+   "name": "title",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VDialog/VDialog.types.ts",
+   "default": "undefined"
+  },
+  {
+   "name": "description",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VDialog/VDialog.types.ts",
+   "default": "undefined"
+  },
+  {
+   "name": "showClose",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VDialog/VDialog.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "dismissible",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Backdrop click and Escape dismiss the dialog when enabled.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VDialog/VDialog.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "persistent",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Prevents backdrop and Escape dismissal in confirmation mode.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VDialog/VDialog.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VDialog/VDialog.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "loading",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VDialog/VDialog.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "size",
+   "type": "VDialogSize",
+   "expandedType": "VDialogSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VDialog/VDialog.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "variant",
+   "type": "VDialogVariant",
+   "expandedType": "VDialogVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "basic",
+     "confirmation",
+     "alert",
+     "form",
+     "fullscreen"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VDialog/VDialog.types.ts",
+   "default": "\"basic\"",
+   "defaultValue": "basic"
+  },
+  {
+   "name": "intent",
+   "type": "VDialogIntent",
+   "expandedType": "VDialogIntent",
+   "required": false,
+   "description": "Semantic intent for built-in confirmation actions.",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "neutral",
+     "success",
+     "destructive"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VDialog/VDialog.types.ts",
+   "default": "\"neutral\"",
+   "defaultValue": "neutral"
+  },
+  {
+   "name": "cancelText",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VDialog/VDialog.types.ts",
+   "default": "\"Cancel\"",
+   "defaultValue": "Cancel"
+  },
+  {
+   "name": "confirmText",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VDialog/VDialog.types.ts",
+   "default": "\"Confirm\"",
+   "defaultValue": "Confirm"
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VDialog/VDialog.types.ts",
+   "default": "undefined"
+  },
+  {
+   "name": "ariaDescribedby",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VDialog/VDialog.types.ts",
+   "default": "undefined"
+  },
+  {
+   "name": "closeLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/feedback/VDialog/VDialog.types.ts",
+   "default": "\"Close dialog\"",
+   "defaultValue": "Close dialog"
+  }
+ ],
+ "events": [
+  {
+   "name": "update:modelValue",
+   "payload": "value: boolean",
+   "description": ""
+  },
+  {
+   "name": "update:open",
+   "payload": "value: boolean",
+   "description": ""
+  },
+  {
+   "name": "open-change",
+   "payload": "value: boolean",
+   "description": ""
+  },
+  {
+   "name": "close",
+   "payload": "",
+   "description": ""
+  },
+  {
+   "name": "dismiss",
+   "payload": "",
+   "description": ""
+  },
+  {
+   "name": "confirm",
+   "payload": "event: MouseEvent",
+   "description": ""
+  },
+  {
+   "name": "cancel",
+   "payload": "",
+   "description": ""
+  }
+ ],
+ "slots": [
+  {
+   "name": "header",
+   "props": []
+  },
+  {
+   "name": "icon",
+   "props": []
+  },
+  {
+   "name": "title",
+   "props": []
+  },
+  {
+   "name": "description",
+   "props": []
+  },
+  {
+   "name": "default",
+   "props": []
+  },
+  {
+   "name": "footer",
+   "props": []
+  },
+  {
+   "name": "actions",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "showClose": true,
+  "dismissible": true,
+  "persistent": false,
+  "disabled": false,
+  "loading": false,
+  "size": "md",
+  "variant": "basic",
+  "intent": "neutral",
+  "cancelText": "Cancel",
+  "confirmText": "Confirm",
+  "closeLabel": "Close dialog"
+ },
+ "hasModel": true,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "",
+   "args": {
+    "modelValue": false,
+    "title": "Dialog title",
+    "description": "Supporting description goes here.",
+    "size": "md",
+    "variant": "basic"
+   },
+   "render": {
+    "template": "<VButton data-test-id=\"dialog-trigger-open\" @click=\"isOpen = true\">{{ triggerLabel }}</VButton>\n<VDialog v-bind=\"args\" v-model=\"isOpen\">\n  <p>Custom content can include text, forms, or any application surface.</p>\n  <template #actions>\n    <VButton variant=\"ghost\" data-test-id=\"dialog-action-cancel\" @click=\"isOpen = false\">Cancel</VButton>\n    <VButton data-test-id=\"dialog-action-confirm\" @click=\"isOpen = false\">Confirm</VButton>\n  </template>\n</VDialog>",
+    "state": {
+     "args": {
+      "modelValue": false,
+      "title": "Dialog title",
+      "description": "Supporting description goes here.",
+      "size": "md",
+      "variant": "basic"
+     },
+     "isOpen": true,
+     "triggerLabel": "Open Dialog"
+    },
+    "kinds": {
+     "args": "plain",
+     "isOpen": "ref",
+     "triggerLabel": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Confirmation",
+   "name": "Confirmation",
+   "description": "",
+   "args": {
+    "modelValue": false,
+    "title": "Delete this project?",
+    "description": "This action cannot be undone. This will permanently delete “Design System” and all of its data.",
+    "size": "md",
+    "variant": "confirmation",
+    "intent": "destructive",
+    "confirmText": "Delete project"
+   },
+   "render": {
+    "template": "<VButton data-test-id=\"dialog-trigger-open\" @click=\"isOpen = true\">{{ triggerLabel }}</VButton>\n<VDialog v-bind=\"args\" v-model=\"isOpen\" @confirm=\"isOpen = false\" />",
+    "state": {
+     "args": {
+      "modelValue": false,
+      "title": "Delete this project?",
+      "description": "This action cannot be undone. This will permanently delete “Design System” and all of its data.",
+      "size": "md",
+      "variant": "confirmation",
+      "intent": "destructive",
+      "confirmText": "Delete project"
+     },
+     "isOpen": false,
+     "triggerLabel": "Open confirm dialog"
+    },
+    "kinds": {
+     "args": "plain",
+     "isOpen": "ref",
+     "triggerLabel": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "ConfirmationNeutral",
+   "name": "Confirmation Neutral",
+   "description": "",
+   "args": {
+    "modelValue": false,
+    "title": "Discard changes?",
+    "description": "You have unsaved changes. Are you sure you want to discard them?",
+    "size": "md",
+    "variant": "confirmation",
+    "confirmText": "Discard",
+    "intent": "neutral"
+   },
+   "render": {
+    "template": "<VButton data-test-id=\"dialog-trigger-open\" @click=\"isOpen = true\">{{ triggerLabel }}</VButton>\n<VDialog v-bind=\"args\" v-model=\"isOpen\" @confirm=\"isOpen = false\" />",
+    "state": {
+     "args": {
+      "modelValue": false,
+      "title": "Discard changes?",
+      "description": "You have unsaved changes. Are you sure you want to discard them?",
+      "size": "md",
+      "variant": "confirmation",
+      "confirmText": "Discard",
+      "intent": "neutral"
+     },
+     "isOpen": false,
+     "triggerLabel": "Open confirm dialog"
+    },
+    "kinds": {
+     "args": "plain",
+     "isOpen": "ref",
+     "triggerLabel": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "ConfirmationSuccess",
+   "name": "Confirmation Success",
+   "description": "",
+   "args": {
+    "modelValue": false,
+    "title": "Publish changes?",
+    "description": "This will make your project visible to everyone on your team.",
+    "size": "md",
+    "variant": "confirmation",
+    "confirmText": "Publish",
+    "intent": "success"
+   },
+   "render": {
+    "template": "<VButton data-test-id=\"dialog-trigger-open\" @click=\"isOpen = true\">{{ triggerLabel }}</VButton>\n<VDialog v-bind=\"args\" v-model=\"isOpen\" @confirm=\"isOpen = false\" />",
+    "state": {
+     "args": {
+      "modelValue": false,
+      "title": "Publish changes?",
+      "description": "This will make your project visible to everyone on your team.",
+      "size": "md",
+      "variant": "confirmation",
+      "confirmText": "Publish",
+      "intent": "success"
+     },
+     "isOpen": false,
+     "triggerLabel": "Open confirm dialog"
+    },
+    "kinds": {
+     "args": "plain",
+     "isOpen": "ref",
+     "triggerLabel": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Alert",
+   "name": "Alert",
+   "description": "`variant=\"alert\"`: avisa algo que já aconteceu. Uma única ação (sem Cancelar), ícone de atenção.",
+   "args": {
+    "modelValue": false,
+    "title": "Connection lost",
+    "description": "Your changes are saved locally. Reconnect to keep syncing with your team.",
+    "size": "md",
+    "variant": "alert",
+    "confirmText": "Got it"
+   },
+   "render": {
+    "template": "<VButton data-test-id=\"dialog-trigger-open\" @click=\"isOpen = true\">{{ triggerLabel }}</VButton>\n<VDialog v-bind=\"args\" v-model=\"isOpen\" @confirm=\"isOpen = false\" />",
+    "state": {
+     "args": {
+      "modelValue": false,
+      "title": "Connection lost",
+      "description": "Your changes are saved locally. Reconnect to keep syncing with your team.",
+      "size": "md",
+      "variant": "alert",
+      "confirmText": "Got it"
+     },
+     "isOpen": false,
+     "triggerLabel": "Open alert dialog"
+    },
+    "kinds": {
+     "args": "plain",
+     "isOpen": "ref",
+     "triggerLabel": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Form",
+   "name": "Form",
+   "description": "`variant=\"form\"`: conteúdo com campos no corpo e as ações no slot `#actions`.",
+   "args": {
+    "modelValue": false,
+    "title": "Dialog title",
+    "description": "Supporting description goes here.",
+    "size": "md",
+    "variant": "basic"
+   },
+   "render": {
+    "template": "<VButton data-test-id=\"dialog-trigger-open\" @click=\"isOpen = true\">Edit profile</VButton>\n<VDialog v-model=\"isOpen\" variant=\"form\" title=\"Edit profile\" description=\"Update your details before saving.\">\n  <VTextInput v-model=\"name\" label=\"Full name\" />\n  <VTextInput v-model=\"email\" label=\"Email\" type=\"email\" />\n  <VTextarea v-model=\"bio\" label=\"Bio\" placeholder=\"A short introduction\" />\n  <template #actions>\n    <VButton variant=\"ghost\" data-test-id=\"dialog-action-cancel\" @click=\"isOpen = false\">Cancel</VButton>\n    <VButton data-test-id=\"dialog-action-confirm\" @click=\"isOpen = false\">Save changes</VButton>\n  </template>\n</VDialog>",
+    "state": {
+     "isOpen": false,
+     "name": "Alex Chen",
+     "email": "alex@nova.dev",
+     "bio": ""
+    },
+    "kinds": {
+     "isOpen": "ref",
+     "name": "ref",
+     "email": "ref",
+     "bio": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Fullscreen",
+   "name": "Fullscreen",
+   "description": "",
+   "args": {
+    "modelValue": false,
+    "title": "Workspace",
+    "description": "Immersive content for complex tasks.",
+    "size": "md",
+    "variant": "fullscreen"
+   },
+   "render": {
+    "template": "<VButton data-test-id=\"dialog-trigger-open\" @click=\"isOpen = true\">{{ triggerLabel }}</VButton>\n<VDialog v-bind=\"args\" v-model=\"isOpen\">\n  <p>Custom content can include text, forms, or any application surface.</p>\n  <template #actions>\n    <VButton variant=\"ghost\" data-test-id=\"dialog-action-cancel\" @click=\"isOpen = false\">Cancel</VButton>\n    <VButton data-test-id=\"dialog-action-confirm\" @click=\"isOpen = false\">Confirm</VButton>\n  </template>\n</VDialog>",
+    "state": {
+     "args": {
+      "modelValue": false,
+      "title": "Workspace",
+      "description": "Immersive content for complex tasks.",
+      "size": "md",
+      "variant": "fullscreen"
+     },
+     "isOpen": false,
+     "triggerLabel": "Open Dialog"
+    },
+    "kinds": {
+     "args": "plain",
+     "isOpen": "ref",
+     "triggerLabel": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Small",
+   "name": "Small",
+   "description": "",
+   "args": {
+    "modelValue": false,
+    "title": "Dialog title",
+    "description": "Supporting description goes here.",
+    "size": "sm",
+    "variant": "basic"
+   },
+   "render": {
+    "template": "<VButton data-test-id=\"dialog-trigger-open\" @click=\"isOpen = true\">{{ triggerLabel }}</VButton>\n<VDialog v-bind=\"args\" v-model=\"isOpen\">\n  <p>Custom content can include text, forms, or any application surface.</p>\n  <template #actions>\n    <VButton variant=\"ghost\" data-test-id=\"dialog-action-cancel\" @click=\"isOpen = false\">Cancel</VButton>\n    <VButton data-test-id=\"dialog-action-confirm\" @click=\"isOpen = false\">Confirm</VButton>\n  </template>\n</VDialog>",
+    "state": {
+     "args": {
+      "modelValue": false,
+      "title": "Dialog title",
+      "description": "Supporting description goes here.",
+      "size": "sm",
+      "variant": "basic"
+     },
+     "isOpen": false,
+     "triggerLabel": "Open Dialog"
+    },
+    "kinds": {
+     "args": "plain",
+     "isOpen": "ref",
+     "triggerLabel": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Large",
+   "name": "Large",
+   "description": "",
+   "args": {
+    "modelValue": false,
+    "title": "Dialog title",
+    "description": "Supporting description goes here.",
+    "size": "lg",
+    "variant": "basic"
+   },
+   "render": {
+    "template": "<VButton data-test-id=\"dialog-trigger-open\" @click=\"isOpen = true\">{{ triggerLabel }}</VButton>\n<VDialog v-bind=\"args\" v-model=\"isOpen\">\n  <p>Custom content can include text, forms, or any application surface.</p>\n  <template #actions>\n    <VButton variant=\"ghost\" data-test-id=\"dialog-action-cancel\" @click=\"isOpen = false\">Cancel</VButton>\n    <VButton data-test-id=\"dialog-action-confirm\" @click=\"isOpen = false\">Confirm</VButton>\n  </template>\n</VDialog>",
+    "state": {
+     "args": {
+      "modelValue": false,
+      "title": "Dialog title",
+      "description": "Supporting description goes here.",
+      "size": "lg",
+      "variant": "basic"
+     },
+     "isOpen": false,
+     "triggerLabel": "Open Dialog"
+    },
+    "kinds": {
+     "args": "plain",
+     "isOpen": "ref",
+     "triggerLabel": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Closed",
+   "name": "Closed",
+   "description": "Variação **Fechado**. Props: `modelValue=false`.",
+   "args": {
+    "modelValue": false,
+    "title": "Dialog title",
+    "description": "Supporting description goes here.",
+    "size": "md",
+    "variant": "basic"
+   },
+   "render": null
+  },
+  {
+   "key": "ConfirmationWithBody",
+   "name": "Confirmation With Body",
+   "description": "Variação **Confirmation com Body**. Interativo: o estado é mantido na própria story (`v-model`).",
+   "args": {
+    "modelValue": false,
+    "title": "Dialog title",
+    "description": "Supporting description goes here.",
+    "size": "md",
+    "variant": "basic"
+   },
+   "render": {
+    "template": "<VButton @click=\"isOpen = true\">Open confirm dialog</VButton>\n<VDialog\n  v-bind=\"args\"\n  v-model=\"isOpen\"\n  variant=\"confirmation\"\n  intent=\"destructive\"\n  title=\"Delete this project?\"\n  confirm-text=\"Delete project\"\n  @confirm=\"isOpen = false\"\n>\n  <ul>\n    <li>All project files will be removed.</li>\n    <li>Team access will be revoked.</li>\n  </ul>\n</VDialog>",
+    "state": {
+     "args": {
+      "modelValue": false,
+      "title": "Dialog title",
+      "description": "Supporting description goes here.",
+      "size": "md",
+      "variant": "basic"
+     },
+     "isOpen": false
+    },
+    "kinds": {
+     "args": "plain",
+     "isOpen": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Interactive",
+   "name": "Interactive",
+   "description": "Variação **Interativo**. Interativo: o estado é mantido na própria story (`v-model`). Slots usados: `#actions`.",
+   "args": {
+    "modelValue": false,
+    "title": "Dialog title",
+    "description": "Supporting description goes here.",
+    "size": "md",
+    "variant": "basic"
+   },
+   "render": {
+    "template": "<div style=\"padding: 24px;\">\n  <VButton data-test-id=\"dialog-trigger-open\" @click=\"isOpen = true\">Open Dialog</VButton>\n  <VDialog v-model=\"isOpen\" title=\"Turn on notifications?\" description=\"Get notified about product updates, new features, and important activity.\">\n    <template #actions>\n      <VButton variant=\"ghost\" data-test-id=\"dialog-action-cancel\" @click=\"isOpen = false\">Not now</VButton>\n      <VButton data-test-id=\"dialog-action-confirm\" @click=\"isOpen = false\">Enable notifications</VButton>\n    </template>\n  </VDialog>\n</div>",
+    "state": {
+     "isOpen": false
+    },
+    "kinds": {
+     "isOpen": "ref"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "Persistent",
+   "name": "Persistent",
+   "description": "Variação **Persistent**. Props: `open=true`, `variant=\"confirmation\"`, `persistent=true`, `title=\"Persistente\"`, `description=\"Backdrop e Esc não fecham.\"`.",
+   "args": {
+    "modelValue": false,
+    "title": "Persistente",
+    "description": "Backdrop e Esc não fecham.",
+    "size": "md",
+    "variant": "confirmation",
+    "open": true,
+    "persistent": true
+   },
+   "render": null
+  },
+  {
+   "key": "NoCloseButton",
+   "name": "No Close Button",
+   "description": "Variação **Sem Close Button**. Props: `open=true`, `showClose=false`, `title=\"Sem botão de fechar\"`.",
+   "args": {
+    "modelValue": false,
+    "title": "Sem botão de fechar",
+    "description": "Supporting description goes here.",
+    "size": "md",
+    "variant": "basic",
+    "open": true,
+    "showClose": false
+   },
+   "render": null
+  },
+  {
+   "key": "NotDismissible",
+   "name": "Not Dismissible",
+   "description": "Variação **Not Dismissible**. Props: `open=true`, `dismissible=false`, `title=\"Não dispensável\"`.",
+   "args": {
+    "modelValue": false,
+    "title": "Não dispensável",
+    "description": "Supporting description goes here.",
+    "size": "md",
+    "variant": "basic",
+    "open": true,
+    "dismissible": false
+   },
+   "render": null
+  },
+  {
+   "key": "CustomActionTexts",
+   "name": "Custom Action Texts",
+   "description": "Variação **Personalizado Action Texts**. Props: `open=true`, `variant=\"confirmation\"`, `cancelText=\"Voltar\"`, `confirmText=\"Publicar\"`, `title=\"Publicar alterações?\"`.",
+   "args": {
+    "modelValue": false,
+    "title": "Publicar alterações?",
+    "description": "Supporting description goes here.",
+    "size": "md",
+    "variant": "confirmation",
+    "open": true,
+    "cancelText": "Voltar",
+    "confirmText": "Publicar"
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "modelValue": false,
+  "title": "Dialog title",
+  "description": "Supporting description goes here.",
+  "size": "md",
+  "variant": "basic"
+ },
+ "docs": {
+  "accessibility": "- Usa `role=\"dialog\"` e `aria-modal=\"true\"`.\n- Liga título e descrição ao container com `aria-labelledby` e `aria-describedby`.\n- Move o foco para o primeiro controle ao abrir, prende Tab/Shift+Tab e devolve o foco ao trigger ao fechar.\n- Escape e backdrop respeitam `dismissible`; o botão de fechar tem label configurável.\n- O conteúdo de ação deve manter contraste AA e usar controles nativos ou `VButton`.",
+  "states": "Estados cobertos: closed, open, hover/focus/pressed nos controles de ação fornecidos pelo slot, disabled e loading. Ações devem usar `VButton` para receber os tokens e estados do sistema.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Open/close backdrop | `opacity` | `--v-motion-normal` (160ms) | `--v-ease-out` |\n| Open/close container | `opacity`, `transform` | `--v-motion-normal` (160ms) | `--v-ease-out` |\n| Close button hover/press | `background-color`, `color`, `transform` | `--v-motion-fast` / `--v-motion-press` | `--v-ease-standard` |\n| Loading indicator | `transform` | `--v-motion-spin-duration` | `linear` |\n\n`prefers-reduced-motion: reduce` removes transitions and the loading animation while preserving the centered layout.",
+  "anatomy": "- `dialog-backdrop`: overlay com escurecimento e blur.\n- `dialog-container`: superfície central com borda, raio e sombra modal.\n- `dialog-icon`: slot opcional para o visual de contexto.\n- `dialog-title` e `dialog-description`: heading e texto ligados à semântica ARIA.\n- `dialog-content`: slot principal para texto, formulários ou conteúdo customizado.\n- `dialog-actions`: slot de ações primária e secundária.\n- `dialog-close-button`: dismiss opcional no canto superior direito."
+ },
+ "libCategory": "feedback",
+ "navParent": null
+}

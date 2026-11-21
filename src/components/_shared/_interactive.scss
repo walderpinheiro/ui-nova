@@ -1,0 +1,32 @@
+// Mixins compartilhados de estado interativo (pressed / transição / foco).
+// Usam apenas tokens --v-* existentes; nenhum valor de tempo literal.
+
+@mixin v-pressed($bg: var(--v-pressed-bg, color-mix(in srgb, var(--v-color-primary-500) var(--v-state-pressed-mix), transparent)), $scale: true) {
+  &:active:not(:disabled):not([aria-disabled='true']) {
+    background-color: $bg;
+    @if $scale {
+      transform: scale(var(--v-state-press-scale));
+    }
+  }
+}
+
+@mixin v-interactive-transition($props...) {
+  transition-property: background-color, color, border-color, box-shadow, transform, opacity;
+  transition-duration: var(--v-motion-fast);
+  transition-timing-function: var(--v-ease-standard, ease);
+
+  &:active {
+    transition-duration: var(--v-motion-press);
+  }
+}
+
+@mixin v-focus-ring($inset: false) {
+  &:focus-visible {
+    outline: var(--v-focus-ring-width, 2px) solid var(--v-color-focus);
+    @if $inset {
+      outline-offset: calc(-1 * var(--v-focus-ring-width, 2px));
+    } @else {
+      outline-offset: var(--v-focus-ring-offset, 2px);
+    }
+  }
+}

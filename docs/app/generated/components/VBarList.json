@@ -1,0 +1,356 @@
+{
+ "name": "VBarList",
+ "slug": "vbarlist",
+ "category": "graficos",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/data/VBarList/VBarList.vue",
+ "typesFile": "src/components/data/VBarList/VBarList.types.ts",
+ "storyFile": "src/components/data/VBarList/VBarList.stories.ts",
+ "title": "BarList",
+ "description": "Lista de barras horizontais rotuladas para rankings e distribuições (\"Why claims get denied\", \"How fast money moves\"). Cada barra é um `role=\"meter\"` acessível (`aria-valuemin/max/now` e `aria-valuetext`); o VProgress interno fica `aria-hidden`.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<VBarList :items=\"[{ label: 'Missing docs', value: 38 }]\" unit=\"%\" />",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "items",
+   "type": "VBarListItem[]",
+   "expandedType": "VBarListItem[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/data/VBarList/VBarList.types.ts",
+   "default": null
+  },
+  {
+   "name": "max",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "Scale maximum. Defaults to the largest value.",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/data/VBarList/VBarList.types.ts",
+   "default": null
+  },
+  {
+   "name": "unit",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Suffix appended to values without `display` (e.g. `%`, ` days`).",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/data/VBarList/VBarList.types.ts",
+   "default": null
+  },
+  {
+   "name": "layout",
+   "type": "VBarListLayout",
+   "expandedType": "VBarListLayout",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "inline",
+     "stacked"
+    ]
+   },
+   "declaredIn": "src/components/data/VBarList/VBarList.types.ts",
+   "default": "\"inline\"",
+   "defaultValue": "inline"
+  },
+  {
+   "name": "emphasis",
+   "type": "VBarListEmphasis",
+   "expandedType": "VBarListEmphasis",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "none",
+     "all",
+     "max",
+     "first"
+    ]
+   },
+   "declaredIn": "src/components/data/VBarList/VBarList.types.ts",
+   "default": "\"max\"",
+   "defaultValue": "max"
+  },
+  {
+   "name": "size",
+   "type": "VBarListSize",
+   "expandedType": "VBarListSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md"
+    ]
+   },
+   "declaredIn": "src/components/data/VBarList/VBarList.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "showValue",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/data/VBarList/VBarList.types.ts",
+   "default": "true",
+   "defaultValue": true
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/data/VBarList/VBarList.types.ts",
+   "default": null
+  },
+  {
+   "name": "dataTestId",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/data/VBarList/VBarList.types.ts",
+   "default": null
+  }
+ ],
+ "events": [],
+ "slots": [
+  {
+   "name": "label",
+   "props": [
+    "item"
+   ]
+  },
+  {
+   "name": "value",
+   "props": [
+    "item"
+   ]
+  }
+ ],
+ "defaults": {
+  "layout": "inline",
+  "emphasis": "max",
+  "size": "md",
+  "showValue": true
+ },
+ "hasModel": false,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão** (inline, destaca o maior).",
+   "args": {
+    "items": [
+     {
+      "label": "Missing documentation",
+      "value": 38
+     },
+     {
+      "label": "Incorrect part number",
+      "value": 21
+     },
+     {
+      "label": "Late submission",
+      "value": 17
+     },
+     {
+      "label": "Warranty expired",
+      "value": 13
+     },
+     {
+      "label": "Other",
+      "value": 11
+     }
+    ],
+    "unit": "%",
+    "layout": "inline",
+    "emphasis": "max",
+    "size": "md",
+    "showValue": true,
+    "ariaLabel": "Why claims get denied"
+   },
+   "render": null
+  },
+  {
+   "key": "Stacked",
+   "name": "Stacked",
+   "description": "Variação **Empilhada** com `display` customizado e um item forçado em destaque.",
+   "args": {
+    "items": [
+     {
+      "label": "Detected to prepared",
+      "value": 3.4,
+      "display": "3.4 days"
+     },
+     {
+      "label": "Prepared to submitted",
+      "value": 2.1,
+      "display": "2.1 days"
+     },
+     {
+      "label": "Submitted to decision",
+      "value": 12.6,
+      "display": "12.6 days",
+      "emphasized": true
+     },
+     {
+      "label": "Approved to paid",
+      "value": 6.3,
+      "display": "6.3 days"
+     }
+    ],
+    "layout": "stacked",
+    "emphasis": "none",
+    "size": "md",
+    "showValue": true,
+    "ariaLabel": "How fast money moves"
+   },
+   "render": null
+  },
+  {
+   "key": "WithHints",
+   "name": "With Hints",
+   "description": "Variação **Com hint** sob o rótulo e cores por item.",
+   "args": {
+    "items": [
+     {
+      "label": "Paid",
+      "hint": "36 claims",
+      "value": 51300,
+      "display": "$51,300",
+      "color": "var(--v-color-primary)"
+     },
+     {
+      "label": "In flight",
+      "hint": "25 collecting evidence",
+      "value": 79760,
+      "display": "$79,760",
+      "color": "var(--v-color-primary-300)"
+     },
+     {
+      "label": "Lost",
+      "hint": "23 not eligible",
+      "value": 51340,
+      "display": "$51,340",
+      "color": "var(--v-color-neutral-300)"
+     }
+    ],
+    "layout": "inline",
+    "emphasis": "none",
+    "size": "md",
+    "showValue": true,
+    "ariaLabel": "Why claims get denied"
+   },
+   "render": null
+  },
+  {
+   "key": "Small",
+   "name": "Small",
+   "description": "Variação **Compacta**. Props: `size=\"sm\"`, `emphasis=\"first\"`.",
+   "args": {
+    "items": [
+     {
+      "label": "Missing documentation",
+      "value": 38
+     },
+     {
+      "label": "Incorrect part number",
+      "value": 21
+     },
+     {
+      "label": "Late submission",
+      "value": 17
+     },
+     {
+      "label": "Warranty expired",
+      "value": 13
+     },
+     {
+      "label": "Other",
+      "value": 11
+     }
+    ],
+    "unit": "%",
+    "layout": "inline",
+    "emphasis": "first",
+    "size": "sm",
+    "showValue": true,
+    "ariaLabel": "Why claims get denied"
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "items": [
+   {
+    "label": "Missing documentation",
+    "value": 38
+   },
+   {
+    "label": "Incorrect part number",
+    "value": 21
+   },
+   {
+    "label": "Late submission",
+    "value": 17
+   },
+   {
+    "label": "Warranty expired",
+    "value": 13
+   },
+   {
+    "label": "Other",
+    "value": 11
+   }
+  ],
+  "unit": "%",
+  "layout": "inline",
+  "emphasis": "max",
+  "size": "md",
+  "showValue": true,
+  "ariaLabel": "Why claims get denied"
+ },
+ "docs": null,
+ "libCategory": "data",
+ "navParent": null
+}

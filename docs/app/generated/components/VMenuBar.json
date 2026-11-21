@@ -1,0 +1,1566 @@
+{
+ "name": "VMenuBar",
+ "slug": "vmenubar",
+ "category": "selecao",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "source": "src/components/navigation/VMenuBar/VMenuBar.vue",
+ "typesFile": "src/components/navigation/VMenuBar/VMenuBar.types.ts",
+ "storyFile": "src/components/navigation/VMenuBar/VMenuBar.stories.ts",
+ "title": "Menu Bar",
+ "description": "Componente VueUI Nova para **menu bar**, seguindo tokens semânticos e Light Mode como referência principal.",
+ "tagline": "",
+ "usageNotes": "",
+ "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "returns": [],
+ "demo": false,
+ "props": [
+  {
+   "name": "items",
+   "type": "VMenuBarMenu[]",
+   "expandedType": "VMenuBarMenu[]",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "json"
+   },
+   "declaredIn": "src/components/navigation/VMenuBar/VMenuBar.types.ts",
+   "default": null
+  },
+  {
+   "name": "disabled",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VMenuBar/VMenuBar.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "loading",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VMenuBar/VMenuBar.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "size",
+   "type": "VMenuBarSize",
+   "expandedType": "VMenuBarSize",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "sm",
+     "md",
+     "lg"
+    ]
+   },
+   "declaredIn": "src/components/navigation/VMenuBar/VMenuBar.types.ts",
+   "default": "\"md\"",
+   "defaultValue": "md"
+  },
+  {
+   "name": "variant",
+   "type": "VMenuBarVariant",
+   "expandedType": "VMenuBarVariant",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "default",
+     "primary",
+     "subtle"
+    ]
+   },
+   "declaredIn": "src/components/navigation/VMenuBar/VMenuBar.types.ts",
+   "default": "\"default\"",
+   "defaultValue": "default"
+  },
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VMenuBar/VMenuBar.types.ts",
+   "default": null
+  },
+  {
+   "name": "openOnHover",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VMenuBar/VMenuBar.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "hoverDelay",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/navigation/VMenuBar/VMenuBar.types.ts",
+   "default": "150",
+   "defaultValue": 150
+  }
+ ],
+ "events": [
+  {
+   "name": "select",
+   "payload": "value: string",
+   "description": ""
+  },
+  {
+   "name": "open-change",
+   "payload": "value: string | null",
+   "description": ""
+  }
+ ],
+ "slots": [
+  {
+   "name": "default",
+   "props": []
+  }
+ ],
+ "defaults": {
+  "disabled": false,
+  "loading": false,
+  "size": "md",
+  "variant": "default",
+  "openOnHover": false,
+  "hoverDelay": 150
+ },
+ "hasModel": false,
+ "stories": [
+  {
+   "key": "Default",
+   "name": "Default",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "items": [
+     {
+      "value": "file",
+      "label": "File",
+      "children": [
+       {
+        "value": "new",
+        "label": "New",
+        "shortcut": "⌘N"
+       },
+       {
+        "value": "open",
+        "label": "Open…",
+        "shortcut": "⌘O"
+       },
+       {
+        "value": "divider-1",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "save",
+        "label": "Save",
+        "shortcut": "⌘S"
+       },
+       {
+        "value": "save-as",
+        "label": "Save As…",
+        "shortcut": "⇧⌘S"
+       },
+       {
+        "value": "divider-2",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "quit",
+        "label": "Quit",
+        "shortcut": "⌘Q"
+       }
+      ]
+     },
+     {
+      "value": "edit",
+      "label": "Edit",
+      "children": [
+       {
+        "value": "undo",
+        "label": "Undo",
+        "shortcut": "⌘Z"
+       },
+       {
+        "value": "redo",
+        "label": "Redo",
+        "shortcut": "⇧⌘Z"
+       },
+       {
+        "value": "divider-edit-1",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "cut",
+        "label": "Cut",
+        "shortcut": "⌘X"
+       },
+       {
+        "value": "copy",
+        "label": "Copy",
+        "shortcut": "⌘C"
+       },
+       {
+        "value": "paste",
+        "label": "Paste",
+        "shortcut": "⌘V"
+       }
+      ]
+     },
+     {
+      "value": "view",
+      "label": "View",
+      "children": [
+       {
+        "value": "zoom-in",
+        "label": "Zoom In",
+        "shortcut": "⌘+"
+       },
+       {
+        "value": "zoom-out",
+        "label": "Zoom Out",
+        "shortcut": "⌘-"
+       },
+       {
+        "value": "divider-view-1",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "fullscreen",
+        "label": "Enter Full Screen",
+        "shortcut": "⌃⌘F"
+       }
+      ]
+     },
+     {
+      "value": "help",
+      "label": "Help",
+      "children": [
+       {
+        "value": "docs",
+        "label": "Documentation"
+       },
+       {
+        "value": "shortcuts",
+        "label": "Keyboard Shortcuts"
+       },
+       {
+        "value": "divider-help-1",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "about",
+        "label": "About"
+       }
+      ]
+     }
+    ],
+    "ariaLabel": "Application menu"
+   },
+   "render": null
+  },
+  {
+   "key": "WithShortcuts",
+   "name": "With Shortcuts",
+   "description": "Variação **Com Shortcuts**.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "items": [
+     {
+      "value": "file",
+      "label": "File",
+      "children": [
+       {
+        "value": "new",
+        "label": "New",
+        "shortcut": "⌘N"
+       },
+       {
+        "value": "open",
+        "label": "Open…",
+        "shortcut": "⌘O"
+       },
+       {
+        "value": "divider-1",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "save",
+        "label": "Save",
+        "shortcut": "⌘S"
+       },
+       {
+        "value": "save-as",
+        "label": "Save As…",
+        "shortcut": "⇧⌘S"
+       },
+       {
+        "value": "divider-2",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "quit",
+        "label": "Quit",
+        "shortcut": "⌘Q"
+       }
+      ]
+     },
+     {
+      "value": "edit",
+      "label": "Edit",
+      "children": [
+       {
+        "value": "undo",
+        "label": "Undo",
+        "shortcut": "⌘Z"
+       },
+       {
+        "value": "redo",
+        "label": "Redo",
+        "shortcut": "⇧⌘Z"
+       },
+       {
+        "value": "divider-edit-1",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "cut",
+        "label": "Cut",
+        "shortcut": "⌘X"
+       },
+       {
+        "value": "copy",
+        "label": "Copy",
+        "shortcut": "⌘C"
+       },
+       {
+        "value": "paste",
+        "label": "Paste",
+        "shortcut": "⌘V"
+       }
+      ]
+     },
+     {
+      "value": "view",
+      "label": "View",
+      "children": [
+       {
+        "value": "zoom-in",
+        "label": "Zoom In",
+        "shortcut": "⌘+"
+       },
+       {
+        "value": "zoom-out",
+        "label": "Zoom Out",
+        "shortcut": "⌘-"
+       },
+       {
+        "value": "divider-view-1",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "fullscreen",
+        "label": "Enter Full Screen",
+        "shortcut": "⌃⌘F"
+       }
+      ]
+     },
+     {
+      "value": "help",
+      "label": "Help",
+      "children": [
+       {
+        "value": "docs",
+        "label": "Documentation"
+       },
+       {
+        "value": "shortcuts",
+        "label": "Keyboard Shortcuts"
+       },
+       {
+        "value": "divider-help-1",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "about",
+        "label": "About"
+       }
+      ]
+     }
+    ],
+    "ariaLabel": "Application menu"
+   },
+   "render": null
+  },
+  {
+   "key": "Subtle",
+   "name": "Subtle",
+   "description": "Variação **Subtle**. Props: `variant=\"subtle\"`.",
+   "args": {
+    "size": "md",
+    "variant": "subtle",
+    "items": [
+     {
+      "value": "file",
+      "label": "File",
+      "children": [
+       {
+        "value": "new",
+        "label": "New",
+        "shortcut": "⌘N"
+       },
+       {
+        "value": "open",
+        "label": "Open…",
+        "shortcut": "⌘O"
+       },
+       {
+        "value": "divider-1",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "save",
+        "label": "Save",
+        "shortcut": "⌘S"
+       },
+       {
+        "value": "save-as",
+        "label": "Save As…",
+        "shortcut": "⇧⌘S"
+       },
+       {
+        "value": "divider-2",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "quit",
+        "label": "Quit",
+        "shortcut": "⌘Q"
+       }
+      ]
+     },
+     {
+      "value": "edit",
+      "label": "Edit",
+      "children": [
+       {
+        "value": "undo",
+        "label": "Undo",
+        "shortcut": "⌘Z"
+       },
+       {
+        "value": "redo",
+        "label": "Redo",
+        "shortcut": "⇧⌘Z"
+       },
+       {
+        "value": "divider-edit-1",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "cut",
+        "label": "Cut",
+        "shortcut": "⌘X"
+       },
+       {
+        "value": "copy",
+        "label": "Copy",
+        "shortcut": "⌘C"
+       },
+       {
+        "value": "paste",
+        "label": "Paste",
+        "shortcut": "⌘V"
+       }
+      ]
+     },
+     {
+      "value": "view",
+      "label": "View",
+      "children": [
+       {
+        "value": "zoom-in",
+        "label": "Zoom In",
+        "shortcut": "⌘+"
+       },
+       {
+        "value": "zoom-out",
+        "label": "Zoom Out",
+        "shortcut": "⌘-"
+       },
+       {
+        "value": "divider-view-1",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "fullscreen",
+        "label": "Enter Full Screen",
+        "shortcut": "⌃⌘F"
+       }
+      ]
+     },
+     {
+      "value": "help",
+      "label": "Help",
+      "children": [
+       {
+        "value": "docs",
+        "label": "Documentation"
+       },
+       {
+        "value": "shortcuts",
+        "label": "Keyboard Shortcuts"
+       },
+       {
+        "value": "divider-help-1",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "about",
+        "label": "About"
+       }
+      ]
+     }
+    ],
+    "ariaLabel": "Application menu"
+   },
+   "render": null
+  },
+  {
+   "key": "Small",
+   "name": "Small",
+   "description": "Variação **Pequeno**. Props: `size=\"sm\"`.",
+   "args": {
+    "size": "sm",
+    "variant": "default",
+    "items": [
+     {
+      "value": "file",
+      "label": "File",
+      "children": [
+       {
+        "value": "new",
+        "label": "New",
+        "shortcut": "⌘N"
+       },
+       {
+        "value": "open",
+        "label": "Open…",
+        "shortcut": "⌘O"
+       },
+       {
+        "value": "divider-1",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "save",
+        "label": "Save",
+        "shortcut": "⌘S"
+       },
+       {
+        "value": "save-as",
+        "label": "Save As…",
+        "shortcut": "⇧⌘S"
+       },
+       {
+        "value": "divider-2",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "quit",
+        "label": "Quit",
+        "shortcut": "⌘Q"
+       }
+      ]
+     },
+     {
+      "value": "edit",
+      "label": "Edit",
+      "children": [
+       {
+        "value": "undo",
+        "label": "Undo",
+        "shortcut": "⌘Z"
+       },
+       {
+        "value": "redo",
+        "label": "Redo",
+        "shortcut": "⇧⌘Z"
+       },
+       {
+        "value": "divider-edit-1",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "cut",
+        "label": "Cut",
+        "shortcut": "⌘X"
+       },
+       {
+        "value": "copy",
+        "label": "Copy",
+        "shortcut": "⌘C"
+       },
+       {
+        "value": "paste",
+        "label": "Paste",
+        "shortcut": "⌘V"
+       }
+      ]
+     },
+     {
+      "value": "view",
+      "label": "View",
+      "children": [
+       {
+        "value": "zoom-in",
+        "label": "Zoom In",
+        "shortcut": "⌘+"
+       },
+       {
+        "value": "zoom-out",
+        "label": "Zoom Out",
+        "shortcut": "⌘-"
+       },
+       {
+        "value": "divider-view-1",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "fullscreen",
+        "label": "Enter Full Screen",
+        "shortcut": "⌃⌘F"
+       }
+      ]
+     },
+     {
+      "value": "help",
+      "label": "Help",
+      "children": [
+       {
+        "value": "docs",
+        "label": "Documentation"
+       },
+       {
+        "value": "shortcuts",
+        "label": "Keyboard Shortcuts"
+       },
+       {
+        "value": "divider-help-1",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "about",
+        "label": "About"
+       }
+      ]
+     }
+    ],
+    "ariaLabel": "Application menu"
+   },
+   "render": null
+  },
+  {
+   "key": "Large",
+   "name": "Large",
+   "description": "Variação **Grande**. Props: `size=\"lg\"`.",
+   "args": {
+    "size": "lg",
+    "variant": "default",
+    "items": [
+     {
+      "value": "file",
+      "label": "File",
+      "children": [
+       {
+        "value": "new",
+        "label": "New",
+        "shortcut": "⌘N"
+       },
+       {
+        "value": "open",
+        "label": "Open…",
+        "shortcut": "⌘O"
+       },
+       {
+        "value": "divider-1",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "save",
+        "label": "Save",
+        "shortcut": "⌘S"
+       },
+       {
+        "value": "save-as",
+        "label": "Save As…",
+        "shortcut": "⇧⌘S"
+       },
+       {
+        "value": "divider-2",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "quit",
+        "label": "Quit",
+        "shortcut": "⌘Q"
+       }
+      ]
+     },
+     {
+      "value": "edit",
+      "label": "Edit",
+      "children": [
+       {
+        "value": "undo",
+        "label": "Undo",
+        "shortcut": "⌘Z"
+       },
+       {
+        "value": "redo",
+        "label": "Redo",
+        "shortcut": "⇧⌘Z"
+       },
+       {
+        "value": "divider-edit-1",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "cut",
+        "label": "Cut",
+        "shortcut": "⌘X"
+       },
+       {
+        "value": "copy",
+        "label": "Copy",
+        "shortcut": "⌘C"
+       },
+       {
+        "value": "paste",
+        "label": "Paste",
+        "shortcut": "⌘V"
+       }
+      ]
+     },
+     {
+      "value": "view",
+      "label": "View",
+      "children": [
+       {
+        "value": "zoom-in",
+        "label": "Zoom In",
+        "shortcut": "⌘+"
+       },
+       {
+        "value": "zoom-out",
+        "label": "Zoom Out",
+        "shortcut": "⌘-"
+       },
+       {
+        "value": "divider-view-1",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "fullscreen",
+        "label": "Enter Full Screen",
+        "shortcut": "⌃⌘F"
+       }
+      ]
+     },
+     {
+      "value": "help",
+      "label": "Help",
+      "children": [
+       {
+        "value": "docs",
+        "label": "Documentation"
+       },
+       {
+        "value": "shortcuts",
+        "label": "Keyboard Shortcuts"
+       },
+       {
+        "value": "divider-help-1",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "about",
+        "label": "About"
+       }
+      ]
+     }
+    ],
+    "ariaLabel": "Application menu"
+   },
+   "render": null
+  },
+  {
+   "key": "Disabled",
+   "name": "Disabled",
+   "description": "Variação **Desabilitado**. Props: `disabled=true`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "items": [
+     {
+      "value": "file",
+      "label": "File",
+      "children": [
+       {
+        "value": "new",
+        "label": "New",
+        "shortcut": "⌘N"
+       },
+       {
+        "value": "open",
+        "label": "Open…",
+        "shortcut": "⌘O"
+       },
+       {
+        "value": "divider-1",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "save",
+        "label": "Save",
+        "shortcut": "⌘S"
+       },
+       {
+        "value": "save-as",
+        "label": "Save As…",
+        "shortcut": "⇧⌘S"
+       },
+       {
+        "value": "divider-2",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "quit",
+        "label": "Quit",
+        "shortcut": "⌘Q"
+       }
+      ]
+     },
+     {
+      "value": "edit",
+      "label": "Edit",
+      "children": [
+       {
+        "value": "undo",
+        "label": "Undo",
+        "shortcut": "⌘Z"
+       },
+       {
+        "value": "redo",
+        "label": "Redo",
+        "shortcut": "⇧⌘Z"
+       },
+       {
+        "value": "divider-edit-1",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "cut",
+        "label": "Cut",
+        "shortcut": "⌘X"
+       },
+       {
+        "value": "copy",
+        "label": "Copy",
+        "shortcut": "⌘C"
+       },
+       {
+        "value": "paste",
+        "label": "Paste",
+        "shortcut": "⌘V"
+       }
+      ]
+     },
+     {
+      "value": "view",
+      "label": "View",
+      "children": [
+       {
+        "value": "zoom-in",
+        "label": "Zoom In",
+        "shortcut": "⌘+"
+       },
+       {
+        "value": "zoom-out",
+        "label": "Zoom Out",
+        "shortcut": "⌘-"
+       },
+       {
+        "value": "divider-view-1",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "fullscreen",
+        "label": "Enter Full Screen",
+        "shortcut": "⌃⌘F"
+       }
+      ]
+     },
+     {
+      "value": "help",
+      "label": "Help",
+      "children": [
+       {
+        "value": "docs",
+        "label": "Documentation"
+       },
+       {
+        "value": "shortcuts",
+        "label": "Keyboard Shortcuts"
+       },
+       {
+        "value": "divider-help-1",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "about",
+        "label": "About"
+       }
+      ]
+     }
+    ],
+    "ariaLabel": "Application menu",
+    "disabled": true
+   },
+   "render": null
+  },
+  {
+   "key": "Loading",
+   "name": "Loading",
+   "description": "Variação **Carregando**. Props: `loading=true`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "items": [
+     {
+      "value": "file",
+      "label": "File",
+      "children": [
+       {
+        "value": "new",
+        "label": "New",
+        "shortcut": "⌘N"
+       },
+       {
+        "value": "open",
+        "label": "Open…",
+        "shortcut": "⌘O"
+       },
+       {
+        "value": "divider-1",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "save",
+        "label": "Save",
+        "shortcut": "⌘S"
+       },
+       {
+        "value": "save-as",
+        "label": "Save As…",
+        "shortcut": "⇧⌘S"
+       },
+       {
+        "value": "divider-2",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "quit",
+        "label": "Quit",
+        "shortcut": "⌘Q"
+       }
+      ]
+     },
+     {
+      "value": "edit",
+      "label": "Edit",
+      "children": [
+       {
+        "value": "undo",
+        "label": "Undo",
+        "shortcut": "⌘Z"
+       },
+       {
+        "value": "redo",
+        "label": "Redo",
+        "shortcut": "⇧⌘Z"
+       },
+       {
+        "value": "divider-edit-1",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "cut",
+        "label": "Cut",
+        "shortcut": "⌘X"
+       },
+       {
+        "value": "copy",
+        "label": "Copy",
+        "shortcut": "⌘C"
+       },
+       {
+        "value": "paste",
+        "label": "Paste",
+        "shortcut": "⌘V"
+       }
+      ]
+     },
+     {
+      "value": "view",
+      "label": "View",
+      "children": [
+       {
+        "value": "zoom-in",
+        "label": "Zoom In",
+        "shortcut": "⌘+"
+       },
+       {
+        "value": "zoom-out",
+        "label": "Zoom Out",
+        "shortcut": "⌘-"
+       },
+       {
+        "value": "divider-view-1",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "fullscreen",
+        "label": "Enter Full Screen",
+        "shortcut": "⌃⌘F"
+       }
+      ]
+     },
+     {
+      "value": "help",
+      "label": "Help",
+      "children": [
+       {
+        "value": "docs",
+        "label": "Documentation"
+       },
+       {
+        "value": "shortcuts",
+        "label": "Keyboard Shortcuts"
+       },
+       {
+        "value": "divider-help-1",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "about",
+        "label": "About"
+       }
+      ]
+     }
+    ],
+    "ariaLabel": "Application menu",
+    "loading": true
+   },
+   "render": null
+  },
+  {
+   "key": "HoverOpen",
+   "name": "Hover Open",
+   "description": "Variação **Hover aberto**. Props: `openOnHover=true`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "items": [
+     {
+      "value": "file",
+      "label": "File",
+      "children": [
+       {
+        "value": "new",
+        "label": "New",
+        "shortcut": "⌘N"
+       },
+       {
+        "value": "open",
+        "label": "Open…",
+        "shortcut": "⌘O"
+       },
+       {
+        "value": "divider-1",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "save",
+        "label": "Save",
+        "shortcut": "⌘S"
+       },
+       {
+        "value": "save-as",
+        "label": "Save As…",
+        "shortcut": "⇧⌘S"
+       },
+       {
+        "value": "divider-2",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "quit",
+        "label": "Quit",
+        "shortcut": "⌘Q"
+       }
+      ]
+     },
+     {
+      "value": "edit",
+      "label": "Edit",
+      "children": [
+       {
+        "value": "undo",
+        "label": "Undo",
+        "shortcut": "⌘Z"
+       },
+       {
+        "value": "redo",
+        "label": "Redo",
+        "shortcut": "⇧⌘Z"
+       },
+       {
+        "value": "divider-edit-1",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "cut",
+        "label": "Cut",
+        "shortcut": "⌘X"
+       },
+       {
+        "value": "copy",
+        "label": "Copy",
+        "shortcut": "⌘C"
+       },
+       {
+        "value": "paste",
+        "label": "Paste",
+        "shortcut": "⌘V"
+       }
+      ]
+     },
+     {
+      "value": "view",
+      "label": "View",
+      "children": [
+       {
+        "value": "zoom-in",
+        "label": "Zoom In",
+        "shortcut": "⌘+"
+       },
+       {
+        "value": "zoom-out",
+        "label": "Zoom Out",
+        "shortcut": "⌘-"
+       },
+       {
+        "value": "divider-view-1",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "fullscreen",
+        "label": "Enter Full Screen",
+        "shortcut": "⌃⌘F"
+       }
+      ]
+     },
+     {
+      "value": "help",
+      "label": "Help",
+      "children": [
+       {
+        "value": "docs",
+        "label": "Documentation"
+       },
+       {
+        "value": "shortcuts",
+        "label": "Keyboard Shortcuts"
+       },
+       {
+        "value": "divider-help-1",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "about",
+        "label": "About"
+       }
+      ]
+     }
+    ],
+    "ariaLabel": "Application menu",
+    "openOnHover": true
+   },
+   "render": null
+  },
+  {
+   "key": "OpenOnHover",
+   "name": "Open On Hover",
+   "description": "Variação **Aberto em hover**. Props: `openOnHover=true`, `hoverDelay=150`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "items": [
+     {
+      "value": "file",
+      "label": "File",
+      "children": [
+       {
+        "value": "new",
+        "label": "New",
+        "shortcut": "⌘N"
+       },
+       {
+        "value": "open",
+        "label": "Open…",
+        "shortcut": "⌘O"
+       },
+       {
+        "value": "divider-1",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "save",
+        "label": "Save",
+        "shortcut": "⌘S"
+       },
+       {
+        "value": "save-as",
+        "label": "Save As…",
+        "shortcut": "⇧⌘S"
+       },
+       {
+        "value": "divider-2",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "quit",
+        "label": "Quit",
+        "shortcut": "⌘Q"
+       }
+      ]
+     },
+     {
+      "value": "edit",
+      "label": "Edit",
+      "children": [
+       {
+        "value": "undo",
+        "label": "Undo",
+        "shortcut": "⌘Z"
+       },
+       {
+        "value": "redo",
+        "label": "Redo",
+        "shortcut": "⇧⌘Z"
+       },
+       {
+        "value": "divider-edit-1",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "cut",
+        "label": "Cut",
+        "shortcut": "⌘X"
+       },
+       {
+        "value": "copy",
+        "label": "Copy",
+        "shortcut": "⌘C"
+       },
+       {
+        "value": "paste",
+        "label": "Paste",
+        "shortcut": "⌘V"
+       }
+      ]
+     },
+     {
+      "value": "view",
+      "label": "View",
+      "children": [
+       {
+        "value": "zoom-in",
+        "label": "Zoom In",
+        "shortcut": "⌘+"
+       },
+       {
+        "value": "zoom-out",
+        "label": "Zoom Out",
+        "shortcut": "⌘-"
+       },
+       {
+        "value": "divider-view-1",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "fullscreen",
+        "label": "Enter Full Screen",
+        "shortcut": "⌃⌘F"
+       }
+      ]
+     },
+     {
+      "value": "help",
+      "label": "Help",
+      "children": [
+       {
+        "value": "docs",
+        "label": "Documentation"
+       },
+       {
+        "value": "shortcuts",
+        "label": "Keyboard Shortcuts"
+       },
+       {
+        "value": "divider-help-1",
+        "label": "",
+        "divider": true
+       },
+       {
+        "value": "about",
+        "label": "About"
+       }
+      ]
+     }
+    ],
+    "ariaLabel": "Application menu",
+    "openOnHover": true,
+    "hoverDelay": 150
+   },
+   "render": null
+  }
+ ],
+ "playgroundArgs": {
+  "size": "md",
+  "variant": "default",
+  "items": [
+   {
+    "value": "file",
+    "label": "File",
+    "children": [
+     {
+      "value": "new",
+      "label": "New",
+      "shortcut": "⌘N"
+     },
+     {
+      "value": "open",
+      "label": "Open…",
+      "shortcut": "⌘O"
+     },
+     {
+      "value": "divider-1",
+      "label": "",
+      "divider": true
+     },
+     {
+      "value": "save",
+      "label": "Save",
+      "shortcut": "⌘S"
+     },
+     {
+      "value": "save-as",
+      "label": "Save As…",
+      "shortcut": "⇧⌘S"
+     },
+     {
+      "value": "divider-2",
+      "label": "",
+      "divider": true
+     },
+     {
+      "value": "quit",
+      "label": "Quit",
+      "shortcut": "⌘Q"
+     }
+    ]
+   },
+   {
+    "value": "edit",
+    "label": "Edit",
+    "children": [
+     {
+      "value": "undo",
+      "label": "Undo",
+      "shortcut": "⌘Z"
+     },
+     {
+      "value": "redo",
+      "label": "Redo",
+      "shortcut": "⇧⌘Z"
+     },
+     {
+      "value": "divider-edit-1",
+      "label": "",
+      "divider": true
+     },
+     {
+      "value": "cut",
+      "label": "Cut",
+      "shortcut": "⌘X"
+     },
+     {
+      "value": "copy",
+      "label": "Copy",
+      "shortcut": "⌘C"
+     },
+     {
+      "value": "paste",
+      "label": "Paste",
+      "shortcut": "⌘V"
+     }
+    ]
+   },
+   {
+    "value": "view",
+    "label": "View",
+    "children": [
+     {
+      "value": "zoom-in",
+      "label": "Zoom In",
+      "shortcut": "⌘+"
+     },
+     {
+      "value": "zoom-out",
+      "label": "Zoom Out",
+      "shortcut": "⌘-"
+     },
+     {
+      "value": "divider-view-1",
+      "label": "",
+      "divider": true
+     },
+     {
+      "value": "fullscreen",
+      "label": "Enter Full Screen",
+      "shortcut": "⌃⌘F"
+     }
+    ]
+   },
+   {
+    "value": "help",
+    "label": "Help",
+    "children": [
+     {
+      "value": "docs",
+      "label": "Documentation"
+     },
+     {
+      "value": "shortcuts",
+      "label": "Keyboard Shortcuts"
+     },
+     {
+      "value": "divider-help-1",
+      "label": "",
+      "divider": true
+     },
+     {
+      "value": "about",
+      "label": "About"
+     }
+    ]
+   }
+  ],
+  "ariaLabel": "Application menu"
+ },
+ "docs": {
+  "accessibility": "Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.",
+  "states": "Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | background/transform | 100ms | standard |\n| Focus | outline/box-shadow | 100ms | standard |\n| Enter/Exit | opacity/transform | 160ms | standard |\n\nRespeitar `prefers-reduced-motion`.",
+  "anatomy": ""
+ },
+ "libCategory": "navigation",
+ "navParent": null
+}
