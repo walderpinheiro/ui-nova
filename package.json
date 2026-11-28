@@ -1,6 +1,6 @@
 {
   "name": "vueui-nova-kit",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "VueUI Nova Component Kit",
   "keywords": [
     "vue",
@@ -15,11 +15,11 @@
   "author": "Walder <pinheirowalder1@gmail.com>",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/walpinheiro/ui-nova.git"
+    "url": "git+https://github.com/walderpinheiro/ui-nova.git"
   },
-  "homepage": "https://github.com/walpinheiro/ui-nova#readme",
+  "homepage": "https://uinova.walderpinheiro.com.br",
   "bugs": {
-    "url": "https://github.com/walpinheiro/ui-nova/issues"
+    "url": "https://github.com/walderpinheiro/ui-nova/issues"
   },
   "private": false,
   "main": "./dist/vueui-nova.umd.cjs",

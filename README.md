@@ -1,11 +1,13 @@
 # VueUI Nova Component Kit
 
+📚 Documentação: https://uinova.walderpinheiro.com.br
+
 Biblioteca de componentes Vue 3 (**vueui-nova-kit**) com tokens, Storybook, testes e **93 componentes** organizados por categoria.
 
 ## Desenvolvimento
 
 ```bash
-git clone https://github.com/walpinheiro/ui-nova.git
+git clone https://github.com/walderpinheiro/ui-nova.git
 cd ui-nova
 pnpm install
 pnpm storybook
