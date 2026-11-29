@@ -2,6 +2,7 @@
   "name": "@vueui-nova/a2ui",
   "version": "1.0.0",
   "description": "Renderer A2UI v1.0 para a ui-nova (vueui-nova-kit) sobre @a2ui/web_core: o agente descreve a tela em JSON e o app renderiza com os componentes da lib.",
+  "license": "MIT",
   "type": "module",
   "main": "./dist/index.cjs",
   "module": "./dist/index.js",
