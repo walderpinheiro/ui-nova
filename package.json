@@ -2,6 +2,7 @@
   "name": "vueui-nova-kit",
   "version": "1.0.1",
   "description": "VueUI Nova Component Kit",
+  "license": "MIT",
   "keywords": [
     "vue",
     "vue3",
