@@ -12,7 +12,7 @@
  "description": "Centro de notificações in-app para mensagens, alertas e atualizações sem sair do fluxo de trabalho. Agrupa e filtra notificações (tabs All/Unread/Mentions/Updates), sinaliza não-lidas com badge e pontos, oferece gestão rápida (\"Mark all as read\", \"View all notifications →\") e agrupa por tempo (\"Today\", \"Yesterday\").",
  "tagline": "A flexible notification center for in-app messages, alerts, and updates.",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { VNotificationCenter } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VNotificationCenter size=\"md\" variant=\"default\" />\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -585,10 +585,10 @@
   ]
  },
  "docs": {
-  "accessibility": "Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.",
-  "states": "Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.",
-  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | background/transform | 100ms | standard |\n| Focus | outline/box-shadow | 100ms | standard |\n| Enter/Exit | opacity/transform | 160ms | standard |\n\nRespeitar `prefers-reduced-motion`.",
-  "anatomy": "Root → optional leading visual → content/slot → optional actions/feedback."
+  "accessibility": "- O sino é um `VButton` com `aria-haspopup=\"dialog\"`, `aria-expanded`, `aria-controls` e `aria-label` (`triggerLabel`).\n- O painel tem `role=\"region\"` (`dialog` na variante `drawer`) com `aria-label`; a lista usa `role=\"list\"`.\n- Uma região `role=\"status\"` com `aria-live=\"polite\"` anuncia a contagem de não lidas.\n- `Escape` e clique fora fecham o painel, e o foco volta para o elemento que estava focado ao abrir.",
+  "states": "Default · Open · Unread (contador no sino) · Empty (nenhum item depois do filtro e da busca) · Loading (skeleton no lugar da lista, controles desabilitados) · Disabled.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover no sino | fundo | `150ms` | `ease-out` |\n| Abrir painel | opacidade, translateY, escala | `220ms` | `ease-out` |\n| Fechar painel | opacidade, translateY, escala | `150ms` | `ease-in` |\n| Abrir / fechar `drawer` | translateX | `250ms` / `200ms` | `ease-out` / `ease-in` |\n| Item entra / sai (lista plana) | opacidade, translateY / escala | `220ms` / `150ms` | `ease-out` / `ease-in` |\n| Loading | opacidade do skeleton (pulso em laço) | `1600ms` | `ease-in-out` |\n\nNa lista plana, os vizinhos de um item que entra ou sai deslizam para o lugar em `250ms` (`ease-in-out`).",
+  "anatomy": "Root → região live → trigger (sino + contador) → painel → header (título, marcar todas como lidas, menu, fechar) → filtros → busca → lista, skeleton ou estado vazio → footer (ver todas)."
  },
  "libCategory": "feedback",
  "navParent": null

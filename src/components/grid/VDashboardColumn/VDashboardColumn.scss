@@ -12,12 +12,16 @@
   border: var(--v-border-width) solid var(--v-widget-border, var(--v-color-border));
   border-radius: var(--v-radius-lg, var(--v-radius-md));
   background: var(--v-color-surface-muted, var(--v-color-surface));
-  box-shadow: var(--v-shadow-sm);
+  // Coluna é superfície em repouso: borda fina, sem sombra.
+  box-shadow: none;
   color: var(--v-color-text);
+  // Largura (colapso / resize por teclado) é mudança de layout; o resto é feedback.
   transition:
-    width var(--v-motion-normal) var(--v-ease-out),
-    box-shadow var(--v-motion-fast) var(--v-ease-out),
-    opacity var(--v-motion-fast) var(--v-ease-out);
+    width var(--v-motion-layout) var(--v-ease-in-out),
+    padding var(--v-motion-layout) var(--v-ease-in-out),
+    box-shadow var(--v-motion-hover) var(--v-ease-out),
+    border-color var(--v-motion-hover) var(--v-ease-out),
+    opacity var(--v-motion-hover) var(--v-ease-out);
 
   &--fluid {
     flex: 1 1 0;
@@ -28,7 +32,6 @@
     position: sticky;
     top: var(--v-dashboard-column-sticky-top, 0);
     align-self: flex-start;
-    border-top: 3px solid var(--v-color-primary);
     z-index: 1;
   }
 
@@ -43,12 +46,13 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: var(--v-space-8);
-    height: var(--v-space-8);
+    // Ícone solto, na cor do texto secundário (sem quadrado colorido atrás).
+    width: var(--v-space-6);
+    height: var(--v-space-6);
     flex: none;
     border-radius: var(--v-radius-sm);
-    background: color-mix(in srgb, var(--v-color-primary) 14%, transparent);
-    color: var(--v-color-primary-text, var(--v-color-primary));
+    background: transparent;
+    color: var(--v-color-text-muted);
   }
 
   &__title {
@@ -103,7 +107,7 @@
     font-size: var(--v-font-size-text-small);
     font-weight: var(--v-font-weight-medium);
     text-align: center;
-    animation: v-dashboard-column-drop-in var(--v-motion-fast) var(--v-ease-out);
+    animation: v-dashboard-column-drop-in var(--v-motion-hover) var(--v-ease-out);
   }
 
   &__drop-add {
@@ -125,12 +129,17 @@
     border-radius: var(--v-radius-full);
     cursor: col-resize;
     touch-action: none;
-    transition: background-color var(--v-motion-fast) var(--v-ease-out);
+    transition: background-color var(--v-motion-hover) var(--v-ease-out);
     @include v-focus-ring;
 
     &:hover,
     &:focus-visible {
       background: color-mix(in srgb, var(--v-color-primary) 55%, transparent);
+    }
+
+    &:active {
+      background: var(--v-color-primary);
+      transition-duration: var(--v-motion-press);
     }
   }
 
@@ -145,10 +154,8 @@
   }
 
   &--selected {
-    box-shadow:
-      0 0 0 2px var(--v-color-focus),
-      var(--v-shadow-sm);
-    border-top-color: var(--v-color-primary);
+    border-color: var(--v-color-primary);
+    box-shadow: 0 0 0 1px var(--v-color-primary);
   }
 
   &--resizing {
@@ -204,7 +211,7 @@
 @keyframes v-dashboard-column-drop-in {
   from {
     opacity: 0;
-    transform: scale(0.98);
+    transform: scale(var(--v-state-enter-scale));
   }
   to {
     opacity: 1;

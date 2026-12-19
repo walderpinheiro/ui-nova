@@ -1,12 +1,14 @@
 <script setup lang="ts">
-import './VTimeline.scss'
 import checkIcon from '@iconify-icons/keyline-icons/check'
 import clockIcon from '@iconify-icons/keyline-icons/clock'
 import xIcon from '@iconify-icons/keyline-icons/x'
 import { VIcon } from '../../primitives/VIcon'
 import { VAvatar } from '../../images/VAvatar'
+import { VSpinner } from '../../feedback/VSpinner'
 import { useVTimeline } from './useVTimeline'
+import { pinLeaving } from '../../_shared/pinLeaving'
 import type { VTimelineItemState, VTimelineProps } from './VTimeline.types'
+import './VTimeline.scss'
 
 const props = withDefaults(defineProps<VTimelineProps>(), {
   variant: 'steps',
@@ -28,7 +30,8 @@ const STATE_LABELS: Record<VTimelineItemState, string> = {
   <div v-bind="vm.rootAttrs.value">
     <section v-for="section in vm.config.value.sections" :key="section.key" class="v-timeline__section">
       <h4 v-if="section.label" class="v-timeline__group" data-test-id="v-timeline-group">{{ section.label }}</h4>
-      <ol class="v-timeline__list">
+      <!-- TransitionGroup: quando um item entra ou sai, os vizinhos deslizam para o lugar novo em vez de pular. -->
+      <TransitionGroup tag="ol" name="v-timeline-item" class="v-timeline__list" @before-leave="pinLeaving">
         <li
           v-for="item in section.items"
           :key="item.id"
@@ -37,6 +40,11 @@ const STATE_LABELS: Record<VTimelineItemState, string> = {
           :aria-current="item.state === 'current' ? 'step' : undefined"
           data-test-id="v-timeline-item"
           :data-state="item.state"
+          :style="
+            item.state === 'current' && vm.config.value.progress !== null
+              ? { '--v-timeline-progress': String(vm.config.value.progress) }
+              : undefined
+          "
         >
           <span class="v-timeline__marker" aria-hidden="true">
             <slot name="marker" :item="item">
@@ -46,6 +54,14 @@ const STATE_LABELS: Record<VTimelineItemState, string> = {
                 :src="item.avatar?.src"
                 :initials="item.avatar?.initials"
                 decorative
+              />
+              <VSpinner
+                v-else-if="item.state === 'current' && vm.config.value.running"
+                class="v-timeline__running"
+                size="xs"
+                variant="circular"
+                inherit-color
+                label=""
               />
               <VIcon v-else-if="item.icon ?? STATE_ICONS[item.state]" :icon="item.icon ?? STATE_ICONS[item.state]" size="sm" />
             </slot>
@@ -62,7 +78,7 @@ const STATE_LABELS: Record<VTimelineItemState, string> = {
           </div>
           <span v-if="item.time" class="v-timeline__time" data-test-id="v-timeline-time">{{ item.time }}</span>
         </li>
-      </ol>
+      </TransitionGroup>
     </section>
   </div>
 </template>

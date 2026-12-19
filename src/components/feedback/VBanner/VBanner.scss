@@ -5,7 +5,7 @@
   --v-banner-bg: var(--v-color-info-soft);
   --v-banner-icon-size: 16px;
 
-  @apply flex items-center font-sans;
+  @apply flex flex-wrap items-center font-sans;
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
@@ -19,7 +19,10 @@
   border-radius: 0;
   font-size: var(--v-font-size-text-medium);
   line-height: var(--v-line-height-text-medium);
-  transition: opacity var(--v-motion-normal) var(--v-ease-out), transform var(--v-motion-normal) var(--v-ease-out);
+  // Troca de variante em cross-fade; entrada/saída ficam nas classes de <Transition>.
+  transition:
+    background-color var(--v-motion-normal) var(--v-ease-out),
+    border-color var(--v-motion-normal) var(--v-ease-out);
 
   &--info {
     --v-banner-accent: var(--v-color-info-strong);
@@ -43,7 +46,7 @@
 
   // Product announcement: the app surface, not a status colour.
   &--neutral {
-    --v-banner-accent: var(--v-color-primary-text);
+    --v-banner-accent: var(--v-color-text-muted);
     --v-banner-bg: var(--v-color-surface-muted);
   }
 
@@ -94,7 +97,9 @@
 
   // Title and description read as one sentence on a single row; they wrap only when needed.
   &__content {
-    @apply flex min-w-0 flex-1 flex-wrap items-baseline;
+    @apply flex min-w-0 flex-wrap items-baseline;
+    // Base de 12rem: quando o texto e as ações não cabem lado a lado, as ações descem uma linha.
+    flex: 1 1 12rem;
     column-gap: var(--v-space-2);
     row-gap: 2px;
   }
@@ -112,7 +117,8 @@
 
   &__actions {
     @apply flex flex-wrap items-center;
-    flex: 0 0 auto;
+    flex: 0 1 auto;
+    max-width: 100%;
     gap: var(--v-space-2);
   }
 
@@ -126,18 +132,23 @@
   }
 }
 
+// A barra desce da borda em ease-out; sai mais rápido, em ease-in, antes do placeholder entrar.
 .v-banner-enter-active {
-  transition: opacity var(--v-motion-normal) var(--v-ease-out), transform var(--v-motion-normal) var(--v-ease-out);
+  transition:
+    opacity var(--v-motion-enter) var(--v-ease-out),
+    transform var(--v-motion-enter) var(--v-ease-out);
 }
 
 .v-banner-leave-active {
-  transition: opacity var(--v-motion-fast) var(--v-ease-in), transform var(--v-motion-fast) var(--v-ease-in);
+  transition:
+    opacity var(--v-motion-exit) var(--v-ease-in),
+    transform var(--v-motion-exit) var(--v-ease-in);
 }
 
 .v-banner-enter-from,
 .v-banner-leave-to {
   opacity: 0;
-  transform: translateY(calc(var(--v-space-1) * -1));
+  transform: translateY(calc(var(--v-overlay-offset) * -1));
 }
 
 @media (prefers-reduced-motion: reduce) {

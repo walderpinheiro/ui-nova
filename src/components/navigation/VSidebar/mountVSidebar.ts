@@ -219,11 +219,19 @@ function resolveItems(
       badge: item.badge,
       badgeTone: item.badgeTone === 'primary' ? 'primary' : 'default',
       tag: item.tag,
+      meta: item.meta,
+      shortcut: item.shortcut,
       iconColor: item.iconColor,
       collapsible: type === 'group' ? item.collapsible !== false : true,
       defaultOpen: item.defaultOpen,
       disabled: disabled || Boolean(item.disabled),
-      iconData: type === 'item' ? resolveSidebarIcon(item.icon ?? item.value) : undefined,
+      // No primeiro nível o ícone pode ser deduzido do `value` (o trilho recolhido precisa de um).
+      // Filho de submenu só ganha ícone quando declara `icon`: deduzir pelo `value` dava ícone a
+      // "overview" e "settings" e deixava "members" sem, com os rótulos em colunas diferentes.
+      iconData:
+        type === 'item'
+          ? resolveSidebarIcon(depth === 0 ? (item.icon ?? item.value) : item.icon)
+          : undefined,
       hasChildren: type !== 'heading' && children.length > 0,
       children,
       depth,
@@ -262,7 +270,8 @@ export function mountVSidebar(props: VSidebarProps) {
   const expandedSections = props.expandedSections ?? collectDefaultExpanded(items)
   const showSearch = props.showSearch ?? true
   const brandName = props.brandName ?? 'VueUI Nova'
-  const brandIconData = resolveSidebarIcon(props.brandIcon ?? 'sparkle') ?? sparklesIcon
+  const brandIconData = resolveSidebarIcon(props.brandIcon ?? 'layers') ?? layersIcon
+  const actionIconData = resolveSidebarIcon(props.actionIcon ?? 'plus') ?? plusIcon
   const searchPlaceholder = props.searchPlaceholder ?? 'Search…'
   const searchShortcut = props.searchShortcut ?? '⌘K'
   const userName = props.userName ?? 'Alex Chen'
@@ -290,6 +299,7 @@ export function mountVSidebar(props: VSidebarProps) {
     showSearch,
     brandName,
     brandIconData,
+    actionIconData,
     searchPlaceholder,
     searchShortcut,
     userName,

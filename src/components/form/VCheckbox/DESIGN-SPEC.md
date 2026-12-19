@@ -7,6 +7,7 @@
 > Sidebar esquerda (contexto de navegação da doc, não parte do componente): logo VueUI Nova "Build beautiful, faster.", busca `Search… ⌘K`, nav Getting Started / Foundations / Components (expandido: Alerts, Avatar, Badge, Button, Card, Input, Select, Tabs, Tooltip, **VCheckbox ativo**) / Patterns / Resources, card "Design. Build. Ship faster. A modern UI system for ambitious products." com botão circular `›`.
 > Texto decorativo manuscrito no fundo: "Small components. Big possibilities."
 > Footer da página: logo VueUI Nova + "Build beautiful, faster." · "Thoughtful components for modern products."
+> Cor primária, anel de foco, raio da caixa e tempos de motion abaixo seguem o código atual (tinta escura, escala zinc); o poster mostra a primária indigo e os tempos antigos.
 
 ## 1) Objetivo do componente
 
@@ -19,7 +20,7 @@ Anatomia oficial exibida no diagrama "Anatomy — The building blocks of a check
 | Parte | Obrigatória | Observado na imagem |
 |---|---|---|
 | Container | sim | Linha clicável que agrupa box + label + textos (área de acerto mínima 44×44px) |
-| Checkbox box | sim | Quadrado `20px` (md), borda `1.5px`, `radius 4px`, fundo `#FFFFFF`; checked: fundo `#6366F1` |
+| Checkbox box | sim | Quadrado `20px` (md), borda `1.5px`, raio de 35% do lado (7px no md), fundo `#FFFFFF`; checked: fundo `--v-color-primary` (`#27272a`) |
 | Check icon | estado | Marca `✓` branca (checked) ou traço `–` (indeterminate) dentro da box |
 | Label | sim | Texto principal (ex.: "Enable two-factor authentication", "Product updates", "I agree to the Terms of Service") |
 | Description (optional) | não | Texto secundário (ex.: "Add an extra layer of security to your account.", "Get the latest feature releases and improvements.") |
@@ -39,10 +40,10 @@ Elementos da secção "In context — Check boxes in a real interface" (card "No
 | Variante | Aparência na imagem | Uso |
 |---|---|---|
 | Unchecked | Box vazia com borda neutra | Estado inicial / opção não selecionada |
-| Checked | Box sólida `#6366F1` com `✓` branco | Opção selecionada |
-| Indeterminate | Box sólida `#6366F1` com traço `–` branco | Seleção parcial de grupo (ex.: "Weekly digest", "select all" parcial) |
+| Checked | Box sólida `--v-color-primary` (`#27272a`) com `✓` em `--v-color-on-primary` | Opção selecionada |
+| Indeterminate | Box sólida `--v-color-primary` (`#27272a`) com traço `–` em `--v-color-on-primary` | Seleção parcial de grupo (ex.: "Weekly digest", "select all" parcial) |
 | With description | Box + label + linha de descrição ("Receive product updates.") | Opções que precisam de contexto |
-| With link | Box + label com link ("I agree to the Terms of Service", link sublinhado azul) | Aceitação de termos; link focável separadamente |
+| With link | Box + label com link ("I agree to the Terms of Service", link sublinhado em `--v-color-primary-text`; no poster, azul) | Aceitação de termos; link focável separadamente |
 
 ### Tamanhos ("Sizes — Three sizes for different contexts", 3 exemplares)
 
@@ -59,11 +60,11 @@ A área de acerto mantém-se ≥ 44×44px via padding do container em todos os t
 | Estado | Aparência na imagem |
 |---|---|
 | Default | Box branca com borda neutra |
-| Hover | Box com fundo subtil acinzentado/azulado |
-| Focus | Box com anel de foco visível `0 0 0 3px rgba(99,102,241,0.25)` |
-| Pressed | Box com fundo azul-claro preenchido (feedback de pressão) |
-| Checked | Box sólida `#6366F1` + `✓` branco |
-| Indeterminate | Box sólida `#6366F1` + traço `–` branco |
+| Hover | Box com fundo neutro (`--v-color-neutral-100`) e borda mais escura |
+| Focus | Box com contorno de foco de 2px em `--v-color-focus`, afastado 2px |
+| Pressed | Box com fundo neutro mais escuro (`--v-color-neutral-200`) e escala 0.96 (feedback de pressão) |
+| Checked | Box sólida `--v-color-primary` (`#27272a`) + `✓` em `--v-color-on-primary` |
+| Indeterminate | Box sólida `--v-color-primary` (`#27272a`) + traço `–` em `--v-color-on-primary` |
 | Disabled | Box cinzenta dessaturada, sem interação; `opacity 0.5`, `cursor: not-allowed` |
 
 ## 5) Micro-interações
@@ -73,19 +74,19 @@ A área de acerto mantém-se ≥ 44×44px via padding do container em todos os t
 | Click (container/label) | Alterna checked/unchecked; clique na box, label ou descrição ativa o input nativo; emite `update:modelValue` |
 | Click (indeterminate) | Primeiro clique resolve para checked (padrão); `aria-checked="mixed"` → `"true"` |
 | Click (link "Terms of Service") | Navega/abre termos; não alterna a checkbox (stopPropagation); foco separado por Tab |
-| Hover | Fundo subtil da box 100ms; cursor pointer (exceto disabled) |
+| Hover | Fundo neutro da box em 150ms; cursor pointer (exceto disabled) |
 | Focus / Tab | Anel de foco visível via `:focus-visible`; ordem: checkbox → link (se existir) → próximo campo |
 | Teclado Space | Alterna o checkbox focado (semântica nativa `<input type="checkbox">`); Enter não alterna, apenas submete formulário |
 | Grupo (select-all) | Pai reflete `mixed` quando filhos parcialmente marcados; clicar no pai marca/desmarca todos |
 | Disabled | Sem ação pointer/teclado; semântica `disabled` + `aria-disabled` |
 
-## 6) Motion ("Motion — Subtle, intentional interactions", 3 especificações literais do poster)
+## 6) Motion ("Motion — Subtle, intentional interactions"; valores do código atual)
 
-| Movimento | Duração / easing (literal da imagem) | Token `--v-*` correspondente |
+| Movimento | Duração / easing (código atual) | Token `--v-*` correspondente |
 |---|---|---|
-| Check animation | **Check icon fades and scales in (120ms)** | `--v-motion-fast: 100ms` ≈ 120ms + `--v-ease-out` (`opacity`/`transform: scale(0.5 → 1)`) |
-| Hover background | **Subtle background color (100ms)** | `--v-motion-fast: 100ms` + `--v-ease-out` (`background-color`) |
-| Focus ring | **A clear focus ring for keyboard users (100ms)** | `--v-motion-fast: 100ms` + `--v-ease-out` (`box-shadow`) |
+| Check animation | **Check icon fades and scales in (150ms)** | `--v-motion-hover: 150ms` + `--v-ease-out` (keyframe `opacity`/`transform: scale(0.85 → 1)`) |
+| Hover background | **Subtle background color (150ms)** | `--v-motion-hover: 150ms` + `--v-ease-out` (`background-color`/`border-color`); press em `--v-motion-press: 100ms` |
+| Focus ring | **A clear focus ring for keyboard users (sem transição)** | Contorno (`outline`) de 2px em `--v-color-focus`; aparece direto |
 
 Regras gerais: animar só `transform`/`opacity` (+ `background` barato no hover); `prefers-reduced-motion: reduce` desativa fade/scale (troca instantânea de estado).
 
@@ -99,21 +100,18 @@ Exemplo SCSS (tokens `--v-*`, convenção do repo):
   .v-checkbox__box {
     width: 20px; height: 20px; // --checkbox-size-md
     border: 1.5px solid var(--v-color-border-strong); // --checkbox-border
-    border-radius: 4px; // --checkbox-border-radius
+    border-radius: calc(var(--v-checkbox-size) * 0.35); // 7px no md
     background: var(--v-color-surface, #ffffff); // --checkbox-bg
-    transition: background var(--v-motion-fast) var(--v-ease-out),
-      box-shadow var(--v-motion-fast) var(--v-ease-out);
+    transition: background-color var(--v-motion-hover) var(--v-ease-out),
+      border-color var(--v-motion-hover) var(--v-ease-out);
 
-    .v-checkbox__icon {
-      opacity: 0; transform: scale(0.5);
-      transition: opacity var(--v-motion-fast) var(--v-ease-out),
-        transform var(--v-motion-fast) var(--v-ease-out);
+    .v-checkbox__icon { // montado só quando marcado: entra por keyframe (opacity 0 → 1, scale 0.85 → 1)
+      animation: v-checkbox-check-in var(--v-motion-hover) var(--v-ease-out) both;
     }
   }
 
-  &--checked .v-checkbox__box { background: var(--v-color-primary, #6366f1); border-color: transparent; }
-  &--checked .v-checkbox__icon { opacity: 1; transform: scale(1); }
-  &:focus-visible .v-checkbox__box { box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25); } // --checkbox-focus-ring
+  &--checked .v-checkbox__box { background: var(--v-color-primary); border-color: transparent; } // #27272a
+  .v-checkbox__input:focus-visible + .v-checkbox__box { outline: 2px solid var(--v-color-focus); outline-offset: 2px; }
   &--disabled { opacity: 0.5; cursor: not-allowed; }
 
   @media (prefers-reduced-motion: reduce) { * { transition: none; } }
@@ -126,7 +124,7 @@ Exemplo SCSS (tokens `--v-*`, convenção do repo):
 2. **Fully keyboard accessible (Space to toggle)** — foco via Tab, alternância via Space com input nativo.
 3. **Indeterminate state announced by screen readers** — `aria-checked="mixed"` anunciado como "parcialmente marcado".
 4. **Visible focus indicator** — anel de foco sempre visível via `:focus-visible`.
-5. **Sufficient color contrast** — `✓` branco sobre `#6366F1` e texto/label dentro do mínimo WCAG AA.
+5. **Sufficient color contrast** — `✓` em `--v-color-on-primary` sobre `--v-color-primary` (`#27272a`) e texto/label dentro do mínimo WCAG AA.
 6. **Minimum 44×44px target size** — área de acerto do container, não só a box de 16–24px.
 
 ## 8) data-test-ids sugeridos
@@ -143,7 +141,7 @@ Exemplo SCSS (tokens `--v-*`, convenção do repo):
 - `docs-checkbox-size-{sm,md,lg}` (fileira de tamanhos)
 - `docs-checkbox-state-{default,hover,focus,pressed,checked,indeterminate,disabled}` (fileira de estados)
 
-## Tokens da página (transcrição literal do card "Design tokens — Key tokens for customization")
+## Tokens da página (card "Design tokens — Key tokens for customization", com os valores do código atual)
 
 | Token | Valor |
 |---|---|
@@ -152,12 +150,12 @@ Exemplo SCSS (tokens `--v-*`, convenção do repo):
 | `--checkbox-size-lg` | `24px` |
 | `--checkbox-border` | `1.5px` |
 | `--checkbox-bg` | `#FFFFFF` |
-| `--checkbox-checked-bg` | `#6366F1` |
-| `--checkbox-border-radius` | `4px` |
-| `--checkbox-focus-ring` | `0 0 0 3px rgba(99, 102, 241, 0.25)` |
+| `--checkbox-checked-bg` | `#27272a` (`--v-color-primary`; no poster, indigo `#6366F1`) |
+| `--checkbox-border-radius` | 35% do lado: 5.6px (sm), 7px (md), 8.4px (lg); no poster, `4px` |
+| `--checkbox-focus-ring` | contorno de 2px em `--v-color-focus`, afastado 2px |
 | `--checkbox-gap` | `10px` |
 
-No repo equivalem a `--v-space-*`, `--v-color-surface`, `--v-color-primary`, `--v-radius-sm`, `--v-color-focus`, `--v-motion-fast` + `--v-ease-out`.
+No repo equivalem a `--v-space-*`, `--v-color-surface`, `--v-color-primary`, `--v-color-focus`, `--v-motion-hover` + `--v-ease-out`.
 
 ## Uso Vue (transcrição literal do card "Vue usage — Use in your Vue components")
 

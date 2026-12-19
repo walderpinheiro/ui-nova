@@ -47,9 +47,11 @@
     flex: 0 0 var(--v-appshell-sidebar-width, 240px);
     width: var(--v-appshell-sidebar-width, 240px);
     background: transparent;
+    // Colapso responde a um clique: token de layout + ease-out (sai andando no primeiro quadro),
+    // igual ao VSidebar.
     transition:
-      width var(--v-motion-slow) var(--v-ease-out),
-      flex-basis var(--v-motion-slow) var(--v-ease-out);
+      width var(--v-motion-layout) var(--v-ease-out),
+      flex-basis var(--v-motion-layout) var(--v-ease-out);
     overflow: hidden;
   }
 
@@ -73,7 +75,8 @@
     background: var(--v-color-surface);
     border: var(--v-border-width) solid var(--v-color-border);
     border-radius: var(--v-radius-xl, var(--v-radius-lg));
-    box-shadow: var(--v-shadow-sm);
+    // Área principal é superfície em repouso: a borda fina já separa do fundo.
+    box-shadow: none;
   }
 
   &__utility {
@@ -82,7 +85,7 @@
     background: transparent;
     padding: var(--v-space-4);
     overflow: auto;
-    transition: transform var(--v-motion-slow) var(--v-ease-out);
+    transition: transform var(--v-motion-layout) var(--v-ease-out);
   }
 
   &--compact &__utility {
@@ -156,10 +159,8 @@
   &__section-label {
     margin: 0 0 var(--v-space-1);
     font-size: var(--v-font-size-caption);
-    font-weight: var(--v-font-weight-semibold);
+    font-weight: var(--v-font-weight-medium);
     color: var(--v-color-text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
   }
 
   // Aparência e estados vêm de VButton ghost; o item só ocupa a largura da coluna.
@@ -173,10 +174,45 @@
     margin-left: auto;
   }
 
+  // Painel utilitário: entra com fade + deslize curto; no tablet desliza da borda.
+  &__utility.v-appshell-utility-enter-active {
+    transition:
+      opacity var(--v-motion-enter) var(--v-ease-out),
+      transform var(--v-motion-enter) var(--v-ease-out);
+  }
+
+  &__utility.v-appshell-utility-leave-active {
+    transition:
+      opacity var(--v-motion-exit) var(--v-ease-in),
+      transform var(--v-motion-exit) var(--v-ease-in);
+  }
+
+  &__utility.v-appshell-utility-enter-from,
+  &__utility.v-appshell-utility-leave-to {
+    opacity: 0;
+    transform: translateX(var(--v-overlay-offset));
+  }
+
+  &--tablet &__utility.v-appshell-utility-enter-active {
+    transition: transform var(--v-motion-layout) var(--v-ease-out);
+  }
+
+  &--tablet &__utility.v-appshell-utility-leave-active {
+    transition: transform var(--v-motion-normal) var(--v-ease-in);
+  }
+
+  &--tablet &__utility.v-appshell-utility-enter-from,
+  &--tablet &__utility.v-appshell-utility-leave-to {
+    opacity: 1;
+    transform: translateX(100%);
+  }
+
   @media (prefers-reduced-motion: reduce) {
 
     &__sidebar,
-    &__utility {
+    &__utility,
+    &__utility.v-appshell-utility-enter-active,
+    &__utility.v-appshell-utility-leave-active {
       transition: none;
     }
   }

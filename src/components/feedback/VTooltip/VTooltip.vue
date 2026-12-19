@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import './VTooltip.scss'
 import { VIcon } from '../../primitives/VIcon'
 import { useVTooltip } from './useVTooltip'
 import type { VTooltipProps } from './VTooltip.types'
 import { V_MOTION_DEFAULT } from '../../../motion/types'
+import './VTooltip.scss'
 
 const props = withDefaults(defineProps<VTooltipProps>(), {
   size: 'md',
@@ -37,11 +37,17 @@ const vm = useVTooltip(props)
     </span>
 
     <Teleport to="body">
-      <Transition name="v-tooltip" appear @after-enter="vm.updatePosition">
+      <Transition
+        :name="vm.instant.value ? 'v-tooltip-instant' : 'v-tooltip'"
+        appear
+        @after-enter="vm.updatePosition"
+      >
         <div
           v-if="vm.visible.value && !disabled"
           :ref="vm.panelRef"
           v-bind="vm.panelAttrs.value"
+          @mouseenter="vm.onPanelMouseEnter"
+          @mouseleave="vm.onPanelMouseLeave"
         >
           <span
             v-if="showArrow"

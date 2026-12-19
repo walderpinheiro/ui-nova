@@ -9,10 +9,10 @@
  "typesFile": "src/components/feedback/VProgress/VProgress.types.ts",
  "storyFile": "src/components/feedback/VProgress/VProgress.stories.ts",
  "title": "Progress",
- "description": "Indicador de progresso linear e circular que comunica claramente o status de conclusão de uma tarefa ou processo. Usar para atividade contínua, fluxos multi-step ou resultado de ações concluídas. Anotação hero: \"Clear progress at every step\". Pilares: Informative (clearly communicates current status), Responsive (works across different sizes and contexts), Reassuring (builds trust with clear visual feedback).",
+ "description": "Barra linear, barra em blocos ou anel que mostra quanto de uma tarefa já foi concluído; use para uploads, fluxos de vários passos e carregamentos sem duração conhecida.",
  "tagline": "",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { VProgress } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VProgress variant=\"linear\" size=\"md\" :value=\"72\" state=\"determinate\" label />\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -86,6 +86,19 @@
    "declaredIn": "src/components/feedback/VProgress/VProgress.types.ts",
    "default": "\"determinate\"",
    "defaultValue": "determinate"
+  },
+  {
+   "name": "segments",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "Linear: divide a barra em blocos (2 a 24); os blocos preenchidos seguem `value`.",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/feedback/VProgress/VProgress.types.ts",
+   "default": null
   },
   {
    "name": "label",
@@ -244,6 +257,21 @@
    "render": null
   },
   {
+   "key": "Segmented",
+   "name": "Em blocos",
+   "description": "Barra dividida em blocos, para contagens pequenas como 5 de 7. Props: `segments=7`, `value`, `label`.",
+   "args": {
+    "variant": "linear",
+    "size": "md",
+    "value": 71.42857142857143,
+    "state": "determinate",
+    "label": "5 de 7",
+    "segments": 7,
+    "ariaValuetext": "5 de 7"
+   },
+   "render": null
+  },
+  {
    "key": "Small",
    "name": "Small",
    "description": "Variação **Pequeno**. Props: `size=\"sm\"`.",
@@ -278,10 +306,10 @@
   "label": true
  },
  "docs": {
-  "accessibility": "Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.",
-  "states": "Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.",
-  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | background/transform | 100ms | standard |\n| Focus | outline/box-shadow | 100ms | standard |\n| Enter/Exit | opacity/transform | 160ms | standard |\n\nRespeitar `prefers-reduced-motion`.",
-  "anatomy": "Root → optional leading visual → content/slot → optional actions/feedback."
+  "accessibility": "- A trilha (linear) ou o `<svg>` (circular) tem `role=\"progressbar\"`, com `aria-valuemin`, `aria-valuemax` e `aria-valuenow` quando há valor.\n- O indeterminado omite os valores e marca `aria-busy=\"true\"`.\n- O nome acessível vem de `ariaLabel`, do texto de `label` ou de um padrão por estado; `ariaValuetext` descreve o valor em palavras (ex.: \"5 de 7\").\n- Os ícones de sucesso e de erro são decorativos (`aria-hidden`).",
+  "states": "Determinate · Indeterminate (sem valor, `aria-busy`) · Success (100% e ícone de check) · Error (ícone de alerta) · Em blocos (`segments`, só na barra linear com valor conhecido).",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Valor muda (linear) | scaleX da barra | `250ms` | `ease-in-out` |\n| Valor muda (circular) | stroke-dashoffset do anel | `250ms` | `ease-in-out` |\n| Troca de estado | cor da barra ou do anel | `200ms` | `ease-out` |\n| Bloco acende ou apaga (`segments`) | fundo | `200ms` | `ease-out` |\n| Indeterminado linear | translateX em laço | `1600ms` | `ease-in-out` |\n| Indeterminado circular | rotação em laço | `700ms` | `linear` |\n\nCom movimento reduzido, o indeterminado para: a barra ocupa a trilha toda com listras e o anel vira tracejado.",
+  "anatomy": "Linear: Root → ícone de status (success ou error) → trilha → valor (barra contínua ou blocos) → label. Circular: Root → anel (trilha + valor) → centro (ícone de status ou label)."
  },
  "libCategory": "feedback",
  "navParent": null

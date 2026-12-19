@@ -53,5 +53,10 @@ export function mountVStepper(props: VStepperProps) {
     currentValue: resolved.steps[resolved.currentIndex]?.value ?? steps[0]?.value,
     disabled: Boolean(props.disabled || props.loading),
     loading: Boolean(props.loading),
+    running: Boolean(props.running),
+    progress:
+      typeof props.progress === 'number' && Number.isFinite(props.progress)
+        ? Math.min(1, Math.max(0, props.progress))
+        : null,
   } as const
 }

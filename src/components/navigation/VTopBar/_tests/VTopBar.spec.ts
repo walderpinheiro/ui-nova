@@ -99,4 +99,28 @@ describe('VTopBar', () => {
     spy4.mockRestore(); rect.mockRestore()
     w.unmount()
   })
+  it('fades and scrolls the content area instead of sliding under the actions', async () => {
+    const w = mount(VTopBar, {
+      attachTo: document.body,
+      slots: {
+        default: '<nav data-test-id="nav">Dashboard Projects Settings</nav>',
+        actions: '<button type="button">Help</button>',
+      },
+    })
+    const content = w.get('[data-test-id="v-top-bar-content"]')
+    expect(content.attributes('data-overflow-end')).toBeUndefined()
+
+    // jsdom não faz layout: simula a área central com 240px de conteúdo em 120px de espaço.
+    Object.defineProperty(content.element, 'clientWidth', { configurable: true, value: 120 })
+    Object.defineProperty(content.element, 'scrollWidth', { configurable: true, value: 240 })
+    await content.trigger('scroll')
+    expect(content.attributes('data-overflow-end')).toBe('true')
+    expect(content.attributes('data-overflow-start')).toBeUndefined()
+
+    content.element.scrollLeft = 120
+    await content.trigger('scroll')
+    expect(content.attributes('data-overflow-start')).toBe('true')
+    expect(content.attributes('data-overflow-end')).toBeUndefined()
+    w.unmount()
+  })
 })

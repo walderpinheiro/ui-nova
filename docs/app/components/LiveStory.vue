@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { Component } from 'vue'
 import { argsTemplate, resolveAliases, storyComponent, type StoryRender } from '~/utils/story'
+import { isDocOverlay } from '~/utils/overlayStory'
 
 const props = defineProps<{
   component: string
@@ -13,6 +14,8 @@ const props = defineProps<{
 
 const failed = ref<string | null>(null)
 const comp = shallowRef<Component | null>(null)
+const armed = ref(false)
+const overlay = computed(() => isDocOverlay(props.component))
 
 function build() {
   failed.value = null
@@ -39,6 +42,9 @@ onErrorCaptured((e) => {
       Não foi possível renderizar este exemplo ao vivo.
       <small>{{ failed }}</small>
     </div>
+    <button v-else-if="overlay && !armed" type="button" class="live__open" @click="armed = true">
+      Abrir exemplo
+    </button>
     <component :is="comp" v-else-if="comp" />
   </div>
 </template>
@@ -54,6 +60,14 @@ onErrorCaptured((e) => {
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
+}
+.live__open {
+  border: 1px solid var(--site-border, #ddd);
+  background: var(--site-surface, #fff);
+  color: inherit;
+  border-radius: 999px;
+  padding: 8px 14px;
+  cursor: pointer;
 }
 .live__error {
   font-size: 13px;

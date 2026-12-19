@@ -9,10 +9,10 @@
  "typesFile": "src/components/containment/VWindow/VWindow.types.ts",
  "storyFile": "src/components/containment/VWindow/VWindow.stories.ts",
  "title": "Window",
- "description": "Desktop-like application container (spec `DESIGN-SPEC.md`): titlebar com semáforo macOS + app icon + título + ações, sidebar Overview/Notes/Tasks/Assets/Settings, content area, resize handle e backdrop no modal.",
+ "description": "Contêiner em estilo de janela de desktop, com barra de título (semáforo, ícone, título e ações), sidebar opcional, área de conteúdo e alça de redimensionar; a variante `modal` abre sobre um backdrop.",
  "tagline": "",
  "usageNotes": "",
- "example": "<Window v-model:open=\"open\" title=\"Project Notes\" :width=\"960\" :height=\"640\">\n  <template #default>\n    <p class=\"text-slate-600\">Your content goes here.</p>\n  </template>\n</Window>",
+ "example": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { VButton, VWindow } from 'vueui-nova-kit'\n\nconst aberta = ref(false)\nconst notas = ['Revisar a proposta da Aurora', 'Enviar a nota fiscal de dezembro', 'Marcar a reunião de sexta']\n</script>\n\n<template>\n  <VButton variant=\"secondary\" @click=\"aberta = true\">Abrir anotações</VButton>\n\n  <VWindow v-model=\"aberta\" title=\"Anotações do projeto\" size=\"sm\" :show-sidebar=\"false\" aria-label=\"Anotações do projeto\">\n    <ul>\n      <li v-for=\"nota in notas\" :key=\"nota\">{{ nota }}</li>\n    </ul>\n  </VWindow>\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -40,7 +40,7 @@
     "kind": "boolean"
    },
    "declaredIn": "src/components/containment/VWindow/VWindow.types.ts",
-   "default": "undefined"
+   "default": null
   },
   {
    "name": "open",
@@ -53,7 +53,7 @@
     "kind": "boolean"
    },
    "declaredIn": "src/components/containment/VWindow/VWindow.types.ts",
-   "default": "undefined"
+   "default": null
   },
   {
    "name": "size",
@@ -105,7 +105,7 @@
     "kind": "boolean"
    },
    "declaredIn": "src/components/containment/VWindow/VWindow.types.ts",
-   "default": "undefined"
+   "default": null
   },
   {
    "name": "disabled",
@@ -174,7 +174,7 @@
     "kind": "boolean"
    },
    "declaredIn": "src/components/containment/VWindow/VWindow.types.ts",
-   "default": "undefined"
+   "default": null
   },
   {
    "name": "showAppIcon",
@@ -187,7 +187,7 @@
     "kind": "boolean"
    },
    "declaredIn": "src/components/containment/VWindow/VWindow.types.ts",
-   "default": "undefined"
+   "default": null
   },
   {
    "name": "showMinimize",
@@ -200,7 +200,7 @@
     "kind": "boolean"
    },
    "declaredIn": "src/components/containment/VWindow/VWindow.types.ts",
-   "default": "undefined"
+   "default": null
   },
   {
    "name": "showSidebar",
@@ -213,7 +213,7 @@
     "kind": "boolean"
    },
    "declaredIn": "src/components/containment/VWindow/VWindow.types.ts",
-   "default": "undefined"
+   "default": null
   },
   {
    "name": "width",
@@ -638,10 +638,10 @@
   "height": 640
  },
  "docs": {
-  "accessibility": "`role=\"dialog\"` + `aria-modal` no modal (senão `role=\"region\"`), título/label acessível, Tab percorre controles, Esc fecha, setas redimensionam, foco visível, focus trap no modal com retorno ao trigger, estrutura screen-reader friendly.",
+  "accessibility": "`role=\"dialog\"` + `aria-modal` no modal (senão `role=\"region\"`), título/label acessível, Tab percorre controles, Esc fecha, setas redimensionam em passos de 16px quando `resizable` e o foco está na própria janela ou na alça, foco visível, focus trap no modal com retorno ao trigger, estrutura screen-reader friendly.",
   "states": "Default · Active/Inactive · Hover · Focus-visible · Pressed · Disabled · Loading · Modal com backdrop.",
-  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | background/transform | 100ms | standard |\n| Focus | outline/box-shadow | 100ms | standard |\n| Open (scale 0.98→1 + fade) | opacity/transform | 160ms | out |\n| Close | opacity/transform | 100ms | in |\n\nRespeitar `prefers-reduced-motion` (abertura vira fade simples ou nada).",
-  "anatomy": ""
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Abrir | opacity, translate 4px, scale .98 | 220ms | ease-out |\n| Fechar | opacity, scale .98 | 150ms | ease-in |\n| Backdrop (modal) | opacity | 220ms entra, 150ms sai | ease-out, ease-in |\n| Ativar/desativar | border-color, box-shadow | 150ms | ease-out |\n| Alça: hover | fundo, cor | 150ms | ease-out |\n| Alça: press | scale .98 | 100ms | ease-out |\n\nMover pela barra de título e redimensionar pela alça seguem o ponteiro, sem transição.",
+  "anatomy": "Backdrop (modal) → Root → Titlebar (traffic-lights + app icon + title + actions) → Sidebar + Content → Resize handle."
  },
  "libCategory": "containment",
  "navParent": null

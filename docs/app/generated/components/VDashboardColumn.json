@@ -12,7 +12,7 @@
  "description": "`VDashboardColumn` é o primitivo de coluna do dashboard: empilha widgets na vertical com cabeçalho opcional (ícone, título, grip e menu …).",
  "tagline": "Coluna do dashboard que empilha widgets, com cabeçalho, recolhimento, redimensionamento e zona de largada.",
  "usageNotes": "Coloque as colunas lado a lado num container flex (com `flex-wrap` para telas estreitas). `variant=\"fluid\"` divide o espaço; `fixed` usa `size` ou `v-model:width`. Com `resizable`, a borda direita é um separador operável por ponteiro e por setas (Shift acelera, Home/End vão aos limites). `variant=\"collapsible\"` + `v-model:collapsed` mostra o botão com `aria-expanded`. Com `droppable`, arrastar sobre a coluna revela a zona de largada e soltar emite `drop` (anunciado num `aria-live`).",
- "example": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { VDashboardColumn, VStatCard } from 'vueui-nova-kit'\n\nconst collapsed = ref(false)\n</script>\n\n<template>\n  <div style=\"display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start\">\n    <VDashboardColumn title=\"Visão geral\" variant=\"collapsible\" v-model:collapsed=\"collapsed\" menu>\n      <VStatCard label=\"Usuários\" value=\"12.486\" delta=\"+12%\" size=\"sm\" />\n      <VStatCard label=\"Sessões\" value=\"8.421\" delta=\"+8%\" size=\"sm\" />\n    </VDashboardColumn>\n    <VDashboardColumn title=\"Conversões\" variant=\"fluid\" droppable @drop=\"onDrop\">\n      <VStatCard label=\"Conversão\" value=\"3,6%\" delta=\"+0,8%\" size=\"sm\" />\n    </VDashboardColumn>\n  </div>\n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { VDashboardColumn, VStatCard } from 'vueui-nova-kit'\n\nconst collapsed = ref(false)\nconst soltos = ref(0)\n</script>\n\n<template>\n  <div style=\"display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start\">\n    <VDashboardColumn title=\"Visão geral\" variant=\"collapsible\" v-model:collapsed=\"collapsed\">\n      <VStatCard label=\"Usuários\" value=\"12.486\" delta=\"+12%\" size=\"sm\" />\n      <VStatCard label=\"Sessões\" value=\"8.421\" delta=\"+8%\" size=\"sm\" />\n    </VDashboardColumn>\n    <VDashboardColumn title=\"Conversões\" variant=\"fluid\" droppable @drop=\"soltos++\">\n      <VStatCard label=\"Conversão\" value=\"3,6%\" delta=\"+0,8%\" size=\"sm\" />\n      <p v-if=\"soltos\">Itens soltos aqui: {{ soltos }}</p>\n    </VDashboardColumn>\n  </div>\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -473,7 +473,7 @@
   {
    "key": "Variants",
    "name": "Variants",
-   "description": "**fixed** (largura em px), **fluid** (preenche o espaço), **collapsible** (recolhe para um trilho pelo botão do cabeçalho, com `aria-expanded`) e **sticky** (fica visível na rolagem, com topo destacado).",
+   "description": "**fixed** (largura em px), **fluid** (preenche o espaço), **collapsible** (recolhe para um trilho pelo botão do cabeçalho, com `aria-expanded`) e **sticky** (fica visível na rolagem).",
    "args": {
     "title": "Visão geral",
     "variant": "fixed",

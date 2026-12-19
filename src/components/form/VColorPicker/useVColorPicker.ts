@@ -1,4 +1,4 @@
-import { computed, onBeforeUnmount, ref, useId, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import {
   clamp,
   colorToCss,
@@ -27,7 +27,6 @@ const CHECKER_TOKEN = 'var(--v-color-border)'
 
 export function useVColorPicker(props: VColorPickerProps, emit: VColorPickerEmit) {
   const config = computed(() => mountVColorPicker(props))
-  const generatedId = useId()
   const triggerRef = ref<HTMLElement | null>(null)
   const panelRef = ref<HTMLElement | null>(null)
   const open = ref(false)

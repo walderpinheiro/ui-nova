@@ -3,11 +3,11 @@ let kanbanSeq = 0
 </script>
 
 <script setup lang="ts">
-import './VKanbanBoard.scss'
 import plusIcon from '@iconify-icons/keyline-icons/plus'
 import moreIcon from '@iconify-icons/keyline-icons/more-horizontal'
 import calendarIcon from '@iconify-icons/keyline-icons/calendar'
 import listIcon from '@iconify-icons/keyline-icons/list'
+import doneIcon from '@iconify-icons/keyline-icons/circle-check-fill'
 import { VIcon } from '../../primitives/VIcon'
 import { VAvatar } from '../../images/VAvatar'
 import { VButton } from '../../form/VButton'
@@ -15,7 +15,9 @@ import { VBadge } from '../../feedback/VBadge'
 import { VProgress } from '../../feedback/VProgress'
 import { VTag } from '../../primitives/VTag'
 import { useVKanbanBoard } from './useVKanbanBoard'
+import { pinLeaving } from '../../_shared/pinLeaving'
 import type { VKanbanBoardEmits, VKanbanBoardProps } from './VKanbanBoard.types'
+import './VKanbanBoard.scss'
 
 const props = withDefaults(defineProps<VKanbanBoardProps>(), {
   draggable: true,
@@ -26,7 +28,8 @@ const props = withDefaults(defineProps<VKanbanBoardProps>(), {
 
 const emit = defineEmits<VKanbanBoardEmits>()
 const vm = useVKanbanBoard(props, emit)
-const uid = `v-kanban-${++kanbanSeq}`
+kanbanSeq += 1
+const uid = `v-kanban-${kanbanSeq}`
 </script>
 
 <template>
@@ -72,8 +75,12 @@ const uid = `v-kanban-${++kanbanSeq}`
         </span>
       </header>
 
-      <ul
+      <!-- TransitionGroup: ao soltar ou mover pelo teclado, o cartão assenta e os vizinhos deslizam (FLIP) em vez de pular. -->
+      <TransitionGroup
+        tag="ul"
+        name="v-kanban-card"
         class="v-kanban__list"
+        @before-leave="pinLeaving"
         :class="{ 'v-kanban__list--over': vm.dropTarget.value?.columnId === column.id }"
         @dragover="vm.onDragOver($event, column.id)"
         @drop="vm.onDrop($event, column.id)"
@@ -82,7 +89,7 @@ const uid = `v-kanban-${++kanbanSeq}`
           <li v-if="vm.dropLineBefore(column, item)" class="v-kanban__drop-line" aria-hidden="true" />
           <li
             class="v-kanban__card"
-            :class="{ 'v-kanban__card--dragging': vm.draggingId.value === item.id }"
+            :class="{ 'v-kanban__card--dragging': vm.draggingId.value === item.id, 'v-kanban__card--done': item.done }"
             :draggable="draggable"
             tabindex="0"
             :data-kanban-card="String(item.id)"
@@ -107,7 +114,10 @@ const uid = `v-kanban-${++kanbanSeq}`
                   {{ tag.label }}
                 </VTag>
               </div>
-              <p class="v-kanban__card-title">{{ item.title }}</p>
+              <p class="v-kanban__card-title">
+                <VIcon v-if="item.done" class="v-kanban__done-mark" :icon="doneIcon" size="sm" aria-label="Done" />
+                {{ item.title }}
+              </p>
               <div v-if="item.progress" class="v-kanban__progress">
                 <VIcon :icon="listIcon" size="sm" aria-hidden="true" />
                 <span>{{ item.progress.done }}/{{ item.progress.total }}</span>
@@ -147,14 +157,14 @@ const uid = `v-kanban-${++kanbanSeq}`
             </slot>
           </li>
         </template>
-        <li v-if="vm.dropLineBefore(column, null)" class="v-kanban__drop-line" aria-hidden="true" />
-        <li v-if="addable" class="v-kanban__add-row">
+        <li v-if="vm.dropLineBefore(column, null)" key="v-kanban-drop-end" class="v-kanban__drop-line" aria-hidden="true" />
+        <li v-if="addable" key="v-kanban-add-row" class="v-kanban__add-row">
           <VButton variant="ghost" size="sm" class="v-kanban__add" @click="emit('add', column.id)">
             <template #icon><VIcon :icon="plusIcon" size="sm" aria-hidden="true" /></template>
             {{ addLabel }}
           </VButton>
         </li>
-      </ul>
+      </TransitionGroup>
     </section>
 
     <p :id="`${uid}-hint`" class="v-kanban__sr">Use Alt plus arrow keys to move a card between columns or reorder it.</p>

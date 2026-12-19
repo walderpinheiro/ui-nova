@@ -69,6 +69,15 @@ describe('VNavItem', () => {
     expect(w.emitted('select')?.[0]).toEqual([{ value: 'analytics', href: undefined }])
   })
 
+  it('renders meta and shortcut, and hides them when collapsed', async () => {
+    const w = mount(VNavItem, { props: { label: 'Inbox', meta: '12m', shortcut: '⌘ J' } })
+    expect(w.get('[data-test-id="v-nav-item-meta"]').text()).toBe('12m')
+    expect(w.get('[data-test-id="v-nav-item-shortcut"]').text()).toBe('⌘ J')
+    await w.setProps({ collapsed: true, ariaLabel: 'Inbox' })
+    expect(w.find('[data-test-id="v-nav-item-meta"]').exists()).toBe(false)
+    expect(w.find('[data-test-id="v-nav-item-shortcut"]').exists()).toBe(false)
+  })
+
   it('applies size and variant modifiers', () => {
     const w = mount(VNavItem, {
       props: { label: 'Design', size: 'lg', variant: 'primary' },

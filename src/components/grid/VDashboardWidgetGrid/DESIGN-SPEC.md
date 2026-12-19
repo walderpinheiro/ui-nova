@@ -85,7 +85,7 @@ Página 2 ("Variants — Different dashboard layouts for different needs.", 4 bo
 |---|---|
 | Drag widget | Ghost segue o cursor com sombra subtil; células de destino destacam; largar faz snap |
 | Resize | Arrastar a pega mostra Resize preview em tempo real; largar confirma novo span |
-| Hover | Elevação + revelar `×`/handles; cursor adequado |
+| Hover | No código, sombra pequena só no modo de edição (em repouso o widget é só borda); cursor adequado |
 | Focus | Anel de foco visível; `×`/handles operáveis por teclado |
 | Edit layout | Botão "Edit layout" entra em modo de edição (drag/resize activos) |
 | Add widget | Botão "+ Add widget" insere novo widget na grelha |
@@ -117,9 +117,9 @@ Exemplo SCSS (tokens `--v-*`, convenção do repo):
     background: #ffffff;
     border: 1px solid #e5e7eb;
     border-radius: var(--v-radius-md); // 12px
-    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.08);
+    box-shadow: none; // em repouso só a borda; --v-shadow-sm no hover em modo de edição
     transition: transform var(--v-motion-normal) var(--v-ease-out),
-      box-shadow var(--v-motion-normal) var(--v-ease-out);
+      box-shadow var(--v-motion-hover) var(--v-ease-out);
 
     &[data-dragging="true"] { opacity: 0.8; }
     &[data-focused="true"] { box-shadow: 0 0 0 2px var(--v-color-focus); }
@@ -170,7 +170,7 @@ Exemplo SCSS (tokens `--v-*`, convenção do repo):
 
 Tokens da página 2 (card "Design tokens — Customize with design tokens."): `--v-widget-bg`, `--v-widget-border`, `--v-widget-radius`, `--v-widget-header-bg`, `--v-widget-shadow`, `--v-widget-handle-color`, `--v-grid-gap`, `--v-grid-column-size` (sem valores literais, só lista com swatches).
 
-No repo equivalem a `--v-space-4/6`, `--v-radius-md`, `--v-shadow-*`, `--v-motion-normal` + `--v-ease-out`.
+No repo equivalem a `--v-space-4/6`, `--v-radius-lg`, `--v-motion-normal` + `--v-ease-out` no encaixe e `--v-motion-hover` + `--v-ease-out` no feedback. O widget não tem sombra em repouso: `--v-shadow-sm` no hover em modo de edição e `--v-shadow-lg` ao arrastar.
 
 ## Uso Vue (transcrição literal — página 1, card "Vue usage")
 

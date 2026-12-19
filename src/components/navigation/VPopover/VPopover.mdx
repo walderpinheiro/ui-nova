@@ -11,11 +11,22 @@ Superfície flutuante contextual ancorada a um trigger — informação rápida,
 ## Uso
 ```vue
 <script setup lang="ts">
-import { VPopover } from 'vueui-nova-kit'
+import { ref } from 'vue'
+import { VButton, VPopover } from 'vueui-nova-kit'
+
+const aberto = ref(false)
 </script>
 
 <template>
-  <VPopover size="md" placement="bottom" trigger="click" closable show-arrow title="Quick tip" />
+  <VPopover v-model:open="aberto" title="Frete grátis" placement="bottom" closable show-arrow>
+    <template #trigger>
+      <VButton variant="secondary">Como funciona o frete?</VButton>
+    </template>
+    <p>Pedidos acima de R$ 150,00 têm frete grátis para todo o Brasil.</p>
+    <template #actions>
+      <VButton variant="primary" size="sm" @click="aberto = false">Entendi</VButton>
+    </template>
+  </VPopover>
 </template>
 ```
 Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variação tem uma story com o código ("Show code").
@@ -25,16 +36,15 @@ Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variaç�
 ## Props
 <Controls />
 ## States
-Closed · Hover trigger · Focus trigger · Open (chevron/trigger ativo + painel visível) · Pressed action · Disabled.
+Closed · Hover trigger · Focus trigger · Open (painel visível) · Pressed action · Disabled.
 ## Motion
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Open | opacity/scale | 160ms | ease-out |
-| Close | opacity/scale | 160ms | ease-out |
-| Trigger hover/focus | background/outline | 100ms | ease-out |
+| Open | opacity, transform | 180ms | ease-out |
+| Close | opacity, transform | 120ms | ease-in |
 
-Respeitar `prefers-reduced-motion`.
+O painel entra de escala 0.98 com 4px de deslocamento, a partir da borda encostada no trigger.
 ## Accessibility
-`role="dialog"` no painel; trigger com `aria-haspopup="dialog"` e `aria-expanded`; suporte a `aria-labelledby`/`aria-describedby`; Esc fecha; foco entra no painel e retorna ao trigger; click fora fecha.
+`role="dialog"` no painel; trigger com `aria-haspopup="dialog"` e `aria-expanded`; suporte a `aria-labelledby`/`aria-describedby`; Esc fecha; com `trigger="click"` o foco entra no painel ao abrir e retorna ao trigger ao fechar; click fora fecha.
 ## Anatomy
 Trigger (`#trigger`) → arrow → container → header (title + close) → content → actions/footer. Data-test-ids: `v-popover`, `v-popover-trigger`, `v-popover-arrow`, `v-popover-container`, `v-popover-title`, `v-popover-close`, `v-popover-content`, `v-popover-actions`.

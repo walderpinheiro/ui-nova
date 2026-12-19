@@ -1,7 +1,7 @@
 # VSegmentedControl — DESIGN-SPEC ✅
 
 > Fonte: `doc/ui/VSegmentedControl.png` (+ guias legadas fundidas).  
-> Implementação validada: tokens `--v-segmented-*`, indicador deslizante 200ms ease-in-out, variantes default/pill, tamanhos sm/md/lg, ARIA radiogroup/radio, harness `.val-harness/VSegmentedControl.html`, unit + e2e Playwright.
+> Implementação validada: tokens `--v-segmented-*`, indicador deslizante 250ms ease-in-out (`--v-motion-layout`), variantes default/pill, tamanhos sm/md/lg, ARIA radiogroup/radio, harness `.val-harness/VSegmentedControl.html`, unit + e2e Playwright.
 
 > Lote E, item 1. Duas imagens lidas integralmente e fundidas. Divergências entre elas estão marcadas com (Guia) / (Pôster).
 
@@ -15,8 +15,8 @@ Anatomy numerada nas duas imagens (5 partes, ordem/numeração difere levemente)
 
 1. **Container** — trilho que contém todos os segmentos. Retângulo com borda sutil (1px), radius médio (Guia lista `--v-segmented-radius`), fundo `--v-segmented-bg`. Na Guia o container aparece como moldura de janela de exemplo (com dots vermelho/amarelo/verde de window-chrome acima dos grupos View mode/Time range/Sort by); no Pôster o container é o próprio controle.
 2. **Segment** — cada opção individual clicável (ex.: List, Grid, Cal/Calendar; Day, Week, Month; 7D, 30D; Newest, Oldest; Latest, Popular, Featured; All, Active, Archived; Small/Medium/Large nos exemplos de size). Divisórias verticais finas entre segmentos não-selecionados. Padding interno `--v-segmented-padding-x / -y`, gap `--v-segmented-gap`.
-3. **Selected indicator** — fundo de destaque do segmento ativo (preenchimento azul-claro `#E8EEFF`-like com borda azul `--v-segmented-indicator` / `--v-segmented-primary`). É o elemento que desliza (ver Motion). Texto do segmento ativo em azul/brand (`--v-segmented-text-active`).
-4. **Label** — texto do segmento (ex.: "List", "Week", "7D", "Newest"). Cor `--v-segmented-text`, hover `--v-segmented-text-hover`, disabled `--v-segmented-text-disabled`. Tipografia small/medium, peso 500-600 no ativo.
+3. **Selected indicator** — fundo de destaque do segmento ativo (preenchimento azul-claro `#E8EEFF`-like com borda azul `--v-segmented-indicator` / `--v-segmented-primary`). É o elemento que desliza (ver Motion). Texto do segmento ativo em azul/brand (`--v-segmented-text-active`). No código de hoje o indicador é preenchido com `--v-color-primary-600` (tinta escura), sem borda, e o texto ativo usa `--v-color-on-primary`; com `tone="neutral"` o indicador é uma pílula na cor da superfície, com borda.
+4. **Label** — texto do segmento (ex.: "List", "Week", "7D", "Newest"). Cor `--v-segmented-text`, hover `--v-segmented-text-hover`, disabled `--v-segmented-text-disabled`. Tipografia small, peso 500 em todos os segmentos (o ativo não muda de peso, para o rótulo não mudar de largura).
 5. **Optional icon** — ícone à esquerda do label (lista, grade 2x2, calendário, sol/lua/monitor no Pill Light/Dark/System, seta de ordenação, fogo em Popular, estrela em Featured). Tamanho ~16px, herda cor do texto. Suportado sozinho (variante icon-only), com texto (icon+text) ou ausente (text-only).
 - **Labels de grupo** (acima de cada controle no hero): "View mode / Choose how to display content.", "Time range / Select a time period.", "Sort by / Choose a sorting method." (Guia) e "View mode / Time range / Sort by" (Pôster). Não são parte do componente, mas contexto de uso.
 - **Anotações manuscritas**: "Simple switching for clearer experiences." (Guia), "One choice, instant context" (Pôster).
@@ -57,6 +57,8 @@ Fileira States com 6 células (rótulos idênticos nas duas imagens):
 | Selected | Indicador preenchido (fundo azul-claro + borda azul) com texto/ícone em brand (ex.: botão "List" sólido azul na Guia; segmento claro com texto azul no Pôster) |
 | Disabled | Todo o controle esmaecido (fundo cinza-claro, texto `--v-segmented-disabled-text` / `--v-segmented-text-disabled`), sem interação |
 
+No código de hoje, hover e pressed usam cinza neutro (`--v-segmented-hover-bg`, `--v-segmented-pressed-bg`), sem azul.
+
 Loading: não há estado de loading nas imagens (componente de seleção instantânea, sem async).
 
 ## 5) Micro-interações (click, hover, teclado, overlays)
@@ -69,8 +71,8 @@ Loading: não há estado de loading nas imagens (componente de seleção instant
 ## 6) Motion (durações, easing, transições, cruzando com tokens --v-motion-*/--v-ease-*)
 
 - Documentado: "The indicator slides smoothly between segments **(200ms)** with a subtle **ease-in-out** curve." (Guia) / "The indicator slides smoothly between segments with a **150ms ease-out** animation." (Pôster). Diagrama Motion mostra List→Grid→Cal com setas de progressão.
-- Cruzamento com DESIGN.md: `--v-motion-fast: 100ms`, `--v-motion-normal: 160ms` (≈150–160ms do Pôster), faixa do pôster oficial 100–300ms (200ms da Guia dentro da faixa, próximo de `--v-motion-normal` estendido / futuro `--v-motion-slow: 300ms`); easing `ease-in-out` → `--v-ease-in-out`, `ease-out` → `--v-ease-out` (standard `--v-ease-standard: cubic-bezier(.2,.8,.2,1)`); animar só `transform`/`opacity` (deslizar indicador via `translateX`, nunca `left`/`width`); `prefers-reduced-motion: reduce` zera a transição.
-- Hover/pressed seguem micro-fades rápidos (≤ `--v-motion-fast`).
+- Cruzamento com os tokens: o indicador usa `--v-segmented-motion`, que vale `--v-motion-layout` (250ms), com `--v-ease-in-out` (`cubic-bezier(.65,0,.35,1)`); a cor do texto selecionado acompanha na mesma duração e curva. O indicador desliza por `transform` e também anima `width` e `height` (os segmentos têm larguras diferentes); `prefers-reduced-motion: reduce` zera a transição.
+- Hover em `--v-motion-hover` (150ms) e pressed em `--v-motion-press` (100ms), ambos com `--v-ease-out`.
 
 ## 7) Acessibilidade observada
 

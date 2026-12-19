@@ -8,6 +8,14 @@
  * (c) `<button` cru em composites .vue (fora de primitives/ e de VButton), com
  *     ALLOWLIST explícita. Entradas da allowlist são justificadas; violações
  *     reais NÃO entram na allowlist e fazem o teste falhar.
+ * (d) Em cada .vue, o `import './X.scss'` do próprio componente vem depois dos
+ *     imports dos componentes filhos. A classe de elemento do pai (ex.
+ *     `v-command-item__shortcut`) vai na raiz do filho (`v-kbd`) com a mesma
+ *     especificidade; quem carrega por último vence. Com o estilo próprio por
+ *     último, o pai vence em qualquer ordem de carga (bundle, Storybook, docs).
+ * (e) Nada de coluna de grid com largura mínima fixa grande (`minmax(240px, …)`):
+ *     ela não encolhe nem quebra, e em tela estreita empurra o conteúdo para fora
+ *     do pai. Use `minmax(min(240px, 100%), 1fr)` com `auto-fit`, ou flex com wrap.
  *
  * Só node:fs/node:path, sem dependências novas.
  */
@@ -186,5 +194,44 @@ describe('design guards', () => {
       .map((rel) => `${rel}: entrada obsoleta na allowlist (sem <button> cru ou arquivo inexistente)`)
 
     expect([...violations, ...stale]).toEqual([])
+  })
+
+  it('(d) o estilo próprio do componente é importado depois dos componentes filhos', () => {
+    const violations: string[] = []
+    for (const src of sources) {
+      if (!src.file.endsWith('.vue')) continue
+      const lines = src.text.split('\n')
+      let lastOwnStyle = -1
+      let lastChild = -1
+      lines.forEach((line, i) => {
+        if (/^import\s+['"]\.[^'"]*\.scss['"]/.test(line)) lastOwnStyle = i
+        else if (/from\s+['"]\.[^'"]*['"]/.test(line) && !/^import\s+type\b/.test(line)) lastChild = i
+      })
+      if (lastOwnStyle !== -1 && lastChild > lastOwnStyle) {
+        violations.push(`${src.rel}:${lastOwnStyle + 1} import do .scss antes de um import de componente filho`)
+      }
+    }
+    expect(violations).toEqual([])
+  })
+
+  it('(e) coluna de grid não tem largura mínima fixa que não cabe num celular', () => {
+    const violations: string[] = []
+    for (const src of sources) {
+      if (!src.file.endsWith('.scss')) continue
+      src.text.split('\n').forEach((line, i) => {
+        if (/^\s*\/\//.test(line)) return
+        // mínimo literal, ou literal como reserva de uma variável: minmax(var(--x, 280px), …)
+        for (const m of line.matchAll(/minmax\(\s*(?:var\([^,()]+,\s*)?(\d+(?:\.\d+)?)(px|rem)/g)) {
+          const px = Number(m[1]) * (m[2] === 'rem' ? 16 : 1)
+          if (px >= 200) violations.push(`${src.rel}:${i + 1} ${line.trim()}`)
+        }
+      })
+    }
+    expect(violations).toEqual([])
+  })
+
+  it('(f) grades automáticas limitam o mínimo do item à largura do pai', () => {
+    const scss = readFileSync(join(COMPONENTS_DIR, 'grid/VAutoLayoutGrid/VAutoLayoutGrid.scss'), 'utf8')
+    expect(scss).toContain('minmax(min(var(--v-grid-min-item-width, 280px), 100%), 1fr)')
   })
 })

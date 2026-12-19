@@ -199,6 +199,8 @@ process.on('beforeExit', () => {
   const order = { v1: 0, 'v1.1': 1, v2: 2, fora: 3 }
   const rows = comps
     .map((c) => ({ c, e: ENTRIES[c.name] }))
+    // páginas da docs sem entrada no plano A2UI (ex.: motionTokens, módulo JS criado depois) ficam fora do mapeamento
+    .filter(({ e }) => e)
     .sort((a, b) => order[a.e.wave] - order[b.e.wave] || a.c.category.localeCompare(b.c.category) || a.c.name.localeCompare(b.c.name))
   rows.forEach(({ c, e }, i) => {
     md += `| ${i + 1} | \`${c.name}\` | ${c.category} | **${e.wave}** | ${e.a2ui ? `\`${e.a2ui}\`` : '—'} | ${e.basic || '—'} | ${(e.note || '').replace(/\|/g, '\\|')} |\n`

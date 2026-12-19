@@ -36,6 +36,7 @@ export function useVBadge(
         'v-badge--leaving': props.leaving,
         'v-badge--selected': selected.value,
         'v-badge--loading': props.loading,
+        'v-badge--live': Boolean(props.live),
       },
     ],
     'aria-disabled': config.value.interactive && config.value.disabled ? 'true' : undefined,

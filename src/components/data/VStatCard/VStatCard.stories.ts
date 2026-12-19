@@ -14,9 +14,9 @@ const meta = {
     label: { description: 'Rótulo do KPI.', control: 'text' },
     value: { description: 'Valor principal (já formatado).', control: 'text' },
     caption: { description: 'Linha secundária abaixo do valor.', control: 'text' },
-    delta: { description: 'Variação exibida como pílula; o sinal define a tendência quando `trend` não é passado.', control: 'text' },
+    delta: { description: 'Variação exibida como texto colorido com seta; o sinal define a tendência quando `trend` não é passado.', control: 'text' },
     trend: { description: 'Força a tendência: `up`, `down` ou `neutral`.', control: 'inline-radio', options: ['up', 'down', 'neutral'] },
-    deltaCaption: { description: 'Texto após a pílula de variação.', control: 'text' },
+    deltaCaption: { description: 'Texto após a variação.', control: 'text' },
     size: { description: 'Escala do valor e do padding.', control: 'inline-radio', options: ['sm', 'md', 'lg'] },
     variant: { description: 'Superfície: `plain`, `outlined`, `elevated` ou `tinted`.', control: 'inline-radio', options: ['plain', 'outlined', 'elevated', 'tinted'] },
     loading: { description: 'Mostra skeleton no lugar do valor.', control: 'boolean' },
@@ -27,7 +27,7 @@ const meta = {
     docs: {
       description: {
         component: [
-          'Cartão de KPI: rótulo, valor em destaque, variação com tendência e métricas secundárias. Slots: `header-trailing` (ex.: seletor de período), `value-trailing`, default (gráfico) e `footer`.',
+          'Cartão de KPI: rótulo, valor em destaque, variação com tendência (texto colorido com seta, sem pílula) e métricas secundárias. Slots: `header-trailing` (ex.: seletor de período), `value-trailing`, default (gráfico) e `footer`.',
           '',
           '```vue',
           '<VStatCard label="Recovered this month" value="$84,620" delta="14.8%" delta-caption="vs $73,710 in August" />',
@@ -58,7 +58,7 @@ export const NegativeDelta: Story = {
 export const KpiRow: Story = {
   parameters: { docs: { description: { story: 'Variação **Linha de KPIs** (página Evidence): `variant="plain"` separados por divisores.' } } },
   render: () => ({
-    components: { VStatCard },
+    components: { VStatCard, VBadge },
     template: `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:860px;">
       <VStatCard variant="plain" label="Open" value="7" caption="$10,240 in claims" />
       <VStatCard variant="plain" label="Overdue" value="2" caption="$5,120 in claims">
@@ -84,7 +84,7 @@ export const EdgeHealthGrid: Story = {
 }
 
 export const HeroWithStats: Story = {
-  parameters: { docs: { description: { story: 'Variação **Hero** (Clawback): `size="lg"`, `variant="elevated"`, `icon`, seletor em `#header-trailing` e `stats` com pontos coloridos.' } } },
+  parameters: { docs: { description: { story: 'Variação **Hero** (Clawback): `size="lg"`, `variant="elevated"` (borda e sombra leve), `icon`, seletor em `#header-trailing` e `stats` com pontos coloridos.' } } },
   render: () => ({
     components: { VStatCard, VButton },
     setup: () => ({

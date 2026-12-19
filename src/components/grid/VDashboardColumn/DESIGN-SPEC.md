@@ -62,7 +62,7 @@ Elementos do "In context": drag-handle `⋮⋮` à esquerda de cada título de c
 
 | Interação | Comportamento |
 |---|---|
-| Drag widget sobre a coluna | Revela Drop zone (overlay `#E6EDFF` + `+`); indicador animado mostra onde o widget será colocado |
+| Drag widget sobre a coluna | Revela Drop zone (overlay tintado com a cor primária a 9% + `+`; na imagem, `#E6EDFF`); indicador animado mostra onde o widget será colocado |
 | Drop | Insere o widget na pilha na posição indicada; anuncia ao screen reader |
 | Resize (rato) | Arrastar a Resize edge ajusta a largura em tempo real com animação suave |
 | Resize (teclado) | Arrow keys redimensionam quando o handle tem foco (ver acessibilidade) |
@@ -75,9 +75,9 @@ Elementos do "In context": drag-handle `⋮⋮` à esquerda de cada título de c
 
 | Movimento | Duração / easing (literal da imagem) | Token `--v-*` correspondente |
 |---|---|---|
-| Drop insertion preview | **(sem valor literal; "Animated indicator shows where the widget will be placed.")** | `--v-motion-fast: 100ms` + `--v-ease-out` (`opacity`/`transform` do indicador) |
-| Resize feedback | **(sem valor literal; "Real-time width adjustment with smooth animation.")** | `--v-motion-fast: 100ms` + `--v-ease-out` (`width` durante arrasto; idealmente só `transform` quando possível) |
-| Collapse transition | **(sem valor literal; "Smooth width animation when collapsing or expanding.")** | `--v-motion-normal: 200ms` + `--v-ease-out` (transição de `width`/`transform`) |
+| Drop insertion preview | **(sem valor literal; "Animated indicator shows where the widget will be placed.")** | `--v-motion-hover: 150ms` + `--v-ease-out` (`opacity`/`transform` do indicador) |
+| Resize feedback | **(sem valor literal; "Real-time width adjustment with smooth animation.")** | Durante o arrasto a largura segue o ponteiro sem transição; pelo teclado, `width` anima em `--v-motion-layout: 250ms` + `--v-ease-in-out`; a cor do handle muda em `--v-motion-hover: 150ms` + `--v-ease-out` |
+| Collapse transition | **(sem valor literal; "Smooth width animation when collapsing or expanding.")** | `--v-motion-layout: 250ms` + `--v-ease-in-out` (transição de `width` e `padding`) |
 
 Regras gerais: animar `transform`/`opacity` (largura só no collapse/resize); `prefers-reduced-motion: reduce` desliga pré-visualizações e transições (mudança instantânea).
 
@@ -90,15 +90,17 @@ Exemplo SCSS (tokens `--v-*`, convenção do repo):
   display: flex;
   flex-direction: column;
   gap: var(--v-space-6); // 24px
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-  transition: width var(--v-motion-normal) var(--v-ease-out);
+  box-shadow: none; // em repouso só a borda
+  transition:
+    width var(--v-motion-layout) var(--v-ease-in-out),
+    padding var(--v-motion-layout) var(--v-ease-in-out);
 
   &[data-variant="fluid"] { flex: 1; width: auto; }
   &[data-variant="sticky"] { position: sticky; top: 0; }
   &[data-state="collapsed"] { width: var(--v-space-12); overflow: hidden; }
-  &[data-state="selected"] { box-shadow: 0 0 0 2px var(--v-color-focus); }
+  &[data-state="selected"] { border-color: var(--v-color-primary); box-shadow: 0 0 0 1px var(--v-color-primary); }
 
-  &__drop-zone { background: #e6edff; border-radius: var(--v-radius-md); }
+  &__drop-zone { background: color-mix(in srgb, var(--v-color-primary) 9%, var(--v-color-surface)); border-radius: var(--v-radius-md); }
 
   @media (prefers-reduced-motion: reduce) { transition: none; }
 }
@@ -142,7 +144,7 @@ Exemplo SCSS (tokens `--v-*`, convenção do repo):
 | `--column-resize-handle` | `#6366F1` (swatch azul) |
 | `--column-shadow` | `0 2px 8px rgba(0, 0, 0, 0.06)` |
 
-No repo equivalem a `--v-space-*` (gap/padding), `--v-color-primary` (`#6366F1`), `--v-shadow-*`, `--v-motion-*`.
+No repo equivalem a `--v-space-*` (gap/padding), `--v-color-primary` (no código é a tinta escura da escala zinc, não o `#6366F1` da imagem) e `--v-motion-*`; a coluna não tem sombra em repouso.
 
 ## Uso Vue (transcrição literal do card "Vue usage — Use in your Vue components.")
 

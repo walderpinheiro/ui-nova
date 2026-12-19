@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import './VToast.scss'
 import { VIcon } from '../../primitives/VIcon'
 import VButton from '../../form/VButton/VButton.vue'
 import VSpinner from '../../feedback/VSpinner/VSpinner.vue'
@@ -8,6 +7,7 @@ import { useVToast } from './useVToast'
 import { useVToastMotion } from './useVToastMotion'
 import type { VToastEmits, VToastProps } from './VToast.types'
 import { V_MOTION_DEFAULT } from '../../../motion/types'
+import './VToast.scss'
 
 const props = withDefaults(defineProps<VToastProps>(), {
   size: 'md',
@@ -24,10 +24,48 @@ const props = withDefaults(defineProps<VToastProps>(), {
 const emit = defineEmits<VToastEmits>()
 const vm = useVToast(props, emit)
 const motion = useVToastMotion(props, () => vm.dismiss())
+
+// O toast abre e fecha o próprio espaço: a altura vai de 0 à natural na entrada e
+// volta a 0 na saída, e é isso que faz os vizinhos da pilha deslizarem em vez de
+// saltar. Durações e curvas vêm do CSS (-enter-active / -leave-active).
+const onEnter = (el: Element) => {
+  const node = el as HTMLElement
+  const height = node.offsetHeight
+  node.style.transition = 'none'
+  node.style.height = '0px'
+  void node.offsetHeight
+  node.style.transition = ''
+  node.style.height = `${height}px`
+}
+
+const onBeforeLeave = (el: Element) => {
+  const node = el as HTMLElement
+  node.style.height = `${node.offsetHeight}px`
+}
+
+const onLeave = (el: Element) => {
+  const node = el as HTMLElement
+  void node.offsetHeight
+  node.style.height = '0px'
+}
+
+const clearHeight = (el: Element) => {
+  ;(el as HTMLElement).style.height = ''
+}
 </script>
 
 <template>
-  <Transition :name="motion.isExpressive.value ? 'v-toast-spring' : 'v-toast'">
+  <Transition
+    :name="motion.isExpressive.value ? 'v-toast-spring' : 'v-toast'"
+    appear
+    @enter="onEnter"
+    @after-enter="clearHeight"
+    @enter-cancelled="clearHeight"
+    @before-leave="onBeforeLeave"
+    @leave="onLeave"
+    @after-leave="clearHeight"
+    @leave-cancelled="clearHeight"
+  >
     <div
       v-if="vm.visible.value"
       :ref="(el) => { motion.rootRef.value = el as HTMLElement | null }"

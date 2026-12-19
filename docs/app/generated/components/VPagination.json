@@ -12,7 +12,7 @@
  "description": "Controle de navegação página a página. Divide grandes volumes em páginas discretas com variantes default, compact, ellipsis e seletor de page size.",
  "tagline": "",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { VPagination } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VPagination :total=\"240\" :page-size=\"10\" size=\"md\" variant=\"default\" />\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -608,7 +608,7 @@
     "variant": "default"
    },
    "render": {
-    "template": "<div style=\"display:flex;flex-direction:column;gap:12px;width:100%;\">\n  <p style=\"margin:0;color:var(--v-color-text-muted);font-size:14px;\">\n    Página {{ page }} · {{ pageSize }} itens/página · estado: {{ stateLabel() }}\n  </p>\n  <VPagination\n    v-model=\"page\"\n    :total=\"240\"\n    :page-size=\"pageSize\"\n    :disabled=\"disabled\"\n    :loading=\"loading\"\n    show-page-size\n    show-result-count\n    @update:page-size=\"pageSize = $event\"\n  />\n  <div style=\"display:flex;gap:8px;flex-wrap:wrap;\">\n    <VButton variant=\"secondary\" size=\"sm\" @click=\"disabled = !disabled\">\n      {{ disabled ? 'Habilitar' : 'Desabilitar' }}\n    </button>\n    <VButton variant=\"secondary\" size=\"sm\" @click=\"loading = !loading\">\n      {{ loading ? 'Parar loading' : 'Simular loading' }}\n    </button>\n  </div>\n</div>",
+    "template": "<div style=\"display:flex;flex-direction:column;gap:12px;width:100%;\">\n  <p style=\"margin:0;color:var(--v-color-text-muted);font-size:14px;\">\n    Página {{ page }} · {{ pageSize }} itens/página · estado: {{ stateLabel() }}\n  </p>\n  <VPagination\n    v-model=\"page\"\n    :total=\"240\"\n    :page-size=\"pageSize\"\n    :disabled=\"disabled\"\n    :loading=\"loading\"\n    show-page-size\n    show-result-count\n    @update:page-size=\"pageSize = $event\"\n  />\n  <div style=\"display:flex;gap:8px;flex-wrap:wrap;\">\n    <VButton variant=\"secondary\" size=\"sm\" @click=\"disabled = !disabled\">\n      {{ disabled ? 'Habilitar' : 'Desabilitar' }}\n    </VButton>\n    <VButton variant=\"secondary\" size=\"sm\" @click=\"loading = !loading\">\n      {{ loading ? 'Parar loading' : 'Simular loading' }}\n    </VButton>\n  </div>\n</div>",
     "state": {
      "page": 3,
      "pageSize": 10,
@@ -706,9 +706,9 @@
  },
  "docs": {
   "accessibility": "- `<nav aria-label=\"Pagination\">` como root\n- `aria-current=\"page\"` na página ativa\n- `aria-label` em prev/next e em cada página\n- Ellipsis com `aria-hidden=\"true\"`\n- Botões desabilitados com atributo `disabled` nativo\n- Teclado: Tab entre controles, ArrowLeft/ArrowRight em prev/next, Enter na página focada",
-  "states": "Default · Hover · Focus-visible · Pressed · Active (página selecionada) · Disabled (componente inteiro) · Loading (spinner sobre os controles).\n\nLayout inline com page size: paginação à esquerda, \"Items per page\" + dropdown + \"Showing X–Y of",
-  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | background | 160ms | ease-out |\n| Pressed | transform | 80ms | ease-in |\n| Active change | background/color | 300ms | ease-in-out |\n| Focus | outline | 100ms | standard |\n\nRespeitar `prefers-reduced-motion`.",
-  "anatomy": "- **Previous button** — seta `‹` (ou `Prev` na variante compact)\n- **Page item** — célula clicável com número\n- **Active state** — página atual com fundo primary e texto branco\n- **Ellipsis** — indicador `…` não-clicável para intervalos grandes\n- **Next button** — seta `›` (ou `Next` na variante compact)\n- **Page size** (opcional) — `VDropdownMenu` inline à direita + texto \"Showing X–Y of"
+  "states": "Default · Hover · Focus-visible · Pressed · Active (página selecionada) · Disabled (componente inteiro) · Loading (spinner sobre os controles).\n\nLayout inline com page size: paginação à esquerda, \"Items per page\" + select + \"Showing X–Y of Z results\" à direita. Em tela estreita esse bloco desce para a linha de baixo e, se as páginas não couberem, o grupo de botões rola de lado em vez de sair do contêiner.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | background, color | 150ms | ease-out |\n| Pressed | background | 100ms | ease-out |\n| Active change | background, color | 150ms | ease-out |",
+  "anatomy": "- **Previous button** — seta `‹` (ou `Prev` na variante compact)\n- **Page item** — célula clicável com número\n- **Active state** — página atual: fundo `neutral-200`, um degrau acima do hover, número em semibold e `aria-current=\"page\"`\n- **Ellipsis** — indicador `…` não-clicável para intervalos grandes\n- **Next button** — seta `›` (ou `Next` na variante compact)\n- **Page size** (opcional) — `VSelect` inline à direita + texto \"Showing X–Y of Z results\""
  },
  "libCategory": "navigation",
  "navParent": null

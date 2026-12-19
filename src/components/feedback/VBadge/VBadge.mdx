@@ -27,11 +27,13 @@ O tamanho `md` é o padrão. Use texto junto da cor para que a informação perm
 
 ## Anatomy
 
-1. **Container** — a pílula com fundo, borda e estados visuais.
-2. **Label** — o texto do slot padrão.
-3. **Optional leading visual** — ícone, dot de status ou contador.
+1. **Container**: a pílula com fundo, borda e estados visuais.
+2. **Optional leading visual**: spinner de loading, ícone ou dot de status, antes do label.
+3. **Label**: o texto do slot padrão. Sem texto, um badge com ícone ou contador não mostra palavra reserva.
+4. **Count**: contador opcional depois do label.
+5. **Remove button**: botão de remover, só com `removable`.
 
-Cada parte relevante expõe um `data-test-id` estável: `badge`, `badge-label`, `badge-icon`, `badge-dot`, `badge-count` e `badge-loader`.
+Cada parte relevante expõe um `data-test-id` estável: `badge`, `badge-label`, `badge-icon`, `badge-dot`, `badge-count`, `badge-loader` e `badge-remove`.
 
 ## Variants
 
@@ -63,17 +65,21 @@ Badges não-interativos são `span`s e não entram na ordem de tabulação. Com 
 | `dot` | `boolean` | Exibe o indicador antes do label; a cor segue o tom do badge (danger, warning, primary, neutral; success/dot = verde). |
 | `dotColor` | `string` | Sobrescreve a cor do dot (qualquer cor CSS). |
 | `icon` | `string` | Ícone textual/nomeado; `crown`, `warning`, `info` e `check` têm glifos padrão. Use o slot `icon` para customizar. |
-| `interactive` | `boolean` | Renderiza um botão nativo navegável por teclado. |
+| `interactive` | `boolean` | Renderiza um botão nativo navegável por teclado. Não vale junto com `removable`. |
 | `selected` | `boolean` | Estado selecionado controlado; sem a prop, o botão alterna internamente. |
 | `disabled` / `loading` | `boolean` | Impede interação; loading preserva o layout e indica busy. |
+| `removable` / `removeLabel` | `boolean` / `string` | Mostra o botão de remover (emite `remove`) e define o nome acessível dele. |
+| `leaving` | `boolean` | Aplica a saída (opacidade e escala) antes de o pai remover o badge. |
+| `animate` | `boolean` | Toca a animação de entrada na montagem; desligada por padrão. |
 | `ariaLabel` | `string` | Nome acessível explícito. |
-| `live` | `boolean` | Expõe `role="status"`; count e dot já são status por padrão. |
+| `live` | `boolean` | Expõe `role="status"`; count e dot já são status por padrão. Com dot, o ponto pulsa devagar. |
 
 ## Events and slots
 
 - `click` — emitido após uma ativação interativa válida.
 - `select` — emitido quando o badge interativo é ativado.
 - `update:selected` — emite o próximo valor de seleção.
+- `remove`: emitido pelo botão de remover de um badge `removable`.
 - `default` — label do badge.
 - `icon` — visual opcional antes do label.
 
@@ -81,11 +87,12 @@ Badges não-interativos são `span`s e não entram na ordem de tabulação. Com 
 
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Enter | `opacity`, `transform: scale()` | `--v-motion-normal` (160ms) | `--v-ease-out` |
-| Hover / pressed | `background-color`, `transform` | `--v-motion-fast` (100ms) | `--v-ease-standard` |
-| Loading | `transform: rotate()` | `--v-motion-spin-duration` | `linear` |
-
-`prefers-reduced-motion: reduce` remove animações e transições não essenciais.
+| Entrada (só com `animate`) | opacidade, escala | `200ms` | `ease-out` |
+| Hover / press (interativo) | fundo, escala no press | `150ms` / `100ms` | `ease-out` |
+| Contador muda | opacidade, translateY do número | `200ms` | `ease-out` |
+| Dot com `live` | opacidade (pulso em laço) | `1600ms` | `ease-in-out` |
+| Saída (`leaving`) | opacidade, escala | `150ms` | `ease-in` |
+| Loading | rotação do spinner | `700ms` | `linear` |
 
 ## Accessibility
 

@@ -24,12 +24,11 @@
     font-size: var(--v-font-size-caption);
     line-height: var(--v-line-height-caption);
     font-weight: var(--v-font-weight-medium);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
     color: var(--v-color-text-muted);
   }
 
   &__list {
+    position: relative;
     display: flex;
     flex-direction: column;
     margin: 0;
@@ -47,6 +46,11 @@
     &--last {
       padding-bottom: 0;
     }
+
+    // A lista já pronta aparece parada. Só o item que chega depois (TransitionGroup) entra subindo alguns px.
+    &.v-timeline-item-enter-active > * {
+      animation: v-timeline-item-in var(--v-motion-enter) var(--v-ease-out) backwards;
+    }
   }
 
   // Connector between step markers.
@@ -60,6 +64,25 @@
     background: var(--v-color-border);
   }
 
+  // Com `progress`, a linha conta o andamento: cheia depois de um passo concluído e,
+  // no passo atual, enchendo de cima para baixo na proporção informada.
+  &--progress#{&}--steps &__item--complete:not(.v-timeline__item--last)::before {
+    background: var(--v-color-primary);
+  }
+
+  &--progress#{&}--steps &__item--current:not(.v-timeline__item--last)::after {
+    position: absolute;
+    top: calc(var(--v-timeline-marker) + var(--v-space-1));
+    bottom: var(--v-space-1);
+    left: calc(var(--v-timeline-marker) / 2);
+    width: 1px;
+    content: '';
+    background: var(--v-color-primary);
+    transform: scaleY(var(--v-timeline-progress, 0));
+    transform-origin: center top;
+    transition: transform var(--v-motion-slow) linear;
+  }
+
   &__marker {
     display: inline-flex;
     align-items: center;
@@ -67,6 +90,12 @@
     width: var(--v-timeline-marker);
     height: var(--v-timeline-marker);
     border-radius: var(--v-radius-circle);
+    // Mudança de estado (próxima -> atual -> concluída) troca cor e anel sem piscar.
+    transition:
+      color var(--v-motion-normal) var(--v-ease-out),
+      background-color var(--v-motion-normal) var(--v-ease-out),
+      border-color var(--v-motion-normal) var(--v-ease-out),
+      box-shadow var(--v-motion-normal) var(--v-ease-out);
   }
 
   &--steps &__marker {
@@ -79,15 +108,15 @@
     }
   }
 
+  // Concluído é neutro (check em tinta); o indigo marca só o passo atual, sem halo em volta.
   &--steps &__item--complete &__marker {
-    color: var(--v-color-primary);
-    background: var(--v-color-primary-50);
+    color: var(--v-color-text);
+    background: var(--v-color-neutral-100);
   }
 
   &--steps &__item--current &__marker {
     color: var(--v-color-on-primary);
     background: var(--v-color-primary);
-    box-shadow: 0 0 0 var(--v-space-1) var(--v-color-primary-50);
   }
 
   &--steps &__item--upcoming &__marker {
@@ -113,6 +142,7 @@
     font-size: var(--v-font-size-text-medium);
     line-height: var(--v-line-height-text-medium);
     font-weight: var(--v-font-weight-medium);
+    transition: color var(--v-motion-normal) var(--v-ease-out);
   }
 
   &--sm &__title {
@@ -149,8 +179,15 @@
     font-variant-numeric: tabular-nums;
   }
 
+  // Registro: descrição e tempo em mono, como saída de um processo.
+  &--mono &__description,
+  &--mono &__time {
+    font-family: var(--v-font-family-mono, monospace);
+    font-size: var(--v-font-size-caption);
+  }
+
   &--steps &__item--current &__time {
-    color: var(--v-color-primary-text);
+    color: var(--v-color-text);
     font-weight: var(--v-font-weight-medium);
   }
 
@@ -161,5 +198,38 @@
     overflow: hidden;
     clip: rect(0 0 0 0);
     white-space: nowrap;
+  }
+}
+
+@keyframes v-timeline-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--v-overlay-offset));
+  }
+}
+
+// Itens que saem somem rápido, fora do fluxo, e os vizinhos deslizam (FLIP) para fechar o espaço.
+.v-timeline__item.v-timeline-item-leave-active {
+  position: absolute;
+  transition: opacity var(--v-motion-exit) var(--v-ease-in);
+}
+
+.v-timeline__item.v-timeline-item-leave-to {
+  opacity: 0;
+}
+
+.v-timeline__item.v-timeline-item-move {
+  transition: transform var(--v-motion-layout) var(--v-ease-in-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v-timeline__item > * {
+    animation: none;
+  }
+
+  .v-timeline__marker,
+  .v-timeline__title,
+  .v-timeline__item.v-timeline-item-move {
+    transition: none;
   }
 }

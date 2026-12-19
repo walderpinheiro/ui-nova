@@ -257,6 +257,12 @@ afterAll(() => {
   fs.mkdirSync(path.join(__dirname, '../reports'), { recursive: true })
   fs.writeFileSync(path.join(__dirname, '../reports/conformance.json'), JSON.stringify(report, null, 1) + '\n')
   if (unused.length) throw new Error(`UNSUPPORTED sem caso correspondente: ${unused.join(', ')}`)
+  const skipped = report.filter((entry) => entry.status === 'skipped')
+  // 7 casos nomeados em UNSUPPORTED + 2 actions v0.9. Continuam skipped de propósito:
+  // o renderer não implementa catálogo de terceiros, players de mídia, contagem de
+  // assinaturas por nó, bindings v0.9, nem o radiogroup do ChoicePicker básico.
+  if (skipped.length !== 9) throw new Error(`esperava 9 casos skipped, veio ${skipped.length}`)
+  if (skipped.some((entry) => !entry.reason)) throw new Error('caso skipped sem motivo')
 })
 
 // ------------------------------------------------------------------ adapter_conformance.yaml

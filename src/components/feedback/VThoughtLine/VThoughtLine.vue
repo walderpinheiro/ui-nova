@@ -1,10 +1,18 @@
 <script setup lang="ts">
 import { V_MOTION_DEFAULT } from '../../../motion/types'
-import './VThoughtLine.scss'
 import { VIcon } from '../../primitives/VIcon'
 import VButton from '../../form/VButton/VButton.vue'
+import VSpinner from '../VSpinner/VSpinner.vue'
 import { useVThoughtLine } from './useVThoughtLine'
+import {
+  onCollapseAfterLeave,
+  onCollapseBeforeLeave,
+  onCollapseLeave,
+  onExpandAfterEnter,
+  onExpandEnter,
+} from '../../_shared/collapseTransition'
 import type { VThoughtLineProps } from './VThoughtLine.types'
+import './VThoughtLine.scss'
 
 const props = withDefaults(defineProps<VThoughtLineProps>(), {
   label: 'Thinking',
@@ -32,7 +40,15 @@ const vm = useVThoughtLine(props, emit)
       @click="vm.toggleExpanded"
     >
       <span class="v-thought-line__glyph" data-test-id="v-thought-line-glyph" aria-hidden="true">
-        <VIcon :icon="vm.config.value.glyphIcon" size="sm" />
+        <VSpinner
+          v-if="vm.isThinking.value"
+          size="xs"
+          variant="circular"
+          inherit-color
+          label=""
+          decorative
+        />
+        <VIcon v-else :icon="vm.config.value.glyphIcon" size="sm" />
       </span>
       <span class="v-thought-line__label" data-test-id="v-thought-line-label">
         {{ vm.summaryLabel.value }}
@@ -54,7 +70,16 @@ const vm = useVThoughtLine(props, emit)
       </span>
     </VButton>
 
-    <Transition name="v-thought-line-trace">
+    <Transition
+      name="v-thought-line-trace"
+      @enter="onExpandEnter"
+      @after-enter="onExpandAfterEnter"
+      @enter-cancelled="onExpandAfterEnter"
+      @before-leave="onCollapseBeforeLeave"
+      @leave="onCollapseLeave"
+      @after-leave="onCollapseAfterLeave"
+      @leave-cancelled="onCollapseAfterLeave"
+    >
       <div
         v-if="vm.expanded.value && vm.config.value.steps.length > 0"
         :id="vm.traceId"

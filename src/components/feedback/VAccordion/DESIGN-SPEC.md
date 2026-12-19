@@ -17,9 +17,9 @@ Accordion para progressive disclosure em FAQs, painéis de definições e conte�
 - `variant`: `default`, `divided`, `bordered` ou `leading-icon`.
 - `size`: `sm`, `md` (default) ou `lg`.
 - `attached`: `boolean`, `false` por defeito. Modo empilhado: remove o espaçamento entre itens e compartilha uma linha de 1px; cantos arredondados só nas pontas. O modo espaçado segue como padrão.
-- `disabled`, `loading` e `ariaLabel`.
+- `disabled` e `ariaLabel`.
 
-`VAccordionItem` aceita `id`, `value`, `title`, `disabled`, `loading` e `ariaLabel`. O slot default é o corpo; `title` substitui o texto do título e `icon` fornece o visual leading na variante `leading-icon`.
+`VAccordionItem` aceita `id`, `value`, `title`, `disabled` e `ariaLabel`. O slot default é o corpo; `title` substitui o texto do título e `icon` fornece o visual leading na variante `leading-icon`.
 
 Eventos:
 
@@ -30,7 +30,7 @@ Eventos:
 
 Cada item contém:
 
-1. Trigger nativo `<button>` de largura total, com indicador esquerdo ou ícone leading.
+1. Trigger nativo `<button>` de largura total, com ícone leading opcional.
 2. Título do item.
 3. Indicador chevron à direita.
 4. Região de conteúdo expandível, ligada por `aria-controls`/`aria-labelledby`.
@@ -50,33 +50,34 @@ O painel usa grid rows (`0fr → 1fr`) para empurrar os itens seguintes, sem ove
 
 ## Estados
 
-- Default/collapsed: superfície branca e chevrons apontados para a direita.
+- Default/collapsed: superfície `--v-color-surface` e chevron apontado para a direita.
 - Hover: fundo neutro suave no trigger.
 - Focus-visible: anel de foco visível com `--v-focus-ring-width`, `--v-color-focus` e `--v-focus-ring-offset`.
 - Pressed: feedback de fundo mais forte no `:active`.
-- Expanded: fundo `--v-color-primary-50`, chevron esquerdo para baixo e indicador direito para cima.
-- Disabled: trigger nativo desabilitado, sem foco de teclado, com `--v-state-disabled-opacity`.
-- Loading: `aria-busy="true"` e skeleton no painel aberto; o trigger continua disponível para alternar.
+- Expanded: a superfície continua neutra, a borda do item passa a `--v-color-neutral-300` e o chevron aponta para baixo.
+- Disabled: `aria-disabled="true"` no trigger (continua focável, o clique não alterna), com `--v-state-disabled-opacity`.
 
 ## Movimento
 
 | Interação | Propriedade | Token |
 |---|---|---|
-| Hover/pressed | `background`, `color` | `--v-motion-fast`, `--v-ease-out` |
-| Expand/collapse | `grid-template-rows`, `opacity` | `--v-motion-normal`, `--v-ease-out` |
-| Chevron | `transform` | `--v-motion-fast`, `--v-ease-standard` |
+| Hover/pressed | `background`, `color` | `--v-motion-hover` (150ms) no hover, `--v-motion-press` (100ms) no press, `--v-ease-out` |
+| Expand/collapse | `grid-template-rows` | `--v-motion-layout` (250ms), `--v-ease-in-out` |
+| Expand | `opacity` | `--v-motion-normal` (200ms), `--v-ease-out`, atraso `--v-motion-stagger-tight` (40ms) |
+| Collapse | `opacity` | `--v-motion-exit` (150ms), `--v-ease-in` |
+| Chevron e conteúdo | `transform` | `--v-motion-layout` (250ms), `--v-ease-in-out` |
 
-`prefers-reduced-motion: reduce` neutraliza as transições do item, trigger, chevrons e painel.
+`prefers-reduced-motion: reduce` neutraliza as transições do item, trigger, chevron, painel e conteúdo.
 
 ## Acessibilidade e teclado
 
-Triggers nativos expõem `aria-expanded`, `aria-controls` e `aria-disabled`; painéis expõem `role="region"`, `aria-labelledby` e `aria-hidden`. `Enter`/`Space` usam a ativação nativa do botão. `ArrowUp`, `ArrowDown`, `ArrowLeft`, `ArrowRight`, `Home` e `End` movem o foco entre triggers habilitados.
+Triggers nativos expõem `aria-expanded`, `aria-controls` e `aria-disabled`; painéis expõem `role="region"`, `aria-labelledby` e `aria-hidden`. `Enter`/`Space` usam a ativação nativa do botão. `ArrowUp`, `ArrowDown`, `ArrowLeft`, `ArrowRight`, `Home` e `End` movem o foco entre os triggers do grupo.
 
-IDs estáveis de teste incluem `v-accordion`, `accordion-item-{id}`, `accordion-trigger-{id}`, `accordion-panel-{id}`, `accordion-title`, `accordion-indicator`, `accordion-leading-icon` e `accordion-skeleton`.
+IDs estáveis de teste incluem `v-accordion`, `accordion-item-{id}`, `accordion-trigger-{id}`, `accordion-panel-{id}`, `accordion-title`, `accordion-indicator`, `accordion-leading-icon` e `accordion-content`.
 
 ## Tokens
 
-Não foi criado token compartilhado novo. A implementação usa os tokens já disponíveis: cores de superfície, texto, neutros e primary; `--v-space-*`; `--v-radius-*`; `--v-border-width*`; `--v-shadow-sm`; `--v-font-*`; `--v-motion-*`; `--v-ease-*`; e estados de disabled/pressed. Os nomes `--v--accordion-*` do poster são representados pelo token semântico existente mais próximo, respeitando a restrição de não editar `src/tokens`.
+Não foi criado token compartilhado novo. A implementação usa os tokens já disponíveis: cores de superfície, texto, neutros e primary; `--v-space-*`; `--v-radius-*`; `--v-border-width*`; `--v-font-*`; `--v-motion-*`; `--v-ease-*`; e estados de disabled/pressed. Os nomes `--v--accordion-*` do poster são representados pelo token semântico existente mais próximo, respeitando a restrição de não editar `src/tokens`.
 
 ## Validação
 

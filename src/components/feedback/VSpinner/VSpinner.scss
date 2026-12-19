@@ -108,7 +108,7 @@
   }
 
   &--spinning &__dot {
-    animation: v-spinner-dot var(--v-spinner-dots-duration) ease-in-out infinite;
+    animation: v-spinner-dot var(--v-spinner-dots-duration) var(--v-ease-in-out) infinite;
 
     &:nth-child(2) {
       animation-delay: calc(var(--v-spinner-dots-duration) * 0.12);
@@ -165,7 +165,9 @@
   &__lattice-cell {
     border-radius: var(--v-checkbox-link-focus-radius);
     background: color-mix(in srgb, var(--v-spinner-indicator-color) 30%, transparent);
-    animation: v-spinner-lattice-pulse var(--v-motion-spin-duration) ease-in-out infinite;
+    animation: v-spinner-lattice-pulse var(--v-motion-spin-duration) var(--v-ease-in-out) infinite;
+    // Onda por coluna: o índice vem do template, o passo vem do token.
+    animation-delay: calc(var(--v-spinner-cell-col, 0) * var(--v-motion-stagger-normal));
   }
 
   &__lattice-resolved {
@@ -222,10 +224,34 @@
   }
 }
 
-// prefers-reduced-motion: sem bloco aqui. O spinner continua girando, e a
-// duração reduzida vem do próprio token --v-motion-spin-duration, que em
-// reduced-motion vale --v-motion-ambient, que é mais LENTO que o normal.
-// Nunca mais rápido que o normal: o spec garante isso.
+@keyframes v-spinner-fade {
+
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+// prefers-reduced-motion: o anel continua girando, e a duração reduzida vem do
+// próprio token --v-motion-spin-duration, que em reduced-motion vale
+// --v-motion-ambient, que é mais LENTO que o normal. Nunca mais rápido que o
+// normal: o spec garante isso.
+// Dots e lattice deixam de pular e de escalar: sobra só um pulso de opacidade,
+// no mesmo ritmo lento, para o "carregando" continuar legível sem deslocamento.
+@media (prefers-reduced-motion: reduce) {
+  .v-spinner--spinning .v-spinner__dot,
+  .v-spinner__lattice-cell {
+    animation-name: v-spinner-fade;
+  }
+
+  .v-spinner--spinning .v-spinner__dot--center {
+    transform: none;
+  }
+}
 
 @media (forced-colors: active) {
   .v-spinner__track {

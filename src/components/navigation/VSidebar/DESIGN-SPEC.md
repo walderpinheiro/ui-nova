@@ -36,7 +36,7 @@ Tamanhos (3 presets por largura):
 
 | Tamanho | Largura | Uso |
 |---|---|---|
-| Rail | 64px | Só ícones |
+| Rail | 56px | Só ícones (2x o eixo dos ícones: o ícone não anda ao recolher) |
 | Standard (default) | 240px (default) | Uso cotidiano |
 | Wide | 320px | Layouts espaçosos |
 
@@ -49,7 +49,7 @@ Fileira States (6 células): Collapsed (rail com 3 ícones), Hover item (linha c
 | Default/Collapsed | Rail ou linhas neutras |
 | Hover | Fundo `--v-sidebar-item-hover-bg` |
 | Focus | Anel de foco visível + fundo claro |
-| Active | Fundo `--v-sidebar-item-active-bg`, texto/ícone brand |
+| Active | Fundo `--v-sidebar-item-active-bg` (cinza neutro), texto/ícone em `--v-sidebar-item-active-color` (cor do texto, sem a primária) |
 | Expanded | Filhos visíveis, chevron para baixo |
 | Disabled | Opacidade reduzida, sem interação |
 
@@ -65,7 +65,7 @@ Loading: sem estado de loading na imagem.
 ## 6) Motion (durações, easing, transições, cruzando com tokens --v-motion-*/--v-ease-*)
 
 - Documentado: "Expands and collapses with a **200ms ease-out** animation." Diagrama mostra rail → intermediário → expandido.
-- Cruzamento com DESIGN.md: 200ms dentro da faixa 100–300ms (entre `--v-motion-normal: 160ms` e `--v-motion-slow: 300ms`); easing → `--v-ease-out` (standard `--v-ease-standard: cubic-bezier(.2,.8,.2,1)`); animar largura via `transform` (scaleX/translate) / `opacity` dos labels, fade dos filhos; `prefers-reduced-motion` zera.
+- Cruzamento com os tokens: `--v-sidebar-motion-collapse` vale `--v-motion-layout` (250ms), com `--v-ease-out` (`cubic-bezier(.23,1,.32,1)`); a largura e o padding animam direto, os textos entram por `opacity` só ao expandir, e submenus e grupos abrem por `grid-template-rows` + `opacity`; `prefers-reduced-motion` zera.
 
 ## 7) Acessibilidade observada
 
@@ -85,7 +85,7 @@ Loading: sem estado de loading na imagem.
 
 ## 9) Revisão 2026-10 — menu multi-nível, acordeão e scroll
 
-Referências: Linear / Vercel / "Starline AI" (dark) / "Locally inc." (light) / "CareOps". Itens 32–36px (token 34px), raio 8px, label 13px/500, ícones 16px muted, hover discreto, **sem barra lateral no item ativo**.
+Referências: Linear / Vercel / "Starline AI" (dark) / "Locally inc." (light) / "CareOps". Itens de 30px (token `--v-sidebar-item-height`), raio 8px, label 13px/500, ícones 16px muted, hover discreto, **sem barra lateral no item ativo**.
 
 ### API
 
@@ -97,10 +97,10 @@ Referências: Linear / Vercel / "Starline AI" (dark) / "Locally inc." (light) / 
 | `searchShortcut` | `'⌘K'` | Dica `<kbd>` à direita do campo (vira botão limpar quando há texto). |
 | `expandedSections` | — | `v-model:expanded-sections` + `section-toggle` continuam funcionando. |
 
-`VSidebarItem` (qualquer profundidade): `children`, `type: 'item' \| 'heading' \| 'group'`, `collapsible` (grupos, padrão `true`), `defaultOpen`, `badge`, `badgeTone: 'primary'`, `tag` (ex.: "Soon"), `iconColor` (quadrado colorido 14px), `disabled`, `href` (renderiza `<a>`; `to` apenas resolve o item, sem âncora).
+`VSidebarItem` (qualquer profundidade): `children`, `type: 'item' \| 'heading' \| 'group'`, `collapsible` (grupos, padrão `true`), `defaultOpen`, `badge`, `badgeTone: 'primary'`, `tag` (ex.: "Soon"), `meta` (texto curto no fim da linha), `shortcut` (atalho no fim da linha), `iconColor` (quadrado colorido 14px), `disabled`, `href` (renderiza `<a>`; `to` apenas resolve o item, sem âncora).
 
 - `heading` = legenda plana não colapsável (compatível). Pode aparecer dentro de submenus; é pulada pelo teclado.
-- `group` = cabeçalho de seção (11px, 600, uppercase, `letter-spacing: .06em`) com chevron; `children` renderizados sem indentação extra. Em modo rail vira divisor fino.
+- `group` = cabeçalho de seção (12px, peso 500, sem caixa alta nem tracking) com chevron; `children` renderizados sem indentação extra. Em modo rail vira divisor fino.
 
 Slots: `header` (`{ collapsed, toggle }`, substitui a marca — workspace switcher), `before-nav` (abaixo da busca), `after-nav` (card promo, fora do scroll), `footer`, `item-trailing` (`{ item }`, antes do chevron).
 
@@ -112,7 +112,7 @@ Nav: `overflow-y:auto; overscroll-behavior:contain; scrollbar-gutter:stable`, sc
 
 ### Multi-nível
 
-Recursivo (`VSidebarNode.vue`). Cada `li` expõe `--v-sidebar-depth`. Submenus têm guia vertical de 1px (`--v-sidebar-guide`) alinhada ao centro do ícone do pai. Expand/collapse com `<Transition>` + `grid-template-rows: 0fr → 1fr` (200ms, `--v-ease-out`), chevron gira por `transform`. Ancestrais do item ativo ganham `v-sidebar__item--contains-active` (label em `--v-color-text`).
+Recursivo (`VSidebarNode.vue`). Cada `li` expõe `--v-sidebar-depth`. Submenus têm um conector de 1px (`--v-sidebar-guide`) que desce do centro do ícone do pai e dobra, com canto arredondado, até cada filho. Expand/collapse com `<Transition>` + `grid-template-rows: 0fr → 1fr` (250ms, `--v-ease-out`), chevron gira por `transform`. Ancestrais do item ativo ganham `v-sidebar__item--contains-active` (label em `--v-color-text`).
 
 ### Teclado / ARIA
 
@@ -124,4 +124,4 @@ Somente ícones com `title` nativo; clicar em um pai com filhos expande a sideba
 
 ### Tokens novos / ajustados
 
-`--v-sidebar-guide`, `--v-sidebar-caption-color`, `--v-sidebar-search-bg`, `--v-sidebar-scrollbar-thumb`, `--v-sidebar-fade-size`, `--v-sidebar-accent` (ícone ativo). Light: hover = `neutral-100`; item height 34px, label 13px, ícone 16px, busca 32px. Dark definidos em `v-tokens-dark`.
+`--v-sidebar-guide`, `--v-sidebar-caption-color`, `--v-sidebar-search-bg`, `--v-sidebar-scrollbar-thumb`, `--v-sidebar-fade-size`, `--v-sidebar-accent` (ícone ativo). Light: hover = `neutral-100`; item height 30px, label 13px, ícone 16px, busca 30px. Dark definidos em `v-tokens-dark`.

@@ -1,13 +1,14 @@
 <script setup lang="ts">
-import './VSegmentedControl.scss'
 import { VIcon } from '../../primitives/VIcon'
 import { useVSegmentedControl } from './useVSegmentedControl'
 import type { VSegmentedControlProps } from './VSegmentedControl.types'
 import { V_MOTION_DEFAULT } from '../../../motion/types'
+import './VSegmentedControl.scss'
 
 const props = withDefaults(defineProps<VSegmentedControlProps>(), {
   size: 'md',
   variant: 'default',
+  tone: 'primary',
   disabled: false,
   fullWidth: false,
   motion: V_MOTION_DEFAULT,
@@ -56,6 +57,13 @@ const { trackRef } = vm
           data-test-id="v-segmented-control-label"
         >
           {{ item.label }}
+        </span>
+        <span
+          v-if="item.count !== undefined && item.count !== ''"
+          class="v-segmented-control__count"
+          data-test-id="v-segmented-control-count"
+        >
+          {{ item.count }}
         </span>
       </button>
     </div>

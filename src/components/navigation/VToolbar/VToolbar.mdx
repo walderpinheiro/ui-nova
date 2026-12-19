@@ -11,11 +11,29 @@ Barra de ações compacta para fluxos de produtividade — agrupa ícones, divis
 ## Uso
 ```vue
 <script setup lang="ts">
-import { VToolbar } from 'vueui-nova-kit'
+import { ref } from 'vue'
+import { VToolbar, VToolbarButton, VToolbarDivider, VToolbarGroup, VToolbarSpacer } from 'vueui-nova-kit'
+
+const negrito = ref(false)
+const maisAcoes = [
+  { value: 'duplicar', label: 'Duplicar', icon: 'duplicate' },
+  { value: 'baixar', label: 'Baixar em PDF', icon: 'download' },
+]
 </script>
 
 <template>
-  <VToolbar size="md" variant="default" aria-label="Document actions" />
+  <VToolbar aria-label="Ações do documento">
+    <VToolbarGroup aria-label="Histórico">
+      <VToolbarButton icon="undo" aria-label="Desfazer" />
+      <VToolbarButton icon="redo" aria-label="Refazer" />
+    </VToolbarGroup>
+    <VToolbarDivider />
+    <VToolbarButton variant="toggle" icon="bold" aria-label="Negrito" :active="negrito" @click="negrito = !negrito" />
+    <VToolbarButton icon="link" aria-label="Inserir link" />
+    <VToolbarSpacer />
+    <VToolbarButton variant="primary" icon="save" label="Salvar" />
+    <VToolbarButton icon="more-h" aria-label="Mais ações" :menu="maisAcoes" />
+  </VToolbar>
 </template>
 ```
 Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variação tem uma story com o código ("Show code").
@@ -25,16 +43,16 @@ Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variaç�
 ## Props
 <Controls />
 ## Anatomy
-Container (`VToolbar`) → Group (`VToolbarGroup`) → Icon actions (`VToolbarButton`) → Divider (`VToolbarDivider`) → Spacer (`VToolbarSpacer`) → Primary action → Overflow menu (`VToolbarButton` + `:menu`).
+Container (`VToolbar`) → Group (`VToolbarGroup`) → Icon actions (`VToolbarButton`) → Divider (`VToolbarDivider`) → Spacer (`VToolbarSpacer`) → Primary action → Overflow menu (`VToolbarButton` + `:menu`). Em largura estreita, os grupos quebram para a linha de baixo em vez de sair do contêiner.
 ## States
-Default · Hover (fade + slide-up 120ms) · Focus-visible · Pressed (scale 0.98, 100ms) · Active/toggle · Disabled · Loading no container.
+Default · Hover (fundo neutro, sem levantar) · Focus-visible · Pressed (scale 0.98, 100ms) · Active/toggle · Menu aberto · Disabled · Loading no container.
 ## Motion
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Hover | background/transform | 120ms | out |
-| Press | transform | 100ms | standard |
-| Focus | outline | 120ms | out |
-
-Respeitar `prefers-reduced-motion`.
+| Hover | background, color | 150ms | ease-out |
+| Press | transform (0.98) | 100ms | ease-out |
+| Abrir overflow | opacity, transform | 180ms | ease-out |
+| Fechar overflow | opacity, transform | 120ms | ease-in |
+| Disabled / loading | opacity | 150ms | ease-out |
 ## Accessibility
 `role="toolbar"` no container; `role="group"` nos grupos; `role="separator"` nas divisórias; `aria-label` em botões icon-only; ArrowLeft/Right/Home/End entre botões; Enter/Space ativam; overflow com `aria-expanded` + `role="menu"`.

@@ -1,4 +1,4 @@
-import { computed, onBeforeUnmount, ref, useId, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import {
   addMonths,
   formatDate,
@@ -29,7 +29,6 @@ const EMPTY_RANGE: VDateRangeValue = { start: null, end: null }
 
 export function useVDateRangePicker(props: VDateRangePickerProps, emit: VDateRangePickerEmit) {
   const config = computed(() => mountVDateRangePicker(props))
-  const generatedId = useId()
   const triggerRef = ref<HTMLElement | null>(null)
   const panelRef = ref<HTMLElement | null>(null)
   const open = ref(false)

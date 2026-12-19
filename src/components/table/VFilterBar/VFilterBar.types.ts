@@ -39,3 +39,13 @@ export interface VFilterBarProps {
   title?: string
   dataTestId?: string
 }
+
+export type VFilterBarEmits = {
+  'update:search': [value: string]
+  'update:filters': [value: Record<string, string>]
+  'update:dateRange': [value: string]
+  'update:chips': [value: VFilterChip[]]
+  change: []
+  clear: []
+  'chip-remove': [id: string]
+}

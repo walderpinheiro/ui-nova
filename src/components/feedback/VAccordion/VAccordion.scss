@@ -19,16 +19,15 @@ $v-accordion-breakpoint-sm: 640px;
     border: var(--v-border-width) solid var(--v-color-border);
     border-radius: var(--v-radius-md);
     transition:
-      background var(--v-motion-fast) var(--v-ease-out),
-      border-color var(--v-motion-fast) var(--v-ease-standard),
-      box-shadow var(--v-motion-fast) var(--v-ease-standard);
+      background var(--v-motion-hover) var(--v-ease-out),
+      border-color var(--v-motion-hover) var(--v-ease-out);
 
     & + & { margin-top: var(--v-space-2); }
 
+    // Aberto: a superfície continua neutra; o que diz "aberto" é o chevron e o conteúdo.
+    // A borda só firma um degrau para o item aberto se destacar dos vizinhos.
     &--expanded {
-      background: var(--v-color-primary-50);
-      border-color: var(--v-color-primary-200);
-      box-shadow: var(--v-shadow-sm);
+      border-color: var(--v-color-neutral-300);
     }
 
     &--disabled {
@@ -61,21 +60,9 @@ $v-accordion-breakpoint-sm: 640px;
       z-index: 1;
     }
 
-    &[aria-expanded='true'] {
-      color: var(--v-color-primary-text);
-    }
-
     &[aria-disabled='true'] {
       cursor: not-allowed;
     }
-  }
-
-  .v-accordion__item--expanded > .v-accordion__trigger {
-    &:hover:not([aria-disabled='true']) {
-      background-color: var(--v-color-primary-100);
-    }
-
-    @include v-pressed(var(--v-color-primary-200), false);
   }
 
   &__leading-icon,
@@ -99,9 +86,10 @@ $v-accordion-breakpoint-sm: 640px;
     margin-left: auto;
   }
 
-  // Único chevron por item: rotaciona de -90deg (fechado) para 0deg (aberto).
+  // Único chevron por item: rotaciona de -90deg (fechado) para 0deg (aberto),
+  // no mesmo tempo e curva da altura do painel (os dois se movem juntos).
   &__chevron-icon {
-    transition: transform var(--v-motion-fast) var(--v-ease-standard);
+    transition: transform var(--v-motion-layout) var(--v-ease-in-out);
   }
 
   &__chevron-icon--indicator {
@@ -113,16 +101,24 @@ $v-accordion-breakpoint-sm: 640px;
   }
 
   // Abrir/fechar: grid-template-rows 0fr↔1fr (sem JS de altura).
+  // A altura é "mover o que já está na tela": layout + ease-in-out.
+  // Fechando, o conteúdo some primeiro (exit, ease-in) e a altura recolhe em seguida.
   &__panel-wrap {
     display: grid;
     grid-template-rows: 0fr;
     opacity: 0;
-    transition: grid-template-rows var(--v-motion-normal) var(--v-ease-out), opacity var(--v-motion-normal) var(--v-ease-out);
+    transition:
+      grid-template-rows var(--v-motion-layout) var(--v-ease-in-out),
+      opacity var(--v-motion-exit) var(--v-ease-in);
   }
 
+  // Abrindo, o conteúdo entra um instante depois da altura começar a crescer.
   &__item--expanded &__panel-wrap {
     grid-template-rows: 1fr;
     opacity: 1;
+    transition:
+      grid-template-rows var(--v-motion-layout) var(--v-ease-in-out),
+      opacity var(--v-motion-normal) var(--v-ease-out) var(--v-motion-stagger-tight);
   }
 
   &__panel-clip {
@@ -143,14 +139,19 @@ $v-accordion-breakpoint-sm: 640px;
   }
 
   &__item--expanded &__panel {
-    border-top-color: color-mix(in srgb, var(--v-color-primary-200) 80%, var(--v-color-border));
-    // o fundo do item aberto é tingido (primary-50): o texto secundário escurece para manter 4.5:1
-    color: color-mix(in srgb, var(--v-color-text-muted) 70%, var(--v-color-text));
+    border-top-color: var(--v-color-border);
   }
 
+  // O conteúdo desce os últimos px junto com a altura (em reduced-motion o offset é 0).
   &__content {
     @apply block;
     padding: var(--v-space-3) var(--v-space-8) var(--v-space-4);
+    transform: translateY(calc(-1 * var(--v-overlay-offset)));
+    transition: transform var(--v-motion-layout) var(--v-ease-in-out);
+  }
+
+  &__item--expanded &__content {
+    transform: none;
   }
 
   &__actions {
@@ -195,7 +196,7 @@ $v-accordion-breakpoint-sm: 640px;
 
       &:last-child { border-bottom: 0; }
 
-      &--expanded { border-bottom-color: var(--v-color-primary-200); }
+      &--expanded { border-bottom-color: var(--v-color-border); }
     }
 
     .v-accordion__item + .v-accordion__item { margin-top: 0; }
@@ -214,7 +215,7 @@ $v-accordion-breakpoint-sm: 640px;
       box-shadow: none;
       background: transparent;
 
-      &--expanded { background: var(--v-color-primary-50); }
+      &--expanded { background: transparent; }
     }
 
     .v-accordion__item + .v-accordion__item {
@@ -270,7 +271,12 @@ $v-accordion-breakpoint-sm: 640px;
   .v-accordion__item,
   .v-accordion__trigger,
   .v-accordion__chevron-icon,
-  .v-accordion__panel-wrap {
+  .v-accordion__panel-wrap,
+  .v-accordion__content {
     transition: none;
+  }
+
+  .v-accordion__content {
+    transform: none;
   }
 }

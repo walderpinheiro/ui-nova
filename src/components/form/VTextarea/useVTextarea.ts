@@ -88,11 +88,30 @@ export function useVTextarea(props: VTextareaProps, emit: VTextareaEmit) {
     style: { resize: config.value.autoResize ? 'none' : config.value.resize },
   }))
 
+  // Folga acima de --v-motion-normal (200ms) para devolver o overflow depois da transição.
+  const HEIGHT_SETTLE_MS = 260
+  let overflowTimer: number | undefined
+
   const adjustHeight = () => {
     if (!config.value.autoResize || !textareaRef.value) return
     const el = textareaRef.value
+    // Mede com a transição desligada e volta à altura anterior antes de ir para a nova:
+    // sem isso o `height: auto` intermediário mata a transição de altura do CSS.
+    const previous = el.style.height
+    el.style.transition = 'none'
     el.style.height = 'auto'
-    el.style.height = `${el.scrollHeight}px`
+    const next = `${el.scrollHeight}px`
+    el.style.height = previous
+    void el.offsetHeight
+    el.style.transition = ''
+    if (next === previous) return
+    // Enquanto a altura anima, o conteúdo já é maior que a caixa: sem isso a barra de rolagem pisca.
+    el.style.overflowY = 'hidden'
+    el.style.height = next
+    window.clearTimeout(overflowTimer)
+    overflowTimer = window.setTimeout(() => {
+      el.style.overflowY = ''
+    }, HEIGHT_SETTLE_MS)
   }
 
   const onInput = (event: Event) => {

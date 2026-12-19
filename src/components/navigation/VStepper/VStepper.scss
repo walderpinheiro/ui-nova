@@ -9,6 +9,8 @@
   width: 100%;
   color: var(--v-color-text);
   font-family: var(--v-font-family-sans);
+  // Linha das etapas concluídas: verde de status, sólido.
+  --v-stepper-line-done: var(--v-color-success-base);
 
   &--disabled,
   &[aria-disabled='true'] {
@@ -75,22 +77,42 @@
     font-weight: var(--v-font-weight-semibold);
 
     &:hover:not(:disabled) {
-      border-color: var(--v-color-primary-200);
-      color: var(--v-color-primary-text);
+      border-color: var(--v-color-neutral-300);
+      color: var(--v-color-text);
       background: var(--v-color-surface);
     }
 
+    // Atual: anel na cor da marca (indicador de posição), sem preencher. O número fica em tinta.
     &.v-stepper__marker--current {
       border-color: var(--v-color-primary);
-      background: var(--v-color-primary);
-      color: var(--v-color-on-primary);
+      box-shadow: inset 0 0 0 var(--v-border-width) var(--v-color-primary);
+      background: var(--v-color-surface);
+      color: var(--v-color-text);
     }
 
+    // Concluída é status: círculo verde suave com o check, sem contorno.
     &.v-stepper__marker--completed {
-      border-color: var(--v-color-primary);
-      background: color-mix(in srgb, var(--v-color-primary) 12%, var(--v-color-surface));
-      color: var(--v-color-primary-text);
+      border-color: transparent;
+      background: var(--v-color-success-soft);
+      color: var(--v-color-success-strong);
+
+      &:hover:not(:disabled) {
+        border-color: transparent;
+        background: color-mix(in srgb, var(--v-color-success-base) 22%, var(--v-color-surface));
+        color: var(--v-color-success-strong);
+      }
     }
+  }
+
+  // Em execução: o anel some e o indicador girando ocupa o marcador.
+  &--running &__marker.v-button.v-stepper__marker--current {
+    border-color: var(--v-color-border);
+    box-shadow: none;
+    color: var(--v-color-primary-text);
+  }
+
+  &__running {
+    display: inline-flex;
   }
 
   &__index {
@@ -113,12 +135,27 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    transition: color var(--v-motion-hover) var(--v-ease-out);
   }
 
   &__description {
     font-size: var(--v-font-size-text-small);
     line-height: var(--v-line-height-text-small);
     color: var(--v-color-text-muted);
+  }
+
+  // Dado da etapa (duração, contagem): mono e com algarismos de largura fixa, para não dançar.
+  &__meta {
+    font-family: var(--v-font-family-mono);
+    font-size: var(--v-font-size-caption);
+    line-height: var(--v-line-height-text-small);
+    font-variant-numeric: tabular-nums;
+    color: var(--v-color-text-muted);
+    white-space: nowrap;
+  }
+
+  &__step--upcoming &__meta {
+    opacity: 0.7;
   }
 
   &__step--current &__label {
@@ -137,10 +174,32 @@
     right: calc(-50% + var(--v-space-4));
     height: var(--v-border-width);
     background: var(--v-color-border);
+    border-radius: var(--v-radius-pill);
     pointer-events: none;
 
-    &--completed {
+    // Progresso: a linha cresce da etapa concluída até a próxima (transform, não troca seca
+    // de cor) e recolhe pelo mesmo caminho ao voltar. Cor sólida, sem transparência: linhas
+    // translúcidas escurecem onde se sobrepõem.
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: var(--v-stepper-line-done);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform var(--v-motion-layout) var(--v-ease-in-out);
+    }
+
+    &--completed::after {
+      transform: scaleX(1);
+    }
+
+    // Etapa em andamento: o conector enche na proporção de `progress` (0 a 1), na cor de posição.
+    &--progress::after {
       background: var(--v-color-primary);
+      transform: scaleX(var(--v-stepper-progress, 0));
+      transition: transform var(--v-motion-slow) linear;
     }
   }
 
@@ -161,14 +220,30 @@
     background: var(--v-color-neutral-50);
   }
 
-  &--primary &__marker--current {
-    box-shadow: var(--v-shadow-sm);
+  // Variante `primary`: tudo na cor da marca (atual preenchida, concluída em contorno).
+  &--primary {
+    --v-stepper-line-done: var(--v-color-primary);
+  }
+
+  &--primary &__marker.v-button.v-stepper__marker--current {
+    border-color: var(--v-color-primary);
+    box-shadow: none;
+    background: var(--v-color-primary);
+    color: var(--v-color-on-primary);
+  }
+
+  &--primary &__marker.v-button.v-stepper__marker--completed {
+    border-color: var(--v-color-primary);
+    background: var(--v-color-surface);
+    color: var(--v-color-primary-text);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .v-stepper,
-  .v-stepper__marker {
+  .v-stepper__marker,
+  .v-stepper__label,
+  .v-stepper__connector::after {
     transition: none;
   }
 }

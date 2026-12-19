@@ -69,7 +69,7 @@ export const PaletteList: Story = {
   render: () => ({
     components: { VCommandItem },
     template: `
-      <div role="listbox" style="width:360px;padding:8px;border:1px solid var(--v-color-border);border-radius:12px;background:var(--v-color-surface);">
+      <div role="listbox" style="width:360px;max-width:100%;padding:8px;border:1px solid var(--v-color-border);border-radius:12px;background:var(--v-color-surface);">
         <VCommandItem id="settings" label="Open settings" icon="settings" shortcut="⌘," selected />
         <VCommandItem id="docs" label="View documentation" icon="document" shortcut="⌘D" />
         <VCommandItem id="home" label="Go to dashboard" icon="home" shortcut="⌘H" />
@@ -86,7 +86,7 @@ export const Sizes: Story = {
   render: () => ({
     components: { VCommandItem },
     template: `
-      <div style="display:flex;flex-direction:column;gap:4px;width:360px;">
+      <div style="display:flex;flex-direction:column;gap:4px;width:360px;max-width:100%;">
         <VCommandItem size="sm" label="Small command" icon="search" shortcut="⌘K" />
         <VCommandItem size="md" label="Medium command" icon="search" shortcut="⌘K" selected />
         <VCommandItem size="lg" label="Large command" icon="search" shortcut="⌘K" />
@@ -102,7 +102,7 @@ export const Variants: Story = {
   render: () => ({
     components: { VCommandItem },
     template: `
-      <div style="display:flex;flex-direction:column;gap:4px;width:360px;">
+      <div style="display:flex;flex-direction:column;gap:4px;width:360px;max-width:100%;">
         <VCommandItem variant="default" label="Default item" icon="bolt" shortcut="⌘1" />
         <VCommandItem variant="primary" label="Primary accent" icon="plus" shortcut="⌘2" selected />
         <VCommandItem variant="subtle" label="Subtle item" icon="clock" shortcut="⌘3" />

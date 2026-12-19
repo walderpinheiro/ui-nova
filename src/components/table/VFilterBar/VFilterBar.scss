@@ -1,5 +1,10 @@
+@use '../../_shared/interactive' as *;
+
 .v-filter-bar {
   @apply flex w-full flex-col gap-3 rounded-xl border p-4;
+  // As regras de tela estreita olham a largura da própria barra, não a da janela.
+  container-type: inline-size;
+  min-width: 0;
   background: var(--vf-bg);
   border-color: var(--vf-border);
 
@@ -32,21 +37,39 @@
     gap: var(--v-space-3);
   }
 
+  // Linha que quebra: a busca ocupa o que sobra e os selects descem para a linha de baixo quando
+  // não cabem. Antes era um grid com colunas de largura mínima fixa, que não quebrava e empurrava
+  // os selects para fora do cartão em telas estreitas.
   &__controls-primary {
-    display: grid;
-    grid-template-columns: minmax(260px, 1fr) repeat(auto-fit, minmax(150px, 180px));
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
     gap: var(--v-space-3);
-    align-items: end;
   }
 
   &__controls-secondary {
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-end;
     gap: var(--v-space-3);
   }
 
   &__search,
   &__select,
+  &__date-range {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  &__search {
+    flex: 3 1 16rem;
+  }
+
+  &__select {
+    flex: 1 1 9.5rem;
+    max-width: 14rem;
+  }
+
   &__date-range {
     min-width: 0;
   }
@@ -61,10 +84,21 @@
   }
 
   &__chips {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: var(--v-space-2);
+
+    // Chips entram/saem com fade + leve escala; os vizinhos (e o "Clear all") deslizam para o lugar.
+    // Aninhado no bloco para vencer a transição própria do VBadge/VButton.
+    @include v-list-transition('v-filter-bar-chip', 0px, 0.9);
+
+    // Quem sai deixa o fluxo para o FLIP dos demais começar na hora.
+    > .v-filter-bar-chip-leave-active {
+      position: absolute;
+      pointer-events: none;
+    }
   }
 
   &__clear {
@@ -73,5 +107,40 @@
 
   &__footer {
     @apply flex flex-wrap items-center gap-2 text-text-small text-neutral-500;
+  }
+
+  // Enquanto uma busca carrega, a contagem antiga recua em vez de parecer definitiva.
+  &__results {
+    transition: opacity var(--v-motion-normal) var(--v-ease-out);
+
+    &--loading {
+      opacity: 0.55;
+    }
+  }
+}
+
+// Barra estreita (celular, coluna lateral): a busca fica com a linha inteira e os selects dividem a de baixo.
+@container (max-width: 34rem) {
+  .v-filter-bar__search {
+    flex-basis: 100%;
+  }
+
+  .v-filter-bar__select {
+    flex-basis: calc(50% - var(--v-space-3));
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v-filter-bar__results,
+  .v-filter-bar__chips > .v-filter-bar-chip-enter-active,
+  .v-filter-bar__chips > .v-filter-bar-chip-leave-active,
+  .v-filter-bar__chips > .v-filter-bar-chip-move {
+    transition: none;
+  }
+
+  .v-filter-bar__chips > .v-filter-bar-chip-enter-from,
+  .v-filter-bar__chips > .v-filter-bar-chip-leave-to {
+    transform: none;
   }
 }

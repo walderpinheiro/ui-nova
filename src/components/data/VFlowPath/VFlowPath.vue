@@ -1,11 +1,11 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import './VFlowPath.scss'
 import botIcon from '@iconify-icons/keyline-icons/bot'
 import { VIcon } from '../../primitives/VIcon'
 import { VBadge } from '../../feedback/VBadge'
 import { mountVFlowPath } from './mountVFlowPath'
 import type { VFlowPathProps } from './VFlowPath.types'
+import './VFlowPath.scss'
 
 const props = withDefaults(defineProps<VFlowPathProps>(), {
   animated: true,
@@ -18,7 +18,11 @@ const config = computed(() => mountVFlowPath(props))
   <div class="v-flow-path" :class="{ 'v-flow-path--animated': animated }" :data-test-id="dataTestId ?? 'v-flow-path'">
     <ol class="v-flow-path__list" :aria-label="ariaLabel">
       <template v-for="segment in config.segments" :key="segment.key">
-        <li v-if="segment.kind === 'node'" class="v-flow-path__node" data-test-id="v-flow-path-node">
+        <li
+          v-if="segment.kind === 'node'"
+          class="v-flow-path__node"
+          data-test-id="v-flow-path-node"
+        >
           <slot name="node" :node="segment.node" :index="segment.index">
             <span class="v-flow-path__node-icon" aria-hidden="true">
               <VIcon :icon="segment.node.icon ?? botIcon" size="sm" />

@@ -18,6 +18,11 @@ export interface VTreeNavigationFlatNode {
   hasChildren: boolean
   isExpanded: boolean
   parentKey: string | null
+  /**
+   * Conectores da árvore, um por nível de recuo (tamanho = depth). `true` = a linha
+   * daquele nível continua abaixo desta linha (o ancestral, ou o próprio nó, tem irmãos depois).
+   */
+  trail?: boolean[]
 }
 
 export interface VTreeNavigationProps {

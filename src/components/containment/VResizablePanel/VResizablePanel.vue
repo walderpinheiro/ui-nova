@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import './VResizablePanel.scss'
 import { VIcon } from '../../primitives/VIcon'
 import { VBadge } from '../../feedback/VBadge'
 import { VSpinner } from '../../feedback/VSpinner'
@@ -7,6 +6,7 @@ import { VTooltip } from '../../feedback/VTooltip'
 import { VButton } from '../../form/VButton'
 import { useVResizablePanel } from './useVResizablePanel'
 import type { VResizablePanelEmits, VResizablePanelProps } from './VResizablePanel.types'
+import './VResizablePanel.scss'
 
 const props = withDefaults(defineProps<VResizablePanelProps>(), {
   size: 'md',
@@ -47,8 +47,9 @@ const vm = useVResizablePanel(props, emit)
       </div>
     </div>
 
-    <div class="v-resizable-panel__edge" data-test-id="v-resizable-panel-edge" aria-hidden="true">
-      <span class="v-resizable-panel__limit v-resizable-panel__limit--min" data-test-id="v-resizable-panel-min" />
+    <!-- O handle (role=separator, focável) vive aqui: só as marcas min/max são decorativas. -->
+    <div class="v-resizable-panel__edge" data-test-id="v-resizable-panel-edge">
+      <span class="v-resizable-panel__limit v-resizable-panel__limit--min" data-test-id="v-resizable-panel-min" aria-hidden="true" />
       <VTooltip
         class="v-resizable-panel__handle-anchor"
         content="Drag to resize"
@@ -81,7 +82,7 @@ const vm = useVResizablePanel(props, emit)
           <span v-else class="v-resizable-panel__handle-grip" aria-hidden="true" />
         </div>
       </VTooltip>
-      <span class="v-resizable-panel__limit v-resizable-panel__limit--max" data-test-id="v-resizable-panel-max" />
+      <span class="v-resizable-panel__limit v-resizable-panel__limit--max" data-test-id="v-resizable-panel-max" aria-hidden="true" />
     </div>
 
     <VBadge

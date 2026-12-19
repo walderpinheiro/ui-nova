@@ -15,11 +15,23 @@
   padding: var(--v-sidebar-padding-y) var(--v-sidebar-padding-x);
   position: relative;
   font-family: var(--v-font-family-sans);
+  // Recolher/expandir responde a um clique: ease-out, que já sai andando no primeiro
+  // quadro (ease-in-out fica quase parado no começo e a barra parece atrasada).
   transition:
     width var(--v-sidebar-motion-collapse) var(--v-ease-out),
     padding var(--v-sidebar-motion-collapse) var(--v-ease-out),
     border-radius var(--v-sidebar-motion-collapse) var(--v-ease-out),
     box-shadow var(--v-sidebar-motion-collapse) var(--v-ease-out);
+
+  // Eixo único dos ícones: marca, itens e avatar ficam centrados na mesma vertical,
+  // e o trilho recolhido mede 2x esse eixo. Assim o ícone não anda ao recolher.
+  // (md usa o token --v-sidebar-width-rail; sm e lg recalculam pelo próprio tamanho.)
+  &--sm,
+  &--lg {
+    --v-sidebar-width-rail: calc(
+      2 * (var(--v-sidebar-padding-x) + var(--v-sidebar-item-padding-x)) + var(--v-sidebar-icon-size)
+    );
+  }
 
   // Density scale (sm = compact, md = Starline/Locally refs, lg = CareOps-like).
   &--sm {
@@ -107,6 +119,7 @@
 
   &--floating &__nav,
   &--floating &__search,
+  &--floating &__action,
   &--floating &__user {
     max-height: 40rem;
     opacity: 1;
@@ -122,6 +135,7 @@
 
   &--floating#{&}--collapsed &__nav,
   &--floating#{&}--collapsed &__search,
+  &--floating#{&}--collapsed &__action,
   &--floating#{&}--collapsed &__user {
     max-height: 0;
     opacity: 0;
@@ -164,7 +178,7 @@
   }
 
   &--icons {
-    width: var(--v-sidebar-width-rail);
+    width: calc(var(--v-sidebar-icons-item-size, 40px) + 2 * var(--v-sidebar-padding-x));
     min-height: 0;
     height: auto;
     align-self: flex-start;
@@ -178,7 +192,10 @@
   &__brand {
     display: flex;
     align-items: center;
-    gap: var(--v-sidebar-brand-gap);
+    // O nome da marca cai na coluna dos rótulos dos itens.
+    gap: calc(
+      var(--v-sidebar-item-icon-gap) - (var(--v-sidebar-brand-logo-size) - var(--v-sidebar-icon-size)) / 2
+    );
     margin-bottom: var(--v-sidebar-section-spacing);
     min-height: var(--v-sidebar-item-height);
     padding-right: 0;
@@ -196,6 +213,10 @@
     justify-content: center;
     width: var(--v-sidebar-brand-logo-size);
     height: var(--v-sidebar-brand-logo-size);
+    // Centro da marca = centro dos ícones dos itens (eixo único).
+    margin-left: calc(
+      var(--v-sidebar-item-padding-x) + (var(--v-sidebar-icon-size) - var(--v-sidebar-brand-logo-size)) / 2
+    );
     background: transparent;
     color: var(--v-color-primary-600);
     font-size: var(--v-sidebar-icon-size);
@@ -279,8 +300,8 @@
   }
 
   &__lock[aria-pressed='true'] {
-    color: var(--v-color-primary-600);
-    background: var(--v-color-primary-50);
+    color: var(--v-color-text);
+    background: var(--v-sidebar-item-active-bg);
   }
 
   &--floating &__heading-label {
@@ -314,8 +335,8 @@
     }
 
     &[aria-pressed='true'] {
-      color: var(--v-color-primary-600);
-      background: var(--v-color-primary-50);
+      color: var(--v-color-text);
+      background: var(--v-sidebar-item-active-bg);
     }
   }
 
@@ -331,18 +352,19 @@
     justify-content: center;
     width: var(--v-sidebar-item-height);
     height: var(--v-sidebar-item-height);
-    border: var(--v-border-width) solid var(--v-sidebar-border);
-    border-radius: var(--v-radius-pill);
-    background: var(--v-sidebar-bg);
-    box-shadow: var(--v-shadow-sm);
-    color: var(--v-color-text-muted);
+    // Mesmo desenho de um item do trilho: sem borda nem pílula, só o ícone no eixo.
+    border: 0;
+    border-radius: var(--v-sidebar-item-radius);
+    background: transparent;
+    color: var(--v-sidebar-icon-color);
     cursor: pointer;
     transition:
-      background var(--v-motion-fast) var(--v-ease-standard),
-      transform var(--v-sidebar-motion-collapse) var(--v-ease-out);
+      background-color var(--v-motion-hover) var(--v-ease-out),
+      color var(--v-motion-hover) var(--v-ease-out);
 
     &:hover {
-      background: var(--v-color-primary-50);
+      background: var(--v-sidebar-item-hover-bg);
+      color: var(--v-color-text);
     }
 
     &:focus-visible {
@@ -390,6 +412,7 @@
   }
 
   &--icons &__search,
+  &--icons &__action,
   &--icons &__user {
     display: none;
   }
@@ -398,6 +421,85 @@
     position: static;
     translate: none;
     margin: 0;
+  }
+
+  // Botões só de ícone do sidebar (VButton ghost): o lado vem do sidebar, não da altura do campo sm.
+  // --v-button-h alimenta largura, altura mínima e alvo de toque do VButton de uma vez.
+  & &__lock,
+  & &__brand-expand,
+  & &__collapse-toggle--inline {
+    --v-button-h: 28px;
+  }
+
+  & &__collapse-toggle:not(.v-sidebar__collapse-toggle--inline),
+  & &__user-menu-trigger {
+    --v-button-h: var(--v-sidebar-item-height);
+  }
+
+  &--icons &__collapse-toggle:not(.v-sidebar__collapse-toggle--inline) {
+    --v-button-h: var(--v-sidebar-icons-item-size, 40px);
+  }
+
+  & &__search-icon-button {
+    --v-button-h: var(--v-sidebar-search-height);
+    width: 100%;
+  }
+
+  & &__lock,
+  & &__brand-expand,
+  & &__collapse-toggle,
+  & &__user-menu-trigger {
+    flex-shrink: 0;
+    padding: 0;
+  }
+
+  // ── ação principal ────────────────────────────────────────────────────────
+  // Botão cheio no topo, com o ícone no mesmo eixo dos ícones dos itens e o atalho na ponta.
+  // No trilho recolhido vira um botão só de ícone.
+  &__action {
+    display: flex;
+    flex: none;
+    margin-bottom: var(--v-sidebar-section-spacing);
+  }
+
+  & &__action-button {
+    --v-button-h: var(--v-sidebar-search-height);
+
+    width: 100%;
+    min-width: 0;
+    justify-content: flex-start;
+    gap: var(--v-sidebar-item-icon-gap);
+    padding-inline: var(--v-sidebar-item-padding-x);
+    border-radius: var(--v-sidebar-item-radius);
+
+    .v-button__label {
+      display: flex;
+      flex: 1;
+      align-items: center;
+      gap: var(--v-space-2);
+      min-width: 0;
+    }
+  }
+
+  & &__action-button--rail {
+    justify-content: center;
+    padding-inline: 0;
+  }
+
+  &__action-label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-align: start;
+    text-overflow: ellipsis;
+  }
+
+  &__action-shortcut {
+    flex-shrink: 0;
+    color: color-mix(in srgb, currentcolor 62%, transparent);
+    font-family: var(--v-font-family-mono, monospace);
+    font-size: var(--v-font-size-caption);
+    letter-spacing: 0.06em;
   }
 
   // ── search ────────────────────────────────────────────────────────────────
@@ -413,30 +515,46 @@
     }
   }
 
-  &__search-field {
-    display: flex;
+  // A busca é um VSearchField: a caixa é a do próprio campo (.v-searchfield__control) e a raiz só
+  // ocupa a largura. Antes a raiz também desenhava borda, fundo e altura, e o campo aparecia como
+  // duas caixas, uma deslocada sobre a outra.
+  & &__search-field {
+    --v-searchfield-height: var(--v-sidebar-search-height);
     flex: 1;
-    align-items: center;
-    gap: var(--v-sidebar-item-icon-gap);
     min-width: 0;
-    height: var(--v-sidebar-search-height);
-    padding: 0 var(--v-space-2) 0 var(--v-sidebar-item-padding-x);
-    border: var(--v-border-width) solid var(--v-sidebar-border);
-    border-radius: var(--v-sidebar-item-radius);
-    background: var(--v-sidebar-search-bg);
-    color: var(--v-color-text-muted);
-    cursor: text;
-    transition:
-      border-color var(--v-motion-fast) var(--v-ease-standard),
-      box-shadow var(--v-motion-fast) var(--v-ease-standard);
 
-    &:hover {
-      border-color: var(--v-color-neutral-300);
+    .v-searchfield__control-shell {
+      padding: 0;
     }
 
-    &:focus-within {
-      border-color: var(--v-color-primary);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--v-color-primary-500) 22%, transparent);
+    .v-searchfield__control {
+      gap: var(--v-sidebar-item-icon-gap);
+      // A lupa fica no mesmo eixo dos ícones dos itens (a borda de 1px entra na conta).
+      padding-inline: calc(var(--v-sidebar-item-padding-x) - var(--v-border-width)) var(--v-space-1);
+      border-color: var(--v-sidebar-border);
+      border-radius: var(--v-sidebar-item-radius);
+      background: var(--v-sidebar-search-bg);
+      box-shadow: none;
+
+      &:hover {
+        border-color: var(--v-color-neutral-300);
+        background: var(--v-sidebar-search-bg);
+      }
+
+      &:focus-within {
+        border-color: var(--v-color-primary);
+        box-shadow: 0 0 0 var(--v-field-focus-spread, 3px) color-mix(in srgb, var(--v-color-primary-500) var(--v-field-focus-halo-mix, 24%), transparent);
+      }
+    }
+
+    .v-searchfield__icon {
+      width: var(--v-sidebar-icon-size);
+      height: var(--v-sidebar-icon-size);
+    }
+
+    .v-searchfield__input {
+      min-height: calc(var(--v-sidebar-search-height) - 2 * var(--v-border-width));
+      font-size: var(--v-sidebar-label-size);
     }
   }
 
@@ -597,8 +715,8 @@
       transparent 100%
     );
     transition:
-      --_fade-top var(--v-motion-fast) var(--v-ease-standard),
-      --_fade-bottom var(--v-motion-fast) var(--v-ease-standard);
+      --_fade-top var(--v-motion-fast) var(--v-ease-out),
+      --_fade-bottom var(--v-motion-fast) var(--v-ease-out);
 
     &[data-scroll-top='false'] {
       --_fade-top: var(--v-sidebar-fade-size);
@@ -643,7 +761,6 @@
     line-height: var(--v-sidebar-caption-line-height);
     font-weight: var(--v-sidebar-caption-weight);
     letter-spacing: var(--v-sidebar-caption-tracking);
-    text-transform: uppercase;
     list-style: none;
 
     &:first-child {
@@ -692,7 +809,7 @@
     gap: 2px;
     opacity: 0;
     pointer-events: none;
-    transition: opacity var(--v-motion-fast) var(--v-ease-standard);
+    transition: opacity var(--v-motion-hover) var(--v-ease-out);
 
     @media (hover: none) {
       opacity: 1;
@@ -730,7 +847,6 @@
     font-weight: var(--v-sidebar-caption-weight);
     letter-spacing: var(--v-sidebar-caption-tracking);
     text-align: left;
-    text-transform: uppercase;
     cursor: pointer;
     @include v-interactive-transition;
     @include v-focus-ring(true);
@@ -775,7 +891,7 @@
   &__mark {
     padding: 0 1px;
     border-radius: 3px;
-    background: color-mix(in srgb, var(--v-color-primary-500) 22%, transparent);
+    background: color-mix(in srgb, var(--v-color-text) 12%, transparent);
     color: inherit;
   }
 
@@ -839,7 +955,7 @@
       width: var(--v-sidebar-icon-size);
       height: var(--v-sidebar-icon-size);
       color: var(--v-sidebar-icon-color);
-      transition: color var(--v-motion-fast) var(--v-ease-standard);
+      transition: color var(--v-motion-hover) var(--v-ease-out);
     }
 
     .v-nav-item__icon--swatch {
@@ -847,7 +963,7 @@
       height: 14px;
       margin-inline: 1px;
       border-radius: var(--v-radius-4);
-      color: var(--v-color-on-primary);
+      color: var(--v-color-white);
 
       .v-icon {
         width: 10px;
@@ -871,7 +987,7 @@
 
       .v-icon,
       .v-nav-item__icon:not(.v-nav-item__icon--swatch) {
-        color: var(--v-sidebar-accent);
+        color: var(--v-sidebar-item-active-color);
       }
     }
   }
@@ -970,8 +1086,7 @@
 
   &__sublist {
     position: relative;
-    // guide line sits under the parent icon centre; depth indent comes from nesting
-    // Starline ref: children align with the parent label, no guide line.
+    // Children align with the parent label; the connector is drawn per child (below).
     margin: var(--v-sidebar-item-gap) 0 0;
     padding-left: 0;
     border-left: 0;
@@ -983,9 +1098,56 @@
     }
   }
 
-  &__item--child > .v-nav-item {
-    padding-left: calc(
-      var(--v-sidebar-item-padding-x) + (var(--v-sidebar-icon-size) + var(--v-sidebar-item-icon-gap)) * var(--v-sidebar-depth, 1)
+  // Filhos em árvore: a pílula do filho começa na coluna do rótulo do pai e um conector
+  // fino desce do centro do ícone do pai e dobra, com canto arredondado, até cada filho.
+  // Para tirar a linha sem mexer no recuo: --v-sidebar-guide: transparent.
+  &__item--child {
+    --_indent: calc(
+      (var(--v-sidebar-icon-size) + var(--v-sidebar-item-icon-gap)) * var(--v-sidebar-depth, 1)
+    );
+    --_guide-x: calc(
+      var(--_indent) - var(--v-sidebar-item-icon-gap) - var(--v-sidebar-icon-size) / 2 + var(--v-sidebar-item-padding-x)
+    );
+    --_guide-radius: 8px;
+
+    > .v-nav-item {
+      width: calc(100% - var(--_indent));
+      margin-left: var(--_indent);
+    }
+
+    // Cotovelo: do pé da linha de cima até o meio desta linha, encostando na pílula do filho.
+    &::before {
+      content: '';
+      position: absolute;
+      top: calc(-1 * var(--v-sidebar-item-gap));
+      left: var(--_guide-x);
+      box-sizing: border-box;
+      width: calc(var(--_indent) - var(--_guide-x));
+      height: calc(var(--v-sidebar-item-height) / 2 + var(--v-sidebar-item-gap));
+      border-left: var(--v-border-width) solid var(--v-sidebar-guide);
+      border-bottom: var(--v-border-width) solid var(--v-sidebar-guide);
+      border-bottom-left-radius: var(--_guide-radius);
+      pointer-events: none;
+    }
+
+    // Tronco: segue até o próximo irmão (o último filho fecha só com o cotovelo).
+    &:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      top: calc(var(--v-sidebar-item-height) / 2 - var(--_guide-radius));
+      bottom: 0;
+      left: var(--_guide-x);
+      border-left: var(--v-border-width) solid var(--v-sidebar-guide);
+      pointer-events: none;
+    }
+  }
+
+  // Lista com irmãos com e sem ícone: quem não tem ícone reserva a coluna dele, para todos os
+  // rótulos começarem na mesma vertical. Lista toda sem ícone não reserva nada.
+  &:not(&--collapsed):not(&--icons) &__list:has(> .v-sidebar__item:not(.v-sidebar__item--no-icon)) > &__item--no-icon > .v-nav-item,
+  &:not(&--collapsed):not(&--icons) &__sublist:has(> .v-sidebar__item:not(.v-sidebar__item--no-icon)) > &__item--no-icon > .v-nav-item {
+    padding-inline-start: calc(
+      var(--v-sidebar-item-padding-x) + var(--v-sidebar-icon-size) + var(--v-sidebar-item-icon-gap)
     );
   }
 
@@ -999,11 +1161,6 @@
       width: 16px;
       height: 16px;
     }
-  }
-
-  &--floating &__heading {
-    font-size: 11px;
-    letter-spacing: 0.04em;
   }
 
   &--floating &__nav {
@@ -1045,7 +1202,7 @@
     animation: v-sidebar-island-down var(--v-sidebar-motion-collapse) var(--v-ease-out);
   }
 
-  // Icons rail: flat column, no island. Active item is a soft primary tint.
+  // Icons rail: flat column, no island. Active item is the neutral active fill with strong icon.
   // Themable: --v-sidebar-icons-item-size / -radius / -gap, --v-sidebar-icons-active-bg / -fg.
   &--icons &__list {
     align-items: center;
@@ -1101,14 +1258,14 @@
   }
 
   &--icons .v-nav-item.v-nav-item--active {
-    background: var(--v-sidebar-icons-active-bg, color-mix(in srgb, var(--v-color-primary) 14%, transparent));
+    background: var(--v-sidebar-icons-active-bg, var(--v-sidebar-item-active-bg));
     border-color: transparent;
-    color: var(--v-sidebar-icons-active-fg, var(--v-color-primary-text));
+    color: var(--v-sidebar-icons-active-fg, var(--v-color-text));
     box-shadow: none;
 
     .v-icon,
     .v-nav-item__icon {
-      color: var(--v-sidebar-icons-active-fg, var(--v-color-primary-text));
+      color: var(--v-sidebar-icons-active-fg, var(--v-color-text));
     }
   }
 
@@ -1126,7 +1283,11 @@
   &__user-default {
     display: flex;
     align-items: center;
-    gap: var(--v-space-2);
+    // O nome cai na coluna dos rótulos (com um mínimo de respiro quando o avatar é grande).
+    gap: max(
+      6px,
+      calc(var(--v-sidebar-item-icon-gap) - (var(--v-sidebar-avatar-size) - var(--v-sidebar-icon-size)) / 2)
+    );
     min-height: var(--v-sidebar-item-height);
   }
 
@@ -1136,12 +1297,22 @@
     justify-content: center;
     width: var(--v-sidebar-avatar-size);
     height: var(--v-sidebar-avatar-size);
+    // Centro do avatar = centro dos ícones dos itens (eixo único).
+    margin-left: calc(
+      var(--v-sidebar-item-padding-x) + (var(--v-sidebar-icon-size) - var(--v-sidebar-avatar-size)) / 2
+    );
     border-radius: var(--v-radius-circle);
-    background: var(--v-color-primary-50);
-    color: var(--v-color-primary-600);
+    background: var(--v-color-neutral-200);
+    color: var(--v-color-text);
     font-size: var(--v-font-size-text-small);
     font-weight: var(--v-sidebar-label-weight);
     flex-shrink: 0;
+  }
+
+  // Trilho recolhido e variação floating: o avatar já está centrado, sem o recuo do eixo.
+  &--collapsed &__user-avatar,
+  &--floating &__user-avatar {
+    margin-left: 0;
   }
 
   &__user-meta {
@@ -1182,7 +1353,7 @@
     cursor: pointer;
 
     &:hover {
-      background: var(--v-color-primary-50);
+      background: var(--v-sidebar-item-hover-bg);
     }
 
     &:focus-visible {
@@ -1192,15 +1363,51 @@
   }
 }
 
-@keyframes v-sidebar-island-down {
+// Barra reabrindo: os textos entram por opacidade enquanto a largura cresce, sem
+// reticências piscando no caminho. Só ao expandir (nunca na montagem nem ao recolher).
+.v-sidebar[data-expanding='true']:not(.v-sidebar--floating) {
+  .v-nav-item__label,
+  .v-nav-item__badge,
+  .v-nav-item__tag,
+  .v-nav-item__trailing,
+  .v-sidebar__brand-name,
+  .v-sidebar__identity,
+  .v-sidebar__brand-actions,
+  .v-sidebar__group-head,
+  .v-sidebar__heading,
+  .v-sidebar__search-field,
+  .v-sidebar__user-meta,
+  .v-sidebar__user-menu-trigger {
+    animation: v-sidebar-reveal var(--v-sidebar-motion-collapse) var(--v-ease-out) both;
+  }
+
+  .v-nav-item__label,
+  .v-sidebar__brand-name,
+  .v-sidebar__group-label {
+    text-overflow: clip;
+  }
+}
+
+@keyframes v-sidebar-reveal {
   from {
-    max-height: 0;
     opacity: 0;
   }
 
   to {
-    max-height: 32rem;
     opacity: 1;
+  }
+}
+
+// Só opacity + transform (sem max-height): a ilha desce do topo sem recalcular layout a cada frame.
+@keyframes v-sidebar-island-down {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--v-overlay-offset) * -1));
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -1265,6 +1472,10 @@
   .v-sidebar-collapse-enter-active,
   .v-sidebar-collapse-leave-active {
     transition: none;
+    animation: none;
+  }
+
+  .v-sidebar[data-expanding='true'] * {
     animation: none;
   }
 }

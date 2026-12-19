@@ -12,7 +12,7 @@
  "description": "Campo para adicionar, editar e remover tags com sugestões, validação e suporte a colar listas. Cada token é um `VTag` (`variant=\"soft\"`, removível) — não um `VBadge`.",
  "tagline": "A component for entering, editing, and removing tags or chips.",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { VTagInput } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VTagInput placeholder=\"Add a tag…\" size=\"md\" />\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -513,8 +513,8 @@
  "docs": {
   "accessibility": "Combobox com `aria-expanded`, remove com `aria-label`, `aria-live` para adições/remoções, navegação por teclado.",
   "states": "Empty · Typing · Focus · Hover tag · Selected suggestion · Disabled · Read-only.",
-  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Chip add | transform/opacity | 150ms | ease-out |\n| Chip remove | transform/opacity | 120ms | ease-out |\n| Suggestions | translateY/opacity | 200ms | ease-out |\n\nRespeitar `prefers-reduced-motion`.",
-  "anatomy": ""
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Focus | border-color/box-shadow | 150ms | ease-out |\n| Chip add | opacity/scale(.98→1) | 220ms | ease-out |\n| Chip remove | opacity/scale(.9) | 150ms | ease-in |\n| Reflow | transform (tags and field) | 250ms | ease-in-out |\n| Suggestions open | opacity/translateY/scale | 180ms | ease-out |\n| Suggestions close | opacity/transform | 120ms | ease-in |",
+  "anatomy": "Root (`v-tag-input`) → tags → input → suggestions. Data-test-ids: `v-tag-input`, `v-tag-input-field`, `v-tag`, `v-tag-remove`, `v-tag-suggestions`."
  },
  "libCategory": "form",
  "navParent": null

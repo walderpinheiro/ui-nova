@@ -28,7 +28,6 @@ const BASE = process.env.STORYBOOK_URL || 'http://localhost:6006'
       await page.waitForTimeout(700)
       const r = await page.evaluate(() => {
         const root = document.querySelector('#storybook-root')
-        const sb = document.querySelector('.sb-show-errordisplay')
         const sbMsg = document.querySelector('#error-message')?.textContent || ''
         return {
           overlay: !!document.querySelector('vite-error-overlay'),

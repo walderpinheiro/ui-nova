@@ -1,5 +1,5 @@
 .v-agent-chip {
-  @apply relative inline-flex items-center gap-2 overflow-hidden rounded-sm border font-sans text-text-small font-semibold select-none;
+  @apply relative inline-flex items-center gap-2 overflow-hidden border font-sans text-text-small font-semibold select-none;
   box-sizing: border-box;
   width: fit-content;
   max-width: 100%;
@@ -10,18 +10,27 @@
   border-color: var(--v-color-border);
   font-size: var(--v-font-size-text-small);
   line-height: var(--v-line-height-text-small);
+  // Chip é pílula, como VTag/VBadge.
+  border-radius: var(--v-radius-pill);
+  // pending → success/error troca cor, fundo e borda em cross-fade, sem corte seco.
+  transition:
+    color var(--v-motion-normal) var(--v-ease-out),
+    background-color var(--v-motion-normal) var(--v-ease-out),
+    border-color var(--v-motion-normal) var(--v-ease-out);
 
+  // "Trabalhando": o cronômetro correndo já diz que está vivo. O fundo só respira num
+  // cinza liso (o mesmo pulso dos skeletons), sem faixa de gradiente atravessando.
   &__fill {
     position: absolute;
     inset: 0;
     border-radius: inherit;
-    background: color-mix(in srgb, var(--v-color-primary) 18%, transparent);
-    clip-path: inset(0 100% 0 0);
+    background: color-mix(in srgb, var(--v-color-text) 7%, transparent);
+    opacity: 0;
     pointer-events: none;
   }
 
   &--pending &__fill {
-    animation: v-agent-chip-fill-wipe var(--v-motion-ambient) var(--v-ease-out) infinite;
+    animation: v-agent-chip-fill-pulse var(--v-motion-ambient) var(--v-ease-in-out) infinite;
   }
 
   &__label,
@@ -47,6 +56,8 @@
 
   &__icon {
     color: currentColor;
+    // O ícone de conclusão entra uma vez, quando o status muda.
+    animation: v-agent-chip-icon-in var(--v-motion-normal) var(--v-ease-out) both;
   }
 
   &__retry {
@@ -68,28 +79,34 @@
   }
 
   &--error.v-agent-chip--expressive {
-    animation: v-agent-chip-shake var(--v-motion-emphasis) var(--v-ease-out);
+    animation: v-agent-chip-shake var(--v-motion-emphasis) var(--v-ease-in-out);
   }
 }
 
-@keyframes v-agent-chip-fill-wipe {
-  0% {
-    clip-path: inset(0 100% 0 0);
-  }
-
-  45% {
-    clip-path: inset(0 0 0 0);
-  }
-
-  55% {
-    clip-path: inset(0 0 0 0);
-  }
-
+@keyframes v-agent-chip-fill-pulse {
+  0%,
   100% {
-    clip-path: inset(0 0 0 100%);
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
   }
 }
 
+@keyframes v-agent-chip-icon-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// Erro: dois toques curtos de 2px, sem chacoalhar.
 @keyframes v-agent-chip-shake {
 
   0%,
@@ -97,23 +114,29 @@
     transform: translateX(0);
   }
 
-  20%,
-  60% {
-    transform: translateX(-3px);
+  25%,
+  75% {
+    transform: translateX(-2px);
   }
 
-  40%,
-  80% {
-    transform: translateX(3px);
+  50% {
+    transform: translateX(2px);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .v-agent-chip {
+    transition: none;
 
     &--pending .v-agent-chip__fill,
-    &--error.v-agent-chip--expressive {
+    &--error.v-agent-chip--expressive,
+    .v-agent-chip__icon {
       animation: none;
+    }
+
+    // Sem o pulso, o "trabalhando" vira um tom parado e legível.
+    &--pending .v-agent-chip__fill {
+      opacity: 1;
     }
   }
 }

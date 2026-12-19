@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import './VCanvasGrid.scss'
 import { ref, useId } from 'vue'
 import { VButton } from '../../form/VButton'
 import { VIcon } from '../../primitives/VIcon'
@@ -7,6 +6,7 @@ import { SNAP_HANDLES } from '../shared/snapUtils'
 import { CANVAS_GRID_UI_ICONS } from './mountVCanvasGrid'
 import { MINIMAP_SIZE, useVCanvasGrid } from './useVCanvasGrid'
 import type { VCanvasGridEmits, VCanvasGridProps } from './VCanvasGrid.types'
+import './VCanvasGrid.scss'
 
 const props = withDefaults(defineProps<VCanvasGridProps>(), {
   variant: 'lines',

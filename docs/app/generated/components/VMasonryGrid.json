@@ -12,7 +12,7 @@
  "description": "Layout de conteúdo de altura variável (\"masonry\"): organiza itens de alturas diferentes em colunas responsivas, sem espaços mortos (\"gapless\"), com fluxo visual natural. Ideal para galerias, feeds de artigos, portfólios e qualquer conteúdo onde alturas flexíveis criam uma navegação mais natural, estilo \"magazine-like\".",
  "tagline": "",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\nimport { VMasonryGrid } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VMasonryGrid cols=3 gap=6 loading />\n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { VMasonryGrid, VMasonryItem } from 'vueui-nova-kit'\n\nconst fotos = [\n  { id: 'serra', titulo: 'Serra ao amanhecer', categoria: 'Natureza', curtidas: 342, altura: 180 },\n  { id: 'mesa', titulo: 'Mesa de trabalho', categoria: 'Design', curtidas: 128, altura: 110 },\n  { id: 'vila', titulo: 'Vila de pescadores', categoria: 'Viagem', curtidas: 521, altura: 150 },\n  { id: 'trilha', titulo: 'Trilha do cânion', categoria: 'Aventura', curtidas: 299, altura: 200 },\n]\n</script>\n\n<template>\n  <VMasonryGrid :cols=\"{ xs: 2, md: 3 }\" :gap=\"4\" aria-label=\"Fotos em destaque\">\n    <VMasonryItem\n      v-for=\"foto in fotos\"\n      :id=\"foto.id\"\n      :key=\"foto.id\"\n      :title=\"foto.titulo\"\n      :category=\"foto.categoria\"\n      :likes=\"foto.curtidas\"\n    >\n      <template #media>\n        <div :style=\"{ height: foto.altura + 'px', background: 'var(--v-color-surface-muted)' }\" />\n      </template>\n    </VMasonryItem>\n  </VMasonryGrid>\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -132,7 +132,7 @@
     "gap": 6
    },
    "render": {
-    "template": "<VMasonryGrid v-bind=\"args\">\n  <VMasonryItem\n    v-for=\"item in items\"\n    :key=\"item.id\"\n    :id=\"item.id\"\n    :title=\"item.title\"\n    :category=\"item.category\"\n    :likes=\"item.likes\"\n  >\n    <template #media>\n      <div :style=\"{ height: item.h + 'px', background: 'linear-gradient(135deg,var(--v-color-primary-200),var(--v-color-info-soft))' }\" />\n    </template>\n  </VMasonryItem>\n</VMasonryGrid>",
+    "template": "<VMasonryGrid v-bind=\"args\">\n  <VMasonryItem\n    v-for=\"item in items\"\n    :key=\"item.id\"\n    :id=\"item.id\"\n    :title=\"item.title\"\n    :category=\"item.category\"\n    :likes=\"item.likes\"\n  >\n    <template #media>\n      <div :style=\"{ height: item.h + 'px', background: 'var(--v-color-neutral-100)' }\" />\n    </template>\n  </VMasonryItem>\n</VMasonryGrid>",
     "state": {
      "args": {
       "cols": 3,
@@ -201,7 +201,7 @@
     "gap": 6
    },
    "render": {
-    "template": "<VMasonryGrid v-bind=\"args\">\n  <VMasonryItem\n    v-for=\"item in items\"\n    :key=\"item.id\"\n    :id=\"item.id\"\n    :title=\"item.title\"\n    :category=\"item.category\"\n    :likes=\"item.likes\"\n  >\n    <template #media>\n      <div :style=\"{ height: item.h + 'px', background: 'linear-gradient(135deg,var(--v-color-primary-200),var(--v-color-info-soft))' }\" />\n    </template>\n  </VMasonryItem>\n</VMasonryGrid>",
+    "template": "<VMasonryGrid v-bind=\"args\">\n  <VMasonryItem\n    v-for=\"item in items\"\n    :key=\"item.id\"\n    :id=\"item.id\"\n    :title=\"item.title\"\n    :category=\"item.category\"\n    :likes=\"item.likes\"\n  >\n    <template #media>\n      <div :style=\"{ height: item.h + 'px', background: 'var(--v-color-neutral-100)' }\" />\n    </template>\n  </VMasonryItem>\n</VMasonryGrid>",
     "state": {
      "args": {
       "cols": 2,
@@ -274,7 +274,7 @@
     "gap": 6
    },
    "render": {
-    "template": "<VMasonryGrid v-bind=\"args\">\n  <VMasonryItem\n    v-for=\"item in items\"\n    :key=\"item.id\"\n    :id=\"item.id\"\n    :title=\"item.title\"\n    :category=\"item.category\"\n    :likes=\"item.likes\"\n  >\n    <template #media>\n      <div :style=\"{ height: item.h + 'px', background: 'linear-gradient(135deg,var(--v-color-primary-200),var(--v-color-info-soft))' }\" />\n    </template>\n  </VMasonryItem>\n</VMasonryGrid>",
+    "template": "<VMasonryGrid v-bind=\"args\">\n  <VMasonryItem\n    v-for=\"item in items\"\n    :key=\"item.id\"\n    :id=\"item.id\"\n    :title=\"item.title\"\n    :category=\"item.category\"\n    :likes=\"item.likes\"\n  >\n    <template #media>\n      <div :style=\"{ height: item.h + 'px', background: 'var(--v-color-neutral-100)' }\" />\n    </template>\n  </VMasonryItem>\n</VMasonryGrid>",
     "state": {
      "args": {
       "cols": {

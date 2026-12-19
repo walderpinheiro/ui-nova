@@ -65,7 +65,7 @@ const rows: VTableRow[] = [
 
 const meta = {
   parameters: {
-    docs: { description: { component: 'Exibição de dados estruturados para ver, entender e operar: suporta sorting, seleção, inline actions e progressive disclosure num design limpo, consistente e flexível. (Tab) título "Table — Structured data display", subtítulo "Turn rows into insight.' } },
+    docs: { description: { component: 'Tabela de dados com busca, ordenação por coluna (Shift ordena por várias), seleção de linhas, menu de ações por linha, linha expansível e paginação. Em tela estreita a grade rola na horizontal dentro da moldura, a paginação quebra linha e as colunas com `priority` 2 ou 3 somem.' } },
   },
   title: 'table/VTable',
   component: VTable,

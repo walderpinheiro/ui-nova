@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import './VNumberInput.scss'
 import { VIcon } from '../../primitives/VIcon'
 import { VButton } from '../VButton'
 import { useVNumberInput } from './useVNumberInput'
 import type { VNumberInputProps } from './VNumberInput.types'
 import { V_MOTION_DEFAULT } from '../../../motion/types'
+import './VNumberInput.scss'
 
 const props = withDefaults(defineProps<VNumberInputProps>(), {
   modelValue: null,
@@ -44,6 +44,7 @@ const {
   onInputKeydown,
   onStepPointerDown,
   onStepPointerUp,
+  onStepClick,
 } = useVNumberInput(props, emit)
 </script>
 
@@ -107,6 +108,7 @@ const {
             :disabled="!canIncrement"
             aria-label="Increment value"
             @pointerdown="onStepPointerDown(1)"
+            @click="onStepClick(1, $event)"
             @pointerup="onStepPointerUp"
             @pointerleave="onStepPointerUp"
             @pointercancel="onStepPointerUp"
@@ -122,6 +124,7 @@ const {
             :disabled="!canDecrement"
             aria-label="Decrement value"
             @pointerdown="onStepPointerDown(-1)"
+            @click="onStepClick(-1, $event)"
             @pointerup="onStepPointerUp"
             @pointerleave="onStepPointerUp"
             @pointercancel="onStepPointerUp"

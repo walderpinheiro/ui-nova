@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import './VSlider.scss'
 import { useVSlider } from './useVSlider'
 import { VTooltip } from '../../feedback/VTooltip'
 import type { VSliderProps } from './VSlider.types'
 import { V_MOTION_DEFAULT } from '../../../motion/types'
+import './VSlider.scss'
 
 const props = withDefaults(defineProps<VSliderProps>(), {
   modelValue: 0,

@@ -1,12 +1,13 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import './VAvatar.scss'
+import { computed, ref } from 'vue'
+import type { ComponentPublicInstance } from 'vue'
 import { VIcon } from '../../primitives/VIcon'
 import { VSpinner } from '../../feedback/VSpinner'
 import type { VSpinnerSize } from '../../feedback/VSpinner/VSpinner.types'
 import { V_AVATAR_CHECK_ICON, V_AVATAR_CROWN_ICON, V_AVATAR_USER_ICON } from './mountVAvatar'
 import { useVAvatar } from './useVAvatar'
 import type { VAvatarProps } from './VAvatar.types'
+import './VAvatar.scss'
 
 const props = withDefaults(defineProps<VAvatarProps>(), {
   size: 'md',
@@ -43,6 +44,18 @@ const SPINNER_SIZE_BY_AVATAR: Record<string, VSpinnerSize> = {
 const spinnerSize = computed<VSpinnerSize>(
   () => SPINNER_SIZE_BY_AVATAR[config.value.size] ?? 'sm',
 )
+
+// Foto que ainda está baixando entra com fade quando termina de carregar;
+// foto já em cache (complete === true) aparece direto, sem piscar.
+const imagePending = ref(false)
+
+function bindImage(el: Element | ComponentPublicInstance | null) {
+  if (el instanceof HTMLImageElement) imagePending.value = !el.complete
+}
+
+function onImageLoad() {
+  imagePending.value = false
+}
 </script>
 
 <template>
@@ -61,10 +74,13 @@ const spinnerSize = computed<VSpinnerSize>(
     >
       <img
         v-if="props.src && !imageFailed && !props.loading"
+        :ref="bindImage"
         class="v-avatar__image"
+        :class="{ 'v-avatar__image--pending': imagePending }"
         data-test-id="avatar-image"
         :src="props.src"
         :alt="props.decorative ? '' : props.alt"
+        @load="onImageLoad"
         @error="onImageError"
       />
 
@@ -148,10 +164,13 @@ const spinnerSize = computed<VSpinnerSize>(
     >
       <img
         v-if="props.src && !imageFailed && !props.loading"
+        :ref="bindImage"
         class="v-avatar__image"
+        :class="{ 'v-avatar__image--pending': imagePending }"
         data-test-id="avatar-image"
         :src="props.src"
         :alt="props.decorative ? '' : props.alt"
+        @load="onImageLoad"
         @error="onImageError"
       />
 

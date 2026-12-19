@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import './VBottomUtilityBar.scss'
 import VSpinner from '../../feedback/VSpinner/VSpinner.vue'
 import { useVBottomUtilityBar } from './useVBottomUtilityBar'
 import type { VBottomUtilityBarProps } from './VBottomUtilityBar.types'
+import './VBottomUtilityBar.scss'
 
 const props = withDefaults(defineProps<VBottomUtilityBarProps>(), {
   size: 'md',

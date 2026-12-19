@@ -1,13 +1,12 @@
 <script setup lang="ts">
-import './VMenuBar.scss'
-import '../VDropdownMenu/VDropdownMenu.scss'
-
 import { VIcon } from '../../primitives/VIcon'
 import VKbd from '../../primitives/VKbd/VKbd.vue'
 import VSpinner from '../../feedback/VSpinner/VSpinner.vue'
 import { DROPDOWN_MENU_UI_ICONS, resolveDropdownIcon } from '../VDropdownMenu/mountVDropdownMenu'
 import { useVMenuBar } from './useVMenuBar'
 import type { VMenuBarItem, VMenuBarProps } from './VMenuBar.types'
+import './VMenuBar.scss'
+import '../VDropdownMenu/VDropdownMenu.scss'
 
 const props = withDefaults(defineProps<VMenuBarProps>(), {
   size: 'md',
@@ -67,6 +66,8 @@ function submenuItems(item: VMenuBarItem) {
     </slot>
 
     <Teleport to="body">
+      <!-- Painel entra/sai pelo Transition (classes v-overlay vêm do VDropdownMenu.scss); trocar de menu com a barra aberta reaproveita o mesmo nó, sem reanimar. -->
+      <Transition name="v-overlay">
       <div
         v-if="openMenu"
         :ref="bindMenuRef"
@@ -119,6 +120,7 @@ function submenuItems(item: VMenuBarItem) {
               />
             </button>
 
+            <Transition name="v-dropdown-submenu">
             <div
               v-if="item.children?.length && activeSubmenu === item.value"
               class="v-dropdown-menu__submenu"
@@ -156,9 +158,11 @@ function submenuItems(item: VMenuBarItem) {
                 />
               </button>
             </div>
+            </Transition>
           </div>
         </template>
       </div>
+      </Transition>
     </Teleport>
   </div>
 </template>

@@ -42,7 +42,7 @@ Exemplo (referência):
 
 | Parte | Elemento | Observação |
 |---|---|---|
-| Contêiner | `div.v-split-view` (`role="group"`, `aria-label`) | Borda, raio `--v-radius-md`, sombra `--v-split-shadow` |
+| Contêiner | `div.v-split-view` (`role="group"`, `aria-label`) | Borda, raio `--v-radius-md`, sem sombra (`--v-split-shadow: none`) |
 | Trilha | `div.v-split-view__track` (CSS grid) | Colunas ou linhas definidas por `sizes`; `padding: var(--v-space-1)` |
 | Painel | `section[role="group"]` | `aria-label="Pane N de M"`, `data-pane-index`, `data-collapsed` |
 | Divisor | `div[role="separator"]` | `aria-orientation`, `aria-valuemin/max/now/text`, `aria-expanded` (quando há painel recolhido) |
@@ -72,8 +72,8 @@ Tamanhos não são S/M/L. Cada painel tem `minSize`, `maxSize` e `defaultSize` e
 | Estado | Atributo / classe | Aparência |
 |---|---|---|
 | Default | — | Divisor fino, cor `--v-color-border` |
-| Hover | `:hover` | Cor mistura com `--v-split-handle-hover` (`--v-state-hover-mix`), `--v-shadow-sm` |
-| Pressed | `data-pressed`, `.v-split-view__divider--pressed` | Fundo `--v-color-primary`, `--v-shadow-md` |
+| Hover | `:hover` | Cor mistura 45% de `--v-split-handle-hover` com `--v-color-border`, sem sombra |
+| Pressed | `data-pressed`, `.v-split-view__divider--pressed` | Fundo `--v-color-primary`, sem sombra |
 | Dragging | `.v-split-view--dragging` (`user-select: none`, painéis sem pointer events) | Igual a pressed, sem transição na trilha |
 | Focus | `:focus-visible` | `outline` com `--v-focus-ring-width` e `--v-color-focus` |
 | Collapsed | `data-collapsed`, `.v-split-view__divider--collapsed` | Linha pontilhada; painel com `--v-split-collapsed-size` (`--v-space-12`, 48px) |
@@ -100,12 +100,12 @@ Não há overlay próprio. Painéis podem conter menus e dropdowns normais.
 
 | Movimento | Implementação | Token |
 |---|---|---|
-| Duração da trilha e do settle | `transition: grid-template-columns/rows` | `--v-split-transition-duration: var(--v-motion-normal)` (160ms) |
-| Easing do settle | `var(--v-ease-standard)` | `--v-ease-standard` |
-| Cor e sombra do divisor | `transition` | `--v-motion-fast` (100ms) + `--v-ease-standard` |
+| Duração da trilha e do settle | `transition: grid-template-columns/rows` | `--v-split-transition-duration: var(--v-motion-layout)` (250ms) |
+| Easing do settle | `var(--v-ease-in-out)` | `--v-ease-in-out` |
+| Cor do divisor | `transition: background-color` | `--v-motion-hover` (150ms) + `--v-ease-out`; no press, `--v-motion-press` (100ms) |
 | Arraste | Sem transição na trilha (`.v-split-view--dragging .v-split-view__track { transition: none }`) | — |
 
-**(ref)** A referência cita "Smooth settle — 120ms" e "150ms ease-out". O código usa `--v-motion-normal` (160ms), que é o token do sistema.
+**(ref)** A referência cita "Smooth settle — 120ms" e "150ms ease-out". O código usa `--v-motion-layout` (250ms), que é o token do sistema para mudança de layout.
 
 Regras:
 
@@ -147,12 +147,12 @@ Tokens locais do componente (declarados em `.v-split-view`):
 | `--v-split-pane-bg` | `var(--v-color-surface)` |
 | `--v-split-pane-border` | `var(--v-color-border)` |
 | `--v-split-collapsed-size` | `var(--v-space-12)` (48px) |
-| `--v-split-transition-duration` | `var(--v-motion-normal)` |
-| `--v-split-shadow` | `var(--v-shadow-sm)` |
+| `--v-split-transition-duration` | `var(--v-motion-layout)` |
+| `--v-split-shadow` | `none` |
 
 **(ref)** A referência usa nomes `--split-*` (ex.: `--split-divider-size: 4px`, `--split-transition-duration: 120ms`). O código usa o prefixo `--v-split-*` com tokens do sistema, e não os valores literais do pôster.
 
-Outros tokens: `--v-color-bg` (trilha), `--v-radius-md`, `--v-border-width`, `--v-state-hover-mix`, `--v-state-pressed-mix`, `--v-state-disabled-opacity`, `--v-focus-ring-width`, `--v-focus-ring-offset`, `--v-color-focus`.
+Outros tokens: `--v-color-bg` (trilha), `--v-radius-md`, `--v-border-width`, `--v-state-disabled-opacity`, `--v-focus-ring-width`, `--v-focus-ring-offset`, `--v-color-focus`.
 
 ## 11) Uso e boas práticas
 

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import './VDiffStat.scss'
 import { mountVDiffStat } from './mountVDiffStat'
 import type { VDiffStatProps } from './VDiffStat.types'
+import './VDiffStat.scss'
 
 const props = withDefaults(defineProps<VDiffStatProps>(), {
   additions: 0,

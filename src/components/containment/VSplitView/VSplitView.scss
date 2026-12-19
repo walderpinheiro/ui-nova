@@ -4,10 +4,12 @@
   --v-split-pane-bg: var(--v-color-surface);
   --v-split-pane-border: var(--v-color-border);
   --v-split-collapsed-size: var(--v-space-12);
-  --v-split-transition-duration: var(--v-motion-normal);
-  --v-split-shadow: var(--v-shadow-sm);
+  // Colapsar/expandir e passo de teclado são layout; o arraste desliga a transição (&--dragging).
+  --v-split-transition-duration: var(--v-motion-layout);
+  // Contêiner encaixado: a borda separa; sem sombra em repouso.
+  --v-split-shadow: none;
 
-  @apply bg-surface text-text rounded-md shadow-sm;
+  @apply bg-surface text-text rounded-md;
   box-sizing: border-box;
   color: var(--v-color-text);
   background: var(--v-split-pane-bg);
@@ -23,7 +25,9 @@
     gap: 0;
     background: var(--v-color-bg);
     padding: var(--v-space-1);
-    transition: grid-template-columns var(--v-split-transition-duration) var(--v-ease-standard), grid-template-rows var(--v-split-transition-duration) var(--v-ease-standard);
+    transition:
+      grid-template-columns var(--v-split-transition-duration) var(--v-ease-in-out),
+      grid-template-rows var(--v-split-transition-duration) var(--v-ease-in-out);
   }
 
   &--horizontal &__track {
@@ -62,11 +66,11 @@
     align-items: center;
     justify-content: center;
     background: var(--v-color-border);
-    border-radius: var(--v-radius-4);
+    border-radius: var(--v-radius-pill);
     min-width: var(--v-split-divider);
     min-height: var(--v-split-divider);
     cursor: col-resize;
-    transition: background var(--v-motion-fast) var(--v-ease-standard), transform var(--v-motion-fast) var(--v-ease-standard), box-shadow var(--v-motion-fast) var(--v-ease-standard);
+    transition: background-color var(--v-motion-hover) var(--v-ease-out);
 
     .v-split-view--horizontal & {
       cursor: row-resize;
@@ -74,21 +78,19 @@
     }
 
     &:hover {
-      background: color-mix(in srgb, var(--v-split-handle-hover) var(--v-state-hover-mix), var(--v-color-border));
-      box-shadow: var(--v-shadow-sm);
+      background: color-mix(in srgb, var(--v-split-handle-hover) 45%, var(--v-color-border));
     }
 
     &:active {
       cursor: grabbing;
-      background: color-mix(in srgb, var(--v-split-handle-hover) var(--v-state-pressed-mix), var(--v-color-border));
-      box-shadow: var(--v-shadow-md);
+      background: var(--v-split-handle-hover);
+      transition-duration: var(--v-motion-press);
     }
 
     &--pressed,
     &--dragging {
       cursor: grabbing;
       background: var(--v-color-primary);
-      box-shadow: var(--v-shadow-md);
     }
 
     &:focus-visible {

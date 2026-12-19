@@ -7,7 +7,7 @@ const meta = {
   component: VTextarea,
   args: {
     size: 'md',
-    placeholder: 'Enter your text...',
+    placeholder: 'Tell us what happened and what you expected',
     label: 'Your message',
   },
   decorators: [
@@ -22,11 +22,11 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   parameters: {
-    docs: { description: { story: 'Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo. Props: `label="Your message"`, `placeholder="Enter your text..."`.' } },
+    docs: { description: { story: 'Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo. Props: `label="Your message"`, `placeholder="Tell us what happened and what you expected"`.' } },
   },
   args: {
     label: 'Your message',
-    placeholder: 'Enter your text...',
+    placeholder: 'Tell us what happened and what you expected',
     helperText: 'We usually reply within one business day.',
   },
 }
@@ -134,11 +134,11 @@ export const Sizes: Story = {
 
 export const Readonly: Story = {
   parameters: {
-    docs: { description: { story: 'Variação **Somente leitura**. Props: `label="Read only"`, `modelValue="Read only content."`, `readonly=true`.' } },
+    docs: { description: { story: 'Variação **Somente leitura**. Props: `label="Moderator note"`, `modelValue="Thread locked after the fix shipped in 2.4.1."`, `readonly=true`.' } },
   },
   args: {
-    label: 'Read only',
-    modelValue: 'Read only content.',
+    label: 'Moderator note',
+    modelValue: 'Thread locked after the fix shipped in 2.4.1.',
     readonly: true,
   },
 }

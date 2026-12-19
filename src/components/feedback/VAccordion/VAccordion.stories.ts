@@ -2,7 +2,10 @@ import { ref } from 'vue'
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import VAccordion from './VAccordion.vue'
 import VAccordionItem from './VAccordionItem.vue'
+import settingsIcon from '@iconify-icons/keyline-icons/settings'
+import usersIcon from '@iconify-icons/keyline-icons/users'
 import VButton from '../../form/VButton/VButton.vue'
+import { VIcon } from '../../primitives/VIcon'
 
 const meta = {
   title: 'feedback/VAccordion',
@@ -80,8 +83,8 @@ export const Variants: Story = {
     docs: { description: { story: 'Variação **Variantes**. Slots usados: `#icon`.' } },
   },
   render: (args) => ({
-    components: { VAccordion, VAccordionItem },
-    setup: () => ({ args }),
+    components: { VAccordion, VAccordionItem, VIcon },
+    setup: () => ({ args, settingsIcon, usersIcon }),
     template: `
       <div class="grid gap-6">
         <VAccordion v-bind="args" variant="default" aria-label="Default variant">
@@ -97,8 +100,8 @@ export const Variants: Story = {
           <VAccordionItem id="integrations" title="Integrations">Integration settings</VAccordionItem>
         </VAccordion>
         <VAccordion v-bind="args" variant="leading-icon" aria-label="Leading icon variant">
-          <VAccordionItem id="settings" title="Settings"><template #icon>⚙</template>Manage settings</VAccordionItem>
-          <VAccordionItem id="members" title="Members"><template #icon>♙</template>Manage members</VAccordionItem>
+          <VAccordionItem id="settings" title="Settings"><template #icon><VIcon :icon="settingsIcon" size="sm" /></template>Manage settings</VAccordionItem>
+          <VAccordionItem id="members" title="Members"><template #icon><VIcon :icon="usersIcon" size="sm" /></template>Manage members</VAccordionItem>
         </VAccordion>
       </div>
     `,
@@ -185,8 +188,8 @@ export const AttachedWithVariants: Story = {
     docs: { description: { story: 'Variação **Attached · Variantes**. O modo empilhado combinado com cada variante visual.' } },
   },
   render: (args) => ({
-    components: { VAccordion, VAccordionItem },
-    setup: () => ({ args }),
+    components: { VAccordion, VAccordionItem, VIcon },
+    setup: () => ({ args, settingsIcon, usersIcon }),
     template: `
       <div class="grid gap-6">
         <VAccordion v-bind="args" variant="default" aria-label="Default attached variant">
@@ -202,8 +205,8 @@ export const AttachedWithVariants: Story = {
           <VAccordionItem id="att-integrations" title="Integrations">Integration settings</VAccordionItem>
         </VAccordion>
         <VAccordion v-bind="args" variant="leading-icon" aria-label="Leading icon attached variant">
-          <VAccordionItem id="att-settings" title="Settings"><template #icon>⚙</template>Manage settings</VAccordionItem>
-          <VAccordionItem id="att-members" title="Members"><template #icon>♙</template>Manage members</VAccordionItem>
+          <VAccordionItem id="att-settings" title="Settings"><template #icon><VIcon :icon="settingsIcon" size="sm" /></template>Manage settings</VAccordionItem>
+          <VAccordionItem id="att-members" title="Members"><template #icon><VIcon :icon="usersIcon" size="sm" /></template>Manage members</VAccordionItem>
         </VAccordion>
       </div>
     `,

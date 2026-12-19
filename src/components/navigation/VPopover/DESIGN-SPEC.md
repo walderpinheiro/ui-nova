@@ -77,7 +77,7 @@ Fileira States (6 pills/botões):
 
 - **Closed** — só trigger "Show popover" em repouso ("Not visible" implícito).
 - **Hover trigger** — fundo tintado do trigger.
-- **Focus trigger** — anel/borda azul no trigger.
+- **Focus trigger** — anel de foco no trigger (`--v-color-focus`; azul no pôster).
 - **Open** — trigger com chevron "^" + popover visível.
 - **Pressed action** — botão "Action" primário preenchido (press do CTA).
 - **Disabled** — trigger apagado, sem interação.
@@ -104,12 +104,13 @@ Painel Motion: "Smooth and subtle by default." / "Fades and scales in with a
 smooth 150ms ease-out animation." Diagrama: retângulo vazio → card com linhas
 → vazio (abre/fica/fecha).
 
-- Abertura: fade (0–100%) + scale (dentro de 0.98–1.02) em **150ms ease-out**
-  → mapear para `var(--v-motion-normal) (160ms)` + `var(--v-ease-out)`
-  (sem token de 150ms; token dedicado `--v-popover-transition` listado nos
-  design tokens pode encapsular exatamente isso).
-- Fechamento: reverso simétrico (~100–150ms).
-- Hover/focus do trigger: tint em `var(--v-motion-fast) (100ms)`.
+- Abertura: fade (0–100%) + scale a partir de 0.98 + deslocamento de 4px, em
+  `var(--v-overlay-motion-open) (180ms)` + `var(--v-ease-out)` (o pôster pede
+  150ms). O token `--v-popover-transition` existe e vale `--v-motion-enter`
+  (220ms), mas o painel usa a transição compartilhada `v-overlay`.
+- Fechamento: mais curto que a abertura, em
+  `var(--v-overlay-motion-close) (120ms)` + `var(--v-ease-in)`.
+- Hover/focus do trigger: transição em `var(--v-motion-hover) (150ms)`.
 - Só `transform`/`opacity` (+ tint barata).
 - `prefers-reduced-motion`: aparição instantânea.
 - Tokens de transição: `--v-popover-transition`, `--v-popover-z-index`.

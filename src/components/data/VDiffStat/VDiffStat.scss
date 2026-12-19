@@ -38,7 +38,9 @@
   &__block {
     width: 0.5rem;
     height: 0.5rem;
-    border-radius: 2px;
+    border-radius: 3px;
+    // A proporção muda de cor sem piscar quando os números mudam.
+    transition: background-color var(--v-motion-normal) var(--v-ease-out);
 
     &--add {
       background: var(--v-color-success-base);
@@ -51,5 +53,11 @@
     &--neutral {
       background: var(--v-color-border);
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v-diff-stat__block {
+    transition: none;
   }
 }

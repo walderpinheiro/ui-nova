@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import './VThumbnailGrid.scss'
 import { ref } from 'vue'
 import { VButton } from '../../form/VButton'
 import { VIcon } from '../../primitives/VIcon'
 import { resolveFileVisual, resolveThumbnailKind, THUMBNAIL_GRID_UI_ICONS } from './mountVThumbnailGrid'
 import { useVThumbnailGrid } from './useVThumbnailGrid'
 import type { VThumbnailAction, VThumbnailGridEmits, VThumbnailGridProps, VThumbnailItem } from './VThumbnailGrid.types'
+import './VThumbnailGrid.scss'
 
 const props = withDefaults(defineProps<VThumbnailGridProps>(), {
   size: 'md',

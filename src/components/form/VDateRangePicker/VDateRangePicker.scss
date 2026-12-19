@@ -31,9 +31,7 @@
     background: var(--v-color-surface);
     box-shadow: var(--v-shadow-sm);
     cursor: pointer;
-    transition:
-      border-color var(--v-motion-normal) var(--v-ease-out),
-      box-shadow var(--v-motion-normal) var(--v-ease-out);
+    @include field-shell-transition;
 
     &:hover {
       border-color: var(--v-color-neutral-300);
@@ -41,12 +39,13 @@
 
     &:focus-within {
       border-color: var(--v-color-primary);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--v-color-primary) 25%, transparent);
+      box-shadow: 0 0 0 var(--v-field-focus-spread, 3px) color-mix(in srgb, var(--v-color-primary) var(--v-field-focus-halo-mix, 24%), transparent);
     }
   }
 
+  // Aberto: a borda marca o campo ativo; sem fundo tingido.
   &--open &__field {
-    background: color-mix(in srgb, var(--v-color-primary) 6%, var(--v-color-surface));
+    border-color: var(--v-color-primary);
   }
 
   &--range-selected &__field {
@@ -105,8 +104,9 @@
     @include v-overlay-surface;
     // Painel de dois calendários: o teto acompanha só a viewport.
     --v-overlay-max-height: 100vh;
-    --vdr-radius: var(--v-radius-md);
-    --vdr-shadow: var(--v-shadow-lg);
+    // Mesmo raio e sombra dos outros painéis ancorados (select, date picker).
+    --vdr-radius: var(--v-overlay-radius, var(--v-radius-md));
+    --vdr-shadow: var(--v-overlay-shadow, var(--v-shadow-lg));
     --vdr-range-fill: color-mix(in srgb, var(--v-color-primary-500) 14%, transparent);
     box-sizing: border-box;
     display: flex;
@@ -136,10 +136,16 @@
     width: 100%;
     font-size: var(--v-font-size-text-small);
 
-    &.v-date-range-picker__preset--active,
+    // Hover e atalho ativo neutros: o indigo fica no intervalo marcado no calendário.
     &:hover {
-      background: color-mix(in srgb, var(--v-color-primary) 10%, var(--v-color-surface));
-      color: var(--v-color-primary-text);
+      background: var(--v-color-neutral-100);
+      color: var(--v-color-text);
+    }
+
+    &.v-date-range-picker__preset--active {
+      background: var(--v-color-neutral-100);
+      color: var(--v-color-text);
+      font-weight: var(--v-font-weight-semibold);
     }
   }
 
@@ -170,7 +176,8 @@
 
   &__months {
     display: grid;
-    grid-template-columns: repeat(2, minmax(240px, 1fr));
+    // Dois meses lado a lado quando cabem; em painel estreito o segundo mês desce para baixo.
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
     gap: var(--v-space-4);
   }
 
@@ -208,6 +215,8 @@
     background: transparent;
     color: var(--v-color-text);
     font-variant-numeric: tabular-nums;
+    // A prévia do intervalo acompanha o ponteiro: resposta rápida, sem rastro.
+    transition-duration: var(--v-motion-fast);
 
     &:hover:not(.v-date-range-picker__day--selected):not(.v-date-range-picker__day--disabled) {
       background: var(--v-color-neutral-100);
@@ -220,6 +229,12 @@
     &.v-date-range-picker__day--selected {
       background: var(--v-color-primary);
       color: var(--v-color-on-primary);
+    }
+
+    // Ponta do intervalo continua cheia no hover/press (o press genérico do botão a deixava pálida).
+    &.v-date-range-picker__day--selected:hover,
+    &.v-date-range-picker__day--selected:active:not(:disabled):not([aria-disabled='true']) {
+      background-color: var(--v-color-primary-hover);
     }
 
     &.v-date-range-picker__day--disabled {

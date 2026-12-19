@@ -12,7 +12,7 @@
  "description": "Superfície modal temporária para informação crítica, decisões e tarefas focadas. O backdrop reduz a distração e o container mantém o conteúdo, descrição e ações organizados.",
  "tagline": "",
  "usageNotes": "",
- "example": "<VDialog v-model=\"isOpen\" title=\"Turn on notifications?\" description=\"Get notified about product updates, new features, and important activity.\">\n  <p>Supporting content goes here.</p>\n  <template #actions>\n    <VButton variant=\"ghost\" @click=\"isOpen = false\">Not now</VButton>\n    <VButton @click=\"enableNotifications\">Enable notifications</VButton>\n  </template>\n</VDialog>",
+ "example": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { VButton, VDialog } from 'vueui-nova-kit'\n\nconst aberto = ref(false)\nconst excluido = ref(false)\n</script>\n\n<template>\n  <VButton variant=\"destructive\" @click=\"aberto = true\">Excluir projeto</VButton>\n  <p v-if=\"excluido\">Projeto excluído.</p>\n\n  <VDialog\n    v-model=\"aberto\"\n    variant=\"confirmation\"\n    intent=\"destructive\"\n    title=\"Excluir o projeto Site institucional?\"\n    description=\"Os 12 arquivos do projeto serão apagados. Essa ação não pode ser desfeita.\"\n    cancel-text=\"Cancelar\"\n    confirm-text=\"Excluir projeto\"\n    @confirm=\"excluido = true\"\n  />\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -27,7 +27,7 @@
     "kind": "boolean"
    },
    "declaredIn": "src/components/feedback/VDialog/VDialog.types.ts",
-   "default": "undefined"
+   "default": null
   },
   {
    "name": "open",
@@ -40,7 +40,7 @@
     "kind": "boolean"
    },
    "declaredIn": "src/components/feedback/VDialog/VDialog.types.ts",
-   "default": "undefined"
+   "default": null
   },
   {
    "name": "title",
@@ -53,7 +53,7 @@
     "kind": "text"
    },
    "declaredIn": "src/components/feedback/VDialog/VDialog.types.ts",
-   "default": "undefined"
+   "default": null
   },
   {
    "name": "description",
@@ -66,7 +66,7 @@
     "kind": "text"
    },
    "declaredIn": "src/components/feedback/VDialog/VDialog.types.ts",
-   "default": "undefined"
+   "default": null
   },
   {
    "name": "showClose",
@@ -236,7 +236,7 @@
     "kind": "text"
    },
    "declaredIn": "src/components/feedback/VDialog/VDialog.types.ts",
-   "default": "undefined"
+   "default": null
   },
   {
    "name": "ariaDescribedby",
@@ -249,7 +249,7 @@
     "kind": "text"
    },
    "declaredIn": "src/components/feedback/VDialog/VDialog.types.ts",
-   "default": "undefined"
+   "default": null
   },
   {
    "name": "closeLabel",
@@ -803,10 +803,10 @@
   "variant": "basic"
  },
  "docs": {
-  "accessibility": "- Usa `role=\"dialog\"` e `aria-modal=\"true\"`.\n- Liga título e descrição ao container com `aria-labelledby` e `aria-describedby`.\n- Move o foco para o primeiro controle ao abrir, prende Tab/Shift+Tab e devolve o foco ao trigger ao fechar.\n- Escape e backdrop respeitam `dismissible`; o botão de fechar tem label configurável.\n- O conteúdo de ação deve manter contraste AA e usar controles nativos ou `VButton`.",
+  "accessibility": "- Usa `role=\"dialog\"` (`alertdialog` na confirmação destrutiva) e `aria-modal=\"true\"`.\n- Liga título e descrição ao container com `aria-labelledby` e `aria-describedby`.\n- Move o foco para o primeiro controle ao abrir, prende Tab/Shift+Tab e devolve o foco ao trigger ao fechar.\n- Escape e backdrop respeitam `dismissible` e `persistent`; o botão de fechar tem label configurável.\n- O conteúdo de ação deve manter contraste AA e usar controles nativos ou `VButton`.",
   "states": "Estados cobertos: closed, open, hover/focus/pressed nos controles de ação fornecidos pelo slot, disabled e loading. Ações devem usar `VButton` para receber os tokens e estados do sistema.",
-  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Open/close backdrop | `opacity` | `--v-motion-normal` (160ms) | `--v-ease-out` |\n| Open/close container | `opacity`, `transform` | `--v-motion-normal` (160ms) | `--v-ease-out` |\n| Close button hover/press | `background-color`, `color`, `transform` | `--v-motion-fast` / `--v-motion-press` | `--v-ease-standard` |\n| Loading indicator | `transform` | `--v-motion-spin-duration` | `linear` |\n\n`prefers-reduced-motion: reduce` removes transitions and the loading animation while preserving the centered layout.",
-  "anatomy": "- `dialog-backdrop`: overlay com escurecimento e blur.\n- `dialog-container`: superfície central com borda, raio e sombra modal.\n- `dialog-icon`: slot opcional para o visual de contexto.\n- `dialog-title` e `dialog-description`: heading e texto ligados à semântica ARIA.\n- `dialog-content`: slot principal para texto, formulários ou conteúdo customizado.\n- `dialog-actions`: slot de ações primária e secundária.\n- `dialog-close-button`: dismiss opcional no canto superior direito."
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Abrir | opacidade do backdrop | `220ms` | `ease-out` |\n| Abrir | opacidade, translateY e escala do painel | `220ms` | `ease-out` |\n| Fechar | as mesmas, do backdrop e do painel | `150ms` | `ease-in` |\n| Escape ou clique fora sem poder fechar | escala do painel (pulso) | `200ms` | `ease-in-out` |\n| Hover no botão de fechar | fundo (do `VButton`) | `150ms` | `ease-out` |\n| Loading | rotação do spinner | `700ms` | `linear` |",
+  "anatomy": "- `dialog-backdrop`: overlay que escurece a página, sem blur.\n- `dialog-container`: superfície central com borda, raio e sombra modal.\n- `dialog-icon`: slot opcional para o visual de contexto.\n- `dialog-title` e `dialog-description`: heading e texto ligados à semântica ARIA.\n- `dialog-content`: slot principal para texto, formulários ou conteúdo customizado.\n- `dialog-actions`: slot de ações primária e secundária.\n- `dialog-close-button`: dismiss opcional no canto superior direito."
  },
  "libCategory": "feedback",
  "navParent": null

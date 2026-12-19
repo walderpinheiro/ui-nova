@@ -25,6 +25,12 @@ export interface VTimelineProps {
   items?: VTimelineItem[]
   variant?: VTimelineVariant
   size?: VTimelineSize
+  /** Steps: o passo atual está em execução; o marcador mostra o indicador girando. */
+  running?: boolean
+  /** Steps: avanço do passo atual, de 0 a 1; a linha até o próximo passo enche nessa proporção. */
+  progress?: number
+  /** Descrição e tempo em fonte mono, para registros como "copiando para a borda" e "1.1s". */
+  mono?: boolean
   ariaLabel?: string
   dataTestId?: string
 }

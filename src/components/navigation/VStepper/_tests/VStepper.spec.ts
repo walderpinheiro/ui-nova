@@ -79,4 +79,23 @@ describe('VStepper', () => {
     expect(root.attributes('data-size')).toBe('lg')
     expect(root.attributes('data-variant')).toBe('primary')
   })
+
+  it('shows a spinner on the current step and fills its connector while running', () => {
+    const steps = [
+      { value: 'build', label: 'Build', meta: '12s' },
+      { value: 'test', label: 'Testes' },
+      { value: 'deploy', label: 'Deploy' },
+    ]
+    const w = mount(VStepper, { props: { modelValue: 'test', steps, running: true, progress: 0.5 } })
+    expect(w.classes()).toContain('v-stepper--running')
+    expect(w.findAll('.v-stepper__running')).toHaveLength(1)
+    expect(w.get('.v-stepper__meta').text()).toBe('12s')
+    expect(w.findAll('.v-stepper__connector--progress')).toHaveLength(1)
+  })
+
+  it('has no spinner or progress when idle', () => {
+    const w = mount(VStepper, { props: { modelValue: 'profile' } })
+    expect(w.find('.v-stepper__running').exists()).toBe(false)
+    expect(w.find('.v-stepper__connector--progress').exists()).toBe(false)
+  })
 })

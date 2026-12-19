@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import './VMasonryGrid.scss'
 import { VIcon } from '../../primitives/VIcon'
 import { VSpinner } from '../../feedback/VSpinner'
 import { MASONRY_UI_ICONS } from './mountVMasonryGrid'
 import { useVMasonryGrid } from './useVMasonryGrid'
 import type { VMasonryGridProps } from './VMasonryGrid.types'
+import './VMasonryGrid.scss'
 
 const props = withDefaults(defineProps<VMasonryGridProps>(), {
   cols: 3,

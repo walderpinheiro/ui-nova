@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import './VSelect.scss'
 import { computed, mergeProps, useAttrs } from 'vue'
 
 import { VIcon } from '../../primitives/VIcon'
@@ -8,6 +7,7 @@ import { V_SELECT_UI_ICONS } from './mountVSelect'
 import { useVSelect } from './useVSelect'
 import type { VSelectProps } from './VSelect.types'
 import { V_MOTION_DEFAULT } from '../../../motion/types'
+import './VSelect.scss'
 
 defineOptions({ inheritAttrs: false })
 

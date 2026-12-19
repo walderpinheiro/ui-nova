@@ -12,7 +12,7 @@
     @apply inline-flex;
     display: inline-flex;
     align-items: center;
-    transition: background var(--v-motion-fast) var(--v-ease-out), box-shadow var(--v-motion-fast) var(--v-ease-out);
+    transition: background var(--v-motion-hover) var(--v-ease-out), box-shadow var(--v-motion-hover) var(--v-ease-out);
 
     &:focus-within {
       outline: var(--v-focus-ring-width) solid var(--v-color-focus);
@@ -158,6 +158,43 @@
 
 // Transição `v-overlay` (duração/easing por tokens --v-overlay-motion-*; zerados em reduced-motion).
 @include v-overlay-transition('v-overlay');
+
+// O popover é centralizado no gatilho (align: center) e pode abrir para os lados:
+// a origem fica na borda encostada no gatilho (onde está a seta) e o deslocamento
+// de entrada segue o eixo do lado. O mixin compartilhado só cobre top/bottom com alinhamento start/end.
+.v-popover__container.v-overlay-enter-active,
+.v-popover__container.v-overlay-leave-active {
+  transform-origin: top center;
+}
+
+.v-popover__container[data-placement='top'].v-overlay-enter-active,
+.v-popover__container[data-placement='top'].v-overlay-leave-active {
+  transform-origin: bottom center;
+}
+
+.v-popover__container[data-placement='left'].v-overlay-enter-active,
+.v-popover__container[data-placement='left'].v-overlay-leave-active {
+  transform-origin: center right;
+}
+
+.v-popover__container[data-placement='right'].v-overlay-enter-active,
+.v-popover__container[data-placement='right'].v-overlay-leave-active {
+  transform-origin: center left;
+}
+
+.v-popover__container[data-placement='left'].v-overlay-enter-from,
+.v-popover__container[data-placement='left'].v-overlay-leave-to {
+  transform: translateX(var(--v-overlay-offset)) scale(var(--v-overlay-scale-from));
+}
+
+.v-popover__container[data-placement='right'].v-overlay-enter-from,
+.v-popover__container[data-placement='right'].v-overlay-leave-to {
+  transform: translateX(calc(-1 * var(--v-overlay-offset))) scale(var(--v-overlay-scale-from));
+}
+
+.v-popover__container.v-overlay-leave-active {
+  pointer-events: none;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .v-popover__trigger {

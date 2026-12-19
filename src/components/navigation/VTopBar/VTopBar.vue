@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import './VTopBar.scss'
 import VButton from '../../form/VButton/VButton.vue'
 import VSpinner from '../../feedback/VSpinner/VSpinner.vue'
-import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useVTopBar } from './useVTopBar'
+import { useVTopBarOverflow } from './useVTopBarOverflow'
 import type { VTopBarEmits, VTopBarProps } from './VTopBar.types'
+import './VTopBar.scss'
 
 const props = withDefaults(defineProps<VTopBarProps>(), {
   size: 'md',
@@ -18,48 +18,15 @@ const props = withDefaults(defineProps<VTopBarProps>(), {
 
 const emit = defineEmits<VTopBarEmits>()
 const vm = useVTopBar(props, emit)
-
-const navRef = ref<HTMLElement | null>(null)
-const overflowStart = ref(false)
-const overflowEnd = ref(false)
-let resizeObserver: ResizeObserver | null = null
-
-function updateOverflow() {
-  const el = navRef.value
-  if (!el) return
-  overflowStart.value = el.scrollLeft > 1
-  overflowEnd.value = el.scrollLeft + el.clientWidth < el.scrollWidth - 1
-}
-
-function revealActive() {
-  const el = navRef.value
-  const active = el?.querySelector<HTMLElement>('[aria-current="page"]')
-  if (!el || !active) return
-  const box = el.getBoundingClientRect()
-  const pill = active.getBoundingClientRect()
-  const pad = 24
-  if (pill.left < box.left + pad) el.scrollLeft += pill.left - box.left - pad
-  else if (pill.right > box.right - pad) el.scrollLeft += pill.right - box.right + pad
-  updateOverflow()
-}
-
-onMounted(() => {
-  revealActive()
-  updateOverflow()
-  if (typeof ResizeObserver !== 'undefined' && navRef.value) {
-    let first = true
-    resizeObserver = new ResizeObserver(() => {
-      if (first) { first = false; revealActive() }
-      updateOverflow()
-    })
-    resizeObserver.observe(navRef.value)
-  }
-})
-onBeforeUnmount(() => resizeObserver?.disconnect())
-watch(
-  () => vm.activeItem.value,
-  () => nextTick(revealActive),
-)
+const {
+  navRef,
+  contentRef,
+  overflowStart,
+  overflowEnd,
+  contentOverflowStart,
+  contentOverflowEnd,
+  updateOverflow,
+} = useVTopBarOverflow(vm.activeItem)
 </script>
 
 <template>
@@ -81,7 +48,14 @@ watch(
       <slot name="leading" />
     </div>
 
-    <div class="v-top-bar__content" data-test-id="v-top-bar-content">
+    <div
+      ref="contentRef"
+      class="v-top-bar__content"
+      :data-overflow-start="contentOverflowStart || undefined"
+      :data-overflow-end="contentOverflowEnd || undefined"
+      data-test-id="v-top-bar-content"
+      @scroll.passive="updateOverflow"
+    >
       <nav
         v-if="vm.config.value.items.length"
         ref="navRef"

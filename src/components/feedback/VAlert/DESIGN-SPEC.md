@@ -125,9 +125,11 @@ Cruzamento com tokens `DESIGN.md`:
 
 | Conceito | Token `--v-*` | Uso no Alert |
 |---|---|---|
-| Hover 120ms | `--v-motion-normal: 160ms` (≈120ms) + `--v-ease-out` | `background-color` do elemento interativo |
-| Press 80ms | `--v-motion-fast: 100ms` (≈80ms) + `--v-ease-out` | `transform: scale(0.98)` |
-| Close 200ms | `--v-motion-normal/slow` + `--v-ease-in` | `opacity 1→0` + `translateY(0→-4/8px)` do container |
+| Hover 120ms | `--v-motion-hover: 150ms` + `--v-ease-out` | `background-color` do botão fechar (`VButton`) |
+| Press 80ms | `--v-motion-press: 100ms` + `--v-ease-out` | press do botão fechar (`VButton`) |
+| Close 200ms | `--v-motion-exit: 150ms` + `--v-ease-in` na opacidade; `--v-motion-layout: 250ms` + `--v-ease-in-out` na altura | `opacity 1→0` e a altura, o padding, a margem e a borda do container recolhem até 0 |
+| Enter | `--v-motion-enter: 220ms` + `--v-ease-out` | `opacity 0→1` + `translateY(-4px→0)` do container |
+| Troca de variante | `--v-motion-normal: 200ms` + `--v-ease-out` | `background-color`, `border-color` e cor do ícone |
 | Shadow | `--v-shadow-sm` (`0 1px 2px rgba(0,0,0,0.04)` — igual ao token do poster) | sombra opcional do container |
 | Radius/gap | `--v-radius-md: 12px`, gap 12px (`--v-space-3`) | container radius 12px, gap ícone–texto 12px |
 

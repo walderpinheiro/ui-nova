@@ -169,7 +169,12 @@ export function useVFileUpload(props: VFileUploadProps, emit: VFileUploadEmit) {
     if (!config.value.disabled) dragOver.value = true
   }
 
-  const onDragLeave = () => {
+  const onDragLeave = (event?: DragEvent) => {
+    // dragleave também dispara ao passar sobre os filhos (ícone, textos): só sai do estado
+    // quando o ponteiro deixa a área de verdade, senão o destaque pisca.
+    const zone = event?.currentTarget
+    const next = event?.relatedTarget
+    if (zone instanceof Node && next instanceof Node && zone.contains(next)) return
     dragOver.value = false
   }
 

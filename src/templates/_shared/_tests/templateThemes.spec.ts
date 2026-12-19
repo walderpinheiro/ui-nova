@@ -16,6 +16,8 @@ describe('templateThemes', () => {
       expect(preset.vars['--v-color-primary-50']).toBeTruthy()
       expect(preset.vars['--v-color-primary-900']).toBeTruthy()
       expect(preset.vars['--v-color-primary']).toBe(preset.vars['--v-color-primary-600'])
+      expect(preset.vars['--v-button-bg']).toBe(preset.vars['--v-color-primary-600'])
+      expect(preset.vars['--v-color-on-primary']).toBe('#ffffff')
     }
   })
 
@@ -27,7 +29,14 @@ describe('templateThemes', () => {
     expect(css).toContain('--v-color-focus: #14b8a6;')
   })
 
-  it('fallback para indigo quando id é inválido', () => {
+  it('o preset padrão é a tinta da lib', () => {
+    expect(DEFAULT_TEMPLATE_THEME_ID).toBe('ink')
+    const vars = getTemplateThemeVars('ink')
+    expect(vars['--v-color-primary-500']).toBe('#3f3f46')
+    expect(vars['--v-color-primary-600']).toBe('#27272a')
+  })
+
+  it('fallback para o preset padrão quando id é inválido', () => {
     const vars = getTemplateThemeVars('desconhecido')
     expect(vars['--v-color-primary-600']).toBe(
       getTemplateThemeVars(DEFAULT_TEMPLATE_THEME_ID)['--v-color-primary-600'],

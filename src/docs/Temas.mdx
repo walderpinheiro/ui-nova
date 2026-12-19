@@ -47,7 +47,7 @@ A tabela abaixo é gerada **ao vivo** a partir das CSS vars, em cada escopo de t
 
 <Canvas of={TemasStories.SemanticTokens} />
 
-Principais: `--v-color-bg`, `--v-color-surface`, `--v-color-text`, `--v-color-text-muted`, `--v-color-border`, `--v-color-border-strong`, `--v-color-primary-text`. O catálogo completo está em [Foundations / Tokens](/?path=/docs/foundations-tokens--docs).
+Principais: `--v-color-bg`, `--v-color-surface`, `--v-color-text`, `--v-color-text-muted`, `--v-color-border`, `--v-color-border-strong`, `--v-color-primary`, `--v-color-on-primary`, `--v-color-primary-text`. O catálogo completo está em [Foundations / Tokens](/?path=/docs/foundations-tokens--docs).
 
 ## Alterar tokens em tempo de execução
 
@@ -60,6 +60,8 @@ Principais: `--v-color-bg`, `--v-color-surface`, `--v-color-text`, `--v-color-te
 - Nunca use hex/rgb literais: sempre tokens `--v-*` (ou `color-mix()` sobre eles).
 - Texto sobre fundo tintado (primary-50, badges, ícones em chips) usa `--v-color-primary-text`, nunca `--v-color-primary` / `primary-600`.
 - A escala neutra **inverte** no dark: `neutral-900` em overlays/hover clareia no dark; prefira tokens semânticos (`surface`, `text`, `border`).
+- A cor de destaque é tinta escura e a escala primária também **inverte** no dark: os tons que pintam (`primary-300` a `primary-700`) ficam claros. Por isso texto e ícone sobre fundo primário usam `--v-color-on-primary` (`#ffffff` no claro, `#18181b` no escuro), nunca branco fixo.
+- Para branco fixo nos dois temas (ícone sobre swatch escolhido pelo usuário, alça do seletor de cor, thumb do switch desligado), use `--v-color-white`.
 - Valide sempre os dois temas: `node scripts/shot.cjs --filter <story> --theme both`.
 
 > No Storybook, o seletor **Theme** da barra de ferramentas define `data-theme` no `<html>`; as páginas de docs também acompanham o tema.

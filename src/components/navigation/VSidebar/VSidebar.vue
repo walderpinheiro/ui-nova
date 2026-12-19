@@ -1,6 +1,5 @@
 <script setup lang="ts">
 
-import './VSidebar.scss'
 
 import { provide, ref, useSlots, watch } from 'vue'
 
@@ -17,10 +16,16 @@ import { SIDEBAR_UI_ICONS } from './mountVSidebar'
 import { useVSidebar } from './useVSidebar'
 
 import type { VSidebarEmits, VSidebarProps } from './VSidebar.types'
+import './VSidebar.scss'
 
 
 
 const props = withDefaults(defineProps<VSidebarProps>(), {
+
+  // Booleanos sem padrão viram `false` no Vue: `collapsed` ausente escondia um `v-model` que começava true.
+  collapsed: undefined,
+
+  modelValue: undefined,
 
   size: 'md',
 
@@ -81,9 +86,15 @@ const slots = useSlots()
 
 // The icons-rail island animates only when re-expanding from collapsed, never on first mount.
 const islandEntering = ref(false)
+// Reabrindo a barra: os textos entram por opacidade enquanto a largura cresce (só ao expandir).
+const expanding = ref(false)
 watch(vm.collapsed, (next, prev) => {
   if (prev && !next && props.variant === 'icons') islandEntering.value = true
+  expanding.value = prev && !next && props.variant !== 'icons' && props.variant !== 'floating'
 })
+function onRevealEnd(event: AnimationEvent) {
+  if (event.animationName === 'v-sidebar-reveal') expanding.value = false
+}
 
 const navRef = vm.navRef
 
@@ -95,7 +106,11 @@ provide(VSIDEBAR_CONTEXT, { ...vm, slots })
 
 <template>
 
-  <aside v-bind="vm.rootAttrs.value">
+  <aside
+    v-bind="vm.rootAttrs.value"
+    :data-expanding="expanding ? 'true' : undefined"
+    @animationend="onRevealEnd"
+  >
 
     <header
       v-if="$slots.header"
@@ -179,6 +194,28 @@ provide(VSIDEBAR_CONTEXT, { ...vm, slots })
     </header>
 
 
+
+    <div v-if="actionLabel" class="v-sidebar__action" data-test-id="v-sidebar-action">
+      <VButton
+        variant="primary"
+        size="sm"
+        class="v-sidebar__action-button"
+        :class="{ 'v-sidebar__action-button--rail': !vm.labelsVisible.value }"
+        data-test-id="v-sidebar-action-button"
+        :aria-label="vm.labelsVisible.value ? undefined : actionLabel"
+        :title="vm.labelsVisible.value ? undefined : actionLabel"
+        :disabled="vm.config.value.disabled || undefined"
+        @click="emit('action')"
+      >
+        <template #icon>
+          <VIcon :icon="vm.config.value.actionIconData" size="sm" aria-hidden="true" />
+        </template>
+        <template v-if="vm.labelsVisible.value" #default>
+          <span class="v-sidebar__action-label">{{ actionLabel }}</span>
+          <kbd v-if="actionShortcut" class="v-sidebar__action-shortcut">{{ actionShortcut }}</kbd>
+        </template>
+      </VButton>
+    </div>
 
     <div
       v-if="showSearch"

@@ -42,12 +42,13 @@
     width: var(--v-space-8);
     pointer-events: none;
     opacity: 0;
-    background: linear-gradient(to right, transparent, var(--v-color-surface));
     transition: opacity var(--v-tabs-motion-overflow) var(--v-ease-out);
   }
 
-  &--overflow &__fade {
-    opacity: 1;
+  // Overflow: a borda cortada esmaece por máscara, então funciona sobre qualquer fundo
+  // (o degradê para branco fixo sujava card, painel escuro e superfície tingida).
+  &--overflow &__scroller {
+    mask-image: linear-gradient(to right, #000 calc(100% - var(--v-space-8)), transparent);
   }
 
   &__list {
@@ -137,14 +138,15 @@
       border-radius: var(--v-radius-pill);
     }
 
+    // Aba ativa: texto forte; a cor da marca fica só no indicador de posição.
     &[aria-selected='true'] {
-      color: var(--v-color-primary-text);
+      color: var(--v-color-text);
     }
 
     // Aba ativa mantém o fundo do estado ativo no hover (transparent).
     &[aria-selected='true']:hover:not(:disabled):not([aria-disabled='true']) {
       background: transparent;
-      color: var(--v-color-primary-text);
+      color: var(--v-color-text);
     }
 
     &:disabled,
@@ -249,11 +251,23 @@
       border-bottom: none;
     }
 
-    // Pill: caixa cobre a aba inteira (scale sx/sy); raio 50% vira pílula.
+    // Pill: o indicador cobre a aba inteira. Largura e altura vêm das medidas da aba
+    // (sx/sy, em px) e só a posição usa transform: com scale numa caixa de 1px o raio
+    // deformava, e sem o scaleY o indicador ficava um traço de 1px sob um rótulo claro.
     .v-tabs__indicator {
-      height: 1px;
+      width: calc(var(--v-tabs-indicator-sx, 0) * 1px);
+      height: calc(var(--v-tabs-indicator-sy, 0) * 1px);
+      transform: translate(var(--v-tabs-indicator-x, 0px), var(--v-tabs-indicator-y, 0px));
       background: var(--v-color-primary);
       border-radius: var(--v-tabs-pill-radius);
+      will-change: transform, width;
+    }
+
+    &.v-tabs--ready .v-tabs__indicator {
+      transition:
+        transform var(--v-tabs-motion-indicator) var(--v-tabs-indicator-ease),
+        width var(--v-tabs-motion-indicator) var(--v-tabs-indicator-ease),
+        opacity var(--v-tabs-motion-focus) var(--v-ease-out);
     }
 
     .v-tabs__tab--active,
@@ -281,25 +295,30 @@
   min-width: 0;
 }
 
-.v-tabs-slide-enter-active,
-.v-tabs-slide-leave-active {
+// Troca de painel: o novo entra em ease-out vindo do lado da aba escolhida; o antigo
+// sai mais rápido, em ease-in e com deslocamento menor, para os dois textos não
+// ficarem sobrepostos em movimento por muito tempo.
+.v-tabs-slide-enter-active {
   transition:
     opacity var(--v-tabs-motion-panel) var(--v-ease-out),
-    transform var(--v-tabs-motion-indicator) var(--v-tabs-indicator-ease);
+    transform var(--v-tabs-motion-panel) var(--v-ease-out);
 }
 
 .v-tabs-slide-leave-active {
   pointer-events: none;
+  transition:
+    opacity var(--v-motion-exit) var(--v-ease-in),
+    transform var(--v-motion-exit) var(--v-ease-in);
 }
 
 .v-tabs__panels[data-direction='next'] {
-  .v-tabs-slide-enter-from { opacity: 0; transform: translateX(var(--v-space-6)); }
-  .v-tabs-slide-leave-to { opacity: 0; transform: translateX(calc(var(--v-space-6) * -1)); }
+  .v-tabs-slide-enter-from { opacity: 0; transform: translateX(var(--v-space-3)); }
+  .v-tabs-slide-leave-to { opacity: 0; transform: translateX(calc(var(--v-space-1) * -1)); }
 }
 
 .v-tabs__panels[data-direction='prev'] {
-  .v-tabs-slide-enter-from { opacity: 0; transform: translateX(calc(var(--v-space-6) * -1)); }
-  .v-tabs-slide-leave-to { opacity: 0; transform: translateX(var(--v-space-6)); }
+  .v-tabs-slide-enter-from { opacity: 0; transform: translateX(calc(var(--v-space-3) * -1)); }
+  .v-tabs-slide-leave-to { opacity: 0; transform: translateX(var(--v-space-1)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -309,6 +328,7 @@
   .v-tabs__fade,
   .v-tabs__panel,
   .v-tabs--ready .v-tabs__indicator,
+  .v-tabs--pill.v-tabs--ready .v-tabs__indicator,
   .v-tabs__label,
   .v-tabs-slide-enter-active,
   .v-tabs-slide-leave-active {

@@ -9,7 +9,7 @@ const meta = {
   args: {
     size: 'md',
     label: 'Product',
-    placeholder: 'Select option',
+    placeholder: 'Choose a category',
     options: DEFAULT_VSELECT_OPTIONS,
   },
   decorators: [

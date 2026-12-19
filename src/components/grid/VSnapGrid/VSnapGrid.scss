@@ -3,7 +3,7 @@
 .v-snap-grid {
   --_grid: var(--v-snap-grid-size, 24px);
   --_line: color-mix(in srgb, var(--v-color-text-muted) 22%, transparent);
-  --_dot: color-mix(in srgb, var(--v-color-primary) 55%, transparent);
+  --_dot: color-mix(in srgb, var(--v-color-text-muted) 45%, transparent);
   --_guide: var(--v-color-info-base, var(--v-color-primary));
   --_sel: var(--v-color-primary);
   position: relative;
@@ -133,16 +133,19 @@
     border: var(--v-border-width) solid var(--v-color-border-strong, var(--v-color-border));
     border-radius: var(--v-radius-sm);
     background: var(--v-color-elevated, var(--v-color-surface));
-    box-shadow: var(--v-shadow-sm);
+    // Objeto parado no canvas não tem sombra; ela aparece só durante o arraste.
+    box-shadow: none;
     color: var(--v-color-text);
     font-size: var(--v-font-size-text-small);
     cursor: grab;
     touch-action: none;
     user-select: none;
+    // transform = encaixe no snap ao soltar / nudge por teclado (curto e seco).
     transition:
-      transform var(--v-motion-fast) var(--v-ease-out),
-      box-shadow var(--v-motion-fast) var(--v-ease-out),
-      outline-color var(--v-motion-fast) var(--v-ease-out);
+      transform var(--v-motion-hover) var(--v-ease-out),
+      box-shadow var(--v-motion-hover) var(--v-ease-out),
+      outline-color var(--v-motion-hover) var(--v-ease-out),
+      opacity var(--v-motion-hover) var(--v-ease-out);
     @include v-focus-ring;
 
     &:hover:not(.is-disabled) {
@@ -188,9 +191,23 @@
     width: 8px;
     height: 8px;
     border: 1.5px solid var(--_sel);
-    border-radius: 2px;
+    border-radius: var(--v-radius-full);
     background: var(--v-color-surface);
     touch-action: none;
+    transition:
+      scale var(--v-motion-hover) var(--v-ease-out),
+      background-color var(--v-motion-hover) var(--v-ease-out);
+
+    &:hover {
+      scale: 1.25;
+      background: color-mix(in srgb, var(--_sel) 18%, var(--v-color-surface));
+    }
+
+    &:active {
+      scale: 1;
+      background: var(--_sel);
+      transition-duration: var(--v-motion-press);
+    }
 
     &--nw { top: -5px; left: -5px; cursor: nwse-resize; }
     &--n { top: -5px; left: calc(50% - 4px); cursor: ns-resize; }
@@ -234,6 +251,7 @@
     white-space: nowrap;
     pointer-events: none;
     z-index: 5;
+    animation: v-snap-grid-fade var(--v-motion-hover) var(--v-ease-out);
   }
 
   &__live {
@@ -256,6 +274,8 @@
 
   @media (prefers-reduced-motion: reduce) {
     .v-snap-grid__object,
+    .v-snap-grid__handle,
+    .v-snap-grid__tooltip,
     .v-snap-grid__guide {
       transition: none;
       animation: none;

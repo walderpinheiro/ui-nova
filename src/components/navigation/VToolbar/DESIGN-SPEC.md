@@ -42,8 +42,8 @@ Fileira de 6 estados do botão-ícone (pasta/documento):
 | Estado | Aparência |
 |---|---|
 | Default | Ícone neutro, fundo transparente |
-| Hover | Fundo azul-claro (`--toolbar-icon-hover`) |
-| Focus | Anel de foco azul 2px |
+| Hover | Fundo cinza neutro (`--v-toolbar-icon-hover-bg`; azul-claro no pôster) |
+| Focus | Anel de foco 2px (`--v-color-focus`) |
 | Pressed | Fundo mais escuro, ícone pressionado ("While clicking" / leve scale down 100ms no Comp) |
 | Active | Fundo/ícone brand (toggled on; ex. imagem ativa com contorno) |
 | Disabled | Opacidade reduzida, sem interação (`--toolbar-icon-disabled`) |
@@ -53,14 +53,14 @@ Loading: sem estado de loading nas imagens.
 ## 5) Micro-interações (click, hover, teclado, overlays)
 
 - **Click**: executa ação; botões toggle (B/I/U, imagem) alternam active; `…` abre/fecha overflow (Share/Download/Duplicate/Move to…); Save dispara ação primária.
-- **Hover**: fundo do botão sofre fade + leve slide-up (Comp: "Fades and slides up (120ms)"); tooltip textual ("Add image").
+- **Hover**: fundo do botão sofre fade (Comp: "Fades and slides up (120ms)"; no código só a cor muda, em 150ms, sem slide-up); tooltip textual ("Add image").
 - **Teclado**: Tab entre ações; Arrow keys navegam dentro dos grupos; Enter/Space ativam; grupos e divisórias anunciados corretamente.
 - **Overlays**: menu overflow ancorado ao `…`; tooltip de ação; dropdown do "Tt" (Nav).
 
 ## 6) Motion (durações, easing, transições, cruzando com tokens --v-motion-*/--v-ease-*)
 
 - (Comp): Hover "Fades and slides up (**120ms**)"; Active "Slight scale down (**100ms**)". (Nav): "Fades and slides in with a **150ms ease-out** animation."
-- Cruzamento DESIGN.md: 100ms = `--v-motion-fast`; 120ms ≈ entre fast e `--v-motion-normal: 160ms`; 150ms ≈ normal; easing → `--v-ease-out` (standard `--v-ease-standard: cubic-bezier(.2,.8,.2,1)`); animar `transform` (scale 0.98–1.02, slide 4–24px) + `opacity`; `prefers-reduced-motion` zera.
+- Cruzamento com os tokens: hover → `--v-toolbar-motion-hover` = `--v-motion-hover` (150ms), só `background`/`color`; press → `--v-toolbar-motion-press` = `--v-motion-press` (100ms), `transform: scale(0.98)`; os dois em `--v-ease-out` (`cubic-bezier(.23,1,.32,1)`). O menu de overflow abre em `--v-overlay-motion-open` (180ms, `--v-ease-out`) e fecha em `--v-overlay-motion-close` (120ms, `--v-ease-in`), com fade + 4px + escala a partir de 0.98; `prefers-reduced-motion` zera.
 
 ## 7) Acessibilidade observada
 

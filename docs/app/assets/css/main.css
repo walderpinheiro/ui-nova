@@ -216,6 +216,14 @@ pre {
   border-bottom: 1px solid var(--site-border);
   vertical-align: top;
 }
+/* Celular: três colunas de 96px cabem em 390px sem sobrar uns pixels de rolagem. */
+@media (max-width: 480px) {
+  .prose th,
+  .prose td {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+}
 .prose th {
   font-weight: 600;
   color: var(--site-text-muted);

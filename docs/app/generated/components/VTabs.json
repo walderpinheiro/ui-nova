@@ -12,7 +12,7 @@
  "description": "Ajudar o utilizador a navegar entre conteúdos relacionados dentro do mesmo contexto, mantendo a informação organizada e acessível. É navegação contextual (não muda de página): alterna painéis de conteúdo relacionado (ex.: Overview/Features/Pricing/FAQ, General/Team/Billing/Integrations, Home/Analytics/Settings/Security).",
  "tagline": "Contextual content navigation",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { VTabs } from 'vueui-nova-kit'\n\nconst aba = ref('resumo')\nconst abas = [\n  { value: 'resumo', label: 'Resumo', icon: 'home' },\n  { value: 'pedidos', label: 'Pedidos' },\n  { value: 'clientes', label: 'Clientes' },\n  { value: 'ajustes', label: 'Ajustes', icon: 'settings' },\n]\n</script>\n\n<template>\n  <VTabs v-model=\"aba\" :items=\"abas\" aria-label=\"Seções da loja\">\n    <p v-if=\"aba === 'resumo'\">Vendas de hoje: R$ 3.480,00 em 27 pedidos.</p>\n    <p v-else-if=\"aba === 'pedidos'\">5 pedidos aguardando envio.</p>\n    <p v-else-if=\"aba === 'clientes'\">12 clientes novos nesta semana.</p>\n    <p v-else>Horário de atendimento: das 9h às 18h.</p>\n  </VTabs>\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -506,10 +506,10 @@
   ]
  },
  "docs": {
-  "accessibility": "Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.",
-  "states": "Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.",
-  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | background/transform | 100ms | standard |\n| Focus | outline/box-shadow | 100ms | standard |\n| Enter/Exit | opacity/transform | 160ms | standard |\n\nRespeitar `prefers-reduced-motion`.",
-  "anatomy": ""
+  "accessibility": "- A lista tem `role=\"tablist\"` e `aria-label` (prop `ariaLabel`); cada aba é um `<button role=\"tab\">` com `aria-selected`, `aria-disabled` e, quando há painel, `aria-controls`. O painel tem `role=\"tabpanel\"`, `aria-labelledby` e `tabindex=\"0\"`.\n- Só a aba selecionada entra na tabulação (`tabindex=\"0\"`); setas para a esquerda e para a direita, Home e End movem o foco e já selecionam a aba, pulando as desabilitadas.\n- As abas que não cabem ficam num menu com `aria-label=\"More tabs\"`.",
+  "states": "Aba: Default · Hover · Focus-visible · Pressed · Active (selecionada) · Disabled. Barra: Overflow (as abas que não cabem vão para o menu \"…\").",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover da aba | background-color, color | 150ms | ease-out |\n| Press da aba | transform (0.98) | 100ms | ease-out |\n| Troca de aba (indicador) | transform (e width na variante `pill`) | 250ms | ease-in-out |\n| Painel entra | opacity, transform | 200ms | ease-out |\n| Painel sai | opacity, transform | 150ms | ease-in |\n\nNa montagem o indicador não anima. O painel novo entra vindo do lado da aba escolhida.",
+  "anatomy": "Root → bar → list (`tablist`) → indicator → tab (ícone opcional → label) → divider (opcional) → overflow (menu \"…\") → actions (slot `actions`) → panel (`tabpanel`, slot padrão)."
  },
  "libCategory": "navigation",
  "navParent": null

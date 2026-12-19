@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import './VTimeRange.scss'
 import clockIcon from '@iconify-icons/keyline-icons/clock'
 import arrowRightIcon from '@iconify-icons/keyline-icons/arrow-right'
 import xIcon from '@iconify-icons/keyline-icons/x'
@@ -8,6 +7,7 @@ import { VIcon } from '../../primitives/VIcon'
 import { VButton } from '../VButton'
 import { mountVTimeRange, rangeMinutes } from './mountVTimeRange'
 import type { VTimeRangeEmits, VTimeRangeProps } from './VTimeRange.types'
+import './VTimeRange.scss'
 
 const props = withDefaults(defineProps<VTimeRangeProps>(), {
   start: '09:00',

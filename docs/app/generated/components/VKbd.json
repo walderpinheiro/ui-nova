@@ -12,7 +12,7 @@
  "description": "`VKbd` mostra um atalho de teclado (`Ctrl+K`, `⌘ K`, `Esc`). É apenas informativo: não dispara nada.",
  "tagline": "",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n  \n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { VKbd } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VKbd keys=\"Ctrl+K\" />\n  <VKbd :keys=\"['⌘', 'K']\" size=\"md\" />\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -27,7 +27,7 @@
     "kind": "json"
    },
    "declaredIn": "src/components/primitives/VKbd/VKbd.types.ts",
-   "default": "undefined"
+   "default": null
   },
   {
    "name": "size",
@@ -58,7 +58,7 @@
     "kind": "text"
    },
    "declaredIn": "src/components/primitives/VKbd/VKbd.types.ts",
-   "default": "undefined"
+   "default": null
   }
  ],
  "events": [],

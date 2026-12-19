@@ -1,10 +1,7 @@
 <script setup lang="ts">
-import { computed } from 'vue'
 import VSidebar from '../../components/navigation/VSidebar/VSidebar.vue'
 import {
   buildCategorizedSidebarItems,
-  getTemplateCategoryForItem,
-  getTemplateMenuKindLabel,
   TEMPLATE_SIDEBAR_EXPANDED,
 } from './templateNavigation'
 
@@ -13,7 +10,7 @@ const collapsed = defineModel<boolean>('collapsed', { default: false })
 
 const emit = defineEmits<{ select: [value: string] }>()
 
-const props = withDefaults(
+withDefaults(
   defineProps<{
     brandName?: string
     searchPlaceholder?: string
@@ -25,10 +22,6 @@ const props = withDefaults(
 )
 
 const sidebarItems = buildCategorizedSidebarItems()
-const category = computed(() => getTemplateCategoryForItem(activeItem.value))
-const menuKindLabel = computed(() =>
-  category.value ? getTemplateMenuKindLabel(category.value.menuKind) : 'Menu lateral',
-)
 </script>
 
 <template>

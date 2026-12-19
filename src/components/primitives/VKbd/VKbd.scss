@@ -1,4 +1,6 @@
-// Atalho de teclado. Estático: sem transições, então não há bloco de reduced-motion.
+// Atalho de teclado. Em repouso é estático; o único movimento é o estado "pressionado",
+// que quem usa liga pelo atributo data-pressed="true" no componente (sem prop nova):
+// a tecla afunda 1px e perde a sombra de base, como uma tecla de verdade.
 .v-kbd {
   display: inline-flex;
   align-items: center;
@@ -42,6 +44,20 @@
     font-size: var(--v-kbd-font-size);
     font-weight: inherit;
     line-height: 1;
+    // Volta em ritmo de hover; afunda em ritmo de press (abaixo).
+    transition:
+      transform var(--v-motion-hover) var(--v-ease-out),
+      box-shadow var(--v-motion-hover) var(--v-ease-out),
+      background-color var(--v-motion-hover) var(--v-ease-out),
+      color var(--v-motion-hover) var(--v-ease-out);
+  }
+
+  &[data-pressed='true'] &__key {
+    transform: translateY(1px);
+    box-shadow: 0 0 0 var(--v-color-border-strong);
+    background: var(--v-color-neutral-100);
+    color: var(--v-color-text);
+    transition-duration: var(--v-motion-press);
   }
 
   &__sep {
@@ -54,5 +70,16 @@
   &__step-gap {
     display: inline-block;
     width: var(--v-space-1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v-kbd__key {
+    transition: none;
+  }
+
+  // Sem afundar: o estado pressionado fica só na cor.
+  .v-kbd[data-pressed='true'] .v-kbd__key {
+    transform: none;
   }
 }

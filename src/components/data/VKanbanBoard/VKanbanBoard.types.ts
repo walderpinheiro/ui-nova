@@ -22,6 +22,8 @@ export interface VKanbanItem {
   /** Checklist progress (renders "1/3" + bar). */
   progress?: { done: number; total: number }
   assignee?: { initials?: string; src?: string; name?: string }
+  /** Concluído: título esmaecido com um check na frente. */
+  done?: boolean
   [key: string]: unknown
 }
 

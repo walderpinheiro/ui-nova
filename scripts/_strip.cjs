@@ -2,7 +2,8 @@ const fs = require('fs')
 const walk = (d, o = []) => {
   for (const e of fs.readdirSync(d, { withFileTypes: true })) {
     const p = d + '/' + e.name
-    e.isDirectory() ? walk(p, o) : o.push(p)
+    if (e.isDirectory()) walk(p, o)
+    else o.push(p)
   }
   return o
 }

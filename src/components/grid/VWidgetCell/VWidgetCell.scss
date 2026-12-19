@@ -12,39 +12,45 @@
   border: var(--v-border-width) solid var(--v-widget-border, var(--v-color-border));
   border-radius: var(--v-radius-lg, var(--v-radius-md));
   background: var(--v-widget-bg, var(--v-color-surface));
-  box-shadow: var(--v-shadow-sm);
+  // Widget em repouso: borda fina, sem sombra. Sombra fica para o que flutua.
+  box-shadow: none;
   color: var(--v-color-text);
   transition:
-    transform var(--v-motion-fast) var(--v-ease-out),
-    box-shadow var(--v-motion-fast) var(--v-ease-out),
-    opacity var(--v-motion-fast) var(--v-ease-out);
+    box-shadow var(--v-motion-hover) var(--v-ease-out),
+    border-color var(--v-motion-hover) var(--v-ease-out),
+    opacity var(--v-motion-hover) var(--v-ease-out);
 
   &--stretch {
     width: 100%;
   }
 
-  &:hover:not(.v-widget-cell--disabled):not(.v-widget-cell--placeholder) {
-    transform: translateY(-2px);
-    box-shadow:
-      var(--v-shadow-md),
-      0 0 0 1px color-mix(in srgb, var(--v-color-primary) 18%, transparent);
+  // Célula comum não é clicável: o hover não muda nada nela.
+  // Célula selecionável: a borda escurece e a sombra sobe um degrau; não sai do lugar.
+  &--selectable:hover:not(.v-widget-cell--disabled):not(.v-widget-cell--placeholder) {
+    border-color: var(--v-color-neutral-300);
+    box-shadow: var(--v-shadow-sm);
+  }
+
+  // Press: a sombra recolhe e a borda firma, sem encolher (superfície grande).
+  &--selectable:active:not(.v-widget-cell--disabled):not(.v-widget-cell--placeholder) {
+    border-color: var(--v-color-border-strong);
+    box-shadow: none;
+    transition-duration: var(--v-motion-press);
   }
 
   &:focus-within:not(.v-widget-cell--placeholder) {
-    box-shadow:
-      var(--v-shadow-sm),
-      0 0 0 2px color-mix(in srgb, var(--v-color-focus) 45%, transparent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--v-color-focus) 45%, transparent);
   }
 
   &--selectable {
     cursor: pointer;
   }
 
-  &--selected {
+  // Selecionada: borda na cor de seleção e o check ligado; sem halo.
+  &--selected,
+  &--selected.v-widget-cell--selectable:hover:not(.v-widget-cell--disabled) {
     border-color: var(--v-color-primary);
-    box-shadow:
-      var(--v-shadow-sm),
-      0 0 0 2px color-mix(in srgb, var(--v-color-primary) 40%, transparent);
+    box-shadow: 0 0 0 1px var(--v-color-primary);
 
     .v-widget-cell__select {
       background: var(--v-color-primary);
@@ -67,8 +73,9 @@
     width: var(--v-space-8);
     height: var(--v-space-8);
     border-radius: var(--v-radius-sm);
-    background: color-mix(in srgb, var(--v-color-primary) 14%, transparent);
-    color: var(--v-color-primary-text, var(--v-color-primary));
+    // Ícone solto, sem tile tingido (mesmo padrão de VPanel e VSection).
+    background: transparent;
+    color: var(--v-color-text-muted);
   }
 
   &__heading {
@@ -221,15 +228,8 @@
     align-items: center;
     justify-content: center;
     border-radius: var(--v-radius-md);
+    // Véu chapado: quem diz "carregando" é o spinner; sem shimmer por cima.
     background: color-mix(in srgb, var(--v-widget-bg, var(--v-color-surface)) 70%, transparent);
-    background-image: linear-gradient(
-      100deg,
-      transparent 20%,
-      color-mix(in srgb, var(--v-color-text) 6%, transparent) 50%,
-      transparent 80%
-    );
-    background-size: 200% 100%;
-    animation: v-widget-cell-shimmer var(--v-motion-ambient, var(--v-motion-slow)) linear infinite;
   }
 
   &--loading .v-widget-cell__content > :not(.v-widget-cell__loading) {
@@ -254,11 +254,15 @@
     border-radius: var(--v-radius-sm);
     color: var(--v-color-primary-text, var(--v-color-primary));
     font-weight: var(--v-font-weight-medium);
-    text-decoration: none;
+    // Link em tinta: o sublinhado discreto diz que é link; no hover ele assume a cor do texto.
+    text-decoration: underline;
+    text-decoration-color: var(--v-color-border-strong);
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color var(--v-motion-hover) var(--v-ease-out);
     @include v-focus-ring;
 
     &:hover {
-      text-decoration: underline;
+      text-decoration-color: currentcolor;
     }
   }
 
@@ -279,6 +283,11 @@
     border-width: 2px;
     background: transparent;
     box-shadow: none;
+
+    &:hover,
+    &:focus-within {
+      border-color: var(--v-color-border-strong);
+    }
   }
 
   &__add.v-button {
@@ -305,8 +314,8 @@
     width: var(--v-space-12);
     height: var(--v-space-12);
     border-radius: var(--v-radius-full);
-    background: color-mix(in srgb, var(--v-color-primary) 14%, transparent);
-    color: var(--v-color-primary-text, var(--v-color-primary));
+    background: var(--v-color-neutral-100);
+    color: var(--v-color-text-muted);
   }
 
   &__add-label {
@@ -328,22 +337,5 @@
 
   @media (prefers-reduced-motion: reduce) {
     transition: none;
-
-    &:hover:not(.v-widget-cell--disabled) {
-      transform: none;
-    }
-
-    .v-widget-cell__loading {
-      animation: none;
-    }
-  }
-}
-
-@keyframes v-widget-cell-shimmer {
-  from {
-    background-position: 200% 0;
-  }
-  to {
-    background-position: -200% 0;
   }
 }

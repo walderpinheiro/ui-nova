@@ -57,7 +57,7 @@ Seção "States — Visual states for interaction feedback" (6 mini-canvas):
 
 ## 6) Motion (durações, easing, transições, cruzando com tokens --v-motion-*/--v-ease-*)
 
-Valor literal ("Motion — Smooth and subtle by default"): "Smooth zoom, pan, and selection animations (150ms ease-out)." (ilustração em 3 quadros: grade → grade densa → seleção). Cruzamento: 150ms ≈ `--v-motion-normal: 160ms` + `--v-ease-out`; animar `transform` (pan/zoom/seleção) + `opacity` das guias; `prefers-reduced-motion` desliga pan/zoom animados (salto direto). Faixa slide 4–24px e escala 0.98–1.02 do DESIGN.md §10 valem para a caixa de seleção.
+Valor literal ("Motion — Smooth and subtle by default"): "Smooth zoom, pan, and selection animations (150ms ease-out)." (ilustração em 3 quadros: grade → grade densa → seleção). Cruzamento: no código, zoom, ajuste e reset animam o `transform` da cena em `--v-motion-layout: 250ms` + `--v-ease-in-out`; a caixa de seleção, a barra flutuante e o hover das alças usam `--v-motion-hover: 150ms` + `--v-ease-out`; o encaixe do objeto (`transform`) usa `--v-motion-normal: 200ms` + `--v-ease-out`; as guias surgem com `opacity` em `--v-motion-fast: 100ms`; `prefers-reduced-motion` desliga pan/zoom animados (salto direto). Faixa slide 4–24px e escala 0.98–1.02 do DESIGN.md §10 valem para a caixa de seleção.
 
 ## 7) Acessibilidade observada
 

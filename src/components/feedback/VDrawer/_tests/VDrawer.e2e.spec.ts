@@ -21,7 +21,7 @@ if (isVitest) {
     await pwExpect(panel).toHaveAttribute('role', 'dialog')
     await pwExpect(panel).toHaveAttribute('aria-modal', 'true')
     await pwExpect(panel).toHaveCSS('background-color', 'rgb(255, 255, 255)')
-    await pwExpect(panel).toHaveCSS('border-radius', '12px 0px 0px 12px')
+    await pwExpect(panel).toHaveCSS('border-radius', '24px 0px 0px 24px')
   })
 
   test('VDrawer placements and sizes render distinctly', async ({ page }) => {

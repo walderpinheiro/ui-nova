@@ -72,10 +72,10 @@ Outros valores literais dos tokens: `Horizontal padding 16px`, `Icon size 16px`,
 | Interação | Comportamento |
 |---|---|
 | Click num separador | Ativa o separador; move o indicador (underline/pill desliza); troca o painel de conteúdo |
-| Hover | Aplica tint de fundo (transição 100ms); cursor pointer (exceto disabled) |
+| Hover | Aplica tint de fundo (transição 150ms); cursor pointer (exceto disabled) |
 | Focus / Tab | Anel de foco visível (2px, offset 2px); `:focus-visible`; Tab entra na tablist, setas movem-se entre tabs |
 | Teclado ←/→ (e Arrow keys) | Move seleção/foco entre tabs (padrão WAI-APG de tabs); Home/End vão ao primeiro/último |
-| Active change | Indicador desliza 180ms `cubic-bezier(0.2,0,0,0.2,1)`; painel troca com fade 120ms |
+| Active change | Indicador desliza 250ms em `--v-ease-in-out`; painel novo entra em 200ms (fade + deslize lateral curto) e o antigo sai em 150ms |
 | Overflow ("…") | Abre menu com os separadores ocultos; `aria-label` no menu; sombra/gradiente ("Overflow shadow hint") sinaliza scroll |
 | Disabled | Sem foco (`aria-disabled="true"`, não focável), sem ação |
 | Painel associado | `aria-selected`, `aria-controls` ligam tab ↔ painel; painel com `role="tabpanel"` |
@@ -84,11 +84,11 @@ Outros valores literais dos tokens: `Horizontal padding 16px`, `Icon size 16px`,
 
 | Movimento | Duração / easing (literal da imagem) | Token `--v-*` correspondente |
 |---|---|---|
-| Hover (tint) | **Tint 100ms ease-out** | `--v-motion-fast: 100ms` + `--v-ease-out` |
-| Focus (ring appear) | **Ring appear 120ms ease-out** | `--v-motion-fast` (aprox. 100–120ms) + `--v-ease-out` |
-| Active change (underline/indicator slide) | **180ms cubic-bezier(0.2,0,0,0.2,1)** | Token dedicado de slide (~`--v-motion-normal` 160–180ms) + easing literal |
-| Content swap (fade) | **120ms fade** | `--v-motion-fast` + `--v-ease-out` (`opacity`) |
-| Overflow shadow hint | **140ms ease-out** | `--v-motion-fast`/`--v-motion-normal` + `--v-ease-out` |
+| Hover (tint) | **Tint 100ms ease-out** | `--v-tabs-motion-hover` = `--v-motion-hover` (150ms) + `--v-ease-out` |
+| Focus (ring appear) | **Ring appear 120ms ease-out** | O anel não é animado; `--v-tabs-motion-focus` (150ms) só entra na opacidade do indicador |
+| Active change (underline/indicator slide) | **180ms cubic-bezier(0.2,0,0,0.2,1)** | `--v-tabs-motion-indicator` = `--v-motion-layout` (250ms) + `--v-tabs-indicator-ease` = `--v-ease-in-out` |
+| Content swap (fade) | **120ms fade** | Entra: `--v-tabs-motion-panel` = `--v-motion-normal` (200ms) + `--v-ease-out`; sai: `--v-motion-exit` (150ms) + `--v-ease-in` (`opacity` + `transform`) |
+| Overflow shadow hint | **140ms ease-out** | `--v-tabs-motion-overflow` = `--v-motion-hover` (150ms) + `--v-ease-out`; a borda cortada esmaece por máscara |
 
 Regras gerais: motion apenas em `transform`/`opacity` (indicador e fade do painel); `prefers-reduced-motion: reduce` desativa slide/fade (troca instantânea).
 
@@ -98,13 +98,13 @@ Exemplo SCSS (tokens `--v-*`, convenção do repo):
 .v-tabs__indicator {
   height: 2px;
   background: var(--v-color-primary);
-  transition: transform 180ms cubic-bezier(0.2, 0, 0, 0.2, 1);
+  transition: transform var(--v-tabs-motion-indicator) var(--v-tabs-indicator-ease);
 }
 
 .v-tabs__tab {
   min-height: 44px;
   min-width: 32px;
-  transition: background var(--v-motion-fast) var(--v-ease-out);
+  transition: background-color var(--v-tabs-motion-hover) var(--v-ease-out);
 
   &:focus-visible {
     outline: 2px solid var(--v-color-focus);
@@ -113,7 +113,7 @@ Exemplo SCSS (tokens `--v-*`, convenção do repo):
 }
 
 .v-tabs__panel {
-  transition: opacity 120ms var(--v-ease-out);
+  transition: opacity var(--v-tabs-motion-panel) var(--v-ease-out);
   @media (prefers-reduced-motion: reduce) { transition: none; }
 }
 ```

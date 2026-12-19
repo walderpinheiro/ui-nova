@@ -20,7 +20,7 @@ Anatomia oficial exibida no diagrama "Anatomy — The building blocks of VOtpInp
 |---|---|---|
 | Digit slot (visual input) | sim | Caixa individual por dígito (`--otp-slot-size 48px (md)`, `gap 12px`, `radius 12px`, fundo `--otp-slot-bg #FFFFFF`, borda `--otp-slot-border #E5E7F0`); ex.: `2`, `4`, `0`, `1`, `8`, `6` |
 | Hidden input (single logical input) | sim | Um único input lógico por trás dos slots (amigável a leitores de ecrã) |
-| Caret (active slot) | estado | Slot ativo com borda de foco `--otp-slot-border-focus #6366F1` (ex.: `1` no diagrama, `6` no contexto) |
+| Caret (active slot) | estado | Slot ativo com borda de foco `--otp-slot-border-focus` (`--v-color-primary-500`, `#3f3f46`; no poster, indigo `#6366F1`) (ex.: `1` no diagrama, `6` no contexto) |
 | Separator (optional) | não | Espaçador visual entre grupos de slots (opcional, ex.: `3-3`) |
 | Helper text (optional) | não | Texto auxiliar, ex.: "Didn't receive the code? Resend code" |
 | Resend action (optional) | não | Ação "Resend code" / "Resend code in 00:23" para reenvio do código |
@@ -59,7 +59,7 @@ Target mínimo de toque **44×44px** por slot (ver acessibilidade); em mobile os
 | Estado | Aparência na imagem |
 |---|---|
 | Empty | Slots vazios com borda neutra |
-| Active slot | Slot com caret + borda/anel de foco azul |
+| Active slot | Slot com caret + borda `--v-color-primary-500` e halo de 3px da mesma cor a 24% |
 | Filled | `1 2 3` preenchidos, borda neutra/texto escuro |
 | Error | `1 2 3` com fundo/borda vermelhos (`--otp-slot-error #EF4444`); dispara shake |
 | Disabled | `1 2 3` acinzentados, sem interação |
@@ -88,10 +88,10 @@ Erro e sucesso usam cor + ícone/texto (nunca só cor); inválido expõe `aria-i
 
 | Movimento | Descrição literal da imagem | Token `--v-*` correspondente |
 |---|---|---|
-| Auto-advance | "Moves to next slot automatically" (slot `1 →` próximo) | `--v-motion-fast: 100ms` + `--v-ease-out` (transição de foco/conteúdo) |
-| Focus | "Smooth focus ring animation" | `--v-motion-fast: 100ms` + `--v-ease-out` (`box-shadow` do anel) |
-| Error shake | "Gentle shake on invalid code" (`»` slot vermelho `«`) | Duração curta (~200–300ms) `ease-out`; `transform: translateX` com keyframes; respeitar `prefers-reduced-motion` (trocar por cor + mensagem) |
-| Submit success | "Success state after verification" (check verde) | `--v-motion-fast: 100ms` + `--v-ease-out` (fade/scale do check) |
+| Auto-advance | "Moves to next slot automatically" (slot `1 →` próximo) | `--v-motion-hover: 150ms` + `--v-ease-out` (borda e halo do slot ativo) |
+| Focus | "Smooth focus ring animation" | `--v-motion-hover: 150ms` + `--v-ease-out` (`border-color`/`box-shadow` do halo) |
+| Error shake | "Gentle shake on invalid code" (`»` slot vermelho `«`) | `--v-motion-layout: 250ms` + `--v-ease-in-out`; `transform: translateX` de 4px com keyframes; em `prefers-reduced-motion` não balança (fica cor + mensagem) |
+| Submit success | "Success state after verification" (check verde) | `--v-motion-normal: 200ms` + `--v-ease-out` (a mensagem de sucesso entra com fade + 4px de deslocamento) |
 
 Regras gerais: motion apenas em `transform`/`opacity` (e `box-shadow` barato no foco); `prefers-reduced-motion: reduce` elimina shake/avanços animados (mudança de estado instantânea + mensagem).
 
@@ -106,13 +106,13 @@ Exemplo SCSS (tokens `--v-*`, convenção do repo):
   border: 1px solid var(--v-color-border); // #E5E7F0
   border-radius: var(--v-radius-md); // 12px
   transition:
-    border-color var(--v-motion-fast) var(--v-ease-out),
-    box-shadow var(--v-motion-fast) var(--v-ease-out),
-    background var(--v-motion-fast) var(--v-ease-out);
+    border-color var(--v-motion-hover) var(--v-ease-out),
+    box-shadow var(--v-motion-hover) var(--v-ease-out),
+    background-color var(--v-motion-hover) var(--v-ease-out);
 
   &:focus-within {
-    border-color: var(--v-color-primary); // #6366F1
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3);
+    border-color: var(--v-color-primary-500); // #3f3f46
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--v-color-primary-500) 24%, transparent);
   }
   &[data-state="error"] { border-color: var(--v-color-danger); } // #EF4444
   &[data-state="success"] { border-color: var(--v-color-success); } // #10B981
@@ -153,13 +153,13 @@ Exemplo SCSS (tokens `--v-*`, convenção do repo):
 - `docs-otp-size-{sm,md,lg}`
 - `docs-otp-state-{empty,active,filled,error,disabled,success}`
 
-## Tokens da página (transcrição literal do card "Design tokens — Key tokens for customization")
+## Tokens da página (card "Design tokens — Key tokens for customization", com os valores do código atual)
 
 | Token | Valor |
 |---|---|
 | `--otp-slot-bg` | `#FFFFFF` |
 | `--otp-slot-border` | `#E5E7F0` |
-| `--otp-slot-border-focus` | `#6366F1` |
+| `--otp-slot-border-focus` | `#3f3f46` (`--v-color-primary-500`; no poster, indigo `#6366F1`) |
 | `--otp-slot-success` | `#10B981` |
 | `--otp-slot-error` | `#EF4444` |
 | `--otp-slot-size` | `48px (md)` |

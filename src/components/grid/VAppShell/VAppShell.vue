@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import './VAppShell.scss'
 import { VIcon } from '../../primitives/VIcon'
 import { VButton } from '../../form/VButton'
 import { VSearchField } from '../../form/VSearchField'
@@ -10,6 +9,7 @@ import { VKbd } from '../../primitives/VKbd'
 import { APP_SHELL_UI_ICONS, resolveQuickActionIcon } from './mountVAppShell'
 import { useVAppShell } from './useVAppShell'
 import type { VAppShellEmits, VAppShellProps } from './VAppShell.types'
+import './VAppShell.scss'
 
 const props = withDefaults(defineProps<VAppShellProps>(), {
   variant: 'dashboard',
@@ -107,56 +107,58 @@ const vm = useVAppShell(props, (event, ...args) => {
         <slot />
       </main>
 
-      <aside
-        v-if="showUtility && (utilityOpen || $slots.utility)"
-        class="v-appshell__utility"
-        data-test-id="v-appshell-utility"
-        aria-label="Utility panel"
-      >
-        <slot name="utility">
-          <div class="v-appshell__utility-header">
-            <h2 class="v-appshell__section-label v-appshell__utility-title">Quick actions</h2>
-            <VButton
-              variant="icon"
-              size="sm"
-              aria-label="Close utility panel"
-              @click="vm.closeUtility()"
-            >
-              <VIcon :icon="APP_SHELL_UI_ICONS.close" size="sm" />
-            </VButton>
-          </div>
+      <Transition name="v-appshell-utility">
+        <aside
+          v-if="showUtility && (utilityOpen || $slots.utility)"
+          class="v-appshell__utility"
+          data-test-id="v-appshell-utility"
+          aria-label="Utility panel"
+        >
+          <slot name="utility">
+            <div class="v-appshell__utility-header">
+              <h2 class="v-appshell__section-label v-appshell__utility-title">Quick actions</h2>
+              <VButton
+                variant="icon"
+                size="sm"
+                aria-label="Close utility panel"
+                @click="vm.closeUtility()"
+              >
+                <VIcon :icon="APP_SHELL_UI_ICONS.close" size="sm" />
+              </VButton>
+            </div>
 
-          <div class="v-appshell__quick-actions">
-            <VButton
-              v-for="action in vm.config.value.quickActions"
-              :key="action.name"
-              variant="ghost"
-              size="sm"
-              class="v-appshell__quick-action"
-              :data-test-id="`v-appshell-quickaction-${action.name}`"
-              @click="vm.onQuickAction(action.name)"
-            >
-              <VIcon :icon="resolveQuickActionIcon(action.icon)" size="sm" />
-              {{ action.label }}
-            </VButton>
-          </div>
+            <div class="v-appshell__quick-actions">
+              <VButton
+                v-for="action in vm.config.value.quickActions"
+                :key="action.name"
+                variant="ghost"
+                size="sm"
+                class="v-appshell__quick-action"
+                :data-test-id="`v-appshell-quickaction-${action.name}`"
+                @click="vm.onQuickAction(action.name)"
+              >
+                <VIcon :icon="resolveQuickActionIcon(action.icon)" size="sm" />
+                {{ action.label }}
+              </VButton>
+            </div>
 
-          <div class="v-appshell__shortcuts">
-            <p class="v-appshell__section-label">Shortcuts</p>
-            <VButton
-              v-for="shortcut in vm.config.value.shortcuts"
-              :key="shortcut.keys"
-              variant="ghost"
-              size="sm"
-              class="v-appshell__shortcut"
-              @click="vm.onShortcut(shortcut.keys)"
-            >
-              {{ shortcut.label }}
-              <VKbd :keys="shortcut.keys" size="sm" class="v-appshell__shortcut-keys" />
-            </VButton>
-          </div>
-        </slot>
-      </aside>
+            <div class="v-appshell__shortcuts">
+              <p class="v-appshell__section-label">Shortcuts</p>
+              <VButton
+                v-for="shortcut in vm.config.value.shortcuts"
+                :key="shortcut.keys"
+                variant="ghost"
+                size="sm"
+                class="v-appshell__shortcut"
+                @click="vm.onShortcut(shortcut.keys)"
+              >
+                {{ shortcut.label }}
+                <VKbd :keys="shortcut.keys" size="sm" class="v-appshell__shortcut-keys" />
+              </VButton>
+            </div>
+          </slot>
+        </aside>
+      </Transition>
     </div>
   </div>
 </template>

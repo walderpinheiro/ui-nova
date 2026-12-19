@@ -71,6 +71,27 @@ describe('VButton', () => {
     expect(w.find('[data-test-id="v-button-icon"]').exists()).toBe(true)
   })
 
+  it('does not print the fallback label when only the icon slot is given', () => {
+    const iconOnly = mount(VButton, {
+      props: { variant: 'ghost', ariaLabel: 'Collapse' },
+      slots: { icon: '<span>i</span>' },
+    })
+    expect(iconOnly.find('[data-test-id="v-button-label"]').exists()).toBe(false)
+    expect(iconOnly.text()).not.toContain('Button')
+    expect(iconOnly.classes()).toContain('v-button--icon-only')
+
+    const commentOnly = mount(VButton, { slots: { icon: '<span>i</span>', default: '<!-- nota -->' } })
+    expect(commentOnly.find('[data-test-id="v-button-label"]').exists()).toBe(false)
+    expect(commentOnly.text()).not.toContain('Button')
+
+    const withLabel = mount(VButton, { slots: { icon: '<span>i</span>', default: 'Save' } })
+    expect(withLabel.get('[data-test-id="v-button-label"]').text()).toBe('Save')
+    expect(withLabel.classes()).not.toContain('v-button--icon-only')
+
+    const bare = mount(VButton)
+    expect(bare.get('[data-test-id="v-button-label"]').text()).toBe('Button')
+  })
+
   it('keeps icon buttons icon-only and exposes a status spinner while loading', () => {
     const icon = mount(VButton, { props: { variant: 'icon', ariaLabel: 'Favorite' }, slots: { default: '♥' } })
     expect(icon.find('[data-test-id="v-button-icon"]').text()).toBe('♥')

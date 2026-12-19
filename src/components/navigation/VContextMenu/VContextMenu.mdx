@@ -4,18 +4,34 @@ import * as VContextMenuStories from './VContextMenu.stories';
 <Meta of={VContextMenuStories} />
 # Context Menu
 **Categoria:** navigation  
-Componente VueUI Nova para **context menu**, seguindo tokens semânticos e Light Mode como referência principal.
+Menu de ações que abre no ponto do clique com o botão direito sobre o conteúdo do slot, com ícones, divisores, item destrutivo e submenus; use para ações ligadas a um elemento da tela.
 
 ## Component
 <Canvas of={VContextMenuStories.Default} />
 ## Uso
 ```vue
 <script setup lang="ts">
+import { ref } from 'vue'
 import { VContextMenu } from 'vueui-nova-kit'
+
+const aberto = ref(false)
+const ultimaAcao = ref('nenhuma')
+const itens = [
+  { value: 'abrir', label: 'Abrir', icon: 'eye' },
+  { value: 'renomear', label: 'Renomear', icon: 'edit' },
+  { value: 'duplicar', label: 'Duplicar', icon: 'duplicate' },
+  { value: 'separador', label: '', divider: true },
+  { value: 'excluir', label: 'Excluir', icon: 'trash', destructive: true },
+]
 </script>
 
 <template>
-  <VContextMenu size="md" />
+  <VContextMenu v-model="aberto" :items="itens" aria-label="Ações do arquivo" @select="ultimaAcao = $event">
+    <div style="padding: 32px 16px; border: 1px dashed var(--v-color-border); border-radius: 8px">
+      Clique com o botão direito em "Relatório de vendas.pdf"
+    </div>
+  </VContextMenu>
+  <p>Última ação: {{ ultimaAcao }}</p>
 </template>
 ```
 Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variação tem uma story com o código ("Show code").
@@ -25,16 +41,19 @@ Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variaç�
 ## Props
 <Controls />
 ## States
-Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.
+Área: Default · Open · Disabled · Loading. Item: Default · Hover · Focus-visible · Pressed · Selected · Destructive · Disabled · Submenu aberto.
 ## Motion
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Hover | background/transform | 100ms | standard |
-| Focus | outline/box-shadow | 100ms | standard |
-| Enter/Exit | opacity/transform | 160ms | standard |
+| Abrir menu / submenu | opacity, transform | 180ms | ease-out |
+| Fechar menu / submenu | opacity, transform | 120ms | ease-in |
+| Realce de item | background, color | 100ms | ease-out |
 
-Respeitar `prefers-reduced-motion`.
+O menu cresce a partir do ponto do clique (escala de 0.98); o submenu desliza 4px a partir do item pai.
 ## Accessibility
-Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.
+- O menu abre no evento `contextmenu` da área do slot; o painel tem `role="menu"` e `aria-label` (prop `ariaLabel`), os itens `role="menuitem"` e o divisor `role="separator"`. Item com submenu recebe `aria-haspopup="menu"` e `aria-expanded`.
+- Ao abrir, o foco vai para o primeiro item habilitado; ao escolher um item ou fechar com Esc, o foco volta para o elemento de origem.
+- Teclado nos itens: setas para cima e para baixo, Home, End, seta para a direita abre o submenu, seta para a esquerda volta ao item pai, Enter e Espaço ativam, e digitar letras foca o item que começa com o texto digitado.
+- A área recebe `aria-disabled` com `disabled` e `aria-busy` com `loading`; item desabilitado recebe `aria-disabled` e `tabindex="-1"`.
 ## Anatomy
-Root → optional leading visual → content/slot → optional actions/feedback.
+Root (área do slot padrão, com spinner em `loading`) → menu (teleportado para `body`; slot `menu` ou lista de itens) → item (check → ícone → label → seta de submenu) ou separator → submenu.

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import homeIcon from '@iconify-icons/keyline-icons/home'
 import searchIcon from '@iconify-icons/keyline-icons/search'
 import settingsIcon from '@iconify-icons/keyline-icons/settings'
-import sparklesIcon from '@iconify-icons/keyline-icons/sparkles'
+import calendarIcon from '@iconify-icons/keyline-icons/calendar'
 import VIcon from './VIcon.vue'
 
 const meta = {
@@ -64,11 +64,11 @@ export const InheritsColor: Story = {
   },
   render: () => ({
     components: { VIcon },
-    setup: () => ({ searchIcon, settingsIcon, sparklesIcon }),
+    setup: () => ({ searchIcon, settingsIcon, calendarIcon }),
     template: `<div style="display:flex;gap:16px;align-items:center;">
       <span style="color:var(--v-color-primary)"><VIcon :icon="searchIcon" size="lg" /></span>
       <span style="color:var(--v-color-success-base, green)"><VIcon :icon="settingsIcon" size="lg" /></span>
-      <span style="color:var(--v-color-text-muted)"><VIcon :icon="sparklesIcon" size="lg" /></span>
+      <span style="color:var(--v-color-text-muted)"><VIcon :icon="calendarIcon" size="lg" /></span>
     </div>`,
   }),
 }

@@ -18,7 +18,6 @@ import inboxIcon from '@iconify-icons/keyline-icons/inbox'
 import searchIcon from '@iconify-icons/keyline-icons/search'
 import folderIcon from '@iconify-icons/keyline-icons/folder'
 import settingsIcon from '@iconify-icons/keyline-icons/settings'
-import sparklesIcon from '@iconify-icons/keyline-icons/sparkles'
 import bellIcon from '@iconify-icons/keyline-icons/bell'
 import panelLeftIcon from '@iconify-icons/keyline-icons/panel-left'
 import chevronsUpDownIcon from '@iconify-icons/keyline-icons/chevrons-up-down'
@@ -186,6 +185,67 @@ export const Nested: Story = {
   render: bound('display:flex;', 'overview'),
 }
 
+const RESEARCH_ITEMS: VSidebarItem[] = [
+  { value: 'library', label: 'Biblioteca', icon: 'book', meta: '38' },
+  { value: 'notebooks', label: 'Cadernos', icon: 'folder' },
+  { value: 'monitor', label: 'Monitor da web', icon: 'globe', badge: 3 },
+  {
+    value: 'open',
+    label: 'Caderno aberto',
+    type: 'group',
+    collapsible: false,
+    children: [
+      {
+        value: 'climate',
+        label: 'Política climática',
+        icon: 'folder',
+        children: [
+          { value: 'review', label: 'Revisão de literatura', icon: 'file', meta: '18 pp' },
+          { value: 'sources', label: 'Mapa de fontes', icon: 'file', meta: '42' },
+          { value: 'ask', label: 'Perguntar ao caderno', icon: 'sparkles', shortcut: '⌘ J' },
+        ],
+      },
+    ],
+  },
+  {
+    value: 'history',
+    label: 'Histórico',
+    type: 'group',
+    collapsible: false,
+    children: [
+      { value: 'carbon', label: 'Preço do carbono na Europa', icon: 'message', meta: '12m' },
+      { value: 'grid', label: 'Custo de armazenamento', icon: 'message', meta: '3h' },
+      { value: 'heat', label: 'Bombas de calor em aluguéis', icon: 'message', meta: '1d' },
+    ],
+  },
+]
+
+export const PrimaryAction: Story = {
+  name: 'Ação principal, meta e atalho',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Botão de ação no topo com atalho (`actionLabel`, `actionIcon`, `actionShortcut`, evento `action`) e itens com informação de apoio no fim da linha (`meta`, `shortcut`). No trilho recolhido o botão fica só com o ícone.',
+      },
+    },
+  },
+  args: {
+    items: RESEARCH_ITEMS,
+    brandName: 'Quire',
+    actionLabel: 'Nova pesquisa',
+    actionIcon: 'sparkles',
+    actionShortcut: '⌘ N',
+    activeItem: 'climate',
+    expandedSections: ['climate'],
+    accordion: false,
+    userName: 'Helena Park',
+    userEmail: 'Time de pesquisa',
+    userAvatar: 'HP',
+  },
+  render: bound('display:flex;height:640px;', 'climate'),
+}
+
 export const Disabled: Story = { parameters: { docs: { description: { story: 'Variação **Desabilitado**. Props: `disabled=true`.' } } }, args: { disabled: true } }
 
 const cardItems = [
@@ -265,9 +325,9 @@ export const CustomFooter: Story = {
       <VSidebar v-bind="args" ${BOUND}>
         <template #footer="{ collapsed: isCollapsed }">
           <div style="display:flex;align-items:center;gap:8px;min-height:var(--v-sidebar-item-height)">
-            <VAvatar initials="JD" size="sm" decorative />
+            <VAvatar initials="PR" size="sm" decorative />
             <span v-if="!isCollapsed" style="display:grid;min-width:0;line-height:1.25">
-              <strong style="font-size:13px;font-weight:600;color:var(--v-color-text)">Jane Doe</strong>
+              <strong style="font-size:13px;font-weight:600;color:var(--v-color-text)">Priya Raman</strong>
               <span style="font-size:12px;color:var(--v-color-text-muted)">Product designer</span>
             </span>
           </div>
@@ -516,7 +576,7 @@ export const DarkWorkspace: Story = {
     components: { VSidebar, VIcon, VButton },
     setup: () => ({
       items: darkItems,
-      icons: { moreIcon, plusIcon, homeIcon, inboxIcon, searchIcon, folderIcon, settingsIcon, sparklesIcon, bellIcon, panelLeftIcon, chevronsUpDownIcon, helpIcon },
+      icons: { moreIcon, plusIcon, homeIcon, inboxIcon, searchIcon, folderIcon, settingsIcon, bellIcon, panelLeftIcon, chevronsUpDownIcon, helpIcon },
       frame: frame(800),
       active: ref('atlas-mar'),
       expanded: ref(['g-workspace', 'g-projects', 'p-atlas']),
@@ -525,8 +585,8 @@ export const DarkWorkspace: Story = {
     template: `
       <div :style="frame + 'color:var(--v-color-text)'">
         <nav aria-label="Apps" style="width:44px;flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 0;border-right:1px solid var(--v-color-divider);background:var(--v-color-bg)">
-          <span style="width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--v-color-primary-400),var(--v-color-primary-700));margin-bottom:8px"></span>
-          <VButton v-for="i in [icons.homeIcon, icons.folderIcon, icons.inboxIcon, icons.sparklesIcon]" :key="i.body" variant="ghost" size="sm" aria-label="Atalho do rail"><template #icon><VIcon :icon="i" size="sm" /></template></VButton>
+          <span style="width:26px;height:26px;border-radius:8px;background:var(--v-color-text);margin-bottom:8px"></span>
+          <VButton v-for="i in [icons.homeIcon, icons.folderIcon, icons.inboxIcon, icons.searchIcon]" :key="i.body" variant="ghost" size="sm" aria-label="Atalho do rail"><template #icon><VIcon :icon="i" size="sm" /></template></VButton>
           <span style="flex:1"></span>
           <VButton variant="ghost" size="sm" aria-label="Configurações"><template #icon><VIcon :icon="icons.settingsIcon" size="sm" /></template></VButton>
         </nav>
@@ -536,18 +596,17 @@ export const DarkWorkspace: Story = {
             <VButton variant="ghost" size="sm" :aria-label="'Add to ' + group.label"><template #icon><VIcon :icon="icons.plusIcon" size="sm" /></template></VButton>
           </template>
           <template #header="{ collapsed: isCollapsed, toggle }">
-            <span style="width:20px;height:20px;border-radius:6px;background:linear-gradient(135deg,var(--v-color-primary-400),var(--v-color-primary-700));flex:none"></span>
+            <span style="width:20px;height:20px;border-radius:6px;background:var(--v-color-text);flex:none"></span>
             <template v-if="!isCollapsed">
-              <span style="flex:1;font-size:13px;font-weight:600;color:var(--v-color-text)">Starline AI</span>
+              <span style="flex:1;font-size:13px;font-weight:600;color:var(--v-color-text)">Starline</span>
               <VIcon :icon="icons.chevronsUpDownIcon" size="sm" style="color:var(--v-color-text-muted)" />
               <VButton variant="ghost" size="sm" aria-label="Collapse sidebar" @click="toggle"><template #icon><VIcon :icon="icons.panelLeftIcon" size="sm" /></template></VButton>
             </template>
           </template>
           <template #after-nav>
             <div style="border:1px solid var(--v-color-divider);border-radius:12px;overflow:hidden;background:var(--v-color-neutral-50)">
-              <div style="height:48px;background:linear-gradient(120deg,var(--v-color-primary-700),var(--v-color-primary-500) 60%,var(--v-color-primary-300))"></div>
               <div style="padding:10px 12px 12px;display:grid;gap:8px">
-                <span style="font-size:12px;color:var(--v-color-text-muted);line-height:16px">Unlock unlimited projects and AI triage.</span>
+                <span style="font-size:12px;color:var(--v-color-text-muted);line-height:16px">3 of 5 projects used on the Free plan.</span>
                 <VButton variant="inverse" size="sm">Upgrade Plan</VButton>
               </div>
             </div>
@@ -793,7 +852,7 @@ const recipeFootItems = [
 const recipeOpen = ['g-pipeline', 'g-reports', 'g-workspace', 'g-settings', 'deals']
 const recipeWorkspaces = [
   { value: 'sparkpixel', label: 'sparkpixel.studio', selected: true },
-  { value: 'acme', label: 'acme.ai' },
+  { value: 'acme', label: 'harborline.co' },
   { value: 'new', label: 'Create workspace', icon: 'plus', divider: true },
 ]
 
@@ -1014,7 +1073,7 @@ import chevronsUpDownIcon from '@iconify-icons/keyline-icons/chevrons-up-down'
 const workspace = ref('sparkpixel')
 const workspaces = [
   { value: 'sparkpixel', label: 'sparkpixel.studio', selected: true },
-  { value: 'acme', label: 'acme.ai' },
+  { value: 'acme', label: 'harborline.co' },
   { value: 'new', label: 'Create workspace', icon: 'plus', divider: true },
 ]
 </script>

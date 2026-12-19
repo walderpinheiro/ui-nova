@@ -31,5 +31,8 @@ export function mountVTimeline(props: VTimelineProps) {
     }
   }
 
-  return { variant, size, items, sections } as const
+  const progress =
+    typeof props.progress === 'number' && Number.isFinite(props.progress) ? Math.min(1, Math.max(0, props.progress)) : null
+
+  return { variant, size, items, sections, running: Boolean(props.running), progress } as const
 }

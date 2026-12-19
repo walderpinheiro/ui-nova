@@ -58,15 +58,15 @@ export const Variants: Story = {
     template: `
       <div :style="page + 'display:grid;gap:16px;padding-block:16px'">
         <VBanner variant="info" title="Scheduled maintenance" description="Read-only on Sunday, 02:00–03:00 UTC." closable />
-        <VBanner variant="success" title="You're all set" description="Your domain is verified and live." closable />
+        <VBanner variant="success" title="Domain verified" description="Your custom domain now serves this project." closable />
         <VBanner variant="warning" title="Your trial ends in 3 days" description="Add a payment method to keep your projects." closable>
           <template #action><VButton size="sm" variant="outline">Add payment</VButton></template>
         </VBanner>
         <VBanner variant="error" title="Sync is paused" description="We couldn't reach your Git provider." closable>
           <template #action><VButton size="sm" variant="outline">Retry</VButton></template>
         </VBanner>
-        <VBanner variant="neutral" title="New: AI summaries" description="Every thread now gets a summary." closable>
-          <template #action><VButton size="sm">Try it</VButton></template>
+        <VBanner variant="neutral" title="Exports now include archived projects" description="You can turn this off in Settings, under Data." closable>
+          <template #action><VButton size="sm">Open settings</VButton></template>
         </VBanner>
       </div>
     `,

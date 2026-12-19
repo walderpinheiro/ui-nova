@@ -1,6 +1,7 @@
 .v-funnel-chart {
-  --v-funnel-track: var(--v-color-primary-50);
-  --v-funnel-fill: var(--v-color-primary-200);
+  // Etapas em cinza, só o resultado final em indigo: a cor aponta o número que importa.
+  --v-funnel-track: var(--v-color-neutral-100);
+  --v-funnel-fill: var(--v-color-neutral-300);
   --v-funnel-fill-last: var(--v-color-primary);
   --v-funnel-text: var(--v-color-text);
   --v-funnel-muted: var(--v-color-text-muted);
@@ -18,7 +19,7 @@
     --v-funnel-text: var(--v-color-static-ink);
     --v-funnel-muted: var(--v-color-static-ink-muted);
 
-    // Gradiente claro em ambos os temas; a escala neutral inverte no dark, então tinta/chip usam tokens static (não invertem).
+    // Painel colorido claro em ambos os temas; a escala neutral inverte no dark, então tinta/chip usam tokens static (não invertem).
     .v-funnel-chart__conversion.v-badge {
       background: var(--v-color-static-chip);
       border-color: transparent;
@@ -50,6 +51,25 @@
     color: var(--v-funnel-muted);
   }
 
+  // Perda e fatia do início: números de apoio; só a perda leva cor de status.
+  &__dropoff {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0 var(--v-space-1);
+    font-size: var(--v-font-size-caption);
+    line-height: var(--v-line-height-caption);
+    color: var(--v-funnel-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__delta {
+    color: var(--v-color-error-strong);
+
+    &--up {
+      color: var(--v-color-success-strong);
+    }
+  }
+
   &__value {
     font-size: var(--v-font-size-h4, 1.125rem);
     line-height: 1.25;
@@ -75,7 +95,11 @@
     width: 100%;
     border-radius: inherit;
     background: var(--v-funnel-fill);
-    transition: height var(--v-motion-normal) var(--v-ease-out);
+    // Mudança de dado: a altura se ajusta em layout + ease-in-out.
+    transition: height var(--v-motion-layout) var(--v-ease-in-out);
+    // Entrada única e sem cascata: os preenchimentos sobem juntos de dentro da cápsula
+    // (translate mantém a ponta arredondada).
+    animation: v-funnel-chart-rise var(--v-motion-emphasis) var(--v-ease-out) backwards;
   }
 
   &__stage:last-child &__fill {
@@ -91,8 +115,15 @@
   }
 }
 
+@keyframes v-funnel-chart-rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .v-funnel-chart__fill {
     transition: none;
+    animation: none;
   }
 }

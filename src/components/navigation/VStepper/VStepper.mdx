@@ -4,18 +4,27 @@ import * as VStepperStories from './VStepper.stories';
 <Meta of={VStepperStories} />
 # Stepper
 **Categoria:** navigation  
-Componente VueUI Nova para **stepper**, seguindo tokens semânticos e Light Mode como referência principal.
+Indicador de progresso em etapas numeradas (concluída, atual e pendente) ligadas por uma linha; use em fluxos de várias telas, como cadastro e checkout, ou para acompanhar um processo em execução.
 
 ## Component
 <Canvas of={VStepperStories.Default} />
 ## Uso
 ```vue
 <script setup lang="ts">
+import { ref } from 'vue'
 import { VStepper } from 'vueui-nova-kit'
+
+const etapa = ref<string | number>('entrega')
+const etapas = [
+  { value: 'carrinho', label: 'Carrinho', description: '3 itens' },
+  { value: 'entrega', label: 'Entrega', description: 'Frete grátis' },
+  { value: 'pagamento', label: 'Pagamento', description: 'Cartão ou Pix' },
+]
 </script>
 
 <template>
-  <VStepper model-value="profile" size="md" variant="default" />
+  <VStepper v-model="etapa" :steps="etapas" aria-label="Etapas da compra" />
+  <p>Etapa atual: {{ etapa }}</p>
 </template>
 ```
 Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variação tem uma story com o código ("Show code").
@@ -25,16 +34,20 @@ Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variaç�
 ## Props
 <Controls />
 ## States
-Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.
+Etapa: Upcoming · Current · Completed · Disabled · Running (`running`, spinner no marcador da etapa atual) · Hover e Focus-visible no marcador. Componente: Disabled · Loading.
 ## Motion
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Hover | background/transform | 100ms | standard |
-| Focus | outline/box-shadow | 100ms | standard |
-| Enter/Exit | opacity/transform | 160ms | standard |
+| Etapa concluída | transform (scaleX da linha) | 250ms | ease-in-out |
+| Avanço com `progress` | transform (scaleX da linha) | 300ms | linear |
+| Troca de etapa | color do rótulo | 150ms | ease-out |
+| Hover do marcador | background, border, color | 150ms | ease-out |
 
-Respeitar `prefers-reduced-motion`.
+A linha cresce a partir da etapa concluída e recolhe pelo mesmo caminho ao voltar.
 ## Accessibility
-Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.
+- A raiz é um `<nav>` com `aria-label` (padrão "Progress") e, conforme o estado, `aria-disabled` e `aria-busy`; as etapas ficam numa lista ordenada (`<ol>`) e a etapa atual recebe `aria-current="step"`.
+- Cada marcador é um botão com `aria-label` no formato "rótulo, step N of T"; só o marcador da etapa atual entra na tabulação (`tabindex="0"`).
+- Setas para a direita ou para baixo e para a esquerda ou para cima levam o foco à próxima ou à anterior etapa habilitada; Enter e Espaço selecionam a etapa (emitem `update:modelValue` e `step-click`).
+- Os conectores são decorativos (`aria-hidden`).
 ## Anatomy
-Root → optional leading visual → content/slot → optional actions/feedback.
+Root (`nav`) → loader (spinner, só com `loading`) → list (`ol`) → step (`li`) → marker (número, check ou spinner) → label → description → meta → connector (linha até a próxima etapa).

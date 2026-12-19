@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest'
 import { mount } from '@vue/test-utils'
 import VTreeNavigation from '../VTreeNavigation.vue'
-import { HERO_TREE_ITEMS, VARIANT_TREE_ITEMS } from '../mountVTreeNavigation'
+import { VARIANT_TREE_ITEMS, flattenVisibleTree } from '../mountVTreeNavigation'
 
 describe('VTreeNavigation', () => {
   it('renders tree role and stable test id', () => {
@@ -122,5 +122,46 @@ describe('VTreeNavigation', () => {
   it('shows empty state when items are empty', () => {
     const w = mount(VTreeNavigation, { props: { items: [] } })
     expect(w.find('[data-test-id="tree-navigation-empty"]').exists()).toBe(true)
+  })
+
+  it('flattenVisibleTree marks, per level, whether the connector continues below', () => {
+    const items = [
+      { key: 'a', label: 'A', children: [
+        { key: 'a1', label: 'A1', children: [{ key: 'a1x', label: 'A1x' }] },
+        { key: 'a2', label: 'A2' },
+      ] },
+      { key: 'b', label: 'B' },
+    ]
+    const flat = flattenVisibleTree(items, new Set(['a', 'a1']))
+    const trail = Object.fromEntries(flat.map((n) => [n.item.key, n.trail]))
+    expect(trail.a).toEqual([])
+    expect(trail.a1).toEqual([true])
+    expect(trail.a1x).toEqual([true, false])
+    expect(trail.a2).toEqual([false])
+    expect(trail.b).toEqual([])
+  })
+
+  it('draws connectors only on nested nodes: elbow on the node, trunk for open ancestor levels', () => {
+    const w = mount(VTreeNavigation, {
+      props: {
+        items: [
+          { key: 'a', label: 'A', children: [
+            { key: 'a1', label: 'A1', children: [{ key: 'a1x', label: 'A1x' }] },
+            { key: 'a2', label: 'A2' },
+          ] },
+        ],
+        expandedKeys: ['a', 'a1'],
+      },
+    })
+    expect(w.get('[data-test-id="tree-node--a"]').findAll('.v-tree-navigation__guide')).toHaveLength(0)
+    const a1x = w.get('[data-test-id="tree-node--a1x"]').findAll('.v-tree-navigation__guide')
+    expect(a1x).toHaveLength(2)
+    expect(a1x[0].classes()).toContain('v-tree-navigation__guide--through')
+    expect(a1x[1].classes()).toContain('v-tree-navigation__guide--elbow')
+    expect(a1x[1].classes()).not.toContain('v-tree-navigation__guide--through')
+    expect(a1x.every((g) => g.attributes('aria-hidden') === 'true')).toBe(true)
+    const a2 = w.get('[data-test-id="tree-node--a2"]').findAll('.v-tree-navigation__guide')
+    expect(a2).toHaveLength(1)
+    expect(a2[0].classes()).toContain('v-tree-navigation__guide--elbow')
   })
 })

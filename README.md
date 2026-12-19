@@ -13,7 +13,7 @@ pnpm install
 pnpm storybook
 ```
 
-> Versão **1.0.0**: todos os 93 componentes exportados em `src/index.ts` possuem implementação Vue 3, estilos via tokens `--v-*`, suporte a temas light/dark, acessibilidade, stories e testes.
+> Versão **1.1.0**: todos os 93 componentes exportados em `src/index.ts` possuem implementação Vue 3, estilos via tokens `--v-*`, suporte a temas light/dark, acessibilidade, stories e testes.
 
 ## Estrutura
 - `DESIGN.md` · `COMPONENTS.md` — visão de design e inventário de componentes.
@@ -54,14 +54,29 @@ toggleTheme()     // alterna com base em resolvedTheme
 
 ### Tokens semânticos principais
 
-`--v-color-bg`, `--v-color-surface`, `--v-color-text`, `--v-color-text-muted`, `--v-color-border`, `--v-color-border-strong`, `--v-color-primary-text`.
+`--v-color-bg`, `--v-color-surface`, `--v-color-text`, `--v-color-text-muted`, `--v-color-border`, `--v-color-border-strong`, `--v-color-primary`, `--v-color-on-primary`, `--v-color-primary-text`.
+
+A cor de destaque é tinta escura (escala `--v-color-primary-*` em zinc) e inverte no dark. Ela aparece só em ação primária, controle ligado, indicador de posição, link e foco; hover e seleção são neutros.
 
 ### Para autores de componentes
 
 - Nunca use hex/rgb literais: sempre tokens `--v-*` (ou `color-mix()` sobre eles).
 - Texto sobre fundo tintado (primary-50, badges, ícones em chips) usa `--v-color-primary-text`, nunca `--v-color-primary` / `primary-600`.
+- Texto e ícone sobre fundo primário usam `--v-color-on-primary` (branco no light, escuro no dark). Para branco que não muda com o tema, `--v-color-white`.
 - A escala neutra inverte no dark: `neutral-900` em overlays/hover clareia no dark; prefira tokens semânticos (`surface`, `text`, `border`).
 - Valide sempre os dois temas: `node scripts/shot.cjs --filter <story> --theme both`.
+
+## Motion
+
+Durações e curvas são tokens, nomeados pela intenção: `--v-motion-press` 100ms, `--v-motion-hover` 150ms, `--v-motion-normal` 200ms, `--v-motion-enter` 220ms, `--v-motion-exit` 150ms, `--v-motion-layout` 250ms; curvas `--v-ease-out` (entrar), `--v-ease-in-out` (mover) e `--v-ease-in` (sair). Com `prefers-reduced-motion`, as durações vão a 0ms.
+
+Os mesmos valores em JS, para animação por script:
+
+```ts
+import { V_MOTION_DURATION, V_MOTION_EASING, vMotionDuration } from 'vueui-nova-kit'
+
+el.animate(keyframes, { duration: vMotionDuration('enter'), easing: V_MOTION_EASING.out })
+```
 
 ## Sidebar multi-nível
 
@@ -71,7 +86,8 @@ toggleTheme()     // alterna com base em resolvedTheme
 - `accordion` (padrão `true`): abrir um item fecha os irmãos. `accordionGroups` (padrão `false`) estende isso entre grupos.
 - `filterOnSearch` (padrão `true`): a busca filtra por label e expande os ancestrais dos resultados.
 - `expandedSections`: ao controlar, liste **todos** os ids de grupos/itens abertos.
-- Extras por item: `badge` + `badgeTone: 'primary'`, `tag`, `iconColor`, `disabled`, `href`/`to`.
+- Extras por item: `badge` + `badgeTone: 'primary'`, `tag`, `meta` (texto curto no fim da linha), `shortcut`, `iconColor`, `disabled`, `href`/`to`.
+- Ação principal no topo: `actionLabel` (sem rótulo o botão não aparece), `actionIcon`, `actionShortcut`; emite `action`.
 - Slots: `header` (`{ collapsed, toggle }`), `before-nav`, `after-nav`, `footer`, `item-trailing` (`{ item }`).
 - Teclado: ↑/↓ percorrem itens visíveis, → abre/entra, ← fecha/volta ao pai, Home/End, Enter/Space ativa. O ancestral do `activeItem` abre sozinho.
 - Use `:show-footer="false"` para esconder o usuário demo e dê altura ao host para o `<nav>` rolar.

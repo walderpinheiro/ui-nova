@@ -1,14 +1,16 @@
 <script setup lang="ts">
-import './VToast.scss'
 import VToast from './VToast.vue'
 import type { VToastPlacement } from './VToast.types'
 import { useVToastQueue } from './useVToast'
+import './VToast.scss'
 
-const props = withDefaults(
+withDefaults(
   defineProps<{
     placement?: VToastPlacement
+    /** Profundidade de campo: o aviso mais novo fica nítido e os de trás recuam, menores e desfocados. */
+    depth?: boolean
   }>(),
-  { placement: 'top-right' },
+  { placement: 'top-right', depth: false },
 )
 
 const queue = useVToastQueue()
@@ -25,7 +27,7 @@ defineExpose({
   <Teleport to="body">
     <div
       class="v-toast-stack"
-      :class="`v-toast-stack--${placement}`"
+      :class="[`v-toast-stack--${placement}`, { 'v-toast-stack--depth': depth }]"
       data-test-id="v-toast-stack"
       :data-placement="placement"
     >

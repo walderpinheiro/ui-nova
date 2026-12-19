@@ -177,8 +177,8 @@ const WORDS = {
   custom: 'personalizado', cells: 'células', actions: 'ações', navigation: 'navegação', badge: 'badge', dot: 'ponto', tones: 'tons',
   overflow: 'overflow', narrow: 'estreito', no: 'sem', motion: 'movimento', empty: 'vazio', long: 'longo', short: 'curto', open: 'aberto',
   closed: 'fechado', group: 'grupo', groups: 'grupos', item: 'item', items: 'itens', header: 'cabeçalho', footer: 'rodapé', menu: 'menu',
-  and: 'e', or: 'ou', to: 'para', of: 'de', in: 'em', on: 'em', for: 'para', by: 'por', at: 'em', states: 'estados', all: 'todos', every: 'cada', only: 'somente', inline: 'inline', banner: 'banner', full: 'completo', width: 'largura', height: 'altura', hover: 'hover', focus: 'foco', pressed: 'pressionado', filled: 'preenchido', mixed: 'misto', rtl: 'RTL', stack: 'pilha', toggle: 'alternador', chevron: 'chevron', chevrons: 'chevrons', collapsible: 'recolhível', link: 'link', as: 'como', slot: 'slot', slots: 'slots', content: 'conteúdo', title: 'título', subtitle: 'subtítulo', image: 'imagem', images: 'imagens', avatar: 'avatar', user: 'usuário', loadingstate: 'carregando', controlled: 'controlado', uncontrolled: 'não controlado', preset: 'preset', presets: 'presets', interactive: 'interativo', playground: 'playground',
-  multi: 'multi', level: 'nível', accordion: 'acordeão', workspace: 'workspace', portfolio: 'portfólio', playground: 'playground',
+  and: 'e', or: 'ou', to: 'para', of: 'de', in: 'em', on: 'em', for: 'para', by: 'por', at: 'em', every: 'cada', only: 'somente', inline: 'inline', banner: 'banner', full: 'completo', width: 'largura', height: 'altura', hover: 'hover', focus: 'foco', pressed: 'pressionado', filled: 'preenchido', mixed: 'misto', rtl: 'RTL', stack: 'pilha', toggle: 'alternador', chevron: 'chevron', chevrons: 'chevrons', collapsible: 'recolhível', link: 'link', as: 'como', slot: 'slot', slots: 'slots', content: 'conteúdo', title: 'título', subtitle: 'subtítulo', image: 'imagem', images: 'imagens', avatar: 'avatar', user: 'usuário', loadingstate: 'carregando', uncontrolled: 'não controlado', preset: 'preset', presets: 'presets', interactive: 'interativo', playground: 'playground',
+  multi: 'multi', level: 'nível', accordion: 'acordeão', workspace: 'workspace', portfolio: 'portfólio',
 }
 const humanize = (name) => {
   const ws = name.replace(/([a-z0-9])([A-Z])/g, '$1 $2').replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2').split(/[\s_]+/).filter(Boolean)
@@ -200,7 +200,7 @@ function scalarArgs(obj) {
   return out.slice(0, 5)
 }
 
-function describeStory(name, obj, label, text) {
+function describeStory(name, obj) {
   const exportName = name
   let human = humanize(exportName)
   human = human.charAt(0).toUpperCase() + human.slice(1)
@@ -231,7 +231,7 @@ function planInsert(text, obj, kind, value) {
   // kind: 'story' | 'component'. retorna [{pos, text}] ou null
   const base = indentOf(text, obj.getStart())
   const ind = base + '  '
-  const docsBody = (ind2) => `docs: { description: { ${kind}: ${esc(value)} } }`
+  const docsBody = () => `docs: { description: { ${kind}: ${esc(value)} } }`
   const params = findProp(obj, 'parameters')
   if (!params) {
     if (obj.properties.length === 0) {

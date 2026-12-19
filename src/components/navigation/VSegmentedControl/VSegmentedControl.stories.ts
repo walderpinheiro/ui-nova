@@ -81,6 +81,42 @@ export const Pill: Story = {
   },
 }
 
+export const Neutral: Story = {
+  name: 'Tom neutro',
+  parameters: {
+    docs: { description: { story: 'Trilho cinza e pílula clara, sem cor de marca. Props: `tone="neutral"`.' } },
+  },
+  args: {
+    tone: 'neutral',
+    size: 'sm',
+    options: [
+      { value: 'day', label: '24h' },
+      { value: 'week', label: '7d' },
+      { value: 'month', label: '30d' },
+      { value: 'quarter', label: '90d' },
+    ],
+    modelValue: 'week',
+    ariaLabel: 'Período',
+  },
+}
+
+export const WithCounts: Story = {
+  name: 'Com contagem',
+  parameters: {
+    docs: { description: { story: 'Cada opção leva uma contagem discreta depois do rótulo. Props: `count` na opção, `tone="neutral"`.' } },
+  },
+  args: {
+    tone: 'neutral',
+    options: [
+      { value: 'review', label: 'Para revisar', count: 9 },
+      { value: 'redline', label: 'Em ajuste', count: 6 },
+      { value: 'cleared', label: 'Liberados', count: 24 },
+    ],
+    modelValue: 'review',
+    ariaLabel: 'Situação dos contratos',
+  },
+}
+
 export const Sizes: Story = {
   parameters: {
     docs: { description: { story: 'Variação **Tamanhos**.' } },
@@ -125,7 +161,7 @@ export const FullWidth: Story = {
   render: (args) => ({
     components: { VSegmentedControl },
     setup: () => ({ args }),
-    template: '<div style="width:420px"><VSegmentedControl v-bind="args" /></div>',
+    template: '<div style="width:420px;max-width:100%"><VSegmentedControl v-bind="args" /></div>',
   }),
 }
 

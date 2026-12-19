@@ -45,7 +45,7 @@
     }
 
     .v-tree-navigation__node--selected .v-tree-navigation__icon {
-      color: var(--v-color-primary-text);
+      color: var(--v-color-text);
     }
   }
 
@@ -98,13 +98,14 @@
       background: var(--v-tree-item-hover-bg);
     }
 
-    @include v-pressed(var(--v-color-primary-50), false);
+    @include v-pressed(var(--v-color-neutral-200), false);
     @include v-focus-ring;
 
+    // Selecionado: fundo neutro e texto forte; a cor da marca fica só na barra de posição.
     &--selected {
-      background: var(--v-color-primary-50);
-      color: var(--v-color-primary-text);
-      border-inline-start-color: var(--v-color-primary-text);
+      background: var(--v-tree-item-selected-bg);
+      color: var(--v-color-text);
+      border-inline-start-color: var(--v-tree-indicator-color);
       font-weight: var(--v-font-weight-semibold);
     }
 
@@ -113,6 +114,47 @@
       pointer-events: none;
       cursor: not-allowed;
     }
+  }
+
+  // Conectores: linha fina que desce do centro da seta do pai e dobra, com canto
+  // arredondado, até cada filho. Cor em --v-tree-guide (transparent tira a linha).
+  &__guide {
+    --_guide-radius: 6px;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    inset-inline-start: calc(
+      var(--_guide-level) * var(--v-tree-indent-size) + var(--v-tree-node-padding-x) + var(--v-tree-toggle-size) / 2
+    );
+    width: 0;
+    pointer-events: none;
+
+    // Tronco: o nível continua abaixo desta linha.
+    &--through {
+      border-inline-start: var(--v-border-width) solid var(--v-tree-guide);
+    }
+
+    // Cotovelo até este nó: folha vai até perto do ícone, ramo para antes da seta.
+    &--elbow::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      inset-inline-start: 0;
+      box-sizing: border-box;
+      width: calc(var(--v-tree-indent-size) + var(--v-tree-toggle-size) / 2 + var(--v-tree-node-gap) - 4px);
+      height: 50%;
+      border-inline-start: var(--v-border-width) solid var(--v-tree-guide);
+      border-block-end: var(--v-border-width) solid var(--v-tree-guide);
+      border-end-start-radius: var(--_guide-radius);
+    }
+
+    &--elbow#{&}--through::before {
+      inset-inline-start: calc(-1 * var(--v-border-width));
+    }
+  }
+
+  &__node--branch > &__guide--elbow::before {
+    width: calc(var(--v-tree-indent-size) - var(--v-tree-toggle-size) / 2 + 2px);
   }
 
   &__toggle {
@@ -147,6 +189,12 @@
     justify-content: center;
     flex-shrink: 0;
     color: var(--v-tree-icon-color);
+    // Uma seta só, que gira ao abrir/fechar o ramo (antes trocava de ícone sem transição).
+    transition: transform var(--v-tree-transition) var(--v-ease-out);
+  }
+
+  &__toggle--expanded &__chevron {
+    transform: rotate(90deg);
   }
 
   &__icon {
@@ -180,8 +228,9 @@
     color: var(--v-tree-count-color);
     font-size: var(--v-font-size-caption);
     line-height: var(--v-line-height-caption);
-    font-weight: var(--v-font-weight-semibold);
-    text-align: center;
+    font-weight: var(--v-font-weight-medium);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
   }
 
   &__node-loader {
@@ -199,12 +248,30 @@
   }
 }
 
+// Ramo abrindo: os filhos entram com opacidade + deslocamento curto, em ease-out.
+// Fechar é imediato (a lista é plana; animar a saída deixaria linhas sobrepostas).
+.v-tree-node-enter-active {
+  transition:
+    opacity var(--v-motion-enter) var(--v-ease-out),
+    transform var(--v-motion-enter) var(--v-ease-out);
+}
+
+.v-tree-node-enter-from {
+  opacity: 0;
+  transform: translateY(calc(-1 * var(--v-overlay-offset)));
+}
+
 @media (prefers-reduced-motion: reduce) {
 
   .v-tree-navigation,
   .v-tree-navigation__node,
   .v-tree-navigation__toggle,
-  .v-tree-navigation__chevron {
+  .v-tree-navigation__chevron,
+  .v-tree-node-enter-active {
     transition: none;
+  }
+
+  .v-tree-node-enter-from {
+    transform: none;
   }
 }

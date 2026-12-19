@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import './VBarList.scss'
 import { VProgress } from '../../feedback/VProgress'
 import { useVBarList } from './useVBarList'
 import type { VBarListProps } from './VBarList.types'
+import './VBarList.scss'
 
 const props = withDefaults(defineProps<VBarListProps>(), {
   layout: 'inline',

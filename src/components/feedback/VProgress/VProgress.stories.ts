@@ -13,7 +13,7 @@ const meta = {
   },
   decorators: [
     () => ({
-      template: '<div style="width: 320px; padding: 16px;"><story /></div>',
+      template: '<div style="width:320px;max-width:100%; padding: 16px;"><story /></div>',
     }),
   ],
 } satisfies Meta<typeof VProgress>
@@ -38,6 +38,12 @@ export const Indeterminate: Story = { parameters: { docs: { description: { story
 export const Success: Story = { parameters: { docs: { description: { story: 'Variação **Sucesso**. Props: `state="success"`.' } } }, args: { state: 'success' } }
 
 export const Error: Story = { parameters: { docs: { description: { story: 'Variação **Erro**. Props: `state="error"`, `value=72`.' } } }, args: { state: 'error', value: 72 } }
+
+export const Segmented: Story = {
+  name: 'Em blocos',
+  parameters: { docs: { description: { story: 'Barra dividida em blocos, para contagens pequenas como 5 de 7. Props: `segments=7`, `value`, `label`.' } } },
+  args: { segments: 7, value: (5 / 7) * 100, label: '5 de 7', ariaValuetext: '5 de 7' },
+}
 
 export const Small: Story = { parameters: { docs: { description: { story: 'Variação **Pequeno**. Props: `size="sm"`.' } } }, args: { size: 'sm' } }
 

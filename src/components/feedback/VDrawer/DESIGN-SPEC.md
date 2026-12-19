@@ -64,11 +64,11 @@ Seção "States" com 7 células (cursor/anel sobre o "×"):
 ## 6) Motion (durações, easing, transições, cruzando com tokens --v-motion-*/--v-ease-*)
 
 Storyboard de 3 quadros com valores explícitos na imagem:
-- **Slide in**: "300ms ease-out. Translate X from 100% to 0%." (≈ `--v-motion-slow: 300ms` + `--v-ease-out`).
-- **Slide out**: "250ms ease-in. Translate X from 0% to 100%." (≈ interpolação normal→slow + `--v-ease-in`).
-- **Overlay fade**: "200ms ease. Fade in/out overlay." (≈ `--v-motion-normal: 160ms`–slow + `--v-ease-standard`).
-- Para placements Top/Bottom, mesmo padrão no eixo Y (slide 4–24px do DS). Animar só `transform`/`opacity`.
-- Hover/pressed do close: transição rápida `--v-motion-fast: 100ms` + `--v-ease-standard: cubic-bezier(.2,.8,.2,1)`.
+- **Slide in**: "300ms ease-out. Translate X from 100% to 0%." (implementado com `--v-motion-layout: 250ms` + `--v-ease-out`).
+- **Slide out**: "250ms ease-in. Translate X from 0% to 100%." (implementado com `--v-motion-normal: 200ms` + `--v-ease-in`).
+- **Overlay fade**: "200ms ease. Fade in/out overlay." (implementado com `--v-motion-enter: 220ms` + `--v-ease-out` na entrada e `--v-motion-exit: 150ms` + `--v-ease-in` na saída).
+- Para placements Top/Bottom, mesmo padrão no eixo Y (`translateY` de 100%). Animar só `transform`/`opacity`.
+- Hover/pressed do close (`VButton`): `--v-motion-hover: 150ms` no hover e `--v-motion-press: 100ms` no press, com `--v-ease-out: cubic-bezier(.23,1,.32,1)`.
 - `prefers-reduced-motion`: respeitado — desativa/desliza instantâneo (ver acessibilidade).
 
 ## 7) Acessibilidade observada
@@ -102,4 +102,4 @@ Tabela "Accessibility — Inclusive by design" (8 linhas):
 - `drawer-action-save`
 - `drawer-trigger-open`
 
-Tokens de design vistos na imagem: container background #FFFFFF (`--v-color-surface`); overlay `rgba(0,0,0,0.5)` (`--v-color-overlay`); border radius 12px (`--v-radius-md`); shadow (elevation) `0 20px 60px rgba(0,0,0,0.15)` (`--v-shadow-xl`); width MD 480px; header height 64px; footer height 72px; padding (content) 24px; z-index 1000.
+Tokens de design vistos na imagem: container background #FFFFFF (`--v-color-surface`); overlay `rgba(0,0,0,0.5)` (`--v-color-overlay`, hoje `rgba(24, 24, 27, 0.4)` no tema claro, sem blur); border radius 12px (implementado com 24px, `--v-radius-24`, só na borda livre); shadow (elevation) `0 20px 60px rgba(0,0,0,0.15)` (`--v-shadow-xl`); width MD 480px; header height 64px; footer height 72px; padding (content) 24px; z-index 1000.

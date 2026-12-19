@@ -3,6 +3,16 @@
   box-sizing: border-box;
   font-family: var(--v-font-family-sans);
   color: var(--v-color-text);
+  // O "dismissing" (meia opacidade antes de sair) desce em fade, não num salto.
+  transition: opacity var(--v-motion-press) var(--v-ease-in);
+
+  // Expressivo: ao soltar o arrasto sem dispensar, o toast volta com a mola
+  // (a única curva de mola aqui, e só em resposta a gesto).
+  &--expressive {
+    transition:
+      opacity var(--v-motion-press) var(--v-ease-in),
+      transform var(--v-motion-normal) var(--v-ease-spring);
+  }
 
   &--disabled {
     opacity: var(--v-state-disabled-opacity);
@@ -22,49 +32,30 @@
     color: var(--v-color-text);
     background: var(--v-color-surface);
     border: var(--v-border-width) solid var(--v-color-border);
-    border-radius: var(--v-radius-md);
+    border-radius: var(--v-radius-lg);
     box-shadow: var(--v-shadow-md);
     font-size: var(--v-font-size-text-medium);
     line-height: var(--v-line-height-text-medium);
     overflow: hidden;
-    transition: background var(--v-motion-fast) var(--v-ease-out);
+    transition:
+      background-color var(--v-motion-hover) var(--v-ease-out),
+      border-color var(--v-motion-normal) var(--v-ease-out);
 
     &:hover {
-      background: color-mix(in srgb, var(--v-color-primary) var(--v-state-hover-mix), var(--v-color-surface));
+      background: var(--v-color-surface-muted);
     }
   }
 
   &--sm &__container { min-height: var(--v-toast-height-sm); padding-block: var(--v-space-2); }
   &--lg &__container { min-height: var(--v-toast-height-lg); padding-block: var(--v-space-4); }
 
-  &--info &__container {
-    background: var(--v-color-info-soft);
-    border-color: var(--v-color-info-base);
-    .v-toast__icon { color: var(--v-color-info-base); }
-  }
-
-  &--success &__container {
-    background: var(--v-color-success-soft);
-    border-color: var(--v-color-success-base);
-    .v-toast__icon { color: var(--v-color-success-base); }
-  }
-
-  &--warning &__container {
-    background: var(--v-color-warning-soft);
-    border-color: var(--v-color-warning-base);
-    .v-toast__icon { color: var(--v-color-warning-base); }
-  }
-
-  &--error &__container {
-    background: var(--v-color-error-soft);
-    border-color: var(--v-color-error-base);
-    .v-toast__icon { color: var(--v-color-error-base); }
-  }
-
-  &--loading &__container {
-    background: var(--v-color-info-soft);
-    border-color: var(--v-color-info-base);
-  }
+  // O toast flutua sobre a página: superfície neutra, borda fina e a sombra dele.
+  // O tom vai só no ícone (variante -strong, legível sobre a superfície nos dois temas).
+  &--info &__container .v-toast__icon { color: var(--v-color-info-strong); }
+  &--success &__container .v-toast__icon { color: var(--v-color-success-strong); }
+  &--warning &__container .v-toast__icon { color: var(--v-color-warning-strong); }
+  &--error &__container .v-toast__icon { color: var(--v-color-error-strong); }
+  &--loading &__container .v-toast__icon { color: var(--v-color-text-muted); }
 
   &--paused &__container {
     .v-toast__progress { animation-play-state: paused; }
@@ -106,8 +97,11 @@
 }
 
 .v-toast-stack {
+  // Quem entra ou sai também abre e fecha o intervalo entre os toasts.
+  --v-toast-stack-gap: var(--v-space-3);
+
   @apply pointer-events-none fixed z-[1000] flex flex-col;
-  gap: var(--v-space-3);
+  gap: var(--v-toast-stack-gap);
   padding: var(--v-space-4);
   max-width: min(420px, calc(100vw - var(--v-space-8)));
 
@@ -157,44 +151,141 @@
   }
 }
 
-.v-toast-enter-active {
+// Entrada e saída. Opacidade e deslocamento dão o gesto; altura e margem (via
+// hooks no VToast.vue) abrem e fecham o espaço, e é por elas que os vizinhos da
+// pilha deslizam no tempo de layout em vez de saltar.
+.v-toast-enter-active,
+.v-toast-spring-enter-active {
   transition:
-    opacity var(--v-motion-normal) var(--v-ease-out),
-    transform var(--v-motion-normal) var(--v-ease-out);
+    opacity var(--v-motion-enter) var(--v-ease-out),
+    transform var(--v-motion-enter) var(--v-ease-out),
+    height var(--v-motion-layout) var(--v-ease-in-out),
+    margin var(--v-motion-layout) var(--v-ease-in-out);
 }
 
-.v-toast-leave-active {
+.v-toast-leave-active,
+.v-toast-spring-leave-active {
+  pointer-events: none;
   transition:
-    opacity var(--v-motion-fast) var(--v-ease-in),
-    transform var(--v-motion-fast) var(--v-ease-in);
+    opacity var(--v-motion-exit) var(--v-ease-in),
+    transform var(--v-motion-exit) var(--v-ease-in),
+    height var(--v-motion-layout) var(--v-ease-in-out),
+    margin var(--v-motion-layout) var(--v-ease-in-out);
 }
 
+// Padrão (toast solto e pilhas de baixo): chega de baixo, 8px, e volta por onde veio.
 .v-toast-enter-from,
 .v-toast-leave-to {
   opacity: 0;
-  transform: translateY(var(--v-space-2)) scale(var(--v-state-press-scale));
+  transform: translateY(var(--v-space-2)) scale(var(--v-overlay-scale-from));
 }
 
+// Expressivo: percurso um pouco maior (12px), assentando em ease-out (mola só onde há gesto).
 .v-toast-spring-enter-active {
   transition:
-    opacity var(--v-motion-emphasis) cubic-bezier(0.22, 1.2, 0.36, 1),
-    transform var(--v-motion-emphasis) cubic-bezier(0.22, 1.2, 0.36, 1);
-}
-
-.v-toast-spring-leave-active {
-  transition:
-    opacity var(--v-motion-fast) var(--v-ease-in),
-    transform var(--v-motion-fast) var(--v-ease-in);
+    opacity var(--v-motion-enter) var(--v-ease-out),
+    transform var(--v-motion-emphasis) var(--v-ease-out),
+    height var(--v-motion-layout) var(--v-ease-in-out),
+    margin var(--v-motion-layout) var(--v-ease-in-out);
 }
 
 .v-toast-spring-enter-from {
   opacity: 0;
-  transform: translateY(-24px) scale(0.92);
+  transform: translateY(var(--v-space-3)) scale(var(--v-state-press-scale-spring));
 }
 
 .v-toast-spring-leave-to {
   opacity: 0;
-  transform: translateY(48px) scale(var(--v-state-press-scale-spring));
+  transform: translateY(var(--v-space-2)) scale(var(--v-state-press-scale-spring));
+}
+
+// Na pilha o toast nasce da borda em que a pilha está presa: de cima nas pilhas
+// de cima, de baixo nas de baixo. A margem negativa cancela o gap do item que
+// entra ou sai, para o vizinho terminar exatamente onde vai ficar.
+.v-toast-stack {
+  .v-toast-enter-from,
+  .v-toast-leave-to,
+  .v-toast-spring-enter-from,
+  .v-toast-spring-leave-to {
+    margin-bottom: calc(var(--v-toast-stack-gap) * -1);
+  }
+
+  &--top-right,
+  &--top-left,
+  &--top-center {
+    .v-toast-enter-from,
+    .v-toast-leave-to {
+      transform: translateY(calc(var(--v-space-2) * -1)) scale(var(--v-overlay-scale-from));
+    }
+
+    .v-toast-spring-enter-from {
+      transform: translateY(calc(var(--v-space-3) * -1)) scale(var(--v-state-press-scale-spring));
+    }
+
+    .v-toast-spring-leave-to {
+      transform: translateY(calc(var(--v-space-2) * -1)) scale(var(--v-state-press-scale-spring));
+    }
+  }
+
+  // Pilhas de baixo crescem para cima: o conteúdo fica ancorado na base do toast
+  // enquanto a altura abre ou fecha, e a margem que some é a de cima.
+  &--bottom-right,
+  &--bottom-left,
+  &--bottom-center {
+    .v-toast {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+
+    .v-toast-enter-from,
+    .v-toast-leave-to,
+    .v-toast-spring-enter-from,
+    .v-toast-spring-leave-to {
+      margin-top: calc(var(--v-toast-stack-gap) * -1);
+      margin-bottom: 0;
+    }
+  }
+}
+
+// Profundidade de campo (VToastStack com `depth`): o aviso mais novo fica nítido; os anteriores
+// recuam, um pouco menores, desfocados e mais apagados, como planos de fundo de uma foto.
+// Passar o ponteiro, tocar ou focar a pilha traz todos de volta ao foco para leitura.
+// O efeito vai no contêiner interno: a raiz do toast continua livre para entrada, saída e arraste.
+.v-toast-stack--depth {
+  --v-toast-depth-origin: right center;
+
+  &.v-toast-stack--top-left,
+  &.v-toast-stack--bottom-left {
+    --v-toast-depth-origin: left center;
+  }
+
+  &.v-toast-stack--top-center,
+  &.v-toast-stack--bottom-center {
+    --v-toast-depth-origin: center;
+  }
+
+  > .v-toast:nth-last-child(2) { --v-toast-depth: 1; }
+  > .v-toast:nth-last-child(3) { --v-toast-depth: 2; }
+  > .v-toast:nth-last-child(n + 4) { --v-toast-depth: 3; }
+
+  &:hover > .v-toast,
+  &:focus-within > .v-toast {
+    --v-toast-depth: 0;
+  }
+
+  .v-toast__container {
+    transform-origin: var(--v-toast-depth-origin);
+    transform: scale(calc(1 - var(--v-toast-depth, 0) * 0.03));
+    filter: blur(calc(var(--v-toast-depth, 0) * 1px));
+    opacity: calc(1 - var(--v-toast-depth, 0) * 0.18);
+    transition:
+      background-color var(--v-motion-hover) var(--v-ease-out),
+      border-color var(--v-motion-normal) var(--v-ease-out),
+      transform var(--v-motion-layout) var(--v-ease-in-out),
+      filter var(--v-motion-layout) var(--v-ease-in-out),
+      opacity var(--v-motion-layout) var(--v-ease-in-out);
+  }
 }
 
 .v-toast--expressive {
@@ -207,15 +298,26 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .v-toast,
+  .v-toast--expressive,
   .v-toast-enter-active,
   .v-toast-leave-active,
+  .v-toast-spring-enter-active,
+  .v-toast-spring-leave-active,
   .v-toast__container {
     transition: none;
     animation: none;
   }
 
+  .v-toast-stack .v-toast-enter-from,
+  .v-toast-stack .v-toast-leave-to,
+  .v-toast-stack .v-toast-spring-enter-from,
+  .v-toast-stack .v-toast-spring-leave-to,
   .v-toast-enter-from,
-  .v-toast-leave-to {
+  .v-toast-leave-to,
+  .v-toast-spring-enter-from,
+  .v-toast-spring-leave-to {
     transform: none;
+    margin-block: 0;
   }
 }

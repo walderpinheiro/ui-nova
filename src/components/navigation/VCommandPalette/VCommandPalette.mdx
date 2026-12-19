@@ -38,10 +38,9 @@ Closed · Hover result · Focus input · Selected result · Loading · Empty
 ## Motion
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Open/Close | opacity/transform | 160ms | ease-out |
-| Result highlight | background/color | 100ms | standard |
-| Input focus | box-shadow | 100ms | ease-out |
-
-Respeitar `prefers-reduced-motion`.
+| Abrir (painel e fundo) | opacity, transform | 220ms | ease-out |
+| Fechar (painel e fundo) | opacity, transform | 150ms | ease-in |
+| Realce do resultado | background-color, color | 100ms | ease-out |
+| Hover do gatilho | background, border, color | 150ms | ease-out |
 ## Accessibility
 `role="dialog"` com `aria-modal`, `aria-expanded`, input `role="combobox"` com `aria-activedescendant`, grupos com `role="group"`, live region para contagem/empty, Arrow keys + Enter + Escape.

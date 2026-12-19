@@ -9,10 +9,10 @@
  "typesFile": "src/components/feedback/VSpinner/VSpinner.types.ts",
  "storyFile": "src/components/feedback/VSpinner/VSpinner.stories.ts",
  "title": "Spinner",
- "description": "Indicador de carregamento flexível para comunicar progresso e estados de espera: confirma processamento em botões (\"Creating project…\"), sobreposições (\"Loading your project… This may take a few seconds.\") e conteúdo inline (listas, tabelas, secções). Pro tip: emparelhar sempre o spinner com um rótulo descritivo (prop `label` ou texto visualmente escondido) para melhor acessibilidade.",
+ "description": "Indicador de carregamento para estados de espera em botões, sobreposições e conteúdo inline; use sempre com um rótulo descritivo (prop `label` ou o texto oculto padrão).",
  "tagline": "A flexible loading indicator for communicating progress and waiting states.",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { VSpinner } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VSpinner size=\"md\" variant=\"circular\" color=\"primary\" label=\"Loading\" />\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -405,10 +405,10 @@
   "label": "Loading"
  },
  "docs": {
-  "accessibility": "Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.",
-  "states": "Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.",
-  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | background/transform | 100ms | standard |\n| Focus | outline/box-shadow | 100ms | standard |\n| Enter/Exit | opacity/transform | 160ms | standard |\n\nRespeitar `prefers-reduced-motion`.",
-  "anatomy": ""
+  "accessibility": "- A raiz tem `role=\"status\"` e `aria-live=\"polite\"`, com `aria-busy` enquanto `loading` e `aria-disabled` com `disabled`.\n- Sempre há nome acessível: `ariaLabel`, o `label` visível ou, com `label=\"\"`, o texto \"Loading\" visualmente oculto.\n- Com `decorative`, a raiz recebe `aria-hidden=\"true\"` e perde o `role`; use quando o contexto já anuncia o carregamento.\n- O indicador (anel, pontos ou grade) tem `aria-hidden=\"true\"`.",
+  "states": "Spinning (padrão) · Idle (`paused` ou `loading=false`: anel e pontos param) · Disabled (opacidade reduzida, sem animação) · Resolved (`lattice` com `resolved=\"success\"` ou `\"error\"`).",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Anel (`circular`, `ring`, `inline`) | rotação em laço | `700ms` | `linear` |\n| Pontos (`dots`) | translateY e opacidade em laço | `1400ms` | `ease-in-out` |\n| Grade (`lattice`) | opacidade e escala em laço, em onda por coluna | `700ms` | `ease-in-out` |\n\nCom movimento reduzido o anel continua girando, mais devagar (`1600ms` por volta); pontos e grade deixam de pular e de escalar e ficam só com um pulso de opacidade.",
+  "anatomy": "Root → indicador (anel com trilha, três pontos ou grade `lattice`) → label visível ou texto oculto para leitor de tela → slot padrão."
  },
  "libCategory": "feedback",
  "navParent": null

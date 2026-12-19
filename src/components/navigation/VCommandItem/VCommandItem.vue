@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import './VCommandItem.scss'
 import { VIcon } from '../../primitives/VIcon'
 import { VKbd } from '../../primitives/VKbd'
 import { VSpinner } from '../../feedback/VSpinner'
 import { useVCommandItem } from './useVCommandItem'
 import type { VCommandItemEmits, VCommandItemProps } from './VCommandItem.types'
+import './VCommandItem.scss'
 
 const props = withDefaults(defineProps<VCommandItemProps>(), {
   size: 'md',

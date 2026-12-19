@@ -8,20 +8,26 @@
   margin: 0;
   padding: 0 var(--v-dropdown-item-padding-x, var(--v-space-3));
   border: 0;
-  border-radius: var(--v-radius-8);
+  border-radius: var(--v-overlay-item-radius, var(--v-radius-8));
   color: var(--v-color-text);
   background: transparent;
   font-size: var(--v-font-size-text-medium);
   line-height: var(--v-line-height-text-medium);
   font-family: var(--v-font-family-sans);
-  @include v-interactive-transition;
+  // O destaque acompanha as setas do teclado: precisa ser rápido, e a linha não encolhe no press.
+  transition:
+    background-color var(--v-motion-fast) var(--v-ease-out),
+    color var(--v-motion-fast) var(--v-ease-out);
 
-  &:hover:not(&--selected):not(&--disabled) {
-    background: var(--v-color-neutral-50);
+  // Só onde existe ponteiro: no toque o hover "gruda" na última linha tocada e parece uma segunda seleção.
+  @media (hover: hover) {
+    &:hover:not(&--selected):not(&--disabled) {
+      background: var(--v-color-neutral-50);
+    }
   }
 
-  @include v-pressed;
-  @include v-focus-ring;
+  @include v-pressed($scale: false);
+  @include v-focus-ring(true);
 
   &--sm {
     min-height: var(--v-space-8);
@@ -35,17 +41,32 @@
     line-height: var(--v-line-height-text-large);
   }
 
+  // Variantes: mudam o peso da linha, não a cor de fundo (a seleção continua neutra).
+  // primary = a ação principal da lista; subtle = ação secundária, em texto apagado.
+  &--primary {
+    font-weight: var(--v-font-weight-medium);
+
+    .v-command-item__icon {
+      color: var(--v-color-primary);
+    }
+  }
+
+  &--subtle {
+    color: var(--v-color-text-muted);
+  }
+
   &--selected {
-    background: var(--v-color-primary-50);
+    background: var(--v-color-neutral-100);
     color: var(--v-color-text);
 
     .v-command-item__icon {
-      color: var(--v-color-primary-text);
+      color: var(--v-color-text);
     }
 
-    .v-command-item__shortcut {
-      border-color: var(--v-color-primary-200);
-      color: var(--v-color-primary-text);
+    // A tecla acompanha a linha selecionada (quem desenha a tecla é o VKbd).
+    .v-command-item__shortcut .v-kbd__key {
+      border-color: var(--v-color-neutral-300);
+      color: var(--v-color-text);
       background: var(--v-color-surface);
     }
   }
@@ -81,17 +102,9 @@
     text-overflow: ellipsis;
   }
 
+  // O atalho é um VKbd: a tecla já tem borda e fundo. Aqui só a posição, sem segunda caixa em volta.
   &__shortcut {
-    @apply inline-flex items-center justify-center rounded-8 font-semibold;
-    min-height: var(--v-space-6);
-    padding: 0 var(--v-space-2);
     margin-left: auto;
-    border: var(--v-border-width) solid var(--v-color-border);
-    color: var(--v-color-text-muted);
-    background: var(--v-color-neutral-50);
-    font-size: var(--v-font-size-text-small);
-    line-height: var(--v-line-height-text-small);
-    font-family: inherit;
     flex-shrink: 0;
   }
 }

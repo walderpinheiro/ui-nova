@@ -34,4 +34,16 @@ describe('VFunnelChart', () => {
     const wrapper = mount(VFunnelChart, { props: { stages, showConversion: false } })
     expect(wrapper.find('[data-test-id="v-funnel-chart-conversion"]').exists()).toBe(false)
   })
+
+  it('shows the loss against the previous stage and the share of the entry on demand', () => {
+    const wrapper = mount(VFunnelChart, {
+      props: { stages: [{ label: 'A', value: 200 }, { label: 'B', value: 150 }], showDropoff: true, shareLabel: 'do início' },
+    })
+    const lines = wrapper.findAll('[data-test-id="v-funnel-chart-dropoff"]')
+    expect(lines).toHaveLength(2)
+    expect(lines[0].text()).toBe('100% do início')
+    expect(lines[1].text()).toContain('−25%')
+    expect(lines[1].text()).toContain('75% do início')
+    expect(mount(VFunnelChart, { props: { stages } }).find('[data-test-id="v-funnel-chart-dropoff"]').exists()).toBe(false)
+  })
 })

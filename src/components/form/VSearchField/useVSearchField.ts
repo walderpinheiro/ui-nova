@@ -1,5 +1,6 @@
 import { computed, nextTick, ref, useId, watch } from 'vue'
 import type { VSearchFieldProps, VSearchFieldState, VSearchFieldSuggestion } from './VSearchField.types'
+import { revealNearestById } from '../../_shared/revealNearest'
 import { useAnchoredOverlay } from '../../_shared/useAnchoredOverlay'
 import { mountVSearchField } from './mountVSearchField'
 
@@ -189,11 +190,18 @@ export function useVSearchField(props: VSearchFieldProps, emit: VSearchFieldEmit
     if (event.key === 'ArrowDown') {
       event.preventDefault()
       selectedIndex.value = (selectedIndex.value + 1) % filteredSuggestions.value.length
+      revealSelected()
     } else if (event.key === 'ArrowUp') {
       event.preventDefault()
       selectedIndex.value =
         (selectedIndex.value - 1 + filteredSuggestions.value.length) % filteredSuggestions.value.length
+      revealSelected()
     }
+  }
+
+  // O destaque anda; a lista de sugestões só rola quando ele chega na borda.
+  const revealSelected = () => {
+    revealNearestById(panelRef, activeDescendant.value)
   }
 
   const onShortcutClick = () => {

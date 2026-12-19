@@ -36,10 +36,7 @@
     border-radius: var(--v-radius-md);
     background: var(--v-color-surface);
     box-shadow: var(--v-shadow-sm);
-    transition:
-      border-color var(--v-motion-fast) var(--v-ease-out),
-      box-shadow var(--v-motion-normal) var(--v-ease-out),
-      background var(--v-motion-fast) var(--v-ease-out);
+    @include field-shell-transition;
 
     &:hover {
       border-color: var(--v-color-neutral-300);
@@ -47,12 +44,13 @@
 
     &:focus-within {
       border-color: var(--v-color-primary);
-      box-shadow: 0 0 0 var(--v-field-focus-spread) color-mix(in srgb, var(--v-color-primary) 25%, transparent);
+      box-shadow: 0 0 0 var(--v-field-focus-spread) color-mix(in srgb, var(--v-color-primary) var(--v-field-focus-halo-mix, 24%), transparent);
     }
   }
 
+  // Aberto: a borda marca o campo ativo; sem fundo tingido.
   &--open &__field {
-    background: color-mix(in srgb, var(--v-color-primary) 6%, var(--v-color-surface));
+    border-color: var(--v-color-primary);
   }
 
   &--disabled {
@@ -135,10 +133,11 @@
     border-radius: var(--v-radius-sm);
     background: transparent;
     font: inherit;
+    font-variant-numeric: tabular-nums;
     cursor: pointer;
 
     &:hover:not(:disabled):not(.v-date-picker__day--selected):not(.v-date-picker__day--disabled) {
-      background: color-mix(in srgb, var(--v-color-primary) 8%, transparent);
+      background: var(--v-color-neutral-100);
     }
 
     &--outside {
@@ -159,6 +158,12 @@
       color: var(--v-color-on-primary);
     }
 
+    // O dia escolhido continua cheio no hover/press (o fundo de press genérico o deixava pálido).
+    &--selected:hover,
+    &--selected:active:not(:disabled):not([aria-disabled='true']) {
+      background-color: var(--v-color-primary-hover);
+    }
+
     &--disabled {
       opacity: 0.35;
       cursor: not-allowed;
@@ -175,9 +180,14 @@
         width: var(--v-date-picker-dot-size);
         height: var(--v-date-picker-dot-size);
         border-radius: var(--v-radius-circle);
-        background: var(--v-color-purple-base);
+        // Marcador de evento na cor da marca (antes um roxo solto, fora da paleta do calendário).
+        background: var(--v-color-primary);
         transform: translateX(-50%);
       }
+    }
+
+    &--event#{&}--selected::after {
+      background: var(--v-color-on-primary);
     }
   }
 

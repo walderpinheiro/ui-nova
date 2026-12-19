@@ -20,6 +20,7 @@ Mapa de anatomia (Tab) + hero do Sort:
 - **Pagination (navigation)**: "Rows per page 10" + `< 1 2 3 … >`.
 - **Cell data**: Role (Product Designer…), Last Active (2 hours ago…), Joined dates no Sort (Jan 12 2024…).
 - Extras: Variants (Default/Bordered/Striped/Minimal), Sizes (Compact 32px/Default 40px/Comfortable 48px), States table (9 linhas), Design tokens table (header/row heights, paddings 16/12px, radius 8px, cores), Motion (Default→Hover→Focus→Select), Accessibility, Code (`<VDataTable>` + "Learn more at vueui.dev →"), "Small components. A brighter tomorrow."
+- Implementação atual: a moldura da grade usa raio de 12px (`--v-radius-12`), o cabeçalho fica em sentence case com peso médio (sem caixa alta nem faixa cinza), o badge de prioridade da ordenação múltipla é neutro e a paginação (`VPagination`) quebra linha em tela estreita.
 
 ## 3) Variantes e tamanhos visíveis
 
@@ -43,13 +44,13 @@ Tabela States (Tab, 9 linhas) + header states (Sort):
 | Default row | Aparência normal |
 | Hover row | Fundo `var(--color-neutral-50)` / `--table-sort-hover-bg` no header |
 | Focus row | Anel + contorno brand (Marcus Lee com borda azul) |
-| Selected row | Fundo `var(--color-primary-50)`, checkbox azul (Elena Garcia) |
-| Sorted column | Coluna com fundo/direção ativa (Team ↑ + badge 2 no Sort) |
+| Selected row | Fundo `var(--color-primary-50)`, checkbox azul (Elena Garcia); no repo o fundo é `--v-table-row-selected-bg` (cinza neutro) |
+| Sorted column | Coluna com fundo/direção ativa (Team ↑ + badge 2 no Sort); no repo o fundo é `--v-table-sorted-column-bg` (cinza neutro) |
 | Expanded row | Linha com conteúdo expandido (Sophia Chen/Data Analyst + chevron) |
 | Empty state | Ícone + "No results found" |
-| Loading state | Skeleton rows (avatar/células em shimmer + `…`) |
+| Loading state | Skeleton rows (avatar/células + `…`); no repo o `VSkeleton` pulsa em opacidade, sem shimmer em gradiente |
 | Disabled action | Ação de linha desabilitada (James Park/Growth Lead, `…` esmaecido) |
-| Header: Ascending/Descending/Disabled | Setas brand / item esmaecido (Sort) |
+| Header: Ascending/Descending/Disabled | Setas brand / item esmaecido (Sort); no repo a seta ativa usa `--v-table-sort-active-color` (cor do texto) |
 
 ## 5) Micro-interações (click, hover, teclado, overlays)
 
@@ -61,7 +62,8 @@ Tabela States (Tab, 9 linhas) + header states (Sort):
 ## 6) Motion (durações, easing, transições, cruzando com tokens --v-motion-*/--v-ease-*)
 
 - (Tab): "Default Instant. Hover Fade in 120ms ease-out. Focus Ring scale 120ms ease-out. Select Background fade 120ms ease-out." (Sort): seta "150ms ease-out".
-- Cruzamento DESIGN.md: 120ms ≈ entre `--v-motion-fast: 100ms` e `--v-motion-normal: 160ms`; 150ms ≈ normal; easing → `--v-ease-out` (standard `--v-ease-standard: cubic-bezier(.2,.8,.2,1)`); só `transform`/`opacity`/`background-fade`; skeleton com shimmer respeitando `prefers-reduced-motion`.
+- Cruzamento DESIGN.md: 120ms ≈ entre `--v-motion-fast: 100ms` e `--v-motion-hover: 150ms`; 150ms = `--v-motion-hover`; easing → `--v-ease-out` (standard `--v-ease-standard: cubic-bezier(0.23, 1, 0.32, 1)`); só `transform`/`opacity`/`background-fade`; skeleton com pulso de opacidade (sem shimmer em gradiente), respeitando `prefers-reduced-motion`.
+- No repo: fundo da linha em `--v-motion-fast` (100ms); cabeçalho ordenável com hover em `--v-motion-hover` (150ms) e press em `--v-motion-press` (100ms); o indicador de ordenação entra com fade + `scale(0.8 → 1)` em `--v-motion-normal` (200ms) e gira 180° ao passar para descendente; o conteúdo da linha expandida entra com fade + 4px em `--v-motion-enter` (220ms).
 
 ## 7) Acessibilidade observada
 

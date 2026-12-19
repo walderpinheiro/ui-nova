@@ -74,7 +74,7 @@ export const SidebarGroup: Story = {
   render: () => ({
     components: { VNavItem },
     template: `
-      <nav style="display:flex;flex-direction:column;gap:4px;width:240px;padding:12px;background:var(--v-color-surface);border:1px solid var(--v-color-border);border-radius:12px;">
+      <nav style="display:flex;flex-direction:column;gap:4px;width:240px;max-width:100%;padding:12px;background:var(--v-color-surface);border:1px solid var(--v-color-border);border-radius:12px;">
         <VNavItem label="Dashboard" icon="home" active />
         <VNavItem label="Analytics" icon="analytics" />
         <VNavItem label="Projects" icon="projects" badge="3" />
@@ -92,7 +92,7 @@ export const Sizes: Story = {
   render: () => ({
     components: { VNavItem },
     template: `
-      <div style="display:flex;flex-direction:column;gap:8px;width:240px;">
+      <div style="display:flex;flex-direction:column;gap:8px;width:240px;max-width:100%;">
         <VNavItem size="sm" label="Small item" icon="home" />
         <VNavItem size="md" label="Medium item" icon="home" active />
         <VNavItem size="lg" label="Large item" icon="home" />
@@ -108,9 +108,9 @@ export const Variants: Story = {
   render: () => ({
     components: { VNavItem },
     template: `
-      <div style="display:flex;flex-direction:column;gap:8px;width:240px;">
+      <div style="display:flex;flex-direction:column;gap:8px;width:240px;max-width:100%;">
         <VNavItem variant="default" label="Default" icon="home" />
-        <VNavItem variant="primary" label="Primary accent" icon="sparkle" />
+        <VNavItem variant="primary" label="Primary accent" icon="folder" />
         <VNavItem variant="subtle" label="Subtle muted" icon="settings" />
       </div>
     `,

@@ -2,7 +2,7 @@ import type { IconifyIcon } from '@iconify/types'
 import checkIcon from '@iconify-icons/keyline-icons/check'
 import circleAlertIcon from '@iconify-icons/keyline-icons/circle-alert'
 import infoIcon from '@iconify-icons/keyline-icons/info'
-import sparklesIcon from '@iconify-icons/keyline-icons/sparkles'
+import megaphoneIcon from '@iconify-icons/keyline-icons/megaphone'
 import type { VTooltipProps, VTooltipSize, VTooltipVariant } from './VTooltip.types'
 
 export const V_TOOLTIP_MAX_WIDTHS: Record<VTooltipSize, string> = {
@@ -16,7 +16,7 @@ export const V_TOOLTIP_VARIANT_ICONS: Partial<Record<VTooltipVariant, IconifyIco
   'with-icon': infoIcon,
   success: checkIcon,
   error: circleAlertIcon,
-  brand: sparklesIcon,
+  brand: megaphoneIcon,
 }
 
 export function mountVTooltip(props: VTooltipProps) {

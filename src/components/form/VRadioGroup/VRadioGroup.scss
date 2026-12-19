@@ -3,8 +3,6 @@
   --v-radiogroup-control-size: var(--v-radiogroup-control-size-md);
   --v-radiogroup-dot-size: var(--v-radiogroup-dot-size-md);
   --v-radiogroup-label-size: var(--v-radiogroup-label-size-md);
-  --v-radiogroup-focus-ring: 0 0 0 var(--v-field-focus-outline-width) var(--v-color-surface), 0 0 0 calc(var(--v-field-focus-outline-width) * 2) var(--v-color-primary);
-
   margin: 0;
   padding: 0;
   border: 0;
@@ -81,28 +79,39 @@
     border-radius: var(--v-radius-md);
     background: var(--v-color-surface);
     transition:
-      border-color var(--v-motion-normal) var(--v-ease-out),
-      background var(--v-motion-normal) var(--v-ease-out),
-      box-shadow var(--v-motion-fast) var(--v-ease-out);
+      border-color var(--v-motion-hover) var(--v-ease-out),
+      background-color var(--v-motion-hover) var(--v-ease-out);
   }
 
   &--card &__option:hover:not(&__option--disabled) {
-    border-color: color-mix(in srgb, var(--v-color-primary) 35%, var(--v-color-border));
-    background: color-mix(in srgb, var(--v-color-primary) 4%, var(--v-color-surface));
+    border-color: var(--v-color-neutral-300);
+    background: color-mix(in srgb, var(--v-color-neutral-100) 35%, var(--v-color-surface));
   }
 
-  &--card &__option--selected {
+  // Selecionado: a borda e o próprio radio dizem o estado; sem fundo tingido.
+  &--card &__option--selected,
+  &--card &__option--selected:hover:not(&__option--disabled) {
     border-color: var(--v-color-primary);
-    background: color-mix(in srgb, var(--v-color-primary) 8%, var(--v-color-surface));
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--v-color-primary) 20%, transparent);
+    background: var(--v-color-surface);
   }
 
+  // Foco no cartão inteiro (o anel do radio dentro de um cartão ficava perdido).
+  // Sem suporte a :has() o anel continua no próprio radio.
+  @supports selector(:has(*)) {
+    &--card &__option:has(&__input:focus-visible) {
+      outline: var(--v-focus-ring-width, 2px) solid var(--v-color-focus);
+      outline-offset: var(--v-focus-ring-offset, 2px);
+    }
+
+    &--card &__option &__input:focus-visible + &__ring {
+      outline: none;
+    }
+  }
+
+  // Expressivo: o anel "respira" uma vez ao ser escolhido e volta ao tamanho normal,
+  // então nenhum radio fica maior que os vizinhos.
   &--expressive &__option--swell &__ring {
-    animation: v-radiogroup-jelly var(--v-motion-slow) cubic-bezier(0.34, 1.4, 0.64, 1);
-  }
-
-  &--expressive &__option--selected &__ring {
-    transform: scale(1.04);
+    animation: v-radiogroup-swell var(--v-motion-slow) var(--v-ease-in-out);
   }
 
   &__option--disabled {
@@ -134,9 +143,8 @@
     border-radius: var(--v-radius-circle);
     background: transparent;
     transition:
-      border-color var(--v-motion-fast) var(--v-ease-out),
-      box-shadow var(--v-motion-fast) var(--v-ease-out),
-      transform var(--v-motion-fast) var(--v-ease-in);
+      border-color var(--v-motion-hover) var(--v-ease-out),
+      transform var(--v-motion-hover) var(--v-ease-out);
   }
 
   &__option:hover:not(&__option--disabled) &__ring {
@@ -144,11 +152,13 @@
   }
 
   &__input:focus-visible + &__ring {
-    box-shadow: var(--v-radiogroup-focus-ring);
+    outline: var(--v-focus-ring-width, 2px) solid var(--v-color-focus);
+    outline-offset: var(--v-focus-ring-offset, 2px);
   }
 
   &__option:active:not(&__option--disabled) &__ring {
-    transform: scale(var(--v-state-press-scale));
+    transform: scale(var(--v-state-press-scale-spring));
+    transition-duration: var(--v-motion-press);
   }
 
   &__option--selected &__ring {
@@ -173,10 +183,10 @@
     border-radius: var(--v-radius-circle);
     background: var(--v-color-primary);
     opacity: 0;
-    transform: scale(0);
+    transform: scale(0.5);
     transition:
-      opacity var(--v-motion-normal) var(--v-ease-standard),
-      transform var(--v-motion-normal) var(--v-ease-standard);
+      opacity var(--v-motion-hover) var(--v-ease-out),
+      transform var(--v-motion-normal) var(--v-ease-out);
   }
 
   &__option--selected &__dot {
@@ -215,6 +225,7 @@
 
   &__error {
     @include field-error-text;
+    @include field-message-enter;
     display: inline-flex;
     align-items: center;
     gap: var(--v-space-1);
@@ -228,10 +239,12 @@
   }
 }
 
-@keyframes v-radiogroup-jelly {
+@include field-message-keyframes;
+
+@keyframes v-radiogroup-swell {
   0% { transform: scale(1); }
-  45% { transform: scale(1.14); }
-  100% { transform: scale(1.04); }
+  45% { transform: scale(1.04); }
+  100% { transform: scale(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -239,5 +252,10 @@
   .v-radiogroup__dot,
   .v-radiogroup--card .v-radiogroup__option {
     transition: none;
+  }
+
+  .v-radiogroup__ring,
+  .v-radiogroup__error {
+    animation: none;
   }
 }

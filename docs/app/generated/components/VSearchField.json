@@ -12,7 +12,7 @@
  "description": "Campo de busca com ícone, clear, atalho ⌘K, sugestões e loading.",
  "tagline": "",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { VSearchField } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VSearchField size=\"md\" placeholder=\"Search products, docs, or anything...\" clearable />\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -351,10 +351,10 @@
   {
    "key": "Default",
    "name": "Default",
-   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo. Props: `label=\"Search\"`, `placeholder=\"Search for anything...\"`.",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo. Props: `label=\"Search\"`, `placeholder=\"Search orders, customers, invoices\"`.",
    "args": {
     "size": "md",
-    "placeholder": "Search for anything...",
+    "placeholder": "Search orders, customers, invoices",
     "clearable": true,
     "label": "Search"
    },
@@ -392,11 +392,11 @@
    "description": "Variação **Com Suggestions**. Interativo: o estado é mantido na própria story (`v-model`).",
    "args": {
     "size": "md",
-    "placeholder": "Search products, docs, or anything...",
+    "placeholder": "Search products and docs",
     "clearable": true
    },
    "render": {
-    "template": "<VSearchField\n  v-model=\"query\"\n  label=\"Search\"\n  placeholder=\"Search products, docs, or anything...\"\n  :suggestions=\"suggestions\"\n/>",
+    "template": "<VSearchField\n  v-model=\"query\"\n  label=\"Search\"\n  placeholder=\"Search products and docs\"\n  :suggestions=\"suggestions\"\n/>",
     "state": {
      "query": "Vue",
      "suggestions": [
@@ -448,10 +448,10 @@
   {
    "key": "Disabled",
    "name": "Disabled",
-   "description": "Variação **Desabilitado**. Props: `label=\"Search\"`, `placeholder=\"Search for anything...\"`, `disabled=true`.",
+   "description": "Variação **Desabilitado**. Props: `label=\"Search\"`, `placeholder=\"Search orders, customers, invoices\"`, `disabled=true`.",
    "args": {
     "size": "md",
-    "placeholder": "Search for anything...",
+    "placeholder": "Search orders, customers, invoices",
     "clearable": true,
     "label": "Search",
     "disabled": true
@@ -464,7 +464,7 @@
    "description": "Variação **Tamanhos**.",
    "args": {
     "size": "md",
-    "placeholder": "Search products, docs, or anything...",
+    "placeholder": "Search products and docs",
     "clearable": true
    },
    "render": {
@@ -482,7 +482,7 @@
    "description": "Variação **Personalizado Shortcut Keys**. Props: `variant=\"shortcut\"`, `shortcut=true`, `shortcutKeys=\"Ctrl K\"`.",
    "args": {
     "size": "md",
-    "placeholder": "Search products, docs, or anything...",
+    "placeholder": "Search products and docs",
     "clearable": true,
     "variant": "shortcut",
     "shortcut": true,
@@ -493,14 +493,14 @@
  ],
  "playgroundArgs": {
   "size": "md",
-  "placeholder": "Search for anything...",
+  "placeholder": "Search orders, customers, invoices",
   "clearable": true,
   "label": "Search"
  },
  "docs": {
-  "accessibility": "Checklist literal (\"Accessibility — Inclusive by design\"):\n\n- Minimum hit target — 44 × 44px.\n- Labelled with accessible name — aria-label or `<label>`.\n- Keyboard navigation — Tab, Esc to close.\n- Clear action announced — aria-label=\"Clear search\".\n- Suggestions use listbox — role=\"listbox\" + aria-activedescendant.\n- Focus visible — Clear focus indicator.\n- High contrast support — Validated (WCAG AA).\n- Disabled state — aria-disabled=\"true\".",
+  "accessibility": "Nome acessível, `role=\"combobox\"` + `listbox`, `aria-activedescendant`, clear com `aria-label`, foco visível.",
   "states": "Default · Hover · Focus · Typing · With value · Suggestions open · Loading · Disabled.",
-  "motion": "Hover 120ms · focus ring 120ms · painel fade+slide 160ms · clear fade/scale 100ms.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover/Focus | border-color/box-shadow/background | 150ms | ease-out |\n| Panel open | opacity/translateY/scale(.98→1) | 180ms | ease-out |\n| Panel close | opacity/transform | 120ms | ease-in |\n| Clear/Loading enter | opacity/scale(.98→1) | 150ms | ease-out |",
   "anatomy": ""
  },
  "libCategory": "form",

@@ -11,11 +11,20 @@ Seleção única entre opções mutuamente exclusivas, com layouts vertical, hor
 ## Uso
 ```vue
 <script setup lang="ts">
+import { ref } from 'vue'
 import { VRadioGroup } from 'vueui-nova-kit'
+
+const entrega = ref('expressa')
+const opcoes = [
+  { value: 'economica', label: 'Econômica', description: 'Grátis, de 7 a 10 dias úteis' },
+  { value: 'expressa', label: 'Expressa', description: 'R$ 19,90, de 2 a 3 dias úteis' },
+  { value: 'retirada', label: 'Retirar na loja', description: 'Disponível a partir de amanhã' },
+]
 </script>
 
 <template>
-  <VRadioGroup size="md" layout="vertical" label="Notification method" />
+  <VRadioGroup v-model="entrega" :options="opcoes" label="Forma de entrega" name="entrega" />
+  <p>Selecionada: {{ entrega }}</p>
 </template>
 ```
 Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variação tem uma story com o código ("Show code").
@@ -29,13 +38,13 @@ Unselected · Hover · Focus · Selected · Pressed · Disabled · Disabled Sele
 ## Motion
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Hover | border-color | 100ms | ease-out |
-| Select | dot scale/opacity | 140ms | standard |
-| Focus ring | box-shadow | 120ms | ease-out |
-| Pressed | transform scale | 70ms | ease-in |
-| Card select | background/border | 140ms | ease-out |
+| Hover | border-color | 150ms | ease-out |
+| Select | dot scale(.5→1)/opacity | 200ms | ease-out |
+| Pressed | ring scale(.96) | 100ms | ease-out |
+| Card hover/select | background/border | 150ms | ease-out |
+| Select (`motion="expressive"`) | ring scale(1.04) pulse | 300ms | ease-in-out |
+| Error message | opacity/translateY | 200ms | ease-out |
 
-Respeitar `prefers-reduced-motion`.
 ## Accessibility
 `fieldset` + `legend`, inputs nativos `type="radio"`, Tab e arrow keys, foco visível, área mínima 44×44px, `aria-invalid` no erro.
 ## Anatomy

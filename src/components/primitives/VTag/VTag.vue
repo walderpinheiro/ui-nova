@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import './VTag.scss'
 import { VIcon } from '../VIcon'
 import { V_TAG_REMOVE_ICON } from './mountVTag'
 import { useVTag } from './useVTag'
 import type { VTagProps } from './VTag.types'
+import './VTag.scss'
 
 const props = withDefaults(defineProps<VTagProps>(), {
   size: 'md',

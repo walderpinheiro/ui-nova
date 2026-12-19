@@ -12,7 +12,7 @@
  "description": "Barra de nota de voz (gravar, pausar, salvar, ouvir, descartar) com waveform. É **controlada**: emite `pause`, `resume`, `save`, `play`, `stop`, `discard`, `close`. Use o composable `useAudioRecorder()` para captura real via MediaRecorder.",
  "tagline": "",
  "usageNotes": "",
- "example": "const rec = useAudioRecorder()\n<VAudioRecorder v-if=\"rec.status.value !== 'idle'\" :state=\"rec.status.value\" :elapsed=\"rec.elapsed.value\"\n  :duration=\"rec.duration.value\" :levels=\"rec.levels.value\" @pause=\"rec.pause\" @resume=\"rec.resume\"\n  @save=\"rec.save\" @play=\"rec.play\" @stop=\"rec.stop\" @discard=\"rec.discard\" />",
+ "example": "<script setup lang=\"ts\">\nimport { VAudioRecorder, VButton, useAudioRecorder } from 'vueui-nova-kit'\n\nconst { status, elapsed, duration, levels, start, pause, resume, save, play, stop, discard } = useAudioRecorder()\n</script>\n\n<template>\n  <VButton v-if=\"status === 'idle'\" @click=\"start()\">Gravar nota de voz</VButton>\n  <VAudioRecorder\n    v-else\n    :state=\"status\"\n    :elapsed=\"elapsed\"\n    :duration=\"duration\"\n    :levels=\"levels\"\n    aria-label=\"Nota de voz\"\n    @pause=\"pause\"\n    @resume=\"resume\"\n    @save=\"save\"\n    @play=\"play\"\n    @stop=\"stop\"\n    @discard=\"discard\"\n    @close=\"discard\"\n  />\n</template>",
  "returns": [],
  "demo": false,
  "props": [

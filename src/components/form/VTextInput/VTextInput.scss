@@ -12,9 +12,9 @@
   --v-text-input-padding-x: var(--v-space-3);
   --v-text-input-focus-spread: var(--v-field-focus-spread);
   --v-text-input-focus-shell-padding: calc(var(--v-text-input-focus-spread) + var(--v-space-1));
-  --v-text-input-focus-ring: 0 0 0 var(--v-text-input-focus-spread) color-mix(in srgb, var(--v-color-primary) 30%, transparent);
-  --v-text-input-focus-ring-error: 0 0 0 var(--v-text-input-focus-spread) color-mix(in srgb, var(--v-color-error-base) 25%, transparent);
-  --v-text-input-focus-ring-success: 0 0 0 var(--v-text-input-focus-spread) color-mix(in srgb, var(--v-color-success-base) 25%, transparent);
+  --v-text-input-focus-ring: 0 0 0 var(--v-text-input-focus-spread) color-mix(in srgb, var(--v-color-primary) var(--v-field-focus-halo-mix, 24%), transparent);
+  --v-text-input-focus-ring-error: 0 0 0 var(--v-text-input-focus-spread) color-mix(in srgb, var(--v-color-error-base) var(--v-field-focus-halo-mix, 24%), transparent);
+  --v-text-input-focus-ring-success: 0 0 0 var(--v-text-input-focus-spread) color-mix(in srgb, var(--v-color-success-base) var(--v-field-focus-halo-mix, 24%), transparent);
 
   &--sm {
     --v-text-input-height: var(--v-text-input-height-sm);
@@ -59,12 +59,7 @@
     border: var(--v-border-width) solid var(--v-color-border);
     border-radius: var(--v-radius-md);
     box-shadow: var(--v-shadow-sm);
-    transform-origin: center center;
-    transition:
-      border-color var(--v-motion-fast) var(--v-ease-out),
-      box-shadow var(--v-motion-fast) var(--v-ease-out),
-      transform var(--v-motion-fast) var(--v-ease-out),
-      background var(--v-motion-fast) var(--v-ease-out);
+    @include field-shell-transition;
 
     &:hover {
       border-color: var(--v-color-neutral-300);
@@ -74,7 +69,6 @@
     &:focus-within {
       border-color: var(--v-color-primary);
       box-shadow: var(--v-text-input-focus-ring);
-      transform: scale(1.005);
     }
   }
 
@@ -207,10 +201,17 @@
 
   &__error {
     color: var(--v-color-error-strong);
+    @include field-message-enter;
   }
 
   &__success {
     color: var(--v-color-success-strong);
+    @include field-message-enter;
+  }
+
+  // Ícone de status (erro/sucesso) entra com fade + leve escala ao mudar de estado.
+  &__status-icon {
+    animation: v-text-input-status-in var(--v-motion-normal) var(--v-ease-out) both;
   }
 
   &__error-icon,
@@ -225,6 +226,19 @@
   }
 }
 
+@include field-message-keyframes;
+
+@keyframes v-text-input-status-in {
+  from {
+    opacity: 0;
+    transform: scale(var(--v-state-enter-scale));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
 
   .v-text-input__control,
@@ -232,7 +246,9 @@
     transition: none;
   }
 
-  .v-text-input__control:focus-within {
-    transform: none;
+  .v-text-input__error,
+  .v-text-input__success,
+  .v-text-input__status-icon {
+    animation: none;
   }
 }

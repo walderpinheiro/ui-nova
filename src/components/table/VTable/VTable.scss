@@ -60,6 +60,17 @@
     .v-table__row--match:hover .v-table__cell {
       background: var(--v-color-success-soft);
     }
+
+    // Cada linha é um cartão solto: pontas arredondadas em vez de retângulo seco.
+    .v-table__grid tbody .v-table__cell:first-child {
+      border-start-start-radius: var(--v-radius-sm);
+      border-end-start-radius: var(--v-radius-sm);
+    }
+
+    .v-table__grid tbody .v-table__cell:last-child {
+      border-start-end-radius: var(--v-radius-sm);
+      border-end-end-radius: var(--v-radius-sm);
+    }
   }
 
   &__mark {
@@ -131,14 +142,14 @@
   }
 
   &__grid thead &__cell {
-    @apply bg-neutral-50 font-semibold;
+    // Cabeçalho em sentence case sobre a própria superfície: a hierarquia vem do peso e da cor,
+    // não de caixa alta com tracking sobre faixa cinza.
+    @apply font-medium;
     height: var(--v-table-header-height-md);
     border-bottom-color: var(--v-table-border);
     color: var(--v-color-text-muted);
     font-size: var(--v-font-size-text-small);
     line-height: var(--v-line-height-text-small);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
     white-space: nowrap;
   }
 
@@ -155,23 +166,20 @@
   }
 
   &__header-label {
-    @apply inline-flex items-center py-2 font-semibold;
+    @apply inline-flex items-center py-2 font-medium;
   }
 
   &__sortable-header {
-    @apply inline-flex items-center gap-1 border-0 bg-transparent font-sans font-semibold;
+    @apply inline-flex items-center gap-1 border-0 bg-transparent font-sans font-medium;
     color: inherit;
     font-size: inherit;
-    letter-spacing: inherit;
-    text-transform: inherit;
     padding: var(--v-space-2) var(--v-space-3);
     margin-left: calc(var(--v-space-3) * -1);
-    border-radius: var(--v-radius-4);
+    border-radius: var(--v-radius-sm);
     cursor: pointer;
     transition:
-      background var(--v-motion-normal) var(--v-ease-out),
-      color var(--v-motion-normal) var(--v-ease-out),
-      transform var(--v-motion-normal) var(--v-ease-out);
+      background var(--v-motion-hover) var(--v-ease-out),
+      color var(--v-motion-hover) var(--v-ease-out);
     outline: none;
 
     &--sm {
@@ -193,6 +201,11 @@
       color: var(--v-color-text);
     }
 
+    &:active:not(.v-table__sortable-header--disabled) {
+      background: var(--v-pressed-bg);
+      transition-duration: var(--v-motion-press);
+    }
+
     &:focus-visible {
       outline: var(--v-focus-ring-width) solid var(--v-table-sort-focus-ring);
       outline-offset: var(--v-focus-ring-offset);
@@ -202,7 +215,7 @@
     &--ascending,
     &--descending {
       background: var(--v-table-sorted-column-bg);
-      color: var(--v-color-primary-text);
+      color: var(--v-table-sort-active-color);
     }
 
     &--disabled {
@@ -215,16 +228,43 @@
   &__sortable-header-leading,
   &__sortable-header-indicator {
     @apply inline-flex shrink-0 items-center justify-center;
-    transition: transform var(--v-motion-normal) var(--v-ease-out), color var(--v-motion-normal) var(--v-ease-out);
+    transition: color var(--v-motion-hover) var(--v-ease-out), opacity var(--v-motion-hover) var(--v-ease-out);
+  }
+
+  // Sem ordenação o indicador fica discreto e acorda no hover/foco do cabeçalho.
+  &__sortable-header--unsorted &__sortable-header-indicator {
+    opacity: 0.55;
+  }
+
+  &__sortable-header--unsorted:hover &__sortable-header-indicator,
+  &__sortable-header--unsorted:focus-visible &__sortable-header-indicator {
+    opacity: 1;
   }
 
   &__sortable-header--ascending &__sortable-header-indicator,
   &__sortable-header--descending &__sortable-header-indicator {
-    color: var(--v-color-primary-text);
+    color: var(--v-table-sort-active-color);
+  }
+
+  // Troca de direção: o ícone novo entra girando (asc → desc vira 180°, continuidade do chevron);
+  // o antigo sai na hora para não empurrar o rótulo.
+  &__sortable-header-indicator .v-table-sort-indicator-enter-active {
+    animation: v-table-sort-in var(--v-motion-normal) var(--v-ease-out) backwards;
+  }
+
+  &__sortable-header--descending &__sortable-header-indicator .v-table-sort-indicator-enter-active {
+    animation-name: v-table-sort-flip;
+  }
+
+  &__sortable-header-indicator .v-table-sort-indicator-leave-active {
+    display: none;
   }
 
   &__sortable-header-priority {
-    @apply inline-flex items-center justify-center rounded-full bg-primary text-on-primary text-caption font-semibold;
+    // Ordem da ordenação múltipla: número neutro, o indigo fica para a ação primária.
+    @apply inline-flex items-center justify-center rounded-full text-caption font-semibold;
+    background: var(--v-color-neutral-200);
+    color: var(--v-color-text);
     min-width: var(--v-table-badge-min-width);
     height: var(--v-table-badge-height);
     padding: 0 var(--v-space-1);
@@ -249,6 +289,7 @@
     &--expanded-content td {
       @apply bg-neutral-50 text-text-small text-neutral-600;
       padding-top: 0;
+      animation: v-table-expand-in var(--v-motion-enter) var(--v-ease-out) backwards;
     }
   }
 
@@ -275,12 +316,34 @@
   }
 }
 
+@keyframes v-table-sort-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes v-table-sort-flip {
+  from {
+    transform: rotate(-180deg);
+  }
+}
+
+@keyframes v-table-expand-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--v-overlay-offset) * -1));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
 
   .v-table__row,
   .v-table__cell,
+  .v-table__row--expanded-content td,
   .v-table__sortable-header,
-  .v-table__sortable-header-indicator {
+  .v-table__sortable-header-indicator,
+  .v-table__sortable-header-indicator .v-table-sort-indicator-enter-active {
     transition: none;
     animation: none;
   }

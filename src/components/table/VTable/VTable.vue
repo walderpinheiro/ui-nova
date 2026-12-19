@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import './VTable.scss'
 import VAvatar from '../../images/VAvatar/VAvatar.vue'
 import VBadge from '../../feedback/VBadge/VBadge.vue'
 import { VIcon } from '../../primitives/VIcon'
@@ -21,6 +20,7 @@ import {
 } from './mountVTable'
 import { useVTable } from './useVTable'
 import type { VTableProps } from './VTable.types'
+import './VTable.scss'
 
 const props = withDefaults(defineProps<VTableProps>(), {
   columns: () => [],

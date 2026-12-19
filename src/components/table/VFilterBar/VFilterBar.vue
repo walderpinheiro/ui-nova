@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import './VFilterBar.scss'
-
 import { computed } from 'vue'
 import { VBadge } from '../../feedback/VBadge'
 import { VButton } from '../../form/VButton'
@@ -11,7 +9,9 @@ import { VSelect } from '../../form/VSelect'
 import { VIcon } from '../../primitives/VIcon'
 import { V_FILTER_BAR_ICONS } from './mountVFilterBar'
 import { useVFilterBar } from './useVFilterBar'
-import type { VFilterBarProps } from './VFilterBar.types'
+import { pinLeaving } from '../../_shared/pinLeaving'
+import type { VFilterBarEmits, VFilterBarProps } from './VFilterBar.types'
+import './VFilterBar.scss'
 
 const props = withDefaults(defineProps<VFilterBarProps>(), {
   chips: () => [],
@@ -24,15 +24,7 @@ const props = withDefaults(defineProps<VFilterBarProps>(), {
   searchShortcut: true,
 })
 
-const emit = defineEmits<{
-  'update:search': [string]
-  'update:filters': [Record<string, string>]
-  'update:dateRange': [string]
-  'update:chips': [import('./VFilterBar.types').VFilterChip[]]
-  change: []
-  clear: []
-  'chip-remove': [string]
-}>()
+const emit = defineEmits<VFilterBarEmits>()
 
 const vm = useVFilterBar(props, emit)
 
@@ -134,7 +126,13 @@ const dateRangeModel = computed<VDateRangeValue | null>({
       </div>
     </div>
 
-    <div v-if="vm.config.value.hasChips || variant === 'chips'" class="v-filter-bar__chips">
+    <TransitionGroup
+      v-if="vm.config.value.hasChips || variant === 'chips'"
+      tag="div"
+      name="v-filter-bar-chip"
+      class="v-filter-bar__chips"
+      @before-leave="pinLeaving"
+    >
       <VBadge
         v-for="chip in vm.visibleChips.value"
         :key="chip.id"
@@ -151,6 +149,7 @@ const dateRangeModel = computed<VDateRangeValue | null>({
 
       <VBadge
         v-if="vm.overflowChipCount.value > 0"
+        key="v-filter-bar-overflow"
         variant="neutral"
         :size="size === 'lg' ? 'md' : 'sm'"
         data-test-id="filter-bar-overflow-count"
@@ -159,6 +158,7 @@ const dateRangeModel = computed<VDateRangeValue | null>({
       </VBadge>
 
       <VButton
+        key="v-filter-bar-clear"
         variant="ghost"
         size="sm"
         class="v-filter-bar__clear"
@@ -168,7 +168,7 @@ const dateRangeModel = computed<VDateRangeValue | null>({
         <VIcon :icon="V_FILTER_BAR_ICONS.refresh" size="sm" aria-hidden="true" />
         Clear all
       </VButton>
-    </div>
+    </TransitionGroup>
 
     <footer class="v-filter-bar__footer">
       <VBadge
@@ -179,7 +179,11 @@ const dateRangeModel = computed<VDateRangeValue | null>({
       >
         {{ activeCount }} active
       </VBadge>
-      <span data-test-id="filter-bar-results-count">{{ vm.config.value.resultsLabel }}</span>
+      <span
+        class="v-filter-bar__results"
+        :class="{ 'v-filter-bar__results--loading': loading }"
+        data-test-id="filter-bar-results-count"
+      >{{ vm.config.value.resultsLabel }}</span>
     </footer>
   </section>
 </template>

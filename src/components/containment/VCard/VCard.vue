@@ -2,10 +2,10 @@
 import { V_MOTION_DEFAULT } from '../../../motion/types'
 import { VIcon } from '../../primitives/VIcon'
 import { VTag } from '../../primitives/VTag'
-import './VCard.scss'
 import { V_CARD_SELECTED_ICON } from './mountVCard'
 import { useVCard } from './useVCard'
 import type { VCardProps } from './VCard.types'
+import './VCard.scss'
 
 const props = withDefaults(defineProps<VCardProps>(), {
   size: 'md',

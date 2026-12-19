@@ -9,10 +9,10 @@
  "typesFile": "src/components/table/VTable/VTable.types.ts",
  "storyFile": "src/components/table/VTable/VTable.stories.ts",
  "title": "Table",
- "description": "Exibição de dados estruturados para ver, entender e operar: suporta sorting, seleção, inline actions e progressive disclosure num design limpo, consistente e flexível. (Tab) título \"Table — Structured data display\", subtítulo \"Turn rows into insight.",
+ "description": "Tabela de dados com busca, ordenação por coluna (Shift ordena por várias), seleção de linhas, menu de ações por linha, linha expansível e paginação. Em tela estreita a grade rola na horizontal dentro da moldura, a paginação quebra linha e as colunas com `priority` 2 ou 3 somem.",
  "tagline": "",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\nimport { VTable } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VTable selectable multiple />\n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { VTable } from 'vueui-nova-kit'\n\nconst columns = [\n  { key: 'name', label: 'Nome', sortable: true },\n  { key: 'role', label: 'Cargo', sortable: true },\n  { key: 'lastActive', label: 'Último acesso' },\n]\nconst rows = [\n  { id: 1, name: 'Ana Carvalho', role: 'Designer de produto', lastActive: 'há 2 horas' },\n  { id: 2, name: 'Bruno Lima', role: 'Engenheiro de front-end', lastActive: 'ontem' },\n  { id: 3, name: 'Carla Souza', role: 'Gerente de produto', lastActive: 'há 5 horas' },\n  { id: 4, name: 'Diego Rocha', role: 'Analista de dados', lastActive: 'há 3 dias' },\n]\nconst rowActions = [\n  { value: 'editar', label: 'Editar' },\n  { value: 'remover', label: 'Remover', destructive: true },\n]\nconst selecionados = ref<Array<string | number>>([])\n</script>\n\n<template>\n  <VTable\n    v-model:selected=\"selecionados\"\n    :columns=\"columns\"\n    :rows=\"rows\"\n    :row-actions=\"rowActions\"\n    :show-toolbar=\"false\"\n  />\n</template>",
  "returns": [],
  "demo": false,
  "props": [

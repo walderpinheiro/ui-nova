@@ -9,10 +9,10 @@
  "typesFile": "src/components/navigation/VBottomUtilityBar/VBottomUtilityBar.types.ts",
  "storyFile": "src/components/navigation/VBottomUtilityBar/VBottomUtilityBar.stories.ts",
  "title": "Bottom Utility Bar",
- "description": "Componente VueUI Nova para **bottom utility bar**, seguindo tokens semânticos e Light Mode como referência principal.",
+ "description": "Barra de rodapé com status à esquerda, conteúdo no meio e ações à direita; use fixa na base da tela ou encaixada no fim de um painel de editor.",
  "tagline": "",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { VBottomUtilityBar } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VBottomUtilityBar size=\"md\" variant=\"default\" :fixed=\"false\" safe-area bordered aria-label=\"Editor utility bar\" />\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -423,10 +423,10 @@
   "ariaLabel": "Editor utility bar"
  },
  "docs": {
-  "accessibility": "Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.",
-  "states": "Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.",
-  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | background/transform | 100ms | standard |\n| Focus | outline/box-shadow | 100ms | standard |\n| Enter/Exit | opacity/transform | 160ms | standard |\n\nRespeitar `prefers-reduced-motion`.",
-  "anatomy": ""
+  "accessibility": "- A raiz é um `<footer>` com `role=\"contentinfo\"` e `aria-label` (padrão \"Utility bar\", trocável pela prop `ariaLabel`).\n- `disabled` põe `aria-disabled=\"true\"` e desliga os eventos de ponteiro; `loading` põe `aria-busy=\"true\"`.\n- O spinner de carregamento é decorativo (`aria-hidden`); a barra não trata teclado, o foco fica com os controles colocados nos slots.",
+  "states": "Default · Disabled (`disabled`) · Loading (`loading`, com spinner no início da barra).",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Disabled / loading | opacity | 150ms | ease-out |\n| Troca de variante | background | 150ms | ease-out |",
+  "anatomy": "Root (`footer`) → loader (spinner, só com `loading`) → status (slot `status`) → content (slot padrão) → actions (slot `actions`)."
  },
  "libCategory": "navigation",
  "navParent": null

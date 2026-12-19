@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import './VCommandPalette.scss'
 import { VCommandItem } from '../VCommandItem'
 import { VIcon } from '../../primitives/VIcon'
 import { VKbd } from '../../primitives/VKbd'
@@ -8,6 +7,7 @@ import { VSpinner } from '../../feedback/VSpinner'
 import { VSearchField } from '../../form/VSearchField'
 import { useVCommandPalette } from './useVCommandPalette'
 import type { VCommandPaletteEmits, VCommandPaletteProps } from './VCommandPalette.types'
+import './VCommandPalette.scss'
 
 const props = withDefaults(defineProps<VCommandPaletteProps>(), {
   modelValue: undefined,

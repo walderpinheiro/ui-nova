@@ -71,9 +71,9 @@ Anatomia oficial exibida no diagrama "Anatomy — The building blocks of VSnapGr
 
 | Movimento | Duração / easing (literal da imagem) | Token `--v-*` correspondente |
 |---|---|---|
-| Snap attraction | **(sem valor; "Object smoothly snaps into place.")** | `--v-motion-fast: 100ms` + `--v-ease-out` (`transform`) |
+| Snap attraction | **(sem valor; "Object smoothly snaps into place.")** | `--v-motion-hover: 150ms` + `--v-ease-out` (`transform`, ao soltar ou mover pelo teclado) |
 | Guide fade-in | **(sem valor; "Alignment guides fade in near objects.")** | `--v-motion-fast: 100ms` + `--v-ease-out` (`opacity`) |
-| Selection movement | **(sem valor; "Fluid movement while dragging.")** | `--v-motion-fast: 100ms` + `--v-ease-out` (`transform`; seguir o cursor sem lag) |
+| Selection movement | **(sem valor; "Fluid movement while dragging.")** | Sem transição durante o arrasto (o objeto segue o cursor); alças e tooltip de posição usam `--v-motion-hover: 150ms` + `--v-ease-out` |
 
 Regras gerais: animar apenas `transform`/`opacity`; `prefers-reduced-motion: reduce` desliga atracção suave e fades (salto instantâneo para o snap point).
 
@@ -88,7 +88,7 @@ Exemplo SCSS (tokens `--v-*`, convenção do repo):
   background-size: var(--v-snap-grid-size) var(--v-snap-grid-size);
 
   .v-snap-grid__object {
-    transition: transform var(--v-motion-fast) var(--v-ease-out);
+    transition: transform var(--v-motion-hover) var(--v-ease-out);
 
     &[data-snapping="true"] { outline: 1px dashed #3b82f6; }
     &[data-selected="true"] { outline: 2px solid #3b82f6; }
@@ -139,7 +139,7 @@ Exemplo SCSS (tokens `--v-*`, convenção do repo):
 | `--vsnapgrid-line-width` | `1px` |
 | `--vsnapgrid-ruler-height` | `28px` |
 
-No repo equivalem a `--v-color-primary`/`--v-color-info`, `--v-border-*`, `--v-space-*`, `--v-motion-fast` + `--v-ease-out`.
+No repo equivalem a `--v-color-primary`/`--v-color-info`, `--v-border-*`, `--v-space-*`, `--v-motion-hover` + `--v-ease-out` no objeto e nas alças e `--v-motion-fast` + `--v-ease-out` no fade das guias.
 
 ## Uso Vue (transcrição literal do card "Vue usage — Use in your Vue components.")
 

@@ -56,12 +56,12 @@ Alturas `32/40/48px`; raio `12px` e padding-x `12px` constantes; target mínimo 
 |---|---|
 | Default | `Text`, borda neutra |
 | Hover | `Text` com fundo/borda subtilmente alterados |
-| Focus | `Text` + anel de foco `--input-focus-ring #6366F1` |
+| Focus | `Text` + borda `--v-color-primary` (`#27272a`) e halo de 3px da mesma cor a 24% (`--input-focus-ring`; no poster, indigo `#6366F1`) |
 | Filled | `Input text|` com caret (valor presente) |
 | Invalid | `Error` com borda vermelha + texto de erro descritivo |
 | Disabled | Campo acinzentado, sem interação |
 
-Foco usa borda `#6366F1` + anel via `:focus-visible`; inválido usa `aria-invalid="true"` + `aria-describedby` para a mensagem de erro (nunca só cor); desativado usa `disabled` + `aria-disabled`.
+Foco usa borda `--v-color-primary` + halo de 3px via `:focus-within`; inválido usa `aria-invalid="true"` + `aria-describedby` para a mensagem de erro (nunca só cor); desativado usa `disabled` + `aria-disabled`.
 
 ## 5) Micro-interações
 
@@ -82,11 +82,11 @@ Foco usa borda `#6366F1` + anel via `:focus-visible`; inválido usa `aria-invali
 
 | Movimento | Descrição da imagem | Token `--v-*` correspondente |
 |---|---|---|
-| Focus ring | **"Subtle scale and color transition on focus"** (`Text` com foco) | `--v-motion-fast: 100ms` + `--v-ease-out` (`box-shadow` do anel + `transform: scale(~1.01)` subtil + `border-color`) |
+| Focus ring | **"Subtle scale and color transition on focus"** (`Text` com foco) | `--v-motion-hover: 150ms` + `--v-ease-out` (`box-shadow` do halo + `border-color` + `background-color`); no código o campo não escala no foco |
 | Placeholder → value | **"Smooth transition when typing"** (`Search… → Product`) | `--v-motion-fast: 100ms` + `--v-ease-out` (`opacity` do placeholder/valor) |
-| Clear icon reveal | **"Clear icon fades in when there is content"** (`Product ×`) | `--v-motion-fast: 100ms` + `--v-ease-out` (`opacity` + `scale` do `×`) |
+| Clear icon reveal | **"Clear icon fades in when there is content"** (`Product ×`) | No código o `×` (VButton) aparece direto, sem fade; o ícone de status (erro/sucesso) entra em `--v-motion-normal: 200ms` + `--v-ease-out` (`opacity` + `scale 0.98 → 1`) |
 
-Regras gerais: motion apenas em `transform`/`opacity` (e `border-color`/`box-shadow` baratos); saída usa `ease-in`; `prefers-reduced-motion: reduce` zera escala/fades.
+Regras gerais: motion apenas em `transform`/`opacity` (e `border-color`/`box-shadow` baratos); saída usa `ease-in`; `prefers-reduced-motion: reduce` zera as transições e os fades.
 
 Exemplo SCSS (tokens `--v-*`, convenção do repo):
 
@@ -100,15 +100,15 @@ Exemplo SCSS (tokens `--v-*`, convenção do repo):
   height: 40px;
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
   transition:
-    border-color var(--v-motion-fast) var(--v-ease-out),
-    box-shadow var(--v-motion-fast) var(--v-ease-out),
-    transform var(--v-motion-fast) var(--v-ease-out);
+    border-color var(--v-motion-hover) var(--v-ease-out),
+    box-shadow var(--v-motion-hover) var(--v-ease-out),
+    background-color var(--v-motion-hover) var(--v-ease-out);
 
   &::placeholder { color: #94a3b8; transition: opacity var(--v-motion-fast) var(--v-ease-out); }
   &:hover { border-color: var(--v-color-border-hover); }
   &:focus-within {
-    border-color: var(--v-color-primary); // #6366F1
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3);
+    border-color: var(--v-color-primary); // #27272a
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--v-color-primary) 24%, transparent);
   }
   &[aria-invalid="true"] { border-color: var(--v-color-danger); }
   &:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -146,7 +146,7 @@ Exemplo SCSS (tokens `--v-*`, convenção do repo):
 - `docs-text-size-{sm,md,lg}`
 - `docs-text-state-{default,hover,focus,filled,invalid,disabled}`
 
-## Tokens da página (transcrição literal do card "Design tokens — Key tokens for customization")
+## Tokens da página (card "Design tokens — Key tokens for customization", com os valores do código atual)
 
 | Token | Valor |
 |---|---|
@@ -154,7 +154,7 @@ Exemplo SCSS (tokens `--v-*`, convenção do repo):
 | `--input-border` | `#E5E7EB` |
 | `--input-text` | `#0F172A` |
 | `--input-placeholder` | `#94A3B8` |
-| `--input-focus-ring` | `#6366F1` |
+| `--input-focus-ring` | `#27272a` (`--v-color-primary`; no poster, indigo `#6366F1`) |
 | `--input-radius` | `12px` |
 | `--input-shadow` | `0 1px 2px rgba(15, 23, 42, 0.04)` |
 | `--input-height-sm` | `32px` |

@@ -1,5 +1,6 @@
 .v-notification-center {
   --v-notification-center-trigger-size: calc(var(--v-icon-size-md) + var(--v-space-3));
+  --v-notification-center-badge-ring: var(--v-color-surface);
 
   @apply relative inline-flex shrink-0 self-start font-sans;
   font-family: var(--v-font-family-sans);
@@ -30,49 +31,51 @@
     --v-notification-center-trigger-size: calc(var(--v-icon-size-lg) + var(--v-space-4));
   }
 
-  &__trigger {
+  // O gatilho é um VButton. O tamanho entra pela variável do botão e a classe dobrada garante que
+  // estas regras vencem as do botão em qualquer ordem de carga do CSS.
+  & &__trigger {
+    --v-button-h: var(--v-notification-center-trigger-size);
     @apply relative inline-flex shrink-0 items-center justify-center cursor-pointer select-none;
     box-sizing: border-box;
     width: var(--v-notification-center-trigger-size);
+    min-width: var(--v-notification-center-trigger-size);
     height: var(--v-notification-center-trigger-size);
     padding: 0;
     border-radius: var(--v-radius-md);
+    // Sem recorte: o contador fica meio para fora do botão e não pode ser cortado.
+    overflow: visible;
     transition:
-      background var(--v-motion-fast) var(--v-ease-out),
-      transform var(--v-motion-fast) var(--v-ease-out),
-      width var(--v-motion-spring-duration) var(--v-ease-spring),
-      clip-path var(--v-motion-spring-duration) var(--v-ease-spring);
+      background-color var(--v-motion-hover) var(--v-ease-out),
+      transform var(--v-motion-press) var(--v-ease-out);
 
     &--open,
     &:hover:not(:disabled) {
-      background: color-mix(in srgb, var(--v-color-primary) 6%, var(--v-color-surface));
-    }
-
-    &--expressive {
-      clip-path: inset(0 round var(--v-radius-pill));
+      background: var(--v-color-neutral-100);
     }
 
     &--expressive.v-notification-center__trigger--open {
       width: auto;
-      min-width: var(--v-notification-center-trigger-size);
       padding-inline: var(--v-space-3);
       border-radius: var(--v-radius-pill);
       gap: var(--v-space-2);
     }
 
-    &--ring .v-notification-center__bell {
-      animation: v-notification-center-bell-ring var(--v-motion-emphasis) var(--v-ease-spring);
-    }
+    // Notificação nova: quem avisa é o contador do badge. O sino não balança.
 
     &:focus-visible {
       outline: var(--v-focus-ring-width) solid var(--v-color-focus);
       outline-offset: var(--v-focus-ring-offset);
     }
+
+    // O sino e o contador ficam dentro do rótulo do botão: o rótulo não pode encolher nem cortar.
+    .v-button__label {
+      overflow: visible;
+      gap: var(--v-space-2);
+    }
   }
 
   &__bell {
     @apply inline-flex shrink-0 items-center justify-center;
-    transform-origin: top center;
   }
 
   &__trigger-label {
@@ -82,10 +85,26 @@
     animation: v-notification-center-label-in var(--v-motion-normal) var(--v-ease-out);
   }
 
-  &__badge {
+  // Contador sobre o sino: pílula pequena e sólida no canto, com um anel da cor do fundo que a
+  // separa do ícone. Vermelho aqui é status (há coisa nova), não enfeite.
+  & &__badge {
     position: absolute;
-    top: calc(var(--v-space-1) * -1);
-    right: calc(var(--v-space-1) * -1);
+    top: 0;
+    right: 0;
+    transform: translate(30%, -30%);
+    box-sizing: border-box;
+    min-width: var(--v-space-4);
+    height: var(--v-space-4);
+    padding: 0 var(--v-space-1);
+    border: 0;
+    border-radius: var(--v-radius-pill);
+    // Vermelho um pouco mais fundo que o da base: o número branco em 11px passa de 4.5:1 nos dois temas.
+    background: color-mix(in srgb, var(--v-color-error-base) 82%, black);
+    color: var(--v-color-error-contrast);
+    font-size: var(--v-font-size-caption);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    box-shadow: 0 0 0 calc(var(--v-border-width) * 2) var(--v-notification-center-badge-ring);
     pointer-events: none;
   }
 
@@ -101,9 +120,12 @@
     border: var(--v-border-width) solid var(--v-color-border);
     border-radius: var(--v-radius-lg);
     box-shadow: var(--v-shadow-lg);
-    transition:
-      opacity var(--v-motion-fast) var(--v-ease-out),
-      transform var(--v-motion-normal) var(--v-ease-out);
+    // O painel nasce do sino: a origem acompanha o canto de onde ele abre.
+    transform-origin: top right;
+
+    &--bottom-start { transform-origin: top left; }
+    &--top-end { transform-origin: bottom right; }
+    &--top-start { transform-origin: bottom left; }
 
     &--drawer {
       position: fixed;
@@ -112,7 +134,8 @@
       width: min(28rem, 100vw);
       height: 100vh;
       max-height: none;
-      border-radius: 0;
+      // Só a borda livre (esquerda) é arredondada; as outras encostam na janela.
+      border-radius: var(--v-radius-24) 0 0 var(--v-radius-24);
       z-index: var(--v-popover-z-index);
 
       .v-notification-center__list,
@@ -172,7 +195,10 @@
     height: var(--v-space-8);
     background: color-mix(in srgb, var(--v-color-neutral-900) 8%, var(--v-color-surface));
     border-radius: var(--v-radius-md);
-    animation: v-notification-center-pulse var(--v-motion-ambient) ease-in-out infinite;
+    animation: v-notification-center-pulse var(--v-motion-ambient) var(--v-ease-in-out) infinite;
+
+    &:nth-child(2) { animation-delay: var(--v-motion-stagger-normal); }
+    &:nth-child(3) { animation-delay: calc(var(--v-motion-stagger-normal) * 2); }
   }
 
   &__empty {
@@ -186,6 +212,39 @@
     padding: var(--v-space-2) var(--v-space-3);
     overflow-x: hidden;
     overflow-y: auto;
+    // Âncora do item que sai (fica absoluto para os vizinhos deslizarem).
+    position: relative;
+
+    // Lista plana: quem entra sobe 4px, quem sai some no lugar e os vizinhos
+    // deslizam para fechar o espaço.
+    .v-notification-center-item-enter-active {
+      transition:
+        opacity var(--v-motion-enter) var(--v-ease-out),
+        transform var(--v-motion-enter) var(--v-ease-out);
+    }
+
+    .v-notification-center-item-leave-active {
+      position: absolute;
+      width: calc(100% - var(--v-space-3) * 2);
+      pointer-events: none;
+      transition:
+        opacity var(--v-motion-exit) var(--v-ease-in),
+        transform var(--v-motion-exit) var(--v-ease-in);
+    }
+
+    .v-notification-center-item-enter-from {
+      opacity: 0;
+      transform: translateY(var(--v-overlay-offset));
+    }
+
+    .v-notification-center-item-leave-to {
+      opacity: 0;
+      transform: scale(var(--v-overlay-scale-from));
+    }
+
+    .v-notification-center-item-move {
+      transition: transform var(--v-motion-layout) var(--v-ease-in-out);
+    }
 
     .v-notification-item {
       gap: var(--v-space-2);
@@ -217,12 +276,11 @@
   }
 
   &__group-title {
-    @apply font-semibold uppercase;
+    @apply font-medium;
     margin: 0 0 var(--v-space-1);
     color: var(--v-color-text-muted);
     font-size: var(--v-font-size-text-small);
     line-height: var(--v-line-height-text-small);
-    letter-spacing: 0.04em;
   }
 
   &__footer {
@@ -235,21 +293,50 @@
 .v-notification-center-enter-active,
 .v-notification-center-appear-active {
   transition:
-    opacity var(--v-motion-fast) var(--v-ease-out),
-    transform var(--v-motion-normal) var(--v-ease-out);
+    opacity var(--v-motion-enter) var(--v-ease-out),
+    transform var(--v-motion-enter) var(--v-ease-out);
 }
 
 .v-notification-center-leave-active {
   transition:
-    opacity var(--v-motion-fast) var(--v-ease-in),
-    transform var(--v-motion-fast) var(--v-ease-in);
+    opacity var(--v-motion-exit) var(--v-ease-in),
+    transform var(--v-motion-exit) var(--v-ease-in);
 }
 
 .v-notification-center-enter-from,
 .v-notification-center-appear-from,
 .v-notification-center-leave-to {
   opacity: 0;
-  transform: translateY(4px) scale(var(--v-state-press-scale));
+  transform: translateY(calc(var(--v-overlay-offset) * -1)) scale(var(--v-overlay-scale-from));
+}
+
+// Acima do sino, o painel chega de baixo.
+.v-notification-center__panel--top-end,
+.v-notification-center__panel--top-start {
+  &.v-notification-center-enter-from,
+  &.v-notification-center-appear-from,
+  &.v-notification-center-leave-to {
+    transform: translateY(var(--v-overlay-offset)) scale(var(--v-overlay-scale-from));
+  }
+}
+
+// Gaveta: desliza da borda direita, sem escala nem fade.
+.v-notification-center__panel--drawer {
+  &.v-notification-center-enter-active,
+  &.v-notification-center-appear-active {
+    transition: transform var(--v-motion-layout) var(--v-ease-out);
+  }
+
+  &.v-notification-center-leave-active {
+    transition: transform var(--v-motion-normal) var(--v-ease-in);
+  }
+
+  &.v-notification-center-enter-from,
+  &.v-notification-center-appear-from,
+  &.v-notification-center-leave-to {
+    opacity: 1;
+    transform: translateX(100%);
+  }
 }
 
 @keyframes v-notification-center-pulse {
@@ -264,44 +351,14 @@
   }
 }
 
-@keyframes v-notification-center-bell-ring {
-
-  0%,
-  100% {
-    transform: rotate(0deg);
-  }
-
-  15% {
-    transform: rotate(14deg);
-  }
-
-  30% {
-    transform: rotate(-12deg);
-  }
-
-  45% {
-    transform: rotate(8deg);
-  }
-
-  60% {
-    transform: rotate(-6deg);
-  }
-
-  75% {
-    transform: rotate(3deg);
-  }
-}
-
 @keyframes v-notification-center-label-in {
   from {
     opacity: 0;
-    filter: blur(4px);
-    transform: translateX(-4px);
+    transform: translateX(calc(var(--v-overlay-offset) * -1));
   }
 
   to {
     opacity: 1;
-    filter: blur(0);
     transform: translateX(0);
   }
 }
@@ -314,7 +371,9 @@
   .v-notification-center-appear-active,
   .v-notification-center-leave-active,
   .v-notification-center__skeleton,
-  .v-notification-center__bell,
+  .v-notification-center__list .v-notification-center-item-enter-active,
+  .v-notification-center__list .v-notification-center-item-leave-active,
+  .v-notification-center__list .v-notification-center-item-move,
   .v-notification-center__trigger-label {
     transition: none;
     animation: none;
@@ -322,14 +381,17 @@
 
   .v-notification-center-enter-from,
   .v-notification-center-appear-from,
-  .v-notification-center-leave-to {
+  .v-notification-center-leave-to,
+  .v-notification-center__panel--drawer.v-notification-center-enter-from,
+  .v-notification-center__panel--drawer.v-notification-center-appear-from,
+  .v-notification-center__panel--drawer.v-notification-center-leave-to {
     transform: none;
   }
 }
 
 @media (forced-colors: active) {
 
-  .v-notification-center__badge {
+  .v-notification-center .v-notification-center__badge {
     border: var(--v-border-width) solid CanvasText;
   }
 }

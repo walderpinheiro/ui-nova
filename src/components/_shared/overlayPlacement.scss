@@ -58,6 +58,23 @@
       opacity var(--v-overlay-motion-close) var(--v-ease-in, ease-in),
       transform var(--v-overlay-motion-close) var(--v-ease-in, ease-in);
   }
+  // Cresce a partir do gatilho: a origem acompanha o lado e o alinhamento do painel.
+  .#{$name}-enter-active,
+  .#{$name}-leave-active {
+    transform-origin: top left;
+  }
+  [data-placement$='end'].#{$name}-enter-active,
+  [data-placement$='end'].#{$name}-leave-active {
+    transform-origin: top right;
+  }
+  [data-placement^='top'].#{$name}-enter-active,
+  [data-placement^='top'].#{$name}-leave-active {
+    transform-origin: bottom left;
+  }
+  [data-placement='top-end'].#{$name}-enter-active,
+  [data-placement='top-end'].#{$name}-leave-active {
+    transform-origin: bottom right;
+  }
   .#{$name}-enter-from,
   .#{$name}-leave-to {
     opacity: 0;

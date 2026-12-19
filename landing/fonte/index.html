@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nova UI, landing com motion</title>
+<meta name="claude:search" content="Proposta de landing page para a biblioteca de componentes Vue ui-nova, com motion design. Mantém a composição atual do hero e refina tipografia, cor e movimento: entrada coreografada, cards com componentes reais que se demonstram sozinhos, reveals ao rolar e estados de hover e press. É uma prévia para aprovação, não o site publicado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+  // tema salvo, como no site (chave v-theme); sem armazenamento, fica o claro
+  try {
+    var saved = localStorage.getItem('v-theme');
+    if (saved === 'dark' || saved === 'light') document.documentElement.setAttribute('data-theme', saved);
+  } catch (e) {}
+</script>
+<link rel="stylesheet" href="./nova.css">
+<link rel="stylesheet" href="./base.css">
+<link rel="stylesheet" href="./landing.css">
+<style>
+  .boot { min-height: 100vh; display: grid; place-items: center; color: var(--site-text-muted); font-size: 15px; }
+</style>
+</head>
+<body>
+<div id="app"><p class="boot">Carregando a proposta…</p></div>
+<script src="./render.js"></script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

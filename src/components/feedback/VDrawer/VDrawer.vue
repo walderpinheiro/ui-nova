@@ -1,18 +1,20 @@
 <script setup lang="ts">
-import './VDrawer.scss'
 import { computed } from 'vue'
 import { VIcon } from '../../primitives/VIcon'
 import xIcon from '@iconify-icons/keyline-icons/x'
 import VSheet from '../../containment/VSheet/VSheet.vue'
 import type { VSheetSide } from '../../containment/VSheet/VSheet.types'
 import type { VDrawerEmits, VDrawerProps } from './VDrawer.types'
+import './VDrawer.scss'
 
 const props = withDefaults(defineProps<VDrawerProps>(), {
   modelValue: undefined,
   open: undefined,
   title: undefined,
-  placement: 'right',
-  size: 'md',
+  // Sem valor padrão aqui: com 'right'/'md' de saída, os aliases `side` e `width` nunca eram lidos.
+  // O padrão (right, md) é aplicado logo abaixo, depois de olhar os dois nomes.
+  placement: undefined,
+  size: undefined,
   showClose: true,
   dismissible: true,
   disabled: false,

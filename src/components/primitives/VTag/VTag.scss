@@ -57,14 +57,15 @@
     height: var(--v-tag-overlay-height);
     min-height: var(--v-tag-overlay-height);
     padding: 0 var(--v-tag-overlay-padding-inline);
+    // Sobre foto: etiqueta chapada com borda fina, sem sombra.
     background: var(--v-color-surface);
-    border-color: transparent;
-    box-shadow: var(--v-shadow-sm);
+    border-color: var(--v-color-border);
     font-size: var(--v-tag-font-size-sm);
   }
 
+  // Soft é etiqueta neutra preenchida; o tom indigo fica só para a tag selecionada (estado ligado).
   &--soft {
-    background: color-mix(in srgb, var(--v-color-primary) var(--v-tag-soft-bg-mix), var(--v-color-surface));
+    background: var(--v-color-neutral-100);
     border-color: transparent;
   }
 
@@ -76,6 +77,15 @@
     &:hover:not(:disabled) {
       background: var(--v-color-neutral-100);
     }
+  }
+
+  // Hover escurece um passo no próprio tom: soft no cinza, selecionada no indigo.
+  &--soft.v-tag--interactive:hover:not(:disabled) {
+    background: var(--v-color-neutral-200);
+  }
+
+  &--selected.v-tag--interactive:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--v-color-primary) var(--v-tag-soft-hover-mix), var(--v-color-surface));
   }
 
   &--removable {
@@ -97,7 +107,7 @@
   }
 
   &--soft.v-tag--removable:not(.v-tag--interactive):hover {
-    background: color-mix(in srgb, var(--v-color-primary) var(--v-tag-soft-hover-mix), var(--v-color-surface));
+    background: var(--v-color-neutral-200);
   }
 
   &--selected {
@@ -115,9 +125,11 @@
   &--leaving {
     opacity: 0;
     transform: scale(var(--v-chip-leaving-scale));
+    // Saída usa a curva de saída (ease-in), não a de entrada.
     transition:
-      opacity var(--v-chip-leaving-duration) var(--v-ease-out),
-      transform var(--v-chip-leaving-duration) var(--v-ease-out);
+      opacity var(--v-chip-leaving-duration) var(--v-ease-in),
+      transform var(--v-chip-leaving-duration) var(--v-ease-in);
+    pointer-events: none;
   }
 
   &__icon {
@@ -148,7 +160,7 @@
     cursor: pointer;
     border-radius: var(--v-radius-pill);
     @include v-interactive-transition;
-    @include v-pressed(var(--v-pressed-bg), false);
+    @include v-pressed(var(--v-pressed-bg));
     @include v-focus-ring;
 
     &:hover:not(:disabled) {
@@ -158,7 +170,14 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .v-tag {
+  .v-tag,
+  .v-tag__remove {
     transition: none;
+  }
+
+  // Sem encolher: a tag que sai só some.
+  .v-tag--leaving,
+  .v-tag__remove:active {
+    transform: none;
   }
 }

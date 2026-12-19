@@ -25,33 +25,37 @@ Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variaç�
 ## Props
 <Controls />
 ## States
-Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.
+Default · Open · Unread (contador no sino) · Empty (nenhum item depois do filtro e da busca) · Loading (skeleton no lugar da lista, controles desabilitados) · Disabled.
 ## Motion
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Hover | background/transform | 100ms | standard |
-| Focus | outline/box-shadow | 100ms | standard |
-| Enter/Exit | opacity/transform | 160ms | standard |
+| Hover no sino | fundo | `150ms` | `ease-out` |
+| Abrir painel | opacidade, translateY, escala | `220ms` | `ease-out` |
+| Fechar painel | opacidade, translateY, escala | `150ms` | `ease-in` |
+| Abrir / fechar `drawer` | translateX | `250ms` / `200ms` | `ease-out` / `ease-in` |
+| Item entra / sai (lista plana) | opacidade, translateY / escala | `220ms` / `150ms` | `ease-out` / `ease-in` |
+| Loading | opacidade do skeleton (pulso em laço) | `1600ms` | `ease-in-out` |
 
-Respeitar `prefers-reduced-motion`.
+Na lista plana, os vizinhos de um item que entra ou sai deslizam para o lugar em `250ms` (`ease-in-out`).
 ## Accessibility
-Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.
+- O sino é um `VButton` com `aria-haspopup="dialog"`, `aria-expanded`, `aria-controls` e `aria-label` (`triggerLabel`).
+- O painel tem `role="region"` (`dialog` na variante `drawer`) com `aria-label`; a lista usa `role="list"`.
+- Uma região `role="status"` com `aria-live="polite"` anuncia a contagem de não lidas.
+- `Escape` e clique fora fecham o painel, e o foco volta para o elemento que estava focado ao abrir.
 ## Anatomy
-Root → optional leading visual → content/slot → optional actions/feedback.
+Root → região live → trigger (sino + contador) → painel → header (título, marcar todas como lidas, menu, fechar) → filtros → busca → lista, skeleton ou estado vazio → footer (ver todas).
 
 ## Tokens
 
 | Token | Uso |
 |---|---|
 | `--v-notification-center-trigger-size` | Botão sino (derivado de `--v-icon-size-*`) |
-| `--v-notification-badge-border-width` | Borda do contador no trigger |
-| `--v-notification-tab-indicator-width` | Indicador da tab ativa |
+| `--v-notification-center-badge-ring` | Anel em volta do contador, na cor do fundo |
 | `--v-radius-pill` | Trigger expressive aberto |
 | `--v-sr-only-size` | Região live / sr-only |
 
 ```css
-:root {
-  --v-notification-badge-border-width: 3px;
-  --v-notification-tab-indicator-width: 3px;
+.v-notification-center {
+  --v-notification-center-badge-ring: var(--v-color-surface);
 }
 ```

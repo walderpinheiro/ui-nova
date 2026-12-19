@@ -112,8 +112,6 @@ export function useVTreeNavigation(props: VTreeNavigationProps, emit: VTreeNavig
     emit('select', value)
   }
 
-  const isExpanded = (key: string) => expandedKeys.value.has(key)
-
   const isSelected = (key: string) => activeKeys.value.includes(key)
 
   const isNodeDisabled = (item: VTreeNavigationItem) =>

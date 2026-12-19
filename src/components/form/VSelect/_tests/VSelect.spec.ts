@@ -2,7 +2,7 @@
  * @vitest-environment jsdom
  */
 import { afterEach, describe, expect, it } from 'vitest'
-import { DOMWrapper, mount } from '@vue/test-utils'
+import { mount } from '@vue/test-utils'
 import VSelect from '../VSelect.vue'
 import { DEFAULT_VSELECT_OPTIONS } from '../mountVSelect'
 import type { VSelectProps } from '../VSelect.types'

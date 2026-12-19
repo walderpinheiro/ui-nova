@@ -69,8 +69,8 @@ Fileira States (6 miniaturas):
 
 - **Default** — tile em repouso, sem overlay.
 - **Hover** — leve escurecimento/zoom da mídia (overlay sutil).
-- **Focus** — anel azul 2px ao redor do tile (`:focus-visible`,
-  `--v-color-focus #6366F1`).
+- **Focus** — anel de 2px ao redor do tile (`:focus-visible`,
+  `--v-color-focus`; azul `#6366F1` na imagem, tinta escura no código).
 - **Selected** — mesmo anel + selo check azul no canto superior direito do tile.
 - **Loading** — esqueleto cinza (skeleton tile) + spinner circular azul.
 - **Empty** — caixa tracejada com ícone de imagem + texto "No items yet".
@@ -79,7 +79,8 @@ Fileira States (6 miniaturas):
 
 ## 5) Micro-interações (click, hover, teclado, overlays)
 
-- Hover no tile: elevação/zoom sutil da mídia (só `transform`/`opacity`).
+- Hover no tile: no código a borda escurece e a sombra sobe um degrau, sem
+  deslocar o tile nem dar zoom na mídia.
 - Click: abre detalhe/seleciona item (estado Selected com check).
 - Teclado: Tab entre tiles interativos, setas (Tab, Arrow keys — ver
   Acessibilidade); Enter ativa; anel de foco visível.
@@ -94,17 +95,17 @@ Fileira States (6 miniaturas):
 Pôster: "Staggered reveal and smooth reflow when content changes."
 (diagrama 3 estágios de blocos se reorganizando).
 
-- **Staggered reveal**: entrada dos tiles em cascata — fade (`opacity` 0→100%)
-  + slide pequeno (4–24px, token de slide do DESIGN.md §10).
-  Mapear: `opacity var(--v-motion-normal) var(--v-ease-out)` +
-  `transform var(--v-motion-normal) var(--v-ease-standard)`, com
-  `transition-delay` incremental por índice (ex. `i * 30ms`, teto 300ms).
-- **Reflow**: reorganização das colunas com transição de `transform`
-  `var(--v-motion-normal) var(--v-ease-standard)` (~160ms).
-- Hover do tile: `var(--v-motion-fast) (100ms) var(--v-ease-out)`.
-- Escala de hover dentro de 0.98–1.02 (DESIGN.md §10).
-- `prefers-reduced-motion: reduce` → sem stagger, aparição instantânea
-  (tokens de motion zerados).
+- **Staggered reveal** (pôster): no código não há entrada em cascata; os
+  tiles aparecem direto.
+- **Reflow** (pôster): no código as colunas usam `column-count` e não há
+  transição de reflow.
+- Hover do tile: `border-color` e `box-shadow` em
+  `var(--v-motion-hover) (150ms) var(--v-ease-out)`; press em
+  `var(--v-motion-press) (100ms)`.
+- Sem escala nem deslocamento no hover.
+- Loading: o skeleton pulsa a opacidade em
+  `var(--v-motion-ambient) (1600ms) var(--v-ease-in-out)`, sem shimmer.
+- `prefers-reduced-motion: reduce` → tile sem transição e skeleton estático.
 - Nunca animar `column-count/width/height` (propriedades caras); só
   `transform`/`opacity`.
 

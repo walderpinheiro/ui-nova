@@ -13,6 +13,8 @@ export interface VProgressProps {
   value?: number
   /** Visual and semantic progress state. */
   state?: VProgressState
+  /** Linear: divide a barra em blocos (2 a 24); os blocos preenchidos seguem `value`. */
+  segments?: number
   /** Visible label text, auto percentage, or hidden when `false`. */
   label?: string | boolean
   /** Accessible name override for the progressbar. */

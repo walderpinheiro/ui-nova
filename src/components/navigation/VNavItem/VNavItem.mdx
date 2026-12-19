@@ -4,7 +4,7 @@ import * as VNavItemStories from './VNavItem.stories';
 <Meta of={VNavItemStories} />
 # Nav Item
 **Categoria:** navigation  
-Componente VueUI Nova para **nav item**, seguindo tokens semânticos e Light Mode como referência principal.
+Item de navegação com ícone, rótulo e extras no fim da linha (contador, tag, meta e atalho); use em menus laterais e listas de seções, como link (`href`) ou como botão.
 
 ## Component
 <Canvas of={VNavItemStories.Default} />
@@ -25,16 +25,21 @@ Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variaç�
 ## Props
 <Controls />
 ## States
-Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.
+Default · Hover · Focus-visible · Pressed · Active (`active`) · Collapsed (`collapsed`, só o ícone) · Expanded (`expandable` com `expanded`) · Disabled · Loading (com spinner, também bloqueia o clique).
 ## Motion
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Hover | background/transform | 100ms | standard |
-| Focus | outline/box-shadow | 100ms | standard |
-| Enter/Exit | opacity/transform | 160ms | standard |
+| Hover | background-color, color | 150ms | ease-out |
+| Press | background-color, transform (0.98) | 100ms | ease-out |
+| Barra do ativo aparece | opacity | 150ms | ease-out |
+| Barra do ativo cresce | transform (scaleY) | 200ms | ease-out |
+| Disabled / loading | opacity | 150ms | ease-out |
 
-Respeitar `prefers-reduced-motion`.
+As variantes `soft` e `raised` não têm a barra do item ativo.
 ## Accessibility
-Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.
+- Renderiza `<a>` quando há `href` e `<button type="button">` nos outros casos; o item ativo recebe `aria-current="page"`.
+- Com `expandable`, expõe `aria-expanded` e `aria-controls` (prop `ariaControls`). `disabled` e `loading` viram `aria-disabled` e `aria-busy` e tiram o item da tabulação (`tabindex="-1"`).
+- Recolhido (`collapsed`), o `label` vira `aria-label`; com o rótulo visível, o nome acessível vem do conteúdo (rótulo, contador e tag).
+- Enter e Espaço ativam o item quando ele é botão (emitem `click` e `select`); como link, vale o comportamento nativo.
 ## Anatomy
-Root → optional leading visual → content/slot → optional actions/feedback.
+Root (`a` ou `button`) → loader (spinner, só com `loading`) → icon (slot `icon`; quadrado colorido com `iconColor`) → label (slot padrão) → badge (`VBadge`) → tag (`VTag`) → meta → shortcut (`kbd`) → trailing (slot `trailing`). Recolhido, sobra o ícone, com um ponto no canto quando há `badge`.

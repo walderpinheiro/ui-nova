@@ -11,6 +11,9 @@ type Emit = {
 }
 
 const CARD_SELECTOR = '[data-kanban-card]'
+// Cartão que está saindo de uma coluna (animação de saída do TransitionGroup) ainda fica no DOM
+// por alguns ms: não conta para o índice de soltura nem recebe o foco.
+const LEAVING_CLASS = 'v-kanban-card-leave-active'
 
 export function useVKanbanBoard(props: VKanbanBoardProps, emit: Emit) {
   const draggingId = ref<VKanbanItem['id'] | null>(null)
@@ -49,7 +52,7 @@ export function useVKanbanBoard(props: VKanbanBoardProps, emit: Emit) {
 
   function insertionIndex(list: HTMLElement, clientY: number) {
     const cards = [...list.querySelectorAll<HTMLElement>(CARD_SELECTOR)].filter(
-      (card) => card.dataset.kanbanCard !== String(draggingId.value),
+      (card) => card.dataset.kanbanCard !== String(draggingId.value) && !card.classList.contains(LEAVING_CLASS),
     )
     const index = cards.findIndex((card) => {
       const rect = card.getBoundingClientRect()
@@ -93,13 +96,16 @@ export function useVKanbanBoard(props: VKanbanBoardProps, emit: Emit) {
     if (commit(move)) {
       // Keep focus on the moved card once the parent re-renders it.
       await nextTick()
-      root?.querySelector<HTMLElement>(`[data-kanban-card="${String(item.id)}"]`)?.focus()
+      root?.querySelector<HTMLElement>(`[data-kanban-card="${String(item.id)}"]:not(.${LEAVING_CLASS})`)?.focus()
     }
   }
 
   /** Drop indexes ignore the dragged card, so map rendered items onto that space. */
   function dropLineBefore(column: VKanbanColumn, item: VKanbanItem | null) {
     if (dropTarget.value?.columnId !== column.id || item?.id === draggingId.value) return false
+    // Soltar onde o cartão já está não muda nada: o vão da origem já marca esse lugar.
+    const origin = column.items.findIndex((entry) => entry.id === draggingId.value)
+    if (origin !== -1 && dropTarget.value.index === origin) return false
     const others = column.items.filter((entry) => entry.id !== draggingId.value)
     const index = item ? others.findIndex((entry) => entry.id === item.id) : others.length
     return dropTarget.value.index === index

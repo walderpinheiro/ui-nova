@@ -12,7 +12,7 @@
  "description": "Seleção única entre opções mutuamente exclusivas, com layouts vertical, horizontal e card.",
  "tagline": "",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { VRadioGroup } from 'vueui-nova-kit'\n\nconst entrega = ref('expressa')\nconst opcoes = [\n  { value: 'economica', label: 'Econômica', description: 'Grátis, de 7 a 10 dias úteis' },\n  { value: 'expressa', label: 'Expressa', description: 'R$ 19,90, de 2 a 3 dias úteis' },\n  { value: 'retirada', label: 'Retirar na loja', description: 'Disponível a partir de amanhã' },\n]\n</script>\n\n<template>\n  <VRadioGroup v-model=\"entrega\" :options=\"opcoes\" label=\"Forma de entrega\" name=\"entrega\" />\n  <p>Selecionada: {{ entrega }}</p>\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -314,17 +314,17 @@
      {
       "value": "free",
       "label": "Free",
-      "description": "For getting started"
+      "description": "3 projects, 1 seat"
      },
      {
       "value": "pro",
       "label": "Pro",
-      "description": "More features"
+      "description": "Unlimited projects, 5 seats"
      },
      {
       "value": "business",
       "label": "Business",
-      "description": "Advanced controls"
+      "description": "SSO and audit log"
      }
     ],
     "label": "Choose a plan",
@@ -543,8 +543,8 @@
  "docs": {
   "accessibility": "`fieldset` + `legend`, inputs nativos `type=\"radio\"`, Tab e arrow keys, foco visível, área mínima 44×44px, `aria-invalid` no erro.",
   "states": "Unselected · Hover · Focus · Selected · Pressed · Disabled · Disabled Selected · Error.",
-  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | border-color | 100ms | ease-out |\n| Select | dot scale/opacity | 140ms | standard |\n| Focus ring | box-shadow | 120ms | ease-out |\n| Pressed | transform scale | 70ms | ease-in |\n| Card select | background/border | 140ms | ease-out |\n\nRespeitar `prefers-reduced-motion`.",
-  "anatomy": ""
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | border-color | 150ms | ease-out |\n| Select | dot scale(.5→1)/opacity | 200ms | ease-out |\n| Pressed | ring scale(.96) | 100ms | ease-out |\n| Card hover/select | background/border | 150ms | ease-out |\n| Select (`motion=\"expressive\"`) | ring scale(1.04) pulse | 300ms | ease-in-out |\n| Error message | opacity/translateY | 200ms | ease-out |",
+  "anatomy": "Root (`v-radiogroup`) → legend → options → option (input, ring, dot, label/description) → error. Data-test-ids: `v-radiogroup`, `v-radiogroup-legend`, `v-radiogroup-option-{value}`, `v-radiogroup-input-{value}`, `v-radiogroup-label-{value}`, `v-radiogroup-description-{value}`, `v-radiogroup-error`."
  },
  "libCategory": "form",
  "navParent": null

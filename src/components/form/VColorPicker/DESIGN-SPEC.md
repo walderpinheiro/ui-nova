@@ -19,7 +19,7 @@ Anatomia oficial exibida no diagrama "Anatomy — The building blocks of VColorP
 | Parte | Obrigatória | Observado na imagem |
 |---|---|---|
 | Trigger | sim | Swatch quadrado arredondado que abre o popover (quadrado azul `#6366F1`) |
-| Popover | estado | Painel flutuante branco com todos os controlos (`radius 12px`, sombra `0 8px 32px rgba(99,102,241,0.15)`) |
+| Popover | estado | Painel flutuante branco com todos os controlos (`radius 14px`, sombra neutra `0 8px 24px rgba(0, 0, 0, 0.08)`; valores do código atual) |
 | Saturation area | sim | Gradiente 2D saturação/luminosidade (azul→preto) com pino de mira circular branco |
 | Preview swatch | sim | Amostra da cor atual dentro do popover/trigger |
 | Color handle | sim | Pino circular arrastável na saturation area e nos sliders (16px, anel branco) |
@@ -62,7 +62,7 @@ Elementos da secção "In context — Choose brand colors in a real interface":
 |---|---|
 | Default | Swatch azul neutro |
 | Hover | Swatch com realce/borda de hover |
-| Focus | Swatch com anel de foco accent visível |
+| Focus | Swatch com contorno de foco de 2px em `--v-color-focus` |
 | Open | Swatch + chevron para cima `˄` (popover aberto) |
 | Selected | Swatch azul com `✓` branco (cor escolhida) |
 | Disabled | Swatch cinzento dessaturado, sem interação |
@@ -71,23 +71,23 @@ Elementos da secção "In context — Choose brand colors in a real interface":
 
 | Interação | Comportamento |
 |---|---|
-| Click (trigger swatch/`▾`) | Abre/fecha o popover com animação 120ms ease-out; `aria-expanded` atualizado; foco vai para a saturation area |
+| Click (trigger swatch/`▾`) | Abre o popover em 180ms ease-out e fecha em 120ms ease-in; `aria-expanded` atualizado; foco vai para a saturation area |
 | Drag (saturation pino) | Atualiza a cor em tempo real com feedback do cursor (ver Motion); anuncia valor HEX via `aria-live` |
 | Drag (hue slider) | Desliza o handle pelo arco-íris; preview + HEX atualizam em tempo real; setas ajustam por passos |
 | Drag (opacity slider) | Ajusta alpha 0–100%; seletor `100% ▾` sincronizado; xadrez indica transparência |
 | Edição (campo HEX) | Entrada manual com validação (`#RGB`/`#RRGGBB`); stepper incrementa; Enter confirma, valor inválido reverte com mensagem |
-| Click (recent swatch) | Aplica a cor recente imediatamente (100ms ease-out); marca estado Selected com `✓` |
+| Click (recent swatch) | Aplica a cor recente imediatamente (borda e press em 150ms/100ms ease-out); marca estado Selected com `✓` |
 | Click (Clear) | Limpa recentes (ou repõe transparente conforme implementação) |
 | Hover (swatch) | Realce subtil + tooltip com valor HEX; cursor pointer |
 | Teclado Tab / setas | Tab percorre trigger → saturation → hue → opacity → HEX → recentes; setas movem handles; Enter/Space selecionam; Esc fecha popover e devolve foco ao trigger |
 | Disabled | Sem pointer/keyboard; `aria-disabled="true"`, swatch cinzento |
 
-## 6) Motion ("Motion — Smooth, purposeful interactions", 3 especificações literais do poster)
+## 6) Motion ("Motion — Smooth, purposeful interactions"; valores do código atual)
 
-| Movimento | Duração / easing (literal da imagem) | Token `--v-*` correspondente |
+| Movimento | Duração / easing (código atual) | Token `--v-*` correspondente |
 |---|---|---|
-| Popover open | **120ms ease-out** | `--v-motion-fast: 100ms` ≈ 120ms + `--v-ease-out` (`opacity`/`transform: scale(0.96 → 1)`) |
-| Swatch select | **100ms ease-out** | `--v-motion-fast: 100ms` + `--v-ease-out` (`background`/`transform`) |
+| Popover open | **180ms ease-out** (fecha em 120ms ease-in) | `--v-overlay-motion-open: 180ms` + `--v-ease-out`; `--v-overlay-motion-close: 120ms` + `--v-ease-in` (`opacity`/`transform: translateY(4px) scale(0.98 → 1)`) |
+| Swatch select | **150ms ease-out** (press em 100ms) | `--v-motion-hover: 150ms` + `--v-ease-out` (`border-color`/`box-shadow`/`transform`); `--v-motion-press: 100ms` no press |
 | Cursor drag feedback | **During drag real-time updates** (sem valor; contínuo, sem transição) | Transição `none` durante o drag; 60fps via `transform`; respeita `prefers-reduced-motion` (saltos discretos por setas) |
 
 Regras gerais: popover entra com fade+scale a partir do trigger; seleção com transição curta; drag sempre direto (sem easing); `prefers-reduced-motion: reduce` remove fade/scale (abertura instantânea).
@@ -97,17 +97,14 @@ Exemplo SCSS (tokens `--v-*`, convenção do repo):
 ```scss
 .v-color-picker__popover {
   background: var(--v-color-surface, #ffffff); // --vcp-popover-bg
-  border-radius: var(--v-radius-md, 12px); // --vcp-radius
-  box-shadow: 0 8px 32px rgba(99, 102, 241, 0.15); // --vcp-shadow
-  transition: opacity var(--v-motion-fast) var(--v-ease-out),
-    transform var(--v-motion-fast) var(--v-ease-out);
-
-  &--open { opacity: 1; transform: scale(1); }
-  &--closed { opacity: 0; transform: scale(0.96); pointer-events: none; }
+  border-radius: var(--v-overlay-radius); // --vcp-radius, 14px
+  box-shadow: var(--v-overlay-shadow); // --vcp-shadow, 0 8px 24px rgba(0, 0, 0, 0.08)
+  // abrir/fechar: <Transition name="v-overlay"> (180ms ease-out ao abrir, 120ms ease-in ao fechar,
+  // opacity + translateY(4px) scale(0.98))
 
   .v-color-picker__swatch {
     width: 32px; height: 32px; // --vcp-swatch-size
-    &:focus-visible { outline: 2px solid var(--v-color-focus, #6366f1); } // --vcp-swatch-ring
+    &:focus-visible { outline: 2px solid var(--v-color-focus); } // --vcp-swatch-ring
   }
   .v-color-picker__handle { width: 16px; height: 16px; } // --vcp-handle-size
   .v-color-picker__hue-track { height: 8px; } // --vcp-hue-track-height
@@ -143,20 +140,20 @@ Exemplo SCSS (tokens `--v-*`, convenção do repo):
 - `docs-color-size-{sm,md,lg}` (fileira de tamanhos)
 - `docs-color-state-{default,hover,focus,open,selected,disabled}` (fileira de estados)
 
-## Tokens da página (transcrição literal do card "Design tokens — Key tokens for customization")
+## Tokens da página (card "Design tokens — Key tokens for customization", com os valores do código atual)
 
 | Token | Valor |
 |---|---|
 | `--vcp-surface` | `#FFFFFF` |
 | `--vcp-popover-bg` | `#FFFFFF` |
 | `--vcp-swatch-size` | `32px` |
-| `--vcp-swatch-ring` | `#6366F1` |
+| `--vcp-swatch-ring` | `--v-color-focus` (`#3f3f46`; no poster, indigo `#6366F1`) |
 | `--vcp-handle-size` | `16px` |
-| `--vcp-shadow` | `0 8px 32px rgba(99, 102, 241, 0.15)` |
+| `--vcp-shadow` | `0 8px 24px rgba(0, 0, 0, 0.08)` (`--v-overlay-shadow`, sem tinta colorida) |
 | `--vcp-hue-track-height` | `8px` |
-| `--vcp-radius` | `12px` |
+| `--vcp-radius` | `14px` (`--v-overlay-radius`; no poster, `12px`) |
 
-No repo equivalem a `--v-color-surface`, `--v-space-8` (aprox. 32px), `--v-color-primary`, `--v-shadow-lg`, `--v-radius-md`, `--v-motion-fast` + `--v-ease-out`.
+No repo equivalem a `--v-color-surface`, `--v-space-8` (aprox. 32px), `--v-color-focus`, `--v-overlay-shadow`, `--v-overlay-radius`, `--v-overlay-motion-open`/`--v-overlay-motion-close` + `--v-ease-out`/`--v-ease-in`.
 
 ## Uso Vue (transcrição literal do card "Vue usage — Use in your Vue components")
 

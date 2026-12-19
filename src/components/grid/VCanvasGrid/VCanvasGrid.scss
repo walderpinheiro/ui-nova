@@ -78,8 +78,9 @@
     height: 0;
     transform-origin: 0 0;
 
+    // Zoom/fit/reset movem a cena inteira em tela: token de layout + ease-in-out.
     &.is-animating {
-      transition: transform var(--v-motion-normal) var(--v-ease-out);
+      transition: transform var(--v-motion-layout) var(--v-ease-in-out);
     }
   }
 
@@ -95,15 +96,18 @@
     border: var(--v-border-width) solid var(--v-color-border-strong, var(--v-color-border));
     border-radius: var(--v-radius-sm);
     background: var(--v-color-elevated, var(--v-color-surface));
-    box-shadow: var(--v-shadow-sm);
+    // Objeto parado no canvas não tem sombra; ela aparece só durante o arraste.
+    box-shadow: none;
     color: var(--v-color-text);
     font-size: var(--v-font-size-text-small);
     cursor: move;
     user-select: none;
     touch-action: none;
+    // transform = encaixe no snap / nudge por teclado; sombra responde no hover.
     transition:
       transform var(--v-motion-normal) var(--v-ease-out),
-      box-shadow var(--v-motion-normal) var(--v-ease-out);
+      box-shadow var(--v-motion-hover) var(--v-ease-out),
+      opacity var(--v-motion-hover) var(--v-ease-out);
     @include v-focus-ring;
 
     &:hover:not(.is-disabled):not(.is-selected) {
@@ -144,7 +148,7 @@
     border-radius: inherit;
     background: color-mix(in srgb, var(--_sel) 8%, transparent);
     pointer-events: none;
-    animation: v-canvas-grid-select var(--v-motion-normal) var(--v-ease-out);
+    animation: v-canvas-grid-select var(--v-motion-hover) var(--v-ease-out);
   }
 
   &__handle {
@@ -152,10 +156,24 @@
     width: 8px;
     height: 8px;
     border: 1.5px solid var(--_sel);
-    border-radius: 2px;
+    border-radius: var(--v-radius-full);
     background: var(--v-color-surface);
     pointer-events: auto;
     touch-action: none;
+    transition:
+      scale var(--v-motion-hover) var(--v-ease-out),
+      background-color var(--v-motion-hover) var(--v-ease-out);
+
+    &:hover {
+      scale: 1.25;
+      background: color-mix(in srgb, var(--_sel) 18%, var(--v-color-surface));
+    }
+
+    &:active {
+      scale: 1;
+      background: var(--_sel);
+      transition-duration: var(--v-motion-press);
+    }
 
     &--nw { top: -5px; left: -5px; cursor: nwse-resize; }
     &--n { top: -5px; left: calc(50% - 4px); cursor: ns-resize; }
@@ -206,7 +224,7 @@
     display: flex;
     gap: 2px;
     padding: 2px;
-    animation: v-canvas-grid-fade var(--v-motion-normal) var(--v-ease-out);
+    animation: v-canvas-grid-fade var(--v-motion-hover) var(--v-ease-out);
   }
 
   &__controls {
@@ -317,6 +335,7 @@
     .v-canvas-grid__world.is-animating,
     .v-canvas-grid__object,
     .v-canvas-grid__selection,
+    .v-canvas-grid__handle,
     .v-canvas-grid__guide,
     .v-canvas-grid__toolbar {
       transition: none;
@@ -337,7 +356,7 @@
 @keyframes v-canvas-grid-select {
   from {
     opacity: 0;
-    transform: scale(0.98);
+    transform: scale(var(--v-state-enter-scale));
   }
   to {
     opacity: 1;

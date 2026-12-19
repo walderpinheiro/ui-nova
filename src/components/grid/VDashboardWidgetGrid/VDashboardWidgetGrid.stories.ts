@@ -279,7 +279,7 @@ export const ResponsiveColumns: Story = {
     docs: {
       description: {
         story:
-          '`cols` aceita um mapa por breakpoint (`{ default: 1, sm: 4, md: 8, lg: 12 }`) avaliado contra a **largura da própria grade**, não do tela. Arraste o canto inferior direito do container para estreitá-lo: os widgets são limitados às colunas disponíveis e se empilham.',
+          '`cols` aceita um mapa por breakpoint (`{ default: 1, sm: 4, md: 8, lg: 12 }`) avaliado contra a **largura da própria grade**, não da tela. Arraste o canto inferior direito do container para estreitá-lo: os widgets são limitados às colunas disponíveis e se empilham.',
       },
     },
   },

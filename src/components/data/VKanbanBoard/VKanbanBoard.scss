@@ -1,3 +1,5 @@
+@use '../../_shared/interactive' as *;
+
 .v-kanban {
   --v-kanban-column-width: 18rem;
   --v-kanban-card-pad: var(--v-space-3);
@@ -63,6 +65,7 @@
   }
 
   &__list {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: var(--v-space-2);
@@ -72,10 +75,21 @@
     overflow-y: auto;
     list-style: none;
     border-radius: var(--v-radius-md);
-    transition: background-color var(--v-motion-fast) var(--v-ease-out);
+    transition: background-color var(--v-motion-hover) var(--v-ease-out);
 
+    // Alvo de soltar: fundo neutro; o vão listrado já diz a posição exata.
     &--over {
-      background: color-mix(in srgb, var(--v-color-primary) 6%, transparent);
+      background: var(--v-color-neutral-100);
+    }
+
+    // Cartão que chega assenta (opacidade + alguns px + .98 -> 1); o que sai some rápido;
+    // os vizinhos deslizam para o lugar novo. Aninhado aqui para vencer a transição própria do cartão.
+    @include v-list-transition('v-kanban-card');
+
+    // Quem sai deixa o fluxo na hora, para os vizinhos já fecharem o espaço deslizando.
+    > .v-kanban-card-leave-active {
+      position: absolute;
+      pointer-events: none;
     }
   }
 
@@ -87,37 +101,75 @@
     border: 1px solid var(--v-color-border);
     border-radius: var(--v-radius-md);
     background: var(--v-color-surface);
-    box-shadow: var(--v-shadow-sm);
+    // Em repouso só a borda; sombra é de quem está sendo arrastado.
     cursor: pointer;
     transition:
-      box-shadow var(--v-motion-fast) var(--v-ease-out),
-      transform var(--v-motion-fast) var(--v-ease-out),
-      opacity var(--v-motion-fast) var(--v-ease-out);
+      border-color var(--v-motion-hover) var(--v-ease-out),
+      box-shadow var(--v-motion-hover) var(--v-ease-out),
+      background-color var(--v-motion-hover) var(--v-ease-out);
 
     &[draggable='true'] {
       cursor: grab;
     }
 
     &:hover {
-      box-shadow: var(--v-shadow-md);
+      border-color: var(--v-color-border-strong);
+    }
+
+    // Pegar o cartão: ele "levanta" (sombra de quem flutua) antes de sair arrastado.
+    // Sem scale: superfície grande não encolhe no clique.
+    &[draggable='true']:active {
+      cursor: grabbing;
+      box-shadow: var(--v-shadow-lg);
+      transition-duration: var(--v-motion-press);
     }
 
     &:focus-visible {
-      outline: 2px solid var(--v-color-focus);
-      outline-offset: 2px;
+      outline: var(--v-focus-ring-width) solid var(--v-color-focus);
+      outline-offset: var(--v-focus-ring-offset);
     }
 
-    &--dragging {
-      opacity: 0.45;
-      transform: scale(0.98);
+    // O lugar de origem vira um vão tracejado enquanto o cartão viaja.
+    &--dragging,
+    &--dragging:hover,
+    &--dragging[draggable='true']:active {
+      border-style: dashed;
+      border-color: var(--v-color-border-strong);
+      background: transparent;
+      box-shadow: none;
+
+      > * {
+        opacity: 0.35;
+      }
+    }
+
+    // Concluído: o título recua e o check diz o estado; o resto do cartão fica igual.
+    &--done .v-kanban__card-title {
+      color: var(--v-color-text-muted);
     }
   }
 
+  &__done-mark {
+    margin-right: var(--v-space-1);
+    vertical-align: -0.15em;
+    color: var(--v-color-success-base);
+  }
+
+  // Lugar de soltar: um vão do tamanho de um cartão baixo, listrado em cinza.
+  // Os vizinhos deslizam para abrir espaço (FLIP da lista), então dá para ver onde o cartão vai cair.
   &__drop-line {
-    height: 2px;
-    margin-block: -5px;
-    border-radius: var(--v-radius-pill);
-    background: var(--v-color-primary);
+    flex: 0 0 auto;
+    height: var(--v-space-12);
+    border: 1px dashed var(--v-color-border-strong);
+    border-radius: var(--v-radius-md);
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent 0,
+      transparent 6px,
+      var(--v-color-neutral-200) 6px,
+      var(--v-color-neutral-200) 7px
+    );
+    pointer-events: none;
   }
 
   &__tags {
@@ -129,7 +181,7 @@
   &__tag-dot {
     width: 6px;
     height: 6px;
-    border-radius: 2px;
+    border-radius: var(--v-radius-circle);
     background: var(--v-color-neutral-400);
   }
 
@@ -178,8 +230,9 @@
 
   &__priority-bar {
     width: 3px;
-    border-radius: 1px;
+    border-radius: var(--v-radius-pill);
     background: var(--v-color-neutral-300);
+    transition: background-color var(--v-motion-normal) var(--v-ease-out);
 
     &:nth-child(1) {
       height: 40%;
@@ -238,7 +291,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .v-kanban__card,
-  .v-kanban__list {
+  .v-kanban__list,
+  .v-kanban__priority-bar,
+  .v-kanban__list .v-kanban-card-move {
     transition: none;
   }
 }

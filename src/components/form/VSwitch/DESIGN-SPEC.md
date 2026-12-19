@@ -14,7 +14,7 @@ Código: `label.switch > input[type=checkbox] v-model="enabled" + span.switch-tr
 - **Icon slot (16×16px, in track)** — ícone opcional dentro do trilho (ex.: sol quando ligado, na anatomia ampliada).
 - **Label (secondary text style)** — rótulo visível (ex.: "Enable notifications"); fonte 14px Medium.
 - **Description** — texto de apoio abaixo do label (ex.: "Get product updates and tips."); fonte 12px Regular.
-- **Focus ring (2px offset)** — anel primário `2px solid var(--color-primary)` com offset de 2px.
+- **Focus ring (2px offset)** — no código, contorno de 2px em `--v-color-focus` com offset de 2px (no poster, `2px solid var(--color-primary)`).
 - **Hit area (min)** — tabela diz "44 × 24px"; checklist de a11y diz "Minimum 44 × 24px".
 
 ## 3) Variantes e tamanhos visíveis
@@ -44,10 +44,10 @@ Tabela "States" (1 linha "Switch" × 9 colunas):
 
 ## 5) Micro-interações (click, hover, teclado, overlays)
 
-- **Toggle (click/toque)**: thumb desliza + cor do trilho muda (transição principal de 160ms).
+- **Toggle (click/toque)**: thumb desliza + cor do trilho muda (transição principal de 200ms no código).
 - **Hover**: sombra sutil / tinta no trilho.
 - **Focus**: aparece o focus ring.
-- **Pressed**: thumb comprime (efeito squash) por ~70ms.
+- **Pressed**: thumb estica 8% no eixo X (efeito squash) em 100ms.
 - **Disabled**: mudança de opacidade (não só cor).
 - **Teclado**: Tab foca; Space/Enter alterna; estado anunciado como "on"/"off" (role="switch" nativo via checkbox).
 - Sem overlays.
@@ -56,11 +56,11 @@ Tabela "States" (1 linha "Switch" × 9 colunas):
 
 Faixa literal ("Motion — Subtle, purposeful motion"):
 
-- **Toggle**: "Thumb slide + track color shift — 160ms cubic-bezier (0,2,0,8,0,2,1)" [ler (0.2, 0.8, 0.2, 1)]. → `--v-motion-normal: 160ms` + `--v-ease-standard: cubic-bezier(.2,.8,.2,1)`; thumb em `transform: translateX`; trilho em `background-color`/`opacity`.
-- **Hover**: "Subtle shadow / tint — 100ms ease-out." → `--v-motion-fast: 100ms` + `--v-ease-out`.
-- **Focus**: "Ring appear — 120ms ease-out." → ~fast/normal + `--v-ease-out` em `box-shadow`/`opacity`.
-- **Pressed**: "Thumb compress — 70ms ease-in." → `--v-ease-in` em `transform` (scale).
-- **Disabled**: "Opacity shift — 120ms ease-out." → ~fast/normal + `--v-ease-out` em `opacity` (usa `--v-state-disabled-opacity`).
+- **Toggle**: "Thumb slide + track color shift — 160ms cubic-bezier (0,2,0,8,0,2,1)" [ler (0.2, 0.8, 0.2, 1)]. → no código, `--v-motion-normal: 200ms`; thumb em `transform: translateX` com `--v-ease-in-out` (`cubic-bezier(0.65, 0, 0.35, 1)`); trilho em `background-color` com `--v-ease-out`. Com `motion="expressive"` o thumb usa `--v-motion-spring-duration: 240ms` + `--v-ease-spring` (sem quique visível).
+- **Hover**: "Subtle shadow / tint — 100ms ease-out." → no código, `--v-motion-hover: 150ms` + `--v-ease-out` em `box-shadow`.
+- **Focus**: "Ring appear — 120ms ease-out." → no código o anel é um contorno (`outline`) e aparece sem transição.
+- **Pressed**: "Thumb compress — 70ms ease-in." → no código, `--v-motion-press: 100ms` em `transform` (`scaleX(1.08)`).
+- **Disabled**: "Opacity shift — 120ms ease-out." → no código a opacidade (`--v-state-disabled-opacity`) troca sem transição.
 - `prefers-reduced-motion`: thumb vai direto ao estado final, sem slide.
 
 ## 7) Acessibilidade observada

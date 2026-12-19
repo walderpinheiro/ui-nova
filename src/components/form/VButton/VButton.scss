@@ -22,8 +22,18 @@
   font-weight: var(--v-font-weight-medium, 500);
   font-family: var(--v-font-family-sans);
   box-shadow: var(--v-shadow-sm);
-  animation: v-button-appear var(--v-motion-fast) var(--v-ease-out);
-  transition: background var(--v-motion-fast) var(--v-ease-out), transform var(--v-motion-press) var(--v-ease-out), box-shadow var(--v-motion-fast) var(--v-ease-out);
+  // Sem fade de montagem: piscava listas e calendários inteiros a cada render.
+  // Hover em 150ms; o press afunda em 100ms e volta em 150ms (ver :active abaixo).
+  transition:
+    background-color var(--v-motion-hover) var(--v-ease-out),
+    border-color var(--v-motion-hover) var(--v-ease-out),
+    color var(--v-motion-hover) var(--v-ease-out),
+    box-shadow var(--v-motion-hover) var(--v-ease-out),
+    transform var(--v-motion-hover) var(--v-ease-out);
+
+  &:active:not(:disabled):not([aria-busy='true']) {
+    transition-duration: var(--v-motion-hover), var(--v-motion-hover), var(--v-motion-hover), var(--v-motion-hover), var(--v-motion-press);
+  }
 
   // Alvo de toque de 44px sem alterar a altura visual do controle.
   &::before {
@@ -40,11 +50,8 @@
     background: var(--v-color-primary-hover);
   }
 
+  // Foco: um anel único de 2px que segue o raio do botão (sem halo extra).
   @include v-focus-ring;
-
-  &:focus-visible {
-    box-shadow: var(--v-button-focus-ring);
-  }
 
   &--sm {
     --v-button-h: var(--v-field-height-sm);
@@ -76,7 +83,6 @@
   }
 
   &--primary {
-    @apply duration-fast ease-out;
     // primary-600: texto branco a 6.3:1 (o 500 dava 4.46:1, abaixo do AA)
     background: var(--v-color-primary-600);
     color: var(--v-button-text);
@@ -184,6 +190,14 @@
     @include v-pressed(color-mix(in srgb, var(--v-color-neutral-900) var(--v-state-pressed-mix), var(--v-color-neutral-100)));
   }
 
+  // Só ícone em qualquer outra variante (ghost, outline, primary): quadrado com o lado igual à altura,
+  // sem padding lateral. As cores e a borda continuam sendo as da variante.
+  &--icon-only {
+    width: var(--v-button-h);
+    min-width: var(--v-button-h);
+    padding-inline: 0;
+  }
+
   &--loading,
   &[aria-busy="true"] {
     cursor: progress;
@@ -248,17 +262,21 @@
     position: absolute;
     inset: 0;
     background: color-mix(in srgb, currentColor 20%, transparent);
-    transform-origin: bottom center;
-    transform: scaleY(calc(var(--v-button-hold-progress, 0) / 100));
+    // Preenche da esquerda para a direita conforme o tempo segurado (fração 0–1).
+    transform-origin: left center;
+    transform: scaleX(var(--v-button-hold-progress, 0));
     pointer-events: none;
-    opacity: calc(var(--v-button-hold-progress, 0) / 100);
     // Acompanha o progresso por frame: sem transição para não atrasar o preenchimento.
     transition: none;
   }
 
+  &--micro-favorite &__icon {
+    transition: color var(--v-motion-hover) var(--v-ease-out);
+  }
+
   &--micro-favorite-on &__icon {
     color: var(--v-color-error-base);
-    animation: v-button-heart-pop var(--v-motion-spring-duration) var(--v-ease-spring);
+    animation: v-button-heart-pop var(--v-motion-emphasis) var(--v-ease-out);
   }
 
   &__favorite-count {
@@ -274,11 +292,11 @@
   }
 
   40% {
-    transform: scale(0.2);
+    transform: scale(0.85);
   }
 
   70% {
-    transform: scale(1.15);
+    transform: scale(1.04);
   }
 
   100% {
@@ -286,19 +304,15 @@
   }
 }
 
-@keyframes v-button-appear {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
 
   .v-button {
+    transition: none;
+    animation: none;
+  }
+
+  .v-button__icon,
+  .v-button__fuse-track {
     transition: none;
     animation: none;
   }

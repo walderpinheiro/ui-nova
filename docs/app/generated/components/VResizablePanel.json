@@ -9,10 +9,10 @@
  "typesFile": "src/components/containment/VResizablePanel/VResizablePanel.types.ts",
  "storyFile": "src/components/containment/VResizablePanel/VResizablePanel.stories.ts",
  "title": "Resizable Panel",
- "description": "A flexible, accessible, and performant resizable panel for modern layouts. Resize with mouse, touch, or keyboard; persist via `v-model:size` + `localStorage` (Pro tip).",
+ "description": "Painel redimensionável por uma alça de arraste, com mouse, toque ou teclado, para sidebars e gavetas inferiores; o tamanho é controlado por `v-model:size` e o app pode guardá-lo em `localStorage`.",
  "tagline": "A flexible, accessible, and performant resizable panel for modern layouts.",
  "usageNotes": "",
- "example": "<template>\n  <VResizablePanel\n    v-model:size=\"sidebarWidth\"\n    orientation=\"vertical\"\n    :min=\"200\"\n    :max=\"480\"\n    collapsible\n  >\n    \n  </VResizablePanel>\n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { VResizablePanel } from 'vueui-nova-kit'\n\nconst largura = ref(200)\nconst pastas = ['Caixa de entrada', 'Enviados', 'Rascunhos', 'Arquivados']\n</script>\n\n<template>\n  <VResizablePanel\n    v-model:size=\"largura\"\n    variant=\"left\"\n    :min=\"140\"\n    :max=\"280\"\n    aria-label=\"Pastas\"\n    style=\"height: 240px\"\n  >\n    <strong>Pastas</strong>\n    <ul>\n      <li v-for=\"pasta in pastas\" :key=\"pasta\">{{ pasta }}</li>\n    </ul>\n  </VResizablePanel>\n  <p>Largura do painel: {{ largura }} px. Arraste a alça para ajustar.</p>\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -50,7 +50,7 @@
     ]
    },
    "declaredIn": "src/components/containment/VResizablePanel/VResizablePanel.types.ts",
-   "default": "undefined"
+   "default": null
   },
   {
    "name": "min",
@@ -111,7 +111,7 @@
     ]
    },
    "declaredIn": "src/components/containment/VResizablePanel/VResizablePanel.types.ts",
-   "default": "undefined"
+   "default": null
   },
   {
    "name": "disabled",
@@ -235,7 +235,7 @@
     "max": 480
    },
    "render": {
-    "template": "<div\n  style=\"display:flex;align-items:stretch;height:360px;width:100%;max-width:100%;overflow:hidden;border:1px solid var(--v-color-border);border-radius:var(--v-radius-md)\"\n  data-test-id=\"docs-resizable-two-row\"\n>\n  <VResizablePanel\n    data-test-id=\"docs-resizable-two-left\"\n    variant=\"left\"\n    size=\"sm\"\n    style=\"height:100%;flex-shrink:0\"\n  >Left panel</VResizablePanel>\n  <VResizablePanel\n    data-test-id=\"docs-resizable-two-right\"\n    variant=\"right\"\n    size=\"sm\"\n    style=\"height:100%;flex:1;min-width:0\"\n  >Right panel</VResizablePanel>\n</div>",
+    "template": "<div\n  style=\"display:flex;align-items:stretch;height:360px;width:100%;max-width:100%;overflow:hidden;background:var(--v-color-surface);border:1px solid var(--v-color-border);border-radius:var(--v-radius-lg)\"\n  data-test-id=\"docs-resizable-two-row\"\n>\n  <VResizablePanel\n    data-test-id=\"docs-resizable-two-left\"\n    variant=\"left\"\n    size=\"sm\"\n    :min=\"120\"\n    style=\"height:100%;flex-shrink:1;min-width:0;border-width:0 1px 0 0;border-radius:0\"\n  >Left panel</VResizablePanel>\n  <div\n    data-test-id=\"docs-resizable-two-right\"\n    style=\"flex:1 1 0;min-width:96px;padding:var(--v-space-4);box-sizing:border-box\"\n  >Right panel</div>\n</div>",
     "state": {},
     "kinds": {},
     "fns": {},
@@ -432,9 +432,9 @@
  },
  "docs": {
   "accessibility": "Handle `role=\"separator\"` with `tabindex=\"0\"`, `aria-orientation`, `aria-valuemin/max/now` + `aria-valuetext`; polite `aria-live` region (`v-resizable-panel-live`); collapse trigger with `aria-expanded`; keyboard arrows/Home/End/Enter; `:focus-visible` ring; reduced motion honored.",
-  "states": "Default · Hover handle · Focus handle (`:focus-visible` ring) · Dragging · Collapsed · Disabled.",
-  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Resize (programmatic/collapse) | width/height | 160ms | out |\n| Drag (continuous) | width/height direct, `transition: none` | — | — |\n| Hover/Focus | background/outline | 100ms | standard |\n\nRespeitar `prefers-reduced-motion`.",
-  "anatomy": ""
+  "states": "Default · Hover handle · Focus handle (`:focus-visible` ring) · Dragging · Collapsed · Disabled · Loading.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Colapsar, expandir, teclado | width/height | 250ms | ease-in-out |\n| Arraste | width/height direto, `transition: none` | — | — |\n| Hover/foco na alça | linha (opacity), cor do grip | 150ms | ease-out |\n| Pegar e soltar a alça | grip scale 1.5 | imediato, volta em 150ms | ease-out |\n| Leitura do tamanho (arraste) | opacity, scale .96 | 150ms | ease-out |\n| Marcas min/max | opacity | 150ms | ease-out |\n\nCom movimento reduzido, o grip da alça não muda de escala.",
+  "anatomy": "Root (`v-resizable-panel`) → live region (`v-resizable-panel-live`) → surface (`v-resizable-panel-surface`) → content (`v-resizable-panel-content`) → edge (`v-resizable-panel-edge`) com min/max limits → handle (`v-resizable-panel-handle`, `role=\"separator\"`) + tooltip \"Drag to resize\" (`VTooltip`) → readout do tamanho durante o arraste (`v-resizable-panel-readout`) → collapse trigger (`v-resizable-panel-collapse-trigger`)."
  },
  "libCategory": "containment",
  "navParent": null

@@ -65,6 +65,7 @@
     line-height: var(--v-line-height-text-small);
     color: var(--v-color-text-muted);
     text-align: right;
+    font-variant-numeric: tabular-nums;
   }
 
   &__control {
@@ -90,8 +91,18 @@
     left: 0;
     height: 100%;
     border-radius: inherit;
-    background: var(--v-color-primary-500);
+    // primary-600: mesmo tom do botão primário e dos outros controles ligados.
+    background: var(--v-color-primary-600);
     pointer-events: none;
+  }
+
+  // Passo de teclado e valor vindo de fora deslizam; durante o arrasto o thumb segue o ponteiro sem atraso.
+  &:not(&--dragging) &__fill {
+    transition:
+      width var(--v-motion-fast) var(--v-ease-out),
+      height var(--v-motion-fast) var(--v-ease-out),
+      left var(--v-motion-fast) var(--v-ease-out),
+      bottom var(--v-motion-fast) var(--v-ease-out);
   }
 
   &__wake {
@@ -103,17 +114,23 @@
     gap: var(--v-field-gap-tight);
     padding-inline-end: calc(var(--v-slider-thumb-size) * 0.5);
     pointer-events: none;
-    transition: opacity var(--v-motion-fast) var(--v-ease-out);
+    transition: opacity var(--v-motion-hover) var(--v-ease-out);
   }
 
   &__wake-bar {
     width: var(--v-slider-wake-bar-width);
     height: calc(var(--v-slider-track-size) + 6px);
     border-radius: var(--v-radius-circle);
-    background: color-mix(in srgb, var(--v-color-primary-500) 70%, transparent);
+    background: color-mix(in srgb, var(--v-color-primary-600) 70%, transparent);
     transform-origin: center bottom;
-    animation: v-slider-wake var(--v-motion-emphasis) var(--v-ease-out) infinite;
+    // O rastro só existe durante o arrasto: fora dele o loop fica pausado (antes rodava para sempre, invisível).
+    animation: v-slider-wake var(--v-motion-emphasis) var(--v-ease-in-out) infinite alternate;
     animation-delay: calc(var(--v-slider-wake-index) * var(--v-motion-stagger-tight));
+    animation-play-state: paused;
+  }
+
+  &--dragging &__wake-bar {
+    animation-play-state: running;
   }
 
   &__thumb {
@@ -122,15 +139,18 @@
     width: var(--v-slider-thumb-size);
     height: var(--v-slider-thumb-size);
     padding: 0;
-    border: var(--v-slider-focus-ring-width) solid var(--v-color-primary-500);
+    border: var(--v-slider-focus-ring-width) solid var(--v-color-primary-600);
     border-radius: var(--v-radius-circle);
     background: var(--v-color-surface);
     transform: translate(-50%, -50%);
     cursor: grab;
     transition:
-      box-shadow var(--v-motion-fast) var(--v-ease-out),
-      transform var(--v-motion-fast) var(--v-ease-out),
-      background var(--v-motion-fast) var(--v-ease-out);
+      box-shadow var(--v-motion-hover) var(--v-ease-out),
+      border-color var(--v-motion-hover) var(--v-ease-out),
+      transform var(--v-motion-hover) var(--v-ease-out),
+      background-color var(--v-motion-hover) var(--v-ease-out),
+      left var(--v-motion-fast) var(--v-ease-out),
+      bottom var(--v-motion-fast) var(--v-ease-out);
 
     &::after {
       content: '';
@@ -141,21 +161,29 @@
       transform: translate(-50%, -50%);
     }
 
+    // Sem halo colorido: no hover a borda escurece e o thumb ganha a sombra pequena de quem flutua.
     &:hover {
-      box-shadow: 0 0 4px color-mix(in srgb, var(--v-color-primary-500) 25%, transparent);
+      border-color: var(--v-color-primary-hover);
+      box-shadow: var(--v-shadow-sm);
     }
 
     &:focus-visible {
-      outline: none;
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--v-color-primary-500) 30%, transparent);
+      outline: var(--v-focus-ring-width, 2px) solid var(--v-color-focus);
+      outline-offset: var(--v-focus-ring-offset, 2px);
     }
 
     &--dragging,
     &:active {
       cursor: grabbing;
-      transform: translate(-50%, -50%) scale(1.15);
-      background: var(--v-color-primary-500);
+      transform: translate(-50%, -50%) scale(1.08);
+      background: var(--v-color-primary-600);
+      box-shadow: var(--v-shadow-sm);
+      transition-duration: var(--v-motion-press);
     }
+  }
+
+  &--dragging &__thumb {
+    transition-property: box-shadow, border-color, transform, background-color;
   }
 
   &--vertical &__thumb {
@@ -165,7 +193,7 @@
 
     &--dragging,
     &:active {
-      transform: translate(-50%, 50%) scale(1.15);
+      transform: translate(-50%, 50%) scale(1.08);
     }
   }
 
@@ -211,28 +239,29 @@
 }
 
 @keyframes v-slider-wake {
-  0% {
+  from {
     transform: scaleY(0.4);
-    opacity: 0.2;
+    opacity: 0.25;
   }
 
-  50% {
-    transform: scaleY(1.2);
+  to {
+    transform: scaleY(1);
     opacity: 0.9;
-  }
-
-  100% {
-    transform: scaleY(0.5);
-    opacity: 0.2;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
 
   .v-slider__thumb,
+  .v-slider__fill,
   .v-slider__wake,
   .v-slider__wake-bar {
     transition: none;
     animation: none;
+  }
+
+  // Sem movimento o rastro não diz nada: some.
+  .v-slider__wake {
+    display: none;
   }
 }

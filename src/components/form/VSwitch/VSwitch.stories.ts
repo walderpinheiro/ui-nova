@@ -58,13 +58,13 @@ export const SettingsRow: Story = {
 
 export const Disabled: Story = {
   parameters: {
-    docs: { description: { story: 'Variação **Desabilitado**. Props: `modelValue=true`, `disabled=true`, `label="Disabled switch"`, `description="Cannot be changed."`.' } },
+    docs: { description: { story: 'Variação **Desabilitado**. Props: `modelValue=true`, `disabled=true`, `label="Single sign-on"`, `description="Managed by your organization."`.' } },
   },
   args: {
     modelValue: true,
     disabled: true,
-    label: 'Disabled switch',
-    description: 'Cannot be changed.',
+    label: 'Single sign-on',
+    description: 'Managed by your organization.',
   },
 }
 

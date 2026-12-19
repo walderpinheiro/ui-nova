@@ -4,18 +4,30 @@ import * as VDrawerStories from './VDrawer.stories';
 <Meta of={VDrawerStories} />
 # Drawer
 **Categoria:** feedback  
-Painel contextual slide-in que revela detalhes e ações sem tirar o usuário da página atual. Usar para detalhes, settings, filtros ou fluxos de criação mantendo o contexto. Promessa hero: "Reveal details without leaving context. A slide-in panel for every moment." Pilares: Contextual (keep users in flow without navigation), Flexible (supports multiple sizes and content), Versatile (details, forms, settings).
+Painel que desliza de uma borda da tela e revela detalhes e ações sem tirar o usuário da página atual; use para detalhes, configurações, filtros ou fluxos de criação.
 
 ## Component
 <Canvas of={VDrawerStories.Default} />
 ## Uso
 ```vue
 <script setup lang="ts">
-import { VDrawer } from 'vueui-nova-kit'
+import { ref } from 'vue'
+import { VButton, VDrawer } from 'vueui-nova-kit'
+
+const aberto = ref(false)
 </script>
 
 <template>
-  <VDrawer :model-value="false" title="Project details" placement="right" size="md" />
+  <VButton variant="secondary" @click="aberto = true">Ver detalhes do pedido</VButton>
+
+  <VDrawer v-model="aberto" title="Pedido 1042" placement="right" size="sm" close-label="Fechar">
+    <p>Cliente: Marina Souza</p>
+    <p>Total: R$ 248,90</p>
+    <p>Entrega prevista para 22 de dezembro.</p>
+    <template #footer>
+      <VButton variant="primary" @click="aberto = false">Marcar como enviado</VButton>
+    </template>
+  </VDrawer>
 </template>
 ```
 Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variação tem uma story com o código ("Show code").
@@ -25,16 +37,20 @@ Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variaç�
 ## Props
 <Controls />
 ## States
-Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.
+Closed · Opening · Open · Closing (em `data-state`) · Disabled (painel esmaecido, sem interação) · Loading (`aria-busy` e spinner no conteúdo).
 ## Motion
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Hover | background/transform | 100ms | standard |
-| Focus | outline/box-shadow | 100ms | standard |
-| Enter/Exit | opacity/transform | 160ms | standard |
-
-Respeitar `prefers-reduced-motion`.
+| Abrir | translate do painel a partir da borda | `250ms` | `ease-out` |
+| Abrir | opacidade do backdrop | `220ms` | `ease-out` |
+| Fechar | translate do painel de volta à borda | `200ms` | `ease-in` |
+| Fechar | opacidade do backdrop | `150ms` | `ease-in` |
+| Hover no botão de fechar | fundo (do `VButton`) | `150ms` | `ease-out` |
+| Loading | rotação do spinner | `700ms` | `linear` |
 ## Accessibility
-Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.
+- O painel é uma `<section>` com `role="dialog"` e `aria-modal="true"`, nomeada pelo título (`aria-labelledby`) ou por `ariaLabel`.
+- Ao abrir, o foco vai para o primeiro elemento focável do painel; `Tab` e `Shift+Tab` ficam presos nele; ao fechar, o foco volta para o elemento que estava focado antes.
+- `Escape` e clique no backdrop fecham quando `dismissible` está ligado; o botão de fechar recebe `aria-label` de `closeLabel`.
+- `disabled` e `loading` expõem `aria-disabled` e `aria-busy` no painel.
 ## Anatomy
-Root → optional leading visual → content/slot → optional actions/feedback.
+Root → backdrop → painel → header (título, slot `actions`, botão de fechar) → slot `tabs` opcional → divisor → conteúdo rolável → footer opcional.

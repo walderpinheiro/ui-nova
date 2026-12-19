@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import './VPagination.scss'
 import { VIcon } from '../../primitives/VIcon'
 import { VButton } from '../../form/VButton'
 import { VSelect } from '../../form/VSelect'
@@ -7,6 +6,7 @@ import { VSpinner } from '../../feedback/VSpinner'
 import { PAGINATION_UI_ICONS } from './mountVPagination'
 import { useVPagination } from './useVPagination'
 import type { VPaginationProps } from './VPagination.types'
+import './VPagination.scss'
 
 const props = withDefaults(defineProps<VPaginationProps>(), {
   total: 0,

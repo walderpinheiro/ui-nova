@@ -4,18 +4,34 @@ import * as VSplitViewStories from './VSplitView.stories';
 <Meta of={VSplitViewStories} />
 # Split View
 **Categoria:** containment  
-Workspace multi-pane ajustavel (2-3 panes: sidebar, conteudo, inspector) com divisores arrastaveis, seguindo tokens semânticos e Light Mode como referência principal.
+Área de trabalho com 2 ou 3 painéis lado a lado ou empilhados (sidebar, conteúdo, inspector), separados por divisores que podem ser arrastados, movidos pelo teclado ou recolhidos.
 
 ## Component
 <Canvas of={VSplitViewStories.Default} />
 ## Uso
 ```vue
 <script setup lang="ts">
+import { ref } from 'vue'
 import { VSplitView } from 'vueui-nova-kit'
+
+const tamanhos = ref<(number | string)[]>([140, 1])
+const pastas = ['Caixa de entrada', 'Enviados', 'Rascunhos']
 </script>
 
 <template>
-  <VSplitView orientation="vertical" mode="resizable" :collapsible="false" :min-size="200" :max-size="600" />
+  <VSplitView
+    v-model:sizes="tamanhos"
+    :min-size="96"
+    :max-size="220"
+    aria-label="Pastas e mensagem"
+    style="height: 320px"
+  >
+    <template #start>
+      <div v-for="pasta in pastas" :key="pasta">{{ pasta }}</div>
+    </template>
+    <strong>Pedido 1042 enviado</strong>
+    <p>Olá, Marina. Seu pedido saiu para entrega e chega até 22 de dezembro.</p>
+  </VSplitView>
 </template>
 ```
 Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variação tem uma story com o código ("Show code").
@@ -30,12 +46,11 @@ Default (divisor `border`) · Hover (highlight `primary`) · Dragging (ativo `pr
 ## Motion
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Hover divisor/handle | background/opacity | 100ms | standard |
-| Drag/resize | grid-template | 120ms | standard |
-| Collapse/expand | grid-template | 120ms | standard |
-| Focus | outline/box-shadow | 100ms | standard |
+| Hover no divisor | background-color | 150ms | ease-out |
+| Press no divisor | background-color | 100ms | ease-out |
+| Recolher, expandir, teclado | grid-template | 250ms | ease-in-out |
+| Arraste | grid-template direto, `transition: none` | — | — |
 
-Respeitar `prefers-reduced-motion`.
 ## Accessibility
 Divisores `role="separator"` focaveis com `aria-orientation`, `aria-valuemin/max/now` e label "Redimensionar paineis N e N+1"; teclado: vertical Left/Right e horizontal Up/Down ajustam 24px, Home/End vao a min/max, Enter/Space recolhe; `aria-expanded="false"` quando colapsado; `persist-key="ide-layout"` salva/restaura sizes via localStorage; panes `role="group"` com label "Pane N de M"; ordem logica de tab entre panes; contraste para divisores/handles; `aria-disabled` quando fixo/desabilitado. Segue WAI-ARIA (separator).
 ## Anatomy

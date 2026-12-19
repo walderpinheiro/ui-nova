@@ -61,7 +61,7 @@ Elementos do cartão "In context" (cada item da grelha real): ícone em tile arr
 | Interação | Comportamento |
 |---|---|
 | Reflow / resize do viewport | Recalcula colunas a partir de `min-item-width`; itens animam para novas posições |
-| Hover num item | Elevação subtil + sombra; cursor pointer se clicável |
+| Hover num item | Borda mais escura + sombra pequena, sem deslocar o item; cursor pointer se clicável |
 | Click / selecção | Aplica estado Selected (anel + badge ✓); `aria-selected` quando grelha for seleccionável |
 | Drag / reorder | Contentor de inserção tracejado + sombra de arrasto; largar reordena e dispara reflow |
 | Teclado Tab / Arrow keys | Navegação sequencial + por setas entre itens; ver acessibilidade |
@@ -71,37 +71,39 @@ Elementos do cartão "In context" (cada item da grelha real): ícone em tile arr
 
 | Movimento | Duração / easing (literal da imagem) | Token `--v-*` correspondente |
 |---|---|---|
-| Reflow animation | **(sem valor literal; "Smoothly animates when items change.")** | `--v-motion-normal: 200ms` + `--v-ease-out` (transição de `transform` do reflow; token da página `--grid-transition: all 200ms ease`) |
-| Card hover elevation | **100ms ease-out** | `--v-motion-fast: 100ms` + `--v-ease-out` (`box-shadow`/`transform`) |
-| Drag feedback | **(sem valor literal; "Smooth transform and shadow.")** | `--v-motion-normal: 200ms` + `--v-ease-out` (`transform`/`box-shadow`) |
+| Reflow animation | **(sem valor literal; "Smoothly animates when items change.")** | `--v-motion-layout: 250ms` + `--v-ease-in-out` (no código só o `gap` transiciona; token da página `--grid-transition: all 200ms ease`) |
+| Card hover elevation | **100ms ease-out** | `--v-motion-hover: 150ms` + `--v-ease-out` (`border-color`/`box-shadow`, sem deslocamento); press em `--v-motion-press: 100ms` |
+| Drag feedback | **(sem valor literal; "Smooth transform and shadow.")** | `--v-motion-hover: 150ms` + `--v-ease-out` (`transform`/`box-shadow`/`opacity` do item; o preview de largada surge com fade de 150ms) |
 
-Regras gerais: animar apenas `transform`/`opacity` (e `box-shadow` barato no hover); `prefers-reduced-motion: reduce` desliga reflow/elevação/arrasto (mudança instantânea).
+Regras gerais: animar apenas `transform`/`opacity` (e `box-shadow`/`border-color` baratos no hover); `prefers-reduced-motion: reduce` desliga reflow/elevação/arrasto (mudança instantânea).
 
 Exemplo SCSS (tokens `--v-*`, convenção do repo):
 
 ```scss
 .v-auto-layout-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(var(--v-grid-min-item-width, 280px), 1fr));
+  // O mínimo é limitado a 100% do container para a coluna não vazar em tela estreita.
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--v-grid-min-item-width, 280px), 100%), 1fr));
   gap: var(--v-space-4); // 16px
-  transition: all 200ms ease;
+  transition: gap var(--v-motion-layout) var(--v-ease-in-out);
 
-  &[data-behavior="auto-fill"] { grid-template-columns: repeat(auto-fill, minmax(var(--v-grid-min-item-width, 280px), 1fr)); }
+  &[data-behavior="auto-fill"] { grid-template-columns: repeat(auto-fill, minmax(min(var(--v-grid-min-item-width, 280px), 100%), 1fr)); }
   &[data-behavior="dense"] { grid-auto-flow: dense; }
   &[data-equal-height] { grid-auto-rows: 1fr; }
 
   .v-auto-layout-grid__item {
-    border-radius: var(--v-radius-md); // 12px
-    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.08);
+    border-radius: var(--v-radius-lg); // 16px
+    box-shadow: none; // em repouso só a borda
     transition:
-      transform var(--v-motion-fast) var(--v-ease-out),
-      box-shadow var(--v-motion-fast) var(--v-ease-out);
+      transform var(--v-motion-hover) var(--v-ease-out),
+      box-shadow var(--v-motion-hover) var(--v-ease-out),
+      border-color var(--v-motion-hover) var(--v-ease-out);
 
-    &:hover { transform: translateY(-2px); }
-    &[data-selected="true"] { box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.3); }
+    &:hover { border-color: var(--v-color-neutral-300); box-shadow: var(--v-shadow-sm); }
+    &--selected { box-shadow: 0 0 0 var(--v-border-width-focus) var(--v-color-focus); }
   }
 
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { &, &__item { transition: none; } }
 }
 ```
 
@@ -138,7 +140,7 @@ Exemplo SCSS (tokens `--v-*`, convenção do repo):
 | `--grid-item-shadow` | `0 2px 8px rgba(99, 102, 241, 0.08)` |
 | `--grid-transition` | `all 200ms ease` |
 
-No repo equivalem a `--v-space-4`, `--v-grid-min-item-width`, `--v-radius-md`, `--v-shadow-*`, `--v-motion-normal` + `--v-ease-out`.
+No repo equivalem a `--v-space-4`, `--v-grid-min-item-width` (limitado a 100% do container), `--v-radius-lg`, sem sombra em repouso (`--v-shadow-sm` no hover) e `--v-motion-layout` + `--v-ease-in-out` na transição do `gap`.
 
 ## Uso Vue (transcrição literal do card "Vue usage — Use in your Vue components.")
 

@@ -4,18 +4,33 @@ import * as VPanelStories from './VPanel.stories';
 <Meta of={VPanelStories} />
 # Panel
 **Categoria:** containment  
-O `VPanel` é um contentor flexível para agrupar conteúdo relacionado — informação, ações e media — em secções claras e autocontidas. Cabeçalho do poster: **"Panel — A flexible container for grouped content"**. Promessa do hero: *"Panel provides a flexible content container for related information, actions, and media.
+Contêiner para agrupar conteúdo relacionado em um bloco com cabeçalho (ícone, título, descrição e ações), corpo e rodapé opcional; use para dividir uma página ou um formulário em partes independentes.
 
 ## Component
 <Canvas of={VPanelStories.Default} />
 ## Uso
 ```vue
 <script setup lang="ts">
-import { VPanel } from 'vueui-nova-kit'
+import { VButton, VPanel } from 'vueui-nova-kit'
+
+const membros = ['Ana Lima', 'Bruno Costa', 'Carla Dias']
 </script>
 
 <template>
-  <VPanel size="md" variant="default" />
+  <VPanel
+    variant="bordered"
+    icon="folder"
+    title="Equipe do projeto"
+    description="Quem pode editar o Site institucional."
+  >
+    <template #actions>
+      <VButton variant="secondary" size="sm">Convidar</VButton>
+    </template>
+    <ul>
+      <li v-for="membro in membros" :key="membro">{{ membro }}</li>
+    </ul>
+    <template #footer>3 membros ativos</template>
+  </VPanel>
 </template>
 ```
 Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variação tem uma story com o código ("Show code").
@@ -25,16 +40,18 @@ Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variaç�
 ## Props
 <Controls />
 ## States
-Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.
+Default · Hover e Pressed (só com `interactive`) · Focus-visible (só com `interactive`) · Aberto ou fechado (`open` / `v-model:open`).
 ## Motion
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Hover | background/transform | 100ms | standard |
-| Focus | outline/box-shadow | 100ms | standard |
-| Enter/Exit | opacity/transform | 160ms | standard |
+| Hover (`interactive`) | background-color | 150ms | ease-out |
+| Press (`interactive`) | background-color | 100ms | ease-out |
+| Abrir | opacity, translateY 4px, scale .98 | 220ms | ease-out |
+| Fechar | opacity, translateY 4px, scale .98 | 150ms | ease-in |
 
-Respeitar `prefers-reduced-motion`.
 ## Accessibility
-Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.
+- Raiz `<section>` com `aria-labelledby` apontando para o título (`h2` ou `h3`, conforme `headingLevel`); sem a prop `title`, o nome vem de `ariaLabel`.
+- Com `interactive`, a raiz recebe `role="button"` e `tabindex="0"`; Enter e Espaço emitem `click` só quando o foco está no próprio painel (teclas de um botão ou link interno ficam com ele).
+- Ícone do cabeçalho com `aria-hidden="true"`; anel de foco de 2px em `:focus-visible`.
 ## Anatomy
-Root → optional leading visual → content/slot → optional actions/feedback.
+Root (`section`) → header (ícone → título + descrição → ações) → content (slot padrão) → footer (slot `footer`).

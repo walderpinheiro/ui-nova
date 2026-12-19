@@ -33,11 +33,28 @@ No `VCard`: a prop `badge` renderiza uma **Tag overlay** (ex.: Product). Status 
 ## Uso
 ```vue
 <script setup lang="ts">
+import { ref } from 'vue'
 import { VTag } from 'vueui-nova-kit'
+
+const filtros = ref(['Em aberto', 'Prioridade alta', 'Financeiro'])
+
+function remover(filtro: string) {
+  filtros.value = filtros.value.filter((item) => item !== filtro)
+}
 </script>
 
 <template>
-  <VTag size="md" variant="default" />
+  <div style="display: flex; flex-wrap: wrap; gap: 8px">
+    <VTag
+      v-for="filtro in filtros"
+      :key="filtro"
+      removable
+      :remove-label="`Remover filtro ${filtro}`"
+      @remove="remover(filtro)"
+    >
+      {{ filtro }}
+    </VTag>
+  </div>
 </template>
 ```
 Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variação tem uma story com o código ("Show code").

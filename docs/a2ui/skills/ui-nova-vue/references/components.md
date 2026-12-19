@@ -1,4 +1,4 @@
-<!-- GERADO por scripts/gen-skill-refs.mjs a partir de app/generated/components/*.json — ui-nova 1.0.0. NÃO edite à mão. -->
+<!-- GERADO por scripts/gen-skill-refs.mjs a partir de app/generated/components/*.json — ui-nova 1.1.0. NÃO edite à mão. -->
 
 # Componentes da ui-nova (103 implementados)
 
@@ -8,7 +8,7 @@ Importe sempre do pacote: `import { VNome } from 'vueui-nova-kit'`. `v-model` = 
 
 ### VBadge
 Badge é um rótulo compacto para **status**, contagens e indicadores.
-- **props**: `size?`: "sm" \| "md" \| "lg" \| "xs" = "md"; `variant?`: "outlined" \| "default" \| "primary" \| "neutral" \| "warning" \| "danger" \| "success" \| "purple" \| "count" \| "dot" \| "subtle"; `count?`: string \| number; `dot?`: boolean; `dotColor?`: string; `icon?`: string; `interactive?`: boolean = false; `removable?`: boolean = false; `leaving?`: boolean = false; `selected?`: boolean = undefined; `disabled?`: boolean = false; `loading?`: boolean = false; `ariaLabel?`: string; `removeLabel?`: string; `live?`: boolean = false; `animate?`: boolean = false; `dataTestId?`: string; `removeTestId?`: string
+- **props**: `size?`: "sm" \| "md" \| "lg" \| "xs" = "md"; `variant?`: "outlined" \| "default" \| "primary" \| "neutral" \| "warning" \| "danger" \| "success" \| "purple" \| "count" \| "dot" \| "subtle"; `count?`: string \| number; `dot?`: boolean; `dotColor?`: string; `icon?`: string; `interactive?`: boolean = false; `removable?`: boolean = false; `leaving?`: boolean = false; `selected?`: boolean; `disabled?`: boolean = false; `loading?`: boolean = false; `ariaLabel?`: string; `removeLabel?`: string; `live?`: boolean = false; `animate?`: boolean = false; `dataTestId?`: string; `removeTestId?`: string
 - **eventos**: `click` (MouseEvent), `select` (MouseEvent), `update:selected` (boolean), `remove` (MouseEvent)
 - **slots**: `icon`, `default`
 
@@ -18,7 +18,7 @@ Renderiza um ícone SVG a partir de um objeto **Iconify** (`IconifyIcon`).
 
 ### VKbd
 `VKbd` mostra um atalho de teclado (`Ctrl+K`, `⌘ K`, `Esc`).
-- **props**: `keys?`: string \| string[] = undefined; `size?`: "sm" \| "md" = "sm"; `dataTestId?`: string = undefined
+- **props**: `keys?`: string \| string[]; `size?`: "sm" \| "md" = "sm"; `dataTestId?`: string
 - **slots**: `default`
 
 ### VTag
@@ -62,6 +62,7 @@ Separador vertical da VToolbar.
 
 ### VToolbarGroup (filho de VToolbar)
 Agrupa botões da VToolbar (por exemplo um segmento de alinhamento) para que o espaçamento e o foco fiquem consistentes.
+- **props**: `ariaLabel?`: string
 - **slots**: `default`
 
 ### VToolbarSpacer (filho de VToolbar)
@@ -136,7 +137,7 @@ A component for entering, editing, and removing tags or chips.
 ### VTextarea
 Campo multilinha com auto-resize, contador de caracteres, helper e erro.
 - **v-model**: sim
-- **props**: `modelValue?`: string = ""; `label?`: string; `helperText?`: string; `errorMessage?`: string; `placeholder?`: string; `disabled?`: boolean = false; `readonly?`: boolean = false; `required?`: boolean = false; `size?`: "sm" \| "md" \| "lg" = "md"; `counter?`: number; `autoResize?`: boolean = false; `rows?`: number = undefined; `name?`: string; `id?`: string; `spellcheck?`: boolean; `resize?`: "none" \| "vertical" \| "horizontal" \| "both" = "vertical"
+- **props**: `modelValue?`: string = ""; `label?`: string; `helperText?`: string; `errorMessage?`: string; `placeholder?`: string; `disabled?`: boolean = false; `readonly?`: boolean = false; `required?`: boolean = false; `size?`: "sm" \| "md" \| "lg" = "md"; `counter?`: number; `autoResize?`: boolean = false; `rows?`: number; `name?`: string; `id?`: string; `spellcheck?`: boolean; `resize?`: "none" \| "vertical" \| "horizontal" \| "both" = "vertical"
 - **eventos**: `update:modelValue` (value: string), `focus` (payload: FocusEvent), `blur` (payload: FocusEvent)
 
 ### VTextInput
@@ -167,14 +168,14 @@ A start-and-end date selection component for reporting, booking, and filtering w
 - **eventos**: `update:modelValue` (value: import('./VDateRangePicker.types').VDateRangeValue | null), `change` (value: import('./VDateRangePicker.types').VDateRangeValue | null), `open-change` (value: boolean), `apply` (value: import('./VDateRangePicker.types').VDateRangeValue | null), `cancel`
 
 ### VDropdownMenu
-Lista de ações e navegação compacta ("Action list and compact navigation"): acesso a ações/links a partir de um único gatilho, mantendo a interface limpa e focada.
+Menu de ações e links aberto a partir de um único gatilho, com ícones, divisores, item destrutivo, item selecionado e submenus; use para ações que não precisam ficar sempre visíveis.
 - **v-model**: sim
 - **props**: `modelValue?`: boolean; `value?`: string; `label?`: string; `icon?`: string; `showTriggerIcon?`: boolean = true; `showChevron?`: boolean = true; `items?`: VDropdownMenuItem[]; `disabled?`: boolean = false; `loading?`: boolean = false; `size?`: "sm" \| "md" \| "lg" = "md"; `variant?`: "default" \| "primary" \| "subtle" \| "destructive" \| "secondary" \| "ghost" = "secondary"; `triggerStyle?`: "default" \| "icon" \| "field"; `menuAlign?`: "start" \| "end"; `ariaLabel?`: string; `teleport?`: boolean = true
 - **eventos**: `update:modelValue` (value: boolean), `update:value` (value: string), `open-change` (value: boolean), `select` (value: string)
 - **slots**: `trigger`, `default`
 
 ### VMenuBar
-Componente VueUI Nova para **menu bar**, seguindo tokens semânticos e Light Mode como referência principal.
+Barra horizontal de menus no estilo de aplicativo desktop: cada rótulo abre um painel de itens com ícones, atalhos de teclado, divisores e submenus.
 - **props**: `items?`: VMenuBarMenu[]; `disabled?`: boolean = false; `loading?`: boolean = false; `size?`: "sm" \| "md" \| "lg" = "md"; `variant?`: "default" \| "primary" \| "subtle" = "default"; `ariaLabel?`: string; `openOnHover?`: boolean = false; `hoverDelay?`: number = 150
 - **eventos**: `select` (value: string), `open-change` (value: string | null)
 - **slots**: `default`
@@ -182,7 +183,7 @@ Componente VueUI Nova para **menu bar**, seguindo tokens semânticos e Light Mod
 ### VSegmentedControl
 Controle segmentado inline de escolha única entre opções relacionadas — alternativa compacta a tabs para trocar views, períodos ou ordenação.
 - **v-model**: sim
-- **props**: `modelValue?`: string; `options?`: VSegmentedControlOption[]; `disabled?`: boolean = false; `fullWidth?`: boolean = false; `size?`: "sm" \| "md" \| "lg" = "md"; `variant?`: "default" \| "pill" = "default"; `ariaLabel?`: string; `motion?`: "default" \| "expressive" \| "none" = V_MOTION_DEFAULT ("expressive")
+- **props**: `modelValue?`: string; `options?`: VSegmentedControlOption[]; `disabled?`: boolean = false; `fullWidth?`: boolean = false; `size?`: "sm" \| "md" \| "lg" = "md"; `variant?`: "default" \| "pill" = "default"; `tone?`: "primary" \| "neutral" = "primary"; `ariaLabel?`: string; `motion?`: "default" \| "expressive" \| "none" = V_MOTION_DEFAULT ("expressive")
 - **eventos**: `update:modelValue` (value: string)
 
 ### VSelect
@@ -200,7 +201,7 @@ Barra compacta de intervalo de horário `12:00 → 12:30 · 30min`, usando `<inp
 ## Navegação
 
 ### VBottomUtilityBar
-Componente VueUI Nova para **bottom utility bar**, seguindo tokens semânticos e Light Mode como referência principal.
+Barra de rodapé com status à esquerda, conteúdo no meio e ações à direita; use fixa na base da tela ou encaixada no fim de um painel de editor.
 - **props**: `disabled?`: boolean = false; `loading?`: boolean = false; `size?`: "sm" \| "md" \| "lg" = "md"; `variant?`: "default" \| "primary" \| "subtle" = "default"; `fixed?`: boolean = true; `safeArea?`: boolean = true; `bordered?`: boolean = true; `ariaLabel?`: string
 - **slots**: `status`, `default`, `actions`
 
@@ -211,7 +212,7 @@ Trilha de navegação hierárquica que mostra onde o usuário está e permite vo
 - **slots**: `separator`
 
 ### VCommandItem
-Componente VueUI Nova para **command item**, seguindo tokens semânticos e Light Mode como referência principal.
+Linha de comando com ícone, rótulo e atalho de teclado; use como opção de uma paleta de comandos ou de uma lista de ações dentro de um `listbox`.
 - **props**: `id?`: string; `label?`: string; `icon?`: string; `shortcut?`: string; `selected?`: boolean = false; `disabled?`: boolean = false; `loading?`: boolean = false; `size?`: "sm" \| "md" \| "lg" = "md"; `variant?`: "default" \| "primary" \| "subtle" = "default"; `ariaLabel?`: string; `dataTestId?`: string; `domId?`: string
 - **eventos**: `click` (event: MouseEvent), `select` (payload: { id?: string; label?: string })
 - **slots**: `icon`, `default`
@@ -219,13 +220,13 @@ Componente VueUI Nova para **command item**, seguindo tokens semânticos e Light
 ### VCommandPalette
 Superfície universal de busca de comandos: encontrar conteúdo, executar ações e navegar pelo app a partir de um único lugar.
 - **v-model**: sim
-- **props**: `modelValue?`: boolean = undefined; `open?`: boolean = undefined; `query?`: string = undefined; `placeholder?`: string = undefined; `items?`: VCommandPaletteGroup[] = undefined; `loading?`: boolean = false; `disabled?`: boolean = false; `dismissible?`: boolean = true; `size?`: "sm" \| "md" \| "lg" = "md"; `variant?`: "global-search" \| "quick-actions" \| "file-switcher" \| "settings-palette" = "global-search"; `shortcutLabel?`: string = "⌘K"; `emptyTitle?`: string = "No results found"; `emptyHint?`: string = "Try a different search term."; `searchLabel?`: string = "Search commands"; `ariaLabel?`: string = undefined
+- **props**: `modelValue?`: boolean; `open?`: boolean; `query?`: string; `placeholder?`: string; `items?`: VCommandPaletteGroup[]; `loading?`: boolean = false; `disabled?`: boolean = false; `dismissible?`: boolean = true; `size?`: "sm" \| "md" \| "lg" = "md"; `variant?`: "global-search" \| "quick-actions" \| "file-switcher" \| "settings-palette" = "global-search"; `shortcutLabel?`: string = "⌘K"; `emptyTitle?`: string = "No results found"; `emptyHint?`: string = "Try a different search term."; `searchLabel?`: string = "Search commands"; `ariaLabel?`: string
 - **eventos**: `update:modelValue` (value: boolean), `update:open` (value: boolean), `update:query` (value: string), `open-change` (value: boolean), `select` (item: VCommandPaletteItem), `close`, `dismiss`
 - **slots**: `trigger`
 
 ### VNavItem
-Componente VueUI Nova para **nav item**, seguindo tokens semânticos e Light Mode como referência principal.
-- **props**: `label?`: string; `value?`: string \| number; `href?`: string; `icon?`: string; `badge?`: string \| number; `badgeTone?`: "default" \| "primary"; `tag?`: string; `iconColor?`: string; `ariaControls?`: string; `active?`: boolean = false; `disabled?`: boolean = false; `loading?`: boolean = false; `collapsed?`: boolean = false; `size?`: "sm" \| "md" \| "lg" = "md"; `variant?`: "default" \| "primary" \| "subtle" \| "soft" \| "raised" = "default"; `ariaLabel?`: string; `dataTestId?`: string; `expandable?`: boolean; `expanded?`: boolean
+Item de navegação com ícone, rótulo e extras no fim da linha (contador, tag, meta e atalho); use em menus laterais e listas de seções, como link (`href`) ou como botão.
+- **props**: `label?`: string; `value?`: string \| number; `href?`: string; `icon?`: string; `badge?`: string \| number; `badgeTone?`: "default" \| "primary"; `tag?`: string; `meta?`: string; `shortcut?`: string; `iconColor?`: string; `ariaControls?`: string; `active?`: boolean = false; `disabled?`: boolean = false; `loading?`: boolean = false; `collapsed?`: boolean = false; `size?`: "sm" \| "md" \| "lg" = "md"; `variant?`: "default" \| "primary" \| "subtle" \| "soft" \| "raised" = "default"; `ariaLabel?`: string; `dataTestId?`: string; `expandable?`: boolean; `expanded?`: boolean
 - **eventos**: `click` (event: MouseEvent), `select` (payload: { value?: string | number; href?: string }), `keydown` (event: KeyboardEvent)
 - **slots**: `icon`, `default`, `trailing`
 
@@ -238,14 +239,14 @@ Controle de navegação página a página.
 ### VSidebar
 Painel de navegação persistente com brand, busca global (com filtro), menus multi-nível com acordeão, grupos colapsáveis e área de usuário.
 - **v-model**: sim
-- **props**: `collapsed?`: boolean; `modelValue?`: boolean; `items?`: VSidebarItem[]; `activeItem?`: string; `expandedSections?`: string[]; `accordion?`: boolean = true; `accordionGroups?`: boolean = false; `filterOnSearch?`: boolean = true; `brandName?`: string = "VueUI Nova"; `brandIcon?`: string; `searchPlaceholder?`: string = "Search…"; `showSearch?`: boolean = true; `searchShortcut?`: string = "⌘K"; `userName?`: string = "Alex Chen"; `userEmail?`: string = "alex@nova.dev"; `userAvatar?`: string = "AC"; `heading?`: string = ""; `position?`: string = ""; `locked?`: boolean = false; `size?`: "sm" \| "md" \| "lg" = "md"; `width?`: string \| number; `groupChevron?`: "start" \| "end" = "end"; `groupChevronOpen?`: "up" \| "down" = "down"; `chevron?`: "rotate" \| "updown" = "rotate"; `groupDividers?`: boolean = false; `variant?`: "default" \| "floating" \| "card" \| "icons" \| "workspace" = "default"; `showBrand?`: boolean = true; `showFooter?`: boolean = true; `showCollapseToggle?`: boolean = true; `disabled?`: boolean = false; `ariaLabel?`: string
-- **eventos**: `update:collapsed` (value: boolean), `update:modelValue` (value: boolean), `update:locked` (value: boolean), `update:activeItem` (value: string), `update:expandedSections` (value: string[]), `select` (value: string), `section-toggle` (value: string, expanded: boolean), `search` (query: string)
+- **props**: `collapsed?`: boolean; `modelValue?`: boolean; `items?`: VSidebarItem[]; `activeItem?`: string; `expandedSections?`: string[]; `accordion?`: boolean = true; `accordionGroups?`: boolean = false; `filterOnSearch?`: boolean = true; `brandName?`: string = "VueUI Nova"; `brandIcon?`: string; `searchPlaceholder?`: string = "Search…"; `showSearch?`: boolean = true; `searchShortcut?`: string = "⌘K"; `actionLabel?`: string; `actionIcon?`: string; `actionShortcut?`: string; `userName?`: string = "Alex Chen"; `userEmail?`: string = "alex@nova.dev"; `userAvatar?`: string = "AC"; `heading?`: string = ""; `position?`: string = ""; `locked?`: boolean = false; `size?`: "sm" \| "md" \| "lg" = "md"; `width?`: string \| number; `groupChevron?`: "start" \| "end" = "end"; `groupChevronOpen?`: "up" \| "down" = "down"; `chevron?`: "rotate" \| "updown" = "rotate"; `groupDividers?`: boolean = false; `variant?`: "default" \| "floating" \| "card" \| "icons" \| "workspace" = "default"; `showBrand?`: boolean = true; `showFooter?`: boolean = true; `showCollapseToggle?`: boolean = true; `disabled?`: boolean = false; `ariaLabel?`: string
+- **eventos**: `update:collapsed` (value: boolean), `update:modelValue` (value: boolean), `update:locked` (value: boolean), `update:activeItem` (value: string), `update:expandedSections` (value: string[]), `select` (value: string), `section-toggle` (value: string, expanded: boolean), `search` (query: string), `action`
 - **slots**: `header`, `before-nav`, `after-nav`, `footer`
 
 ### VStepper
-Componente VueUI Nova para **stepper**, seguindo tokens semânticos e Light Mode como referência principal.
+Indicador de progresso em etapas numeradas (concluída, atual e pendente) ligadas por uma linha; use em fluxos de várias telas, como cadastro e checkout, ou para acompanhar um processo em execução.
 - **v-model**: sim
-- **props**: `modelValue?`: string \| number; `steps?`: VStepperStep[]; `disabled?`: boolean = false; `loading?`: boolean = false; `size?`: "sm" \| "md" \| "lg" = "md"; `variant?`: "default" \| "primary" \| "subtle" = "default"; `ariaLabel?`: string
+- **props**: `modelValue?`: string \| number; `steps?`: VStepperStep[]; `disabled?`: boolean = false; `loading?`: boolean = false; `running?`: boolean = false; `progress?`: number; `size?`: "sm" \| "md" \| "lg" = "md"; `variant?`: "default" \| "primary" \| "subtle" = "default"; `ariaLabel?`: string
 - **eventos**: `update:modelValue` (value: string | number), `step-click` (step: VStepperStep)
 
 ### VTabs
@@ -333,7 +334,7 @@ Tile de uma VMasonryGrid: mídia, título, categoria e metadados numa célula de
 
 ### VResizablePanel
 A flexible, accessible, and performant resizable panel for modern layouts.
-- **props**: `size?`: VResizablePanelSize = "md"; `orientation?`: "vertical" \| "horizontal" = undefined; `min?`: number = 0; `max?`: number = 1200; `collapsible?`: boolean = false; `variant?`: "bottom" \| "left" \| "right" \| "collapsible" = undefined; `disabled?`: boolean = false; `loading?`: boolean = false; `ariaLabel?`: string
+- **props**: `size?`: VResizablePanelSize = "md"; `orientation?`: "vertical" \| "horizontal"; `min?`: number = 0; `max?`: number = 1200; `collapsible?`: boolean = false; `variant?`: "bottom" \| "left" \| "right" \| "collapsible"; `disabled?`: boolean = false; `loading?`: boolean = false; `ariaLabel?`: string
 - **eventos**: `update:size` (size: number), `resize` (size: number), `collapse`, `expand`
 - **slots**: `default`
 
@@ -344,7 +345,7 @@ Canvas de construção com grade de encaixe, guias de alinhamento e réguas para
 - **slots**: `object`
 
 ### VSplitView
-Workspace multi-pane ajustavel (2-3 panes: sidebar, conteudo, inspector) com divisores arrastaveis, seguindo tokens semânticos e Light Mode como referência principal.
+Área de trabalho com 2 ou 3 painéis lado a lado ou empilhados (sidebar, conteúdo, inspector), separados por divisores que podem ser arrastados, movidos pelo teclado ou recolhidos.
 - **props**: `sizes?`: VSplitViewSizeValue[]; `orientation?`: "vertical" \| "horizontal" = "vertical"; `mode?`: "collapsible" \| "fixed" \| "resizable" = "resizable"; `collapsible?`: boolean; `persistKey?`: string; `defaultSize?`: string \| number = 280; `minSize?`: string \| number = 200; `maxSize?`: string \| number = 600; `disabled?`: boolean = false; `ariaLabel?`: string
 - **eventos**: `update:sizes` (sizes: VSplitViewSizeValue[]), `resize` (sizes: VSplitViewSizeValue[]), `collapse` (index: number), `expand` (index: number)
 - **slots**: `pane-1`, `start`, `pane-2`, `default`, `pane-3`, `end`, `[`pane-${index}`]`
@@ -365,7 +366,7 @@ Célula de dashboard para KPIs, gráficos, listas e chamadas, com cabeçalho, ro
 ## Superfícies
 
 ### VAccordion
-Progressive disclosure for FAQs, settings panels, and any content that benefits from a clear, compact hierarchy.
+Revela e recolhe seções de conteúdo sob títulos clicáveis; use em FAQs, painéis de configuração e qualquer conteúdo que peça uma hierarquia compacta.
 - **v-model**: sim
 - **props**: `modelValue?`: VAccordionModelValue; `multiple?`: boolean = false; `size?`: "sm" \| "md" \| "lg" = "md"; `variant?`: "default" \| "bordered" \| "divided" \| "leading-icon" = "default"; `ariaLabel?`: string; `attached?`: boolean = false; `disabled?`: boolean = false
 - **eventos**: `update:modelValue` (value: VAccordionModelValue), `open-change` (value: VAccordionModelValue)
@@ -385,14 +386,14 @@ Flexible content container
 ### VInspectorPanel
 A flexible side panel for inspecting and editing content, properties, and settings.
 - **v-model**: sim
-- **props**: `open?`: boolean = undefined; `modelValue?`: boolean = undefined; `title?`: string = "Inspector"; `tabs?`: VInspectorPanelTab[]; `activeTab?`: string; `sections?`: VInspectorPanelSection[]; `expandedSections?`: string[]; `size?`: "default" \| "compact" \| "wide" = "default"; `variant?`: "default" \| "minimal" \| "tabs" \| "floating" = "default"; `showClose?`: boolean = true; `dismissible?`: boolean = true; `disabled?`: boolean = false; `loading?`: boolean = false; `ariaLabel?`: string
+- **props**: `open?`: boolean; `modelValue?`: boolean; `title?`: string = "Inspector"; `tabs?`: VInspectorPanelTab[]; `activeTab?`: string; `sections?`: VInspectorPanelSection[]; `expandedSections?`: string[]; `size?`: "default" \| "compact" \| "wide" = "default"; `variant?`: "default" \| "minimal" \| "tabs" \| "floating" = "default"; `showClose?`: boolean = true; `dismissible?`: boolean = true; `disabled?`: boolean = false; `loading?`: boolean = false; `ariaLabel?`: string
 - **eventos**: `update:open` (value: boolean), `update:modelValue` (value: boolean), `update:activeTab` (value: string), `update:expandedSections` (value: string[]), `open-change` (value: boolean), `tab-change` (value: string), `section-toggle` (value: string, expanded: boolean), `close`, `dismiss`
 - **slots**: `header`, `actions`, `[vm.activeTab.value]`, `[section.value]`, `default`
 
 ### VPanel
-O `VPanel` é um contentor flexível para agrupar conteúdo relacionado — informação, ações e media — em secções claras e autocontidas.
+Contêiner para agrupar conteúdo relacionado em um bloco com cabeçalho (ícone, título, descrição e ações), corpo e rodapé opcional; use para dividir uma página ou um formulário em partes independentes.
 - **v-model**: sim
-- **props**: `title?`: string; `description?`: string; `icon?`: string; `headingLevel?`: "2" \| "3" = "3"; `size?`: "sm" \| "md" \| "lg" = "md"; `variant?`: "elevated" \| "filled" \| "default" \| "bordered" = "default"; `open?`: boolean = undefined; `modelValue?`: boolean = undefined; `interactive?`: boolean = false; `ariaLabel?`: string
+- **props**: `title?`: string; `description?`: string; `icon?`: string; `headingLevel?`: "2" \| "3" = "3"; `size?`: "sm" \| "md" \| "lg" = "md"; `variant?`: "elevated" \| "filled" \| "default" \| "bordered" = "default"; `open?`: boolean; `modelValue?`: boolean; `interactive?`: boolean = false; `ariaLabel?`: string
 - **eventos**: `update:open` (value: boolean), `update:modelValue` (value: boolean), `click` (event: MouseEvent | KeyboardEvent)
 - **slots**: `icon`, `title`, `description`, `header`, `actions`, `default`, `footer`
 
@@ -402,16 +403,16 @@ A flexible container for organizing related content into a clear, structured sec
 - **slots**: `icon`, `title`, `description`, `header`, `actions`, `default`, `footer`
 
 ### VWindow
-Desktop-like application container (spec `DESIGN-SPEC.md`): titlebar com semáforo macOS + app icon + título + ações, sidebar Overview/Notes/Tasks/Assets/Settings, content area, resize handle e backdrop no modal.
+Contêiner em estilo de janela de desktop, com barra de título (semáforo, ícone, título e ações), sidebar opcional, área de conteúdo e alça de redimensionar; a variante `modal` abre sobre um backdrop.
 - **v-model**: sim
-- **props**: `title?`: string; `modelValue?`: boolean = undefined; `open?`: boolean = undefined; `size?`: "sm" \| "md" \| "lg" = "md"; `variant?`: "default" \| "minimal" \| "borderless" \| "modal" = "default"; `active?`: boolean = undefined; `disabled?`: boolean = false; `loading?`: boolean = false; `resizable?`: boolean = false; `showActions?`: boolean = true; `showTrafficLights?`: boolean = undefined; `showAppIcon?`: boolean = undefined; `showMinimize?`: boolean = undefined; `showSidebar?`: boolean = undefined; `width?`: string \| number; `height?`: string \| number; `ariaLabel?`: string
+- **props**: `title?`: string; `modelValue?`: boolean; `open?`: boolean; `size?`: "sm" \| "md" \| "lg" = "md"; `variant?`: "default" \| "minimal" \| "borderless" \| "modal" = "default"; `active?`: boolean; `disabled?`: boolean = false; `loading?`: boolean = false; `resizable?`: boolean = false; `showActions?`: boolean = true; `showTrafficLights?`: boolean; `showAppIcon?`: boolean; `showMinimize?`: boolean; `showSidebar?`: boolean; `width?`: string \| number; `height?`: string \| number; `ariaLabel?`: string
 - **eventos**: `update:modelValue` (value: boolean), `close`, `minimize`, `maximize`, `resize` (direction: string)
 - **slots**: `icon`, `title`, `sidebar`, `default`
 
 ## Overlays
 
 ### VContextMenu
-Componente VueUI Nova para **context menu**, seguindo tokens semânticos e Light Mode como referência principal.
+Menu de ações que abre no ponto do clique com o botão direito sobre o conteúdo do slot, com ícones, divisores, item destrutivo e submenus; use para ações ligadas a um elemento da tela.
 - **v-model**: sim
 - **props**: `modelValue?`: boolean; `x?`: number; `y?`: number; `items?`: VDropdownMenuItem[]; `disabled?`: boolean = false; `loading?`: boolean = false; `size?`: "sm" \| "md" \| "lg" = "md"; `ariaLabel?`: string
 - **eventos**: `update:modelValue` (value: boolean), `update:x` (value: number), `update:y` (value: number), `open-change` (value: boolean), `select` (value: string)
@@ -420,14 +421,14 @@ Componente VueUI Nova para **context menu**, seguindo tokens semânticos e Light
 ### VDialog
 Superfície modal temporária para informação crítica, decisões e tarefas focadas.
 - **v-model**: sim
-- **props**: `modelValue?`: boolean = undefined; `open?`: boolean = undefined; `title?`: string = undefined; `description?`: string = undefined; `showClose?`: boolean = true; `dismissible?`: boolean = true; `persistent?`: boolean = false; `disabled?`: boolean = false; `loading?`: boolean = false; `size?`: "sm" \| "md" \| "lg" = "md"; `variant?`: "basic" \| "confirmation" \| "alert" \| "form" \| "fullscreen" = "basic"; `intent?`: "neutral" \| "success" \| "destructive" = "neutral"; `cancelText?`: string = "Cancel"; `confirmText?`: string = "Confirm"; `ariaLabel?`: string = undefined; `ariaDescribedby?`: string = undefined; `closeLabel?`: string = "Close dialog"
+- **props**: `modelValue?`: boolean; `open?`: boolean; `title?`: string; `description?`: string; `showClose?`: boolean = true; `dismissible?`: boolean = true; `persistent?`: boolean = false; `disabled?`: boolean = false; `loading?`: boolean = false; `size?`: "sm" \| "md" \| "lg" = "md"; `variant?`: "basic" \| "confirmation" \| "alert" \| "form" \| "fullscreen" = "basic"; `intent?`: "neutral" \| "success" \| "destructive" = "neutral"; `cancelText?`: string = "Cancel"; `confirmText?`: string = "Confirm"; `ariaLabel?`: string; `ariaDescribedby?`: string; `closeLabel?`: string = "Close dialog"
 - **eventos**: `update:modelValue` (value: boolean), `update:open` (value: boolean), `open-change` (value: boolean), `close`, `dismiss`, `confirm` (event: MouseEvent), `cancel`
 - **slots**: `header`, `icon`, `title`, `description`, `default`, `footer`, `actions`
 
 ### VDrawer
-Painel contextual slide-in que revela detalhes e ações sem tirar o usuário da página atual.
+Painel que desliza de uma borda da tela e revela detalhes e ações sem tirar o usuário da página atual; use para detalhes, configurações, filtros ou fluxos de criação.
 - **v-model**: sim
-- **props**: `modelValue?`: boolean = undefined; `open?`: boolean = undefined; `title?`: string = undefined; `placement?`: "top" \| "bottom" \| "left" \| "right" = "right"; `side?`: "top" \| "bottom" \| "left" \| "right"; `size?`: "sm" \| "md" \| "lg" = "md"; `width?`: "sm" \| "md" \| "lg"; `showClose?`: boolean = true; `dismissible?`: boolean = true; `disabled?`: boolean = false; `loading?`: boolean = false; `ariaLabel?`: string = undefined; `ariaDescribedby?`: string = undefined; `closeLabel?`: string = "Close drawer"; `variant?`: "default" \| "primary" \| "subtle"
+- **props**: `modelValue?`: boolean; `open?`: boolean; `title?`: string; `placement?`: "top" \| "bottom" \| "left" \| "right" = "right"; `side?`: "top" \| "bottom" \| "left" \| "right"; `size?`: "sm" \| "md" \| "lg" = "md"; `width?`: "sm" \| "md" \| "lg"; `showClose?`: boolean = true; `dismissible?`: boolean = true; `disabled?`: boolean = false; `loading?`: boolean = false; `ariaLabel?`: string; `ariaDescribedby?`: string; `closeLabel?`: string = "Close drawer"; `variant?`: "default" \| "primary" \| "subtle"
 - **eventos**: `update:modelValue` (value: boolean), `update:open` (value: boolean), `open-change` (value: boolean), `close`, `dismiss`
 - **slots**: `tabs`, `actions`, `default`, `footer`
 
@@ -439,15 +440,15 @@ Superfície flutuante contextual ancorada a um trigger — informação rápida,
 - **slots**: `trigger`, `header`, `default`, `footer`, `actions`
 
 ### VSheet
-Superfície edge-attached que desliza da borda para tarefas focadas (settings, details, creation flows), sem tirar o usuário do contexto.
+Superfície presa a uma borda da tela que desliza para dentro para tarefas focadas (configurações, detalhes, fluxos de criação), sem tirar o usuário do contexto.
 - **v-model**: sim
-- **props**: `open?`: boolean = undefined; `modelValue?`: boolean = undefined; `side?`: "top" \| "bottom" \| "left" \| "right" = "right"; `size?`: "sm" \| "md" \| "lg" \| "xl" = "md"; `fullHeight?`: boolean = false; `title?`: string = undefined; `description?`: string = undefined; `showClose?`: boolean = true; `closeLabel?`: string = "Close sheet"; `dismissible?`: boolean = true; `disabled?`: boolean = false; `loading?`: boolean = false; `ariaLabel?`: string = undefined; `ariaDescribedby?`: string = undefined; `rootClass?`: string = undefined; `surfaceClass?`: string = undefined; `testIds?`: VSheetTestIds = undefined; `rootDataAttrs?`: Record<string, string \| undefined> = undefined
+- **props**: `open?`: boolean; `modelValue?`: boolean; `side?`: "top" \| "bottom" \| "left" \| "right" = "right"; `size?`: "sm" \| "md" \| "lg" \| "xl" = "md"; `fullHeight?`: boolean = false; `title?`: string; `description?`: string; `showClose?`: boolean = true; `closeLabel?`: string = "Close sheet"; `dismissible?`: boolean = true; `disabled?`: boolean = false; `loading?`: boolean = false; `ariaLabel?`: string; `ariaDescribedby?`: string; `rootClass?`: string; `surfaceClass?`: string; `testIds?`: VSheetTestIds; `rootDataAttrs?`: Record<string, string \| undefined>
 - **eventos**: `update:open` (value: boolean), `update:modelValue` (value: boolean), `open-change` (value: boolean), `close`, `dismiss`
 - **slots**: `title`, `header`, `description`, `actions`, `close`, `prepend`, `default`, `footer`
 
 ### VTooltip
-Dica contextual (contextual helper hint) que exibe informação breve e contextual ao dar hover, focus ou tap num elemento.
-- **props**: `content?`: string; `placement?`: "top" \| "bottom" \| "left" \| "right" = "top"; `size?`: "sm" \| "md" \| "lg" \| "xl" = "md"; `variant?`: "default" \| "success" \| "error" \| "with-icon" \| "brand" \| "light" = "default"; `disabled?`: boolean = false; `showArrow?`: boolean = true; `hideDelay?`: number = 500; `ariaLabel?`: string; `motion?`: "default" \| "expressive" \| "none" = V_MOTION_DEFAULT ("expressive"); `warmGroup?`: string; `open?`: boolean = undefined
+Balão de dica que mostra uma informação curta quando o ponteiro passa, o foco chega ou o dedo segura um elemento; use para explicar um controle, nunca para informação essencial.
+- **props**: `content?`: string; `placement?`: "top" \| "bottom" \| "left" \| "right" = "top"; `size?`: "sm" \| "md" \| "lg" \| "xl" = "md"; `variant?`: "default" \| "success" \| "error" \| "with-icon" \| "brand" \| "light" = "default"; `disabled?`: boolean = false; `showArrow?`: boolean = true; `hideDelay?`: number = 500; `ariaLabel?`: string; `motion?`: "default" \| "expressive" \| "none" = V_MOTION_DEFAULT ("expressive"); `warmGroup?`: string; `open?`: boolean
 - **slots**: `default`, `icon`, `content`
 
 ## Feedback e status
@@ -455,7 +456,7 @@ Dica contextual (contextual helper hint) que exibe informação breve e contextu
 ### VAlert
 Mensagem **dentro do conteúdo** (formulário, card, seção): ocupa a largura do container, com ícone na cor da variante, fundo suave e borda leve.
 - **v-model**: sim
-- **props**: `modelValue?`: boolean = undefined; `title?`: string; `description?`: string; `disabled?`: boolean = false; `loading?`: boolean = false; `dismissible?`: boolean = false; `size?`: "sm" \| "md" \| "lg" = "md"; `variant?`: "neutral" \| "warning" \| "danger" \| "success" \| "info" = "info"; `ariaLabel?`: string; `dismissLabel?`: string
+- **props**: `modelValue?`: boolean; `title?`: string; `description?`: string; `disabled?`: boolean = false; `loading?`: boolean = false; `dismissible?`: boolean = false; `size?`: "sm" \| "md" \| "lg" = "md"; `variant?`: "neutral" \| "warning" \| "danger" \| "success" \| "info" = "info"; `ariaLabel?`: string; `dismissLabel?`: string
 - **eventos**: `dismiss`, `update:modelValue` (value: boolean)
 - **slots**: `icon`, `title`, `description`, `default`, `action`
 
@@ -485,8 +486,8 @@ A flexible notification item for messages, activity, and system alerts.
 - **slots**: `avatar`, `title`, `time`, `preview`, `actions`
 
 ### VProgress
-Indicador de progresso linear e circular que comunica claramente o status de conclusão de uma tarefa ou processo.
-- **props**: `variant?`: "linear" \| "circular" = "linear"; `size?`: "sm" \| "md" \| "lg" = "md"; `value?`: number = 0; `state?`: "success" \| "error" \| "determinate" \| "indeterminate" = "determinate"; `label?`: string \| boolean = true; `ariaLabel?`: string; `ariaValuetext?`: string; `dataTestId?`: string
+Barra linear, barra em blocos ou anel que mostra quanto de uma tarefa já foi concluído; use para uploads, fluxos de vários passos e carregamentos sem duração conhecida.
+- **props**: `variant?`: "linear" \| "circular" = "linear"; `size?`: "sm" \| "md" \| "lg" = "md"; `value?`: number = 0; `state?`: "success" \| "error" \| "determinate" \| "indeterminate" = "determinate"; `segments?`: number; `label?`: string \| boolean = true; `ariaLabel?`: string; `ariaValuetext?`: string; `dataTestId?`: string
 
 ### VSkeleton
 A flexible loading placeholder for content that's on its way.
@@ -503,7 +504,7 @@ Marcador compacto de status de uma tarefa/execução (ocioso, em andamento, suce
 - **props**: `state?`: "success" \| "error" \| "idle" \| "running" = "idle"; `size?`: "sm" \| "md" \| "lg" = "md"; `label?`: string; `motion?`: "default" \| "expressive" \| "none" = V_MOTION_DEFAULT ("expressive")
 
 ### VToast
-Mensagem transitória de feedback (transient feedback message) que informa ação, evento de sistema ou atualização de status de forma breve e não intrusiva.
+Mensagem transitória que informa o resultado de uma ação ou um evento do sistema sem interromper o fluxo; some sozinha depois de alguns segundos e pode ser empilhada com `VToastStack`.
 - **v-model**: sim
 - **props**: `message?`: string; `variant?`: "warning" \| "success" \| "error" \| "info" \| "loading" = "info"; `size?`: "sm" \| "md" \| "lg" = "md"; `duration?`: number = 5000; `closable?`: boolean = true; `showProgress?`: boolean = true; `loading?`: boolean = false; `disabled?`: boolean = false; `dismissLabel?`: string; `ariaLabel?`: string; `modelValue?`: boolean = true; `motion?`: "default" \| "expressive" \| "none" = V_MOTION_DEFAULT ("expressive")
 - **eventos**: `update:modelValue` (value: boolean), `close`
@@ -511,6 +512,7 @@ Mensagem transitória de feedback (transient feedback message) que informa açã
 
 ### VToastStack (filho de VToast)
 Pilha de toasts ligada à fila `useVToastQueue()`.
+- **props**: `placement?`: "top-right" \| "top-left" \| "bottom-right" \| "bottom-left" \| "top-center" \| "bottom-center" = "top-right"; `depth?`: boolean = false
 
 ## Dados e tabelas
 
@@ -528,13 +530,13 @@ Resumo de diff `+193 −130` com rótulo acessível e blocos de proporção opci
 - **props**: `additions?`: number = 0; `deletions?`: number = 0; `size?`: "sm" \| "md" \| "lg" = "md"; `blocks?`: boolean = false; `blockCount?`: number = 5; `dataTestId?`: string
 
 ### VFilterBar
-Conjunto de controles inline para buscar, filtrar e refinar data views: ajuda a estreitar conteúdo rapidamente com interface limpa, consistente e flexível.
+Barra de controles para buscar, filtrar e refinar uma lista ou tabela: busca, selects, período e chips removíveis dos filtros ativos, com contagem de resultados.
 - **props**: `search?`: string; `filters?`: Record<string, string>; `dateRange?`: string; `chips?`: VFilterChip[] = []; `selects?`: VFilterSelect[] = []; `resultsCount?`: number; `totalCount?`: number; `activeCount?`: number; `size?`: "sm" \| "md" \| "lg" = "md"; `variant?`: "basic" \| "sticky" \| "chips" \| "advanced" = "basic"; `sticky?`: boolean = false; `loading?`: boolean = false; `disabled?`: boolean = false; `searchShortcut?`: boolean = true; `title?`: string; `dataTestId?`: string
 - **eventos**: `update:search` (string), `update:filters` (Record<string, string>), `update:dateRange` (string), `update:chips` (import('./VFilterBar.types').VFilterChip[]), `change`, `clear`, `chip-remove` (string)
 
 ### VGroupedTable
 Tabela agrupada e responsiva ao **container** (não à viewport): colunas aparecem/somem conforme a largura do painel e podem "colapsar" inline na coluna principal — o padrão "tables that split, stretch and snap".
-- **props**: `columns?`: VGroupedTableColumn[]; `groups?`: VGroupedTableGroup[]; `collapsed?`: string[]; `collapsible?`: boolean = true; `showHeader?`: boolean \| "auto" = "auto"; `headerMinWidth?`: number = 640; `size?`: "default" \| "compact" = "default"; `interactive?`: boolean = false; `containerWidth?`: number = undefined; `ariaLabel?`: string; `dataTestId?`: string
+- **props**: `columns?`: VGroupedTableColumn[]; `groups?`: VGroupedTableGroup[]; `collapsed?`: string[]; `collapsible?`: boolean = true; `showHeader?`: boolean \| "auto" = "auto"; `headerMinWidth?`: number = 640; `size?`: "default" \| "compact" = "default"; `interactive?`: boolean = false; `containerWidth?`: number; `ariaLabel?`: string; `dataTestId?`: string
 - **eventos**: `update:collapsed` (value: string[]), `group-toggle` (groupId: string, collapsed: boolean), `row-click` (row: VGroupedTableRow, group: VGroupedTableGroup)
 - **slots**: `group-header`, `[`cell-${column.key}`]`, `[`cell-${inline.key}`]`
 
@@ -545,21 +547,21 @@ Quadro Kanban com cards ricos (tags, código, prioridade, prazo, checklist, resp
 - **slots**: `card`
 
 ### VTable
-Exibição de dados estruturados para ver, entender e operar: suporta sorting, seleção, inline actions e progressive disclosure num design limpo, consistente e flexível.
+Tabela de dados com busca, ordenação por coluna (Shift ordena por várias), seleção de linhas, menu de ações por linha, linha expansível e paginação.
 - **props**: `columns?`: VTableColumn[] = []; `rows?`: VTableRow[] = []; `rowActions?`: VDropdownMenuItem[] = []; `variant?`: "default" \| "minimal" \| "bordered" \| "striped" \| "comparison" = "default"; `size?`: "default" \| "compact" \| "comfortable" = "default"; `loading?`: boolean = false; `selectable?`: boolean = true; `multiple?`: boolean = true; `selected?`: (string \| number)[]; `sort?`: VTableSortState[]; `search?`: string; `showToolbar?`: boolean = true; `showActions?`: boolean = true; `showPagination?`: boolean = true; `page?`: number = 1; `pageSize?`: number = 10; `total?`: number; `expandedRow?`: string \| number \| null; `dataTestId?`: string
 - **eventos**: `update:selected` (Array<string | number>), `update:sort` (import('./VTable.types').VTableSortState[]), `update:search` (string), `update:page` (number), `update:pageSize` (number), `update:expandedRow` (string | number | null), `row-click` ({ row: import('./VTable.types').VTableRow; index: number }), `row-action` (import('./VTable.types').VTableRowActionEvent), `filter`, `add`
 - **slots**: `[`header-${column.key}`]`, `[`cell-${column.key}`]`
 
 ### VTimeline
 Linha do tempo vertical.
-- **props**: `items?`: VTimelineItem[]; `variant?`: "steps" \| "feed" = "steps"; `size?`: "sm" \| "md" = "md"; `ariaLabel?`: string; `dataTestId?`: string
+- **props**: `items?`: VTimelineItem[]; `variant?`: "steps" \| "feed" = "steps"; `size?`: "sm" \| "md" = "md"; `running?`: boolean; `progress?`: number; `mono?`: boolean; `ariaLabel?`: string; `dataTestId?`: string
 - **slots**: `marker`, `title`, `description`, `extra`
 
 ## Gráficos e métricas
 
 ### VBarChart
 Gráfico de barras verticais leve (sem dependências) para tendências curtas — barras em cápsula com destaque na barra ativa, como no hero do Clawback.
-- **props**: `data?`: VBarChartDatum[]; `active?`: number = undefined; `height?`: number = 120; `variant?`: "pill" \| "solid" = "pill"; `tone?`: "primary" \| "neutral" \| "inverse" = "primary"; `showValue?`: "none" \| "active" \| "all" = "active"; `showLabels?`: boolean = true; `interactive?`: boolean = false; `max?`: number; `ariaLabel?`: string; `dataTestId?`: string
+- **props**: `data?`: VBarChartDatum[]; `active?`: number; `height?`: number = 120; `variant?`: "pill" \| "solid" = "pill"; `tone?`: "primary" \| "neutral" \| "inverse" = "primary"; `showValue?`: "none" \| "active" \| "all" = "active"; `showLabels?`: boolean = true; `interactive?`: boolean = false; `max?`: number; `threshold?`: number; `thresholdLabel?`: string; `ariaLabel?`: string; `dataTestId?`: string
 - **eventos**: `update:active` (index: number), `select` (datum: VBarChartDatum, index: number)
 
 ### VBarList
@@ -574,17 +576,17 @@ Caminho de fluxo linear (agentes, serviços, etapas) com métricas na aresta.
 
 ### VFunnelChart
 Funil de pipeline em colunas: valor por etapa, cápsula proporcional à maior etapa e taxa de conversão entre etapas.
-- **props**: `stages?`: VFunnelStage[]; `height?`: number = 120; `showConversion?`: boolean = true; `tone?`: "primary" \| "inverse" = "primary"; `ariaLabel?`: string; `dataTestId?`: string
+- **props**: `stages?`: VFunnelStage[]; `height?`: number = 120; `showConversion?`: boolean = true; `showDropoff?`: boolean = false; `shareLabel?`: string = "of entry"; `tone?`: "primary" \| "inverse" = "primary"; `ariaLabel?`: string; `dataTestId?`: string
 
 ### VStatCard
-Cartão de KPI: rótulo, valor em destaque, variação com tendência e métricas secundárias.
+Cartão de KPI: rótulo, valor em destaque, variação com tendência (texto colorido com seta, sem pílula) e métricas secundárias.
 - **props**: `label?`: string; `value?`: string \| number; `caption?`: string; `delta?`: string \| number; `trend?`: "neutral" \| "up" \| "down"; `deltaCaption?`: string; `icon?`: IconifyIcon; `stats?`: VStatCardStat[]; `size?`: "sm" \| "md" \| "lg" = "md"; `variant?`: "elevated" \| "outlined" \| "tinted" \| "plain" = "outlined"; `loading?`: boolean = false; `loadingLabel?`: string; `dataTestId?`: string
 - **slots**: `label`, `header-trailing`, `value`, `value-trailing`, `default`, `footer`
 
 ## Mídia e pessoas
 
 ### VAvatar
-Representar pessoas, times ou entidades: ajuda a reconhecer "quem é quem", mostra presença (online/busy) e dá toque humano ao produto.
+Representa uma pessoa, um time ou uma entidade com foto, iniciais ou ícone, e pode mostrar presença (`online`, `busy`, `offline`), selo e seleção.
 - **props**: `src?`: string; `alt?`: string; `initials?`: string; `size?`: "sm" \| "md" \| "lg" \| "xl" \| "xs" = "md"; `shape?`: "circle" \| "square" = "circle"; `status?`: "online" \| "busy" \| "offline"; `badge?`: "pro" \| "selected" \| "check"; `selectable?`: boolean = false; `selected?`: boolean; `loading?`: boolean = false; `decorative?`: boolean = false; `ariaLabel?`: string; `dataTestId?`: string
 - **eventos**: `click` (MouseEvent), `select` (MouseEvent), `update:selected` (boolean)
 
@@ -627,6 +629,7 @@ Linha expansível de raciocínio do agente com timer, trace de passos e resumo a
 ## Composables e módulos
 
 - `gestures`: `rubberBand(value: number, min: number, max: number, factor = GESTURE_DEFAULTS.rubberBandFactor): number`; `snapFromVelocity(offset: number, velocity: number, threshold = GESTURE_DEFAULTS.swipeThreshold, flick = GESTURE_DEFAULTS.flickVelocity): boolean`
+- `motionTokens`: `vPrefersReducedMotion(): boolean`; `vMotionDuration(name: VMotionDurationName): number`
 - `springs`: `springStep(current: number, target: number, velocity: number, stiffness = 180, damping = 18, dt = 1 / 60): { value: number; velocity: number }`; `zetaFromBounce(bounce: number): number`; `springReadings(t: number, doneOpacity = 0.62, strikeLag = 0.12): { fillScale: number boxScale: number tickOffset: number wordOpacity: number ruleScale: number }`
 - `useAudioRecorder`: `isAudioRecordingSupported()`; `useAudioRecorder(options: UseAudioRecorderOptions = {})`
 - `usePointerDrag`: `usePointerDrag(elementRef: Ref<HTMLElement | null>, options: PointerDragOptions = {})`

@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import './VDescriptionList.scss'
 import { useVDescriptionList } from './useVDescriptionList'
 import type { VDescriptionListProps } from './VDescriptionList.types'
+import './VDescriptionList.scss'
 
 const props = withDefaults(defineProps<VDescriptionListProps>(), {
   layout: 'inline',
@@ -26,7 +26,12 @@ const vm = useVDescriptionList(props)
     </div>
     <div v-if="total" class="v-description-list__row v-description-list__row--total" data-test-id="v-description-list-total">
       <dt class="v-description-list__label">{{ total.label }}</dt>
-      <dd class="v-description-list__value">{{ total.value }}</dd>
+      <dd class="v-description-list__value">
+        <!-- Total recalculado: o valor novo entra de baixo depois que o antigo sai por cima; sem animação no mount. -->
+        <Transition name="v-description-list-roll" mode="out-in">
+          <span :key="String(total.value)" class="v-description-list__total-value">{{ total.value }}</span>
+        </Transition>
+      </dd>
     </div>
   </dl>
 </template>

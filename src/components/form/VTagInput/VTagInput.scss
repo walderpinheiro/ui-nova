@@ -19,9 +19,23 @@
     border: var(--v-border-width) solid var(--v-color-border);
     border-radius: var(--v-radius-md);
     background: var(--v-color-surface);
+    @include field-shell-transition;
+  }
+
+  // Tag nova: opacidade + escala curta. A saída é do próprio VTag (prop leaving); aqui só o reencaixe.
+  & &__tag-enter-active {
     transition:
-      border-color var(--v-motion-fast) var(--v-ease-out),
-      box-shadow var(--v-motion-fast) var(--v-ease-out);
+      opacity var(--v-motion-enter) var(--v-ease-out),
+      transform var(--v-motion-enter) var(--v-ease-out);
+  }
+
+  & &__tag-enter-from {
+    opacity: 0;
+    transform: scale(var(--v-state-enter-scale));
+  }
+
+  & &__tag-move {
+    transition: transform var(--v-motion-layout) var(--v-ease-in-out);
   }
 
   &--sm &__inner {
@@ -35,7 +49,7 @@
   &--focused &__inner,
   &:focus-within &__inner {
     border-color: var(--v-color-primary-500);
-    box-shadow: 0 0 0 var(--v-field-focus-spread) color-mix(in srgb, var(--v-color-primary) 20%, transparent);
+    box-shadow: 0 0 0 var(--v-field-focus-spread) color-mix(in srgb, var(--v-color-primary) var(--v-field-focus-halo-mix, 24%), transparent);
   }
 
   &--disabled {
@@ -70,7 +84,7 @@
     --v-overlay-max-height: 320px;
     --v-tag-input-option-height: var(--v-field-height-md);
     box-sizing: border-box;
-    padding: var(--v-space-1);
+    padding: var(--v-overlay-inset, var(--v-space-1));
     margin: 0;
     list-style: none;
     overflow-x: hidden;
@@ -93,6 +107,12 @@
     justify-content: space-between;
   }
 
+  // O realce é o item ativo (teclado/hover); não engrossa a fonte, senão a linha pula.
+  &__option[aria-selected='true'] {
+    color: var(--v-color-text);
+    font-weight: inherit;
+  }
+
   &__option-label {
     min-width: 0;
     overflow: hidden;
@@ -110,5 +130,12 @@
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
     border: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v-tag-input .v-tag-input__tag-enter-active,
+  .v-tag-input .v-tag-input__tag-move {
+    transition: none;
   }
 }

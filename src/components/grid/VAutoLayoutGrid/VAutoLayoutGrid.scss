@@ -1,12 +1,12 @@
 .v-auto-layout-grid {
   display: grid;
   width: 100%;
-  grid-template-columns: repeat(auto-fit, minmax(var(--v-grid-min-item-width, 280px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--v-grid-min-item-width, 280px), 100%), 1fr));
   gap: var(--v-auto-layout-gap, var(--v-space-4));
-  transition: gap var(--v-motion-normal) var(--v-ease-out);
+  transition: gap var(--v-motion-layout) var(--v-ease-in-out);
 
   &[data-behavior='auto-fill'] {
-    grid-template-columns: repeat(auto-fill, minmax(var(--v-grid-min-item-width, 280px), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--v-grid-min-item-width, 280px), 100%), 1fr));
   }
 
   &[data-behavior='dense'] {
@@ -34,20 +34,31 @@
     background: var(--v-card-bg);
     border: var(--v-border-width) solid var(--v-card-border);
     border-radius: var(--v-radius-lg, var(--v-radius-md));
-    box-shadow: var(--v-shadow-sm);
+    // Em repouso o item é só borda; sombra fica para hover e arraste.
+    box-shadow: none;
     padding: var(--v-space-4);
     min-height: var(--v-grid-demo-card-min-height);
     position: relative;
     transition:
-      transform var(--v-motion-fast) var(--v-ease-out),
-      box-shadow var(--v-motion-fast) var(--v-ease-out);
+      transform var(--v-motion-hover) var(--v-ease-out),
+      box-shadow var(--v-motion-hover) var(--v-ease-out),
+      border-color var(--v-motion-hover) var(--v-ease-out),
+      opacity var(--v-motion-hover) var(--v-ease-out);
 
     &--interactive:not(&--disabled) {
       cursor: pointer;
 
+      // Hover: borda mais escura e um degrau de sombra, sem deslocar o card.
       &:hover {
-        transform: translateY(-2px);
-        box-shadow: var(--v-card-hover-shadow, var(--v-shadow-md));
+        border-color: var(--v-color-neutral-300);
+        box-shadow: var(--v-shadow-sm);
+      }
+
+      // Press: a sombra recolhe e a borda firma (superfície grande não encolhe).
+      &:active {
+        border-color: var(--v-color-border-strong);
+        box-shadow: none;
+        transition-duration: var(--v-motion-press);
       }
 
       &:focus-visible {
@@ -82,16 +93,32 @@
 
   &__drop-preview {
     border: var(--v-grid-demo-border-width) dashed var(--v-color-primary);
-    border-radius: var(--v-radius-md);
+    // Mesmo raio do item: o preview ocupa a vaga de um card.
+    border-radius: var(--v-radius-lg, var(--v-radius-md));
     min-height: var(--v-grid-demo-card-min-height);
     background: color-mix(in srgb, var(--v-color-primary) 8%, transparent);
+    animation: v-auto-layout-grid-drop-in var(--v-motion-hover) var(--v-ease-out) both;
   }
 
   @media (prefers-reduced-motion: reduce) {
 
-    .v-auto-layout-grid,
-    .v-auto-layout-grid__item {
+    &,
+    &__item {
       transition: none;
     }
+
+    &__drop-preview {
+      animation: none;
+    }
+  }
+}
+
+@keyframes v-auto-layout-grid-drop-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
   }
 }

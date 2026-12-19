@@ -12,7 +12,7 @@
  "description": "Toggle binário on/off para configurações e preferências, com thumb animado e suporte a label/descrição.",
  "tagline": "",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { VSwitch } from 'vueui-nova-kit'\n\nconst notificacoes = ref(true)\n</script>\n\n<template>\n  <VSwitch\n    v-model=\"notificacoes\"\n    label=\"Notificações por e-mail\"\n    description=\"Receba um resumo dos pedidos toda manhã.\"\n  />\n  <p>{{ notificacoes ? 'Resumo diário ativado.' : 'Resumo diário desativado.' }}</p>\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -236,13 +236,13 @@
   {
    "key": "Disabled",
    "name": "Disabled",
-   "description": "Variação **Desabilitado**. Props: `modelValue=true`, `disabled=true`, `label=\"Disabled switch\"`, `description=\"Cannot be changed.\"`.",
+   "description": "Variação **Desabilitado**. Props: `modelValue=true`, `disabled=true`, `label=\"Single sign-on\"`, `description=\"Managed by your organization.\"`.",
    "args": {
     "size": "md",
     "modelValue": true,
     "disabled": true,
-    "label": "Disabled switch",
-    "description": "Cannot be changed."
+    "label": "Single sign-on",
+    "description": "Managed by your organization."
    },
    "render": null
   },
@@ -317,10 +317,10 @@
   "size": "md"
  },
  "docs": {
-  "accessibility": "`role=\"switch\"`, Space/Enter para alternar, label visível, foco com anel de 2px, opacidade no disabled, área mínima 44×24px.",
+  "accessibility": "`role=\"switch\"`, Space/Enter para alternar, label visível, foco com anel de 2px, opacidade no disabled, área mínima de toque 44×44px.",
   "states": "Off · Hover Off · Focus Off · On · Hover On · Focus On · Pressed · Disabled Off · Disabled On.",
-  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Toggle | transform/background | 160ms | standard |\n| Hover | box-shadow/tint | 100ms | ease-out |\n| Focus ring | box-shadow | 120ms | ease-out |\n| Pressed | thumb scale | 70ms | ease-in |\n\nRespeitar `prefers-reduced-motion`.",
-  "anatomy": ""
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Toggle | thumb translateX | 200ms | ease-in-out |\n| Toggle | track background-color | 200ms | ease-out |\n| Hover | track box-shadow | 150ms | ease-out |\n| Pressed | thumb scaleX(1.08) | 100ms | ease-in-out |\n| Icon swap (`showIcon`) | opacity/scale(.8→1) | 150ms | ease-out |\n| Toggle (`motion=\"expressive\"`) | thumb translateX | 240ms | spring |",
+  "anatomy": "Root (`v-switch`) → input → track → icon → thumb → label/description. Data-test-ids: `v-switch`, `v-switch-input`, `v-switch-track`, `v-switch-thumb`, `v-switch-icon`, `v-switch-label`, `v-switch-description`."
  },
  "libCategory": "form",
  "navParent": null

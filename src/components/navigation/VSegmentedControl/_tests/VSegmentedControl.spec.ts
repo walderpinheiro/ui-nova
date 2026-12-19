@@ -127,4 +127,18 @@ describe('VSegmentedControl', () => {
     const w = mount(VSegmentedControl, { props: { ariaLabel: 'Select view mode' } })
     expect(w.get('[data-test-id="v-segmented-control"]').attributes('aria-label')).toBe('Select view mode')
   })
+
+  it('applies the neutral tone only when asked', () => {
+    expect(mount(VSegmentedControl).classes()).not.toContain('v-segmented-control--tone-neutral')
+    expect(mount(VSegmentedControl, { props: { tone: 'neutral' } }).classes()).toContain('v-segmented-control--tone-neutral')
+  })
+
+  it('shows a count after the label when the option has one', () => {
+    const w = mount(VSegmentedControl, {
+      props: { options: [{ value: 'a', label: 'A', count: 9 }, { value: 'b', label: 'B' }] },
+    })
+    const counts = w.findAll('[data-test-id="v-segmented-control-count"]')
+    expect(counts).toHaveLength(1)
+    expect(counts[0].text()).toBe('9')
+  })
 })

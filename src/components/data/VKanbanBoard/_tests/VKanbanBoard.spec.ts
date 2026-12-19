@@ -58,4 +58,12 @@ describe('VKanbanBoard', () => {
     await wrapper.get('[data-test-id="v-kanban-card"]').trigger('click')
     expect(wrapper.emitted('item-click')?.[0]?.[0]).toMatchObject({ id: 'a' })
   })
+
+  it('marks a done card and leaves the others plain', () => {
+    const cols = columns()
+    cols[1].items[0].done = true
+    const wrapper = mount(VKanbanBoard, { props: { columns: cols } })
+    expect(wrapper.findAll('.v-kanban__card--done')).toHaveLength(1)
+    expect(wrapper.findAll('.v-kanban__done-mark')).toHaveLength(1)
+  })
 })

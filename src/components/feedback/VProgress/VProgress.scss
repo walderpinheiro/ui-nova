@@ -68,20 +68,49 @@
     background: var(--v-progress-track-bg);
   }
 
+  // Em blocos: a trilha vira uma fileira de segmentos; cada um acende quando o valor chega nele.
+  &__track--segmented {
+    display: flex;
+    gap: var(--v-space-1);
+    overflow: visible;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  &__segment {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 100%;
+    border-radius: var(--v-radius-sm);
+    background: var(--v-progress-track-bg);
+    transition: background-color var(--v-motion-normal) var(--v-ease-out);
+
+    &.is-on {
+      background: var(--v-progress-fill-bg);
+    }
+  }
+
   &__value {
     position: absolute;
     top: 0;
     left: 0;
     height: 100%;
-    width: calc(var(--v-progress-value, 0) * 100%);
+    width: 100%;
     border-radius: 0;
     background: var(--v-progress-fill-bg);
-    transition: width var(--v-motion-normal) var(--v-ease-standard);
+    // O valor escala a barra (só transform, sem reflow); a trilha recorta a ponta.
+    transform: scaleX(var(--v-progress-value, 0));
+    transform-origin: left center;
+    transition:
+      transform var(--v-motion-layout) var(--v-ease-in-out),
+      background-color var(--v-motion-normal) var(--v-ease-out);
   }
 
+  // Sem valor conhecido: um trecho atravessa a trilha num ciclo calmo.
   &__value--indeterminate {
     width: 40%;
-    animation: v-progress-indeterminate-linear var(--v-motion-slow) var(--v-ease-standard) infinite;
+    transform: none;
+    animation: v-progress-indeterminate-linear var(--v-motion-ambient) var(--v-ease-in-out) infinite;
   }
 
   &__label {
@@ -131,13 +160,18 @@
   &__ring-value {
     stroke: var(--v-progress-fill-bg);
     stroke-linecap: round;
-    transition: stroke-dashoffset var(--v-motion-normal) var(--v-ease-standard);
+    transition:
+      stroke-dashoffset var(--v-motion-layout) var(--v-ease-in-out),
+      stroke var(--v-motion-normal) var(--v-ease-out);
   }
 
+  // Um quarto de arco girando. Os números são unidades do viewBox (raio 45,
+  // circunferência 282.74): 70.7 de traço, o resto de intervalo.
   &__ring-value--indeterminate {
-    stroke-dasharray: 25 75;
+    stroke-dasharray: 70.7 212.04;
     stroke-dashoffset: 0;
     animation: v-progress-indeterminate-circular var(--v-motion-spin-duration) linear infinite;
+    transform-box: view-box;
     transform-origin: center;
   }
 
@@ -189,6 +223,22 @@
   .v-progress__value--indeterminate,
   .v-progress__ring-value--indeterminate {
     animation: none;
+  }
+
+  // Parado, um trecho de 40% ou um quarto de arco pareceria progresso real.
+  // A barra ocupa a trilha toda com listras e o anel vira tracejado: lê-se
+  // "em andamento, sem valor".
+  .v-progress__value--indeterminate {
+    width: 100%;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--v-progress-fill-bg) 0 var(--v-space-2),
+      color-mix(in srgb, var(--v-progress-fill-bg) 40%, transparent) var(--v-space-2) var(--v-space-4)
+    );
+  }
+
+  .v-progress__ring-value--indeterminate {
+    stroke-dasharray: 6 8.137;
   }
 }
 

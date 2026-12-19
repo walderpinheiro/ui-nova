@@ -29,11 +29,14 @@ Default · Hover · Focus-visible · Dragging · Disabled.
 ## Motion
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Thumb hover/focus | box-shadow | 100ms | ease-out |
-| Tooltip | opacity/scale | 100ms | ease-out |
-| Drag | transform | 100ms | ease-out |
+| Thumb hover | border-color/box-shadow | 150ms | ease-out |
+| Press/Drag | thumb scale(1.08)/background | 100ms | ease-out |
+| Keyboard step | thumb position/fill size | 100ms | ease-out |
+| Tooltip in | opacity/transform | 150ms | ease-out |
+| Tooltip out | opacity/transform | 100ms | ease-in |
+| Wake (`motion="expressive"`) | bars scaleY/opacity loop | 300ms | ease-in-out |
 
-Respeitar `prefers-reduced-motion`.
+Durante o arraste, thumb e fill seguem o ponteiro sem transição. Com movimento reduzido, o rastro (wake) some.
 ## Accessibility
 `role="slider"`, `aria-valuenow`/`aria-valuetext`, `aria-orientation`, suporte a Arrow/Home/End/PageUp/PageDown, área de acerto mínima 44×44px.
 ## Anatomy

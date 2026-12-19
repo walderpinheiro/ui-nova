@@ -12,7 +12,7 @@
  "description": "Controlo deslizante para selecionar valores numéricos ou intervalos, com suporte a marcos, orientação vertical e acessibilidade por teclado.",
  "tagline": "A slider component for selecting numeric values or ranges.",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { VSlider } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VSlider :model-value=\"40\" :min=\"0\" :max=\"100\" :step=\"1\" size=\"md\" />\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -472,8 +472,8 @@
  "docs": {
   "accessibility": "`role=\"slider\"`, `aria-valuenow`/`aria-valuetext`, `aria-orientation`, suporte a Arrow/Home/End/PageUp/PageDown, área de acerto mínima 44×44px.",
   "states": "Default · Hover · Focus-visible · Dragging · Disabled.",
-  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Thumb hover/focus | box-shadow | 100ms | ease-out |\n| Tooltip | opacity/scale | 100ms | ease-out |\n| Drag | transform | 100ms | ease-out |\n\nRespeitar `prefers-reduced-motion`.",
-  "anatomy": ""
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Thumb hover | border-color/box-shadow | 150ms | ease-out |\n| Press/Drag | thumb scale(1.08)/background | 100ms | ease-out |\n| Keyboard step | thumb position/fill size | 100ms | ease-out |\n| Tooltip in | opacity/transform | 150ms | ease-out |\n| Tooltip out | opacity/transform | 100ms | ease-in |\n| Wake (`motion=\"expressive\"`) | bars scaleY/opacity loop | 300ms | ease-in-out |\n\nDurante o arraste, thumb e fill seguem o ponteiro sem transição. Com movimento reduzido, o rastro (wake) some.",
+  "anatomy": "Root (`v-slider`) → value label → track (fill, thumb(s), tooltip) → marks. Data-test-ids: `v-slider`, `v-slider-track`, `v-slider-fill`, `v-slider-thumb`, `v-slider-value`."
  },
  "libCategory": "form",
  "navParent": null

@@ -18,8 +18,8 @@ Explorador hierárquico expansível para file systems, settings, documentação 
 1. **Toggle** — chevron que expande/colapsa o nó
 2. **Node icon** — ícone do tipo (pasta, documento, engrenagem…)
 3. **Label** — texto do nó
-4. **Count badge** — pill opcional com contagem de filhos
-5. **Children** — nós aninhados com indentação (`--v-tree-indent-size`)
+4. **Count badge** — contagem opcional do nó, em texto discreto no fim da linha (sem pílula)
+5. **Children** — nós aninhados com indentação (`--v-tree-indent-size`) e conector fino de canto arredondado por nível (`--v-tree-guide`; use `transparent` para esconder a linha)
 
 ## Variants
 
@@ -31,37 +31,62 @@ Explorador hierárquico expansível para file systems, settings, documentação 
 
 ## States
 
-Collapsed · Expanded · Hover · Focus-visible · Selected · Disabled · Loading (lazy children)
+Collapsed · Expanded · Hover · Focus-visible · Pressed · Selected · Disabled · Loading (lazy children)
 
 ## Motion
 
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Expand | height/opacity/chevron | 200ms | ease-out |
-| Collapse | height/opacity/chevron | 200ms | ease-in |
-| Hover | background | 200ms | ease-out |
-| Focus | outline | 200ms | ease-out |
+| Expand (filhos entram) | opacity, transform | 220ms | ease-out |
+| Seta gira | transform | 200ms | ease-out |
+| Hover | background-color | 150ms | ease-out |
+| Press | background-color | 100ms | ease-out |
 
-Respeitar `prefers-reduced-motion`.
+Fechar um ramo é imediato, e na montagem inicial os nós não animam.
 
 ## Accessibility
 
 - `role="tree"` no container, `role="treeitem"` nos nós
 - `aria-expanded`, `aria-selected`, `aria-level`
 - Teclado: Arrow keys, Enter, Space, Home, End
-- Foco visível com `--v-tree-focus-ring-*`
+- Foco visível com anel em `--v-color-focus`; só o nó em foco entra na tabulação
 - Suporta seleção single e multiple (`aria-multiselectable`)
 
 ## Usage
 
 ```vue
-<VTreeNavigation
-  v-model:active="activeKey"
-  v-model:expanded-keys="expanded"
-  :items="treeData"
-  :multiple="false"
-  show-counts
-/>
+<script setup lang="ts">
+import { ref } from 'vue'
+import { VTreeNavigation } from 'vueui-nova-kit'
+
+const ativo = ref<string | string[]>('contrato')
+const expandidos = ref(['clientes'])
+const pastas = [
+  {
+    key: 'clientes',
+    label: 'Clientes',
+    icon: 'folder',
+    count: 2,
+    children: [
+      { key: 'contrato', label: 'Contrato Aurora.pdf', icon: 'file' },
+      { key: 'proposta', label: 'Proposta comercial.pdf', icon: 'file' },
+    ],
+  },
+  { key: 'notas', label: 'Notas fiscais', icon: 'folder', count: 14 },
+  { key: 'lixeira', label: 'Lixeira', icon: 'trash' },
+]
+</script>
+
+<template>
+  <VTreeNavigation
+    v-model:active="ativo"
+    v-model:expanded-keys="expandidos"
+    :items="pastas"
+    show-counts
+    aria-label="Arquivos"
+  />
+  <p>Selecionado: {{ ativo }}</p>
+</template>
 ```
 
 ## Uso

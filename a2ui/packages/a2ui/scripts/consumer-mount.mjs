@@ -3,7 +3,13 @@ import { JSDOM } from 'jsdom'
 import fs from 'node:fs'
 const dom = new JSDOM('<!doctype html><div id="app"></div>', { pretendToBeVisual: true })
 for (const k of ['window', 'document', 'navigator', 'HTMLElement', 'Element', 'Node', 'SVGElement', 'getComputedStyle', 'requestAnimationFrame', 'cancelAnimationFrame', 'MutationObserver', 'matchMedia'])
-  if (!(k in globalThis) || k === 'navigator') try { globalThis[k] = dom.window[k] ?? (k === 'matchMedia' ? () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) : undefined) } catch {}
+  if (!(k in globalThis) || k === 'navigator') {
+    try {
+      globalThis[k] = dom.window[k] ?? (k === 'matchMedia' ? () => ({ matches: false, addEventListener() {}, removeEventListener() {} }) : undefined)
+    } catch {
+      // jsdom não expõe todos os globais em todo ambiente.
+    }
+  }
 dom.window.matchMedia ??= globalThis.matchMedia
 const { createApp, h, nextTick } = await import('vue')
 const { createA2uiRuntime, A2uiSurface, UI_NOVA_CATALOG_ID } = await import('@vueui-nova/a2ui')

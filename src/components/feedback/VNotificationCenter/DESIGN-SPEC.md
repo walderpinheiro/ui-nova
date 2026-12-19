@@ -75,12 +75,12 @@ Conteúdo do painel hero: secção "Today" (Design file shared with you 2m ago; 
 
 | Movimento | Duração / easing (literal da imagem) | Token `--v-*` correspondente |
 |---|---|---|
-| Fade in | **120ms ease-out** | `--v-motion-fast: 100ms` (aprox.) + `--v-ease-out` (abertura do painel) |
-| Scale | **150ms ease-out** | `--v-motion-normal: 160ms` (aprox.) + `--v-ease-out` (trigger/popover) |
-| Slide up | **200ms ease-out** | Sem token exato (entre normal 160ms e slow 300ms); `transform: translateY(4px→0)` + `opacity` |
-| Item hover | **100ms ease-out** | `--v-motion-fast: 100ms` + `--v-ease-out` (`background`) |
+| Fade in | **120ms ease-out** | `--v-motion-enter: 220ms` + `--v-ease-out` (abertura do painel, `opacity`) |
+| Scale | **150ms ease-out** | `--v-motion-enter: 220ms` + `--v-ease-out` (painel, `scale(0.98→1)` a partir do canto do sino) |
+| Slide up | **200ms ease-out** | `--v-motion-enter: 220ms` + `--v-ease-out`; `transform: translateY` de 4px (vindo de cima quando o painel abre abaixo do sino) + `opacity` |
+| Item hover | **100ms ease-out** | `--v-motion-hover: 150ms` + `--v-ease-out` (`background-color`) |
 
-Regras gerais: animar apenas `transform`/`opacity` (+ `background` barato no hover); saída usa `ease-in`; `prefers-reduced-motion: reduce` desativa fade/scale/slide.
+Regras gerais: animar apenas `transform`/`opacity` (+ `background` barato no hover); saída usa `ease-in`; `prefers-reduced-motion: reduce` desativa fade/scale/slide. Na implementação a saída do painel usa `--v-motion-exit: 150ms` + `--v-ease-in`; a variante `drawer` desliza da borda direita (`--v-motion-layout: 250ms` para entrar, `--v-motion-normal: 200ms` para sair), sem fade nem escala.
 
 Exemplo SCSS (tokens `--v-*`, convenção do repo):
 

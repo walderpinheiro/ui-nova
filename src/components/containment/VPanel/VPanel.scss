@@ -13,10 +13,10 @@
   font-size: var(--v-font-size-text-medium);
   line-height: var(--v-line-height-text-medium);
   transition:
-    background var(--v-motion-fast) var(--v-ease-standard),
-    box-shadow var(--v-motion-fast) var(--v-ease-standard),
-    transform var(--v-motion-press) var(--v-ease-standard),
-    opacity var(--v-motion-fast) var(--v-ease-standard);
+    background-color var(--v-motion-hover) var(--v-ease-out),
+    border-color var(--v-motion-hover) var(--v-ease-out),
+    box-shadow var(--v-motion-hover) var(--v-ease-out),
+    opacity var(--v-motion-hover) var(--v-ease-out);
 
   &--default {
     background: var(--v-panel-surface);
@@ -30,10 +30,11 @@
     box-shadow: none;
   }
 
+  // Painel fica em repouso: borda fina e a sombra de repouso do token, nada de sombra de flutuante.
   &--elevated {
     background: var(--v-panel-surface);
-    border-color: transparent;
-    box-shadow: var(--v-shadow-md);
+    border-color: var(--v-panel-border);
+    box-shadow: var(--v-panel-shadow);
   }
 
   &--filled {
@@ -51,7 +52,8 @@
 
   &--sm {
     padding: var(--v-panel-padding-sm);
-    border-radius: var(--v-radius-8);
+    // Escala de raio acompanha o tamanho: sm 12 · md 16 · lg 20.
+    border-radius: var(--v-radius-md);
     font-size: var(--v-font-size-text-small);
     line-height: var(--v-line-height-text-small);
 
@@ -70,7 +72,7 @@
 
   &--lg {
     padding: var(--v-panel-padding-lg);
-    border-radius: var(--v-radius-lg);
+    border-radius: var(--v-radius-xl);
     font-size: var(--v-font-size-text-large);
     line-height: var(--v-line-height-text-large);
 
@@ -83,21 +85,23 @@
   &--interactive {
     cursor: pointer;
 
+    // Hover e press em tinta neutra: a cor da marca não é fundo de hover.
     &:hover {
-      background: color-mix(in srgb, var(--v-color-primary) var(--v-state-hover-mix), var(--v-panel-bg));
+      background: color-mix(in srgb, var(--v-color-text) var(--v-state-hover-mix), var(--v-panel-bg));
     }
 
     &.v-panel--filled:hover {
-      background: color-mix(in srgb, var(--v-color-primary) var(--v-state-hover-mix), var(--v-panel-filled-bg));
+      background: color-mix(in srgb, var(--v-color-text) var(--v-state-hover-mix), var(--v-panel-filled-bg));
     }
 
+    // Press: superfície grande não encolhe; responde só com o tom, mais rápido que o hover.
     &:active {
-      background: color-mix(in srgb, var(--v-color-primary) var(--v-state-pressed-mix), var(--v-panel-bg));
-      transform: scale(var(--v-state-press-scale));
+      background: color-mix(in srgb, var(--v-color-text) var(--v-state-pressed-mix), var(--v-panel-bg));
+      transition-duration: var(--v-motion-press);
     }
 
     &.v-panel--filled:active {
-      background: color-mix(in srgb, var(--v-color-primary) var(--v-state-pressed-mix), var(--v-panel-filled-bg));
+      background: color-mix(in srgb, var(--v-color-text) var(--v-state-pressed-mix), var(--v-panel-filled-bg));
     }
 
     &:focus-visible {
@@ -119,17 +123,18 @@
     margin-bottom: var(--v-panel-header-gap);
   }
 
+  // Ícone solto, sem tile tingido: quem dá a hierarquia é o título.
   &__icon {
-    @apply inline-flex items-center justify-center rounded-8 bg-primary-50 text-primary;
+    @apply inline-flex items-center justify-center;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    width: var(--v-space-8);
-    height: var(--v-space-8);
-    background: var(--v-color-primary-50);
-    color: var(--v-color-primary-text);
-    border-radius: var(--v-radius-8);
+    min-width: var(--v-space-6);
+    height: var(--v-space-6);
+    background: transparent;
+    color: var(--v-color-text-muted);
+    border-radius: var(--v-radius-sm);
     font-size: var(--v-font-size-text-small);
     font-weight: var(--v-font-weight-semibold);
   }
@@ -206,7 +211,7 @@
 .v-panel-enter-from,
 .v-panel-leave-to {
   opacity: 0;
-  transform: translateY(var(--v-space-2));
+  transform: translateY(var(--v-overlay-offset)) scale(var(--v-state-enter-scale));
 }
 
 @media (prefers-reduced-motion: reduce) {

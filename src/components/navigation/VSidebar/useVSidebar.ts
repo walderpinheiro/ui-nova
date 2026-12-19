@@ -2,6 +2,7 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } fro
 import type { VNavItemVariant } from '../VNavItem/VNavItem.types'
 import type { ResolvedVSidebarItem, VSidebarEmits, VSidebarProps } from './VSidebar.types'
 import { mountVSidebar } from './mountVSidebar'
+import { vPrefersReducedMotion } from '../../../motion/tokens'
 
 type VSidebarEmitFn = <K extends keyof VSidebarEmits>(e: K, ...args: VSidebarEmits[K]) => void
 
@@ -14,12 +15,6 @@ interface FlatEntry {
 
 /** Distance (px) kept free at the nav edges so the fade masks never cover the target. */
 const SCROLL_PAD = 28
-
-function prefersReducedMotion(): boolean {
-  return typeof window !== 'undefined' && typeof window.matchMedia === 'function'
-    ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    : false
-}
 
 export function useVSidebar(props: VSidebarProps, emit: VSidebarEmitFn) {
   const uid = useId()
@@ -96,7 +91,7 @@ export function useVSidebar(props: VSidebarProps, emit: VSidebarEmitFn) {
     if (Math.abs(delta) < 1) return
     const target = Math.max(0, nav.scrollTop + delta)
     if (typeof nav.scrollTo === 'function') {
-      nav.scrollTo({ top: target, behavior: smooth && !prefersReducedMotion() ? 'smooth' : 'auto' })
+      nav.scrollTo({ top: target, behavior: smooth && !vPrefersReducedMotion() ? 'smooth' : 'auto' })
     } else {
       nav.scrollTop = target
     }

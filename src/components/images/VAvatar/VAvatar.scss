@@ -1,9 +1,7 @@
 .v-avatar {
   @apply relative inline-flex shrink-0 border-0 bg-transparent p-0 align-middle;
   outline: none;
-  transition:
-    transform var(--v-motion-fast) var(--v-ease-out),
-    box-shadow var(--v-motion-fast) var(--v-ease-out);
+  transition: transform var(--v-motion-hover) var(--v-ease-out);
 
   &--xs {
     --v-avatar-current-size: var(--v-avatar-size-xs);
@@ -28,9 +26,9 @@
   &--interactive {
     @apply cursor-pointer;
 
-    &:hover {
-      transform: translateY(-1px) scale(1.05);
-      box-shadow: var(--v-shadow-md);
+    // Hover: um anel acompanha a forma do avatar (antes era uma sombra retangular em volta do botão).
+    &:hover .v-avatar__container {
+      box-shadow: 0 0 0 var(--v-focus-ring-width) var(--v-color-border-strong);
     }
 
     &:focus-visible {
@@ -40,6 +38,7 @@
 
     &:active {
       transform: scale(var(--v-state-press-scale));
+      transition-duration: var(--v-motion-press);
     }
   }
 
@@ -56,18 +55,26 @@
     border-radius: var(--v-radius-circle);
     background: var(--v-avatar-fallback-bg);
     box-sizing: border-box;
+    transition: box-shadow var(--v-motion-hover) var(--v-ease-out);
 
+    // Quadrado: o raio acompanha o tamanho (6px em 24px até 16px em 64px) em vez de 8px fixos.
     &--square {
-      border-radius: var(--v-radius-8);
+      border-radius: clamp(6px, calc(var(--v-avatar-current-size) * 0.26), var(--v-radius-lg));
     }
   }
 
   &--square &__container {
-    border-radius: var(--v-radius-8);
+    border-radius: clamp(6px, calc(var(--v-avatar-current-size) * 0.26), var(--v-radius-lg));
   }
 
   &__image {
     @apply block h-full w-full object-cover;
+    transition: opacity var(--v-motion-normal) var(--v-ease-out);
+
+    // Enquanto a foto baixa fica só o fundo do avatar; ao carregar, ela entra com fade.
+    &--pending {
+      opacity: 0;
+    }
   }
 
   &__initials {
@@ -91,8 +98,8 @@
   &__loader {
     @apply absolute inset-0 flex items-center justify-center rounded-full;
     background: var(--v-avatar-fallback-bg);
+    // O spinner de dentro já diz "carregando"; o fundo não pulsa junto.
     color: var(--v-color-neutral-400);
-    animation: v-avatar-pulse var(--v-motion-spin-duration) var(--v-ease-in-out) infinite;
   }
 
   &__selected-mark {
@@ -110,7 +117,8 @@
     right: 0;
     bottom: 0;
     transform: translate(15%, 15%);
-    animation: v-avatar-status-in var(--v-motion-slow) var(--v-ease-out) both;
+    // Mudança de status (online -> ocupado...) troca a cor sem piscar.
+    transition: background-color var(--v-motion-normal) var(--v-ease-out);
 
     &--sm {
       width: var(--v-avatar-status-dot-sm);
@@ -139,7 +147,6 @@
     transform: translate(20%, -20%);
     background: var(--v-color-warning-base);
     color: var(--v-color-on-primary);
-    animation: v-avatar-badge-in var(--v-motion-normal) var(--v-ease-out) both;
 
     &--sm {
       width: var(--v-avatar-badge-sm);
@@ -168,6 +175,11 @@
       margin-left: 0;
     }
 
+    // O avatar sob o cursor vem para a frente da pilha, sem levitar.
+    &:hover {
+      z-index: 1;
+    }
+
     /* Ring separates stacked avatars in both themes. */
     .v-avatar__container {
       box-shadow: 0 0 0 var(--v-focus-ring-width) var(--v-avatar-group-ring, var(--v-color-bg));
@@ -192,28 +204,6 @@
   }
 }
 
-@keyframes v-avatar-pulse {
-
-  0%,
-  100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.65;
-  }
-}
-
-@keyframes v-avatar-status-in {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
 @keyframes v-avatar-badge-in {
   from {
     opacity: 0;
@@ -229,15 +219,19 @@
 @media (prefers-reduced-motion: reduce) {
 
   .v-avatar,
+  .v-avatar__container,
+  .v-avatar__image,
   .v-avatar__loader,
   .v-avatar__status,
   .v-avatar__badge,
-  .v-avatar__selected-mark {
+  .v-avatar__selected-mark,
+  .v-avatar-group__item {
     transition: none;
     animation: none;
   }
 
-  .v-avatar--interactive:hover {
+  .v-avatar--interactive:active,
+  .v-avatar-group__item:hover {
     transform: none;
   }
 }

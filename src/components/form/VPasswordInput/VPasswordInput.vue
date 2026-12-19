@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import './VPasswordInput.scss'
 import { VIcon } from '../../primitives/VIcon'
 import { VButton } from '../VButton'
 import { useVPasswordInput } from './useVPasswordInput'
 import type { VPasswordInputProps } from './VPasswordInput.types'
+import './VPasswordInput.scss'
 
 const props = withDefaults(defineProps<VPasswordInputProps>(), {
   modelValue: '',

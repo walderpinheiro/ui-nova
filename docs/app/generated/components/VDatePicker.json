@@ -12,7 +12,7 @@
  "description": "Date picker flexível para data única ou intervalo, com calendário acessível e presets.",
  "tagline": "",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { VDatePicker } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VDatePicker size=\"md\" placeholder=\"Select date\" />\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -319,7 +319,9 @@
     "size": "md",
     "placeholder": "Select date",
     "variant": "with-icon",
-    "modelValue": "2026-01-17T03:00:00.000Z"
+    "modelValue": {
+     "$date": "2026-01-17T00:00:00"
+    }
    },
    "render": null
   },
@@ -347,8 +349,12 @@
     "template": "<VDatePicker variant=\"range\" v-model:range-value=\"range\" range />",
     "state": {
      "range": {
-      "start": "2026-01-10T03:00:00.000Z",
-      "end": "2026-01-17T03:00:00.000Z"
+      "start": {
+       "$date": "2026-01-10T00:00:00"
+      },
+      "end": {
+       "$date": "2026-01-17T00:00:00"
+      }
      }
     },
     "kinds": {
@@ -397,7 +403,9 @@
     "size": "md",
     "placeholder": "Select date",
     "clearable": true,
-    "modelValue": "2026-06-15T03:00:00.000Z",
+    "modelValue": {
+     "$date": "2026-06-15T00:00:00"
+    },
     "label": "Data"
    },
    "render": null
@@ -422,17 +430,31 @@
     "size": "md",
     "placeholder": "Select date",
     "label": "Data",
-    "min": "2026-06-05T03:00:00.000Z",
-    "max": "2026-06-25T03:00:00.000Z",
+    "min": {
+     "$date": "2026-06-05T00:00:00"
+    },
+    "max": {
+     "$date": "2026-06-25T00:00:00"
+    },
     "disabledDates": [
-     "2026-06-10T03:00:00.000Z",
-     "2026-06-11T03:00:00.000Z"
+     {
+      "$date": "2026-06-10T00:00:00"
+     },
+     {
+      "$date": "2026-06-11T00:00:00"
+     }
     ],
     "eventDates": [
-     "2026-06-15T03:00:00.000Z",
-     "2026-06-20T03:00:00.000Z"
+     {
+      "$date": "2026-06-15T00:00:00"
+     },
+     {
+      "$date": "2026-06-20T00:00:00"
+     }
     ],
-    "modelValue": "2026-06-15T03:00:00.000Z"
+    "modelValue": {
+     "$date": "2026-06-15T00:00:00"
+    }
    },
    "render": null
   },

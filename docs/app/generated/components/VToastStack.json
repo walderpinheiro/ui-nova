@@ -11,14 +11,54 @@
  "title": "ToastStack",
  "description": "Pilha de toasts ligada à fila `useVToastQueue()`. Teleporta os VToast para o `body` e empilha conforme o `placement` (cantos ou centros).",
  "tagline": "",
- "usageNotes": "Monte um `VToastStack` no layout da aplicação e chame `push` no ref (ou use a fila compartilhada) para enfileirar mensagens. Cada item some sozinho quando `duration` acaba, ou pelo botão de fechar.",
+ "usageNotes": "Monte um `VToastStack` no layout da aplicação e chame `push` no ref (ou use a fila compartilhada) para enfileirar mensagens. Cada item some sozinho quando `duration` acaba, pelo botão de fechar ou arrastando o aviso para fora. `placement` escolhe o canto ou o centro (padrão `top-right`). Com `depth`, o aviso mais novo fica nítido e os anteriores recuam, um pouco menores e mais apagados; passar o ponteiro ou focar a pilha traz todos de volta.",
  "example": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { VToastStack, VButton } from 'vueui-nova-kit'\n\nconst stack = ref<{ push: (toast: { message: string; variant?: string }) => void } | null>(null)\n</script>\n\n<template>\n  <VButton @click=\"stack?.push({ message: 'Projeto salvo.', variant: 'success' })\">\n    Mostrar toast\n  </VButton>\n  <VToastStack ref=\"stack\" placement=\"top-right\" />\n</template>",
  "returns": [],
  "demo": false,
- "props": [],
+ "props": [
+  {
+   "name": "placement",
+   "type": "VToastPlacement",
+   "expandedType": "\"top-right\" | \"top-left\" | \"bottom-right\" | \"bottom-left\" | \"top-center\" | \"bottom-center\"",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "top-right",
+     "top-left",
+     "bottom-right",
+     "bottom-left",
+     "top-center",
+     "bottom-center"
+    ]
+   },
+   "declaredIn": "src/components/feedback/VToast/VToastStack.vue",
+   "default": "\"top-right\"",
+   "defaultValue": "top-right"
+  },
+  {
+   "name": "depth",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Profundidade de campo: o aviso mais novo fica nítido e os de trás recuam, menores e desfocados.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/feedback/VToast/VToastStack.vue",
+   "default": "false",
+   "defaultValue": false
+  }
+ ],
  "events": [],
  "slots": [],
- "defaults": {},
+ "defaults": {
+  "placement": "top-right",
+  "depth": false
+ },
  "hasModel": false,
  "stories": [],
  "playgroundArgs": {},

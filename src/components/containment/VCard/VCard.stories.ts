@@ -8,7 +8,6 @@ import copyIcon from '@iconify-icons/keyline-icons/copy'
 import fileIcon from '@iconify-icons/keyline-icons/file'
 import fileTextIcon from '@iconify-icons/keyline-icons/file-text'
 import folderIcon from '@iconify-icons/keyline-icons/folder'
-import sparklesIcon from '@iconify-icons/keyline-icons/sparkles'
 import walletIcon from '@iconify-icons/keyline-icons/wallet'
 import VBadge from '../../feedback/VBadge/VBadge.vue'
 import VButton from '../../form/VButton/VButton.vue'
@@ -43,21 +42,21 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   parameters: {
-    docs: { description: { story: 'Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo. Props: `title="Alpine Pro"`, `description="A modern workspace for brig…"`.' } },
+    docs: { description: { story: 'Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo. Props: `title="Tour du Mont Blanc"`, `description="11 stages, 170 km, hut to…"`.' } },
   },
-  args: { title: 'Alpine Pro', description: 'A modern workspace for brighter ideas.' },
+  args: { title: 'Tour du Mont Blanc', description: '11 stages, 170 km, hut to hut.' },
   render: (args) => ({
     components: { VCard },
     setup: () => ({ args }),
-    template: `<VCard v-bind="args"><p>Card content goes here.</p></VCard>`,
+    template: `<VCard v-bind="args"><p>Starts in Les Houches on 12 July.</p></VCard>`,
   }),
 }
 
 export const Elevated: Story = {
   parameters: {
-    docs: { description: { story: 'Variação **Elevated**. Props: `variant="elevated"`, `title="Alpine Pro"`, `description="Robustest with shadow and d…"`.' } },
+    docs: { description: { story: 'Variação **Elevated**. Props: `variant="elevated"`, `title="Tour du Mont Blanc"`, `description="Border plus a resting shad…"`.' } },
   },
-  args: { variant: 'elevated', title: 'Alpine Pro', description: 'Robustest with shadow and depth.' },
+  args: { variant: 'elevated', title: 'Tour du Mont Blanc', description: 'Border plus a resting shadow.' },
   render: (args) => ({
     components: { VCard },
     setup: () => ({ args }),
@@ -67,9 +66,9 @@ export const Elevated: Story = {
 
 export const Outlined: Story = {
   parameters: {
-    docs: { description: { story: 'Variação **Outlined**. Props: `variant="outlined"`, `title="Alpine Pro"`, `description="Subtle border for minimal c…"`.' } },
+    docs: { description: { story: 'Variação **Outlined**. Props: `variant="outlined"`, `title="Tour du Mont Blanc"`, `description="Border only, for dense lay…"`.' } },
   },
-  args: { variant: 'outlined', title: 'Alpine Pro', description: 'Subtle border for minimal contexts.' },
+  args: { variant: 'outlined', title: 'Tour du Mont Blanc', description: 'Border only, for dense layouts.' },
   render: (args) => ({
     components: { VCard },
     setup: () => ({ args }),
@@ -79,9 +78,9 @@ export const Outlined: Story = {
 
 export const Filled: Story = {
   parameters: {
-    docs: { description: { story: 'Variação **Preenchido**. Props: `variant="filled"`, `title="Alpine Pro"`, `description="Soft background for grouped…"`.' } },
+    docs: { description: { story: 'Variação **Preenchido**. Props: `variant="filled"`, `title="Tour du Mont Blanc"`, `description="Muted background, for grou…"`.' } },
   },
-  args: { variant: 'filled', title: 'Alpine Pro', description: 'Soft background for grouped content.' },
+  args: { variant: 'filled', title: 'Tour du Mont Blanc', description: 'Muted background, for grouped content.' },
   render: (args) => ({
     components: { VCard },
     setup: () => ({ args }),
@@ -91,9 +90,9 @@ export const Filled: Story = {
 
 export const Interactive: Story = {
   parameters: {
-    docs: { description: { story: 'Variação **Interativo**. Props: `variant="interactive"`, `interactive=true`, `title="Project Alpha"`, `description="Build what’s next."`.' } },
+    docs: { description: { story: 'Variação **Interativo**. Props: `variant="interactive"`, `interactive=true`, `title="Invoice 2041"`, `description="Due Friday. Click to open."`.' } },
   },
-  args: { variant: 'interactive', interactive: true, title: 'Project Alpha', description: 'Build what\u2019s next.' },
+  args: { variant: 'interactive', interactive: true, title: 'Invoice 2041', description: 'Due Friday. Click to open.' },
   render: (args) => ({
     components: { VCard },
     setup: () => ({ args }),
@@ -118,9 +117,9 @@ export const Sizes: Story = {
 
 export const WithMedia: Story = {
   parameters: {
-    docs: { description: { story: 'Variação **Com Media**. Props: `title="Alpine Pro"`, `description="A modern workspace for brig…"`, `badge="Product"`. Slots usados: `#media`, `#avatar-group`, `#actions`.' } },
+    docs: { description: { story: 'Variação **Com Media**. Props: `title="Tour du Mont Blanc"`, `description="11 stages, 170 km, hut to…"`, `badge="Trek"`. Slots usados: `#media`, `#avatar-group`, `#actions`.' } },
   },
-  args: { title: 'Alpine Pro', description: 'A modern workspace for brighter ideas.', badge: 'Product' },
+  args: { title: 'Tour du Mont Blanc', description: '11 stages, 170 km, hut to hut.', badge: 'Trek' },
   render: (args) => ({
     components: { VCard, VButton, VIcon, VGroupAvatar },
     setup: () => ({
@@ -136,7 +135,7 @@ export const WithMedia: Story = {
     }),
     template: `
       <VCard v-bind="args" style="max-width:360px">
-        <template #media><img :src="alpineSrc" alt="Alpine Pro" /></template>
+        <template #media><img :src="alpineSrc" alt="Tour du Mont Blanc" /></template>
         <template #avatar-group>
           <VGroupAvatar :members="members" :max="3" size="sm" />
         </template>
@@ -160,7 +159,7 @@ export const MediaPlacement: Story = {
     setup: () => ({ alpineSrc, portraitSrc, V_TAG_PLUS_ICON }),
     template: `
       <div style="display:grid;gap:24px">
-        <VCard title="Top media" description="Default anatomy." badge="Product" data-test-id="docs-card-media-top" style="max-width:360px">
+        <VCard title="Top media" description="Default anatomy." badge="Trek" data-test-id="docs-card-media-top" style="max-width:360px">
           <template #media><img :src="alpineSrc" alt="Lake in the Alps" /></template>
         </VCard>
         <VCard title="Media at the end" description="Quote or summary stays on the left." media-placement="end" data-test-id="docs-card-media-end" style="max-width:720px">
@@ -220,8 +219,8 @@ export const Hero: Story = {
     }),
     template: `
       <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch">
-        <VCard title="Alpine Pro" description="A modern workspace for brighter ideas." badge="Product">
-          <template #media><img :src="alpineSrc" alt="Alpine Pro" /></template>
+        <VCard title="Tour du Mont Blanc" description="11 stages, 170 km, hut to hut." badge="Trek">
+          <template #media><img :src="alpineSrc" alt="Tour du Mont Blanc" /></template>
           <template #avatar-group>
             <VGroupAvatar :members="members" :max="3" size="sm" />
           </template>
@@ -234,14 +233,11 @@ export const Hero: Story = {
         <VCard title="Active Users" description="↑ 12% vs last month">
           <p style="margin:0;font-size:32px;font-weight:700;letter-spacing:-0.04em">12,480</p>
         </VCard>
-        <VCard
-          aria-label="Turn ideas into impact"
-          style="background:linear-gradient(160deg, var(--v-color-primary), color-mix(in srgb, var(--v-color-primary) 55%, #0f172a)); color:#fff; border-color:transparent"
-        >
-          <strong style="font-size:22px;line-height:1.25">Turn ideas into impact.</strong>
-          <p style="margin:0;color:rgba(255,255,255,.82)">Build faster with AI powered workflows.</p>
+        <VCard aria-label="Hut bookings" variant="filled">
+          <strong style="font-size:22px;line-height:1.25">3 huts still unbooked.</strong>
+          <p style="margin:0;color:var(--v-color-text-muted)">Refuge des Mottets fills up first in July.</p>
           <template #footer>
-            <VButton>Get Started</VButton>
+            <VButton>Book huts</VButton>
           </template>
         </VCard>
       </div>`,
@@ -404,8 +400,8 @@ export const FeatureSplit: Story = {
           media-placement="bottom"
           style="min-height:280px"
         >
-          <strong style="font-size:22px;line-height:1.25;letter-spacing:-0.02em">Track, plan, and manage your finances effortlessly</strong>
-          <p style="margin:0;color:var(--v-color-text-muted)">Stay on top of your goals with easy-to-use tools that help you create budgets and stick to them.</p>
+          <strong style="font-size:22px;line-height:1.25;letter-spacing:-0.02em">Set a monthly budget for each category</strong>
+          <p style="margin:0;color:var(--v-color-text-muted)">You get a notice at 80% of a budget, and the bar turns red when you pass it.</p>
           <template #media>
             <div style="display:flex;align-items:center;gap:10px;padding:20px 24px 24px">
               <span style="width:44px;height:44px;border-radius:var(--v-radius-circle);background:var(--v-color-surface);display:inline-flex;align-items:center;justify-content:center">
@@ -427,8 +423,8 @@ export const FeatureSplit: Story = {
           media-placement="bottom"
           style="min-height:280px"
         >
-          <strong style="font-size:22px;line-height:1.25;letter-spacing:-0.02em">Personalized analytics to optimize your spending</strong>
-          <p style="margin:0;color:var(--v-color-text-muted)">Gain valuable insights into your financial habits and uncover opportunities to save and invest smarter.</p>
+          <strong style="font-size:22px;line-height:1.25;letter-spacing:-0.02em">See where last month went</strong>
+          <p style="margin:0;color:var(--v-color-text-muted)">Spending is grouped by category and compared with your average of the last six months.</p>
           <template #media>
             <div style="padding:8px 24px 20px;display:grid;gap:8px">
               <div style="display:flex;justify-content:space-between;align-items:flex-end;font-size:12px;color:var(--v-color-text-muted)">
@@ -450,25 +446,24 @@ export const FeatureSplit: Story = {
 
 export const GradientCta: Story = {
   parameters: {
-    docs: { description: { story: 'Variação **Gradient Cta**. Slots usados: `#footer`.' } },
+    docs: { description: { story: 'Variação **Download CTA**: chamada centralizada em card preenchido. Slots usados: `#footer`.' } },
   },
-  name: 'Gradient CTA',
+  name: 'Download CTA',
   render: () => ({
     components: { VCard, VButton, VIcon },
-    setup: () => ({ sparklesIcon }),
+    setup: () => ({ walletIcon }),
     template: `
       <VCard
         size="lg"
         aria-label="Get the Payer Mobile App"
-        style="text-align:center;background:linear-gradient(90deg,var(--v-color-warning-soft) 0%,var(--v-color-surface) 42%,var(--v-color-primary-100) 100%);border-color:transparent;box-shadow:none"
+        variant="filled"
+        style="text-align:center"
       >
         <div style="display:grid;gap:12px;justify-items:center">
-          <span style="width:48px;height:48px;border-radius:14px;background:var(--v-color-primary);color:#fff;display:inline-flex;align-items:center;justify-content:center">
-            <VIcon :icon="sparklesIcon" size="md" />
-          </span>
+          <VIcon :icon="walletIcon" size="lg" style="color:var(--v-color-text-muted)" />
           <strong style="font-size:28px;line-height:1.2;letter-spacing:-0.03em">Get the Payer Mobile App</strong>
           <p style="margin:0;max-width:32rem;color:var(--v-color-text-muted)">
-            With this platform, you can access your account anywhere, anytime for balance and so much more
+            Check your balance, pay a bill and freeze a card from your phone.
           </p>
         </div>
         <template #footer>

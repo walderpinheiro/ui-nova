@@ -9,10 +9,10 @@
  "typesFile": "src/components/table/VFilterBar/VFilterBar.types.ts",
  "storyFile": "src/components/table/VFilterBar/VFilterBar.stories.ts",
  "title": "FilterBar",
- "description": "Conjunto de controles inline para buscar, filtrar e refinar data views: ajuda a estreitar conteúdo rapidamente com interface limpa, consistente e flexível. (Design) valores: Flexible (search, selects, date ranges, chips…), Composable (mix-and-match p/ qualquer caso), Clean & Consistent. (Visual) valores: Discoverable (filtros comuns fáceis de achar/entender), Flexible, Fast (estreita resultados em segundos).",
+ "description": "Barra de controles para buscar, filtrar e refinar uma lista ou tabela: busca, selects, período e chips removíveis dos filtros ativos, com contagem de resultados. Em largura estreita os controles quebram linha: a busca ocupa a linha inteira e os selects dividem a de baixo.",
  "tagline": "",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\nimport { VFilterBar } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VFilterBar title=\"Project Tasks\" resultsCount=243 totalCount=1284 activeCount=3 />\n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { VFilterBar } from 'vueui-nova-kit'\n\nconst busca = ref('')\nconst filtros = ref<Record<string, string>>({ status: 'todas' })\nconst chips = ref([\n  { id: 'design', label: 'Design' },\n  { id: 'prioridade', label: 'Prioridade alta' },\n])\nconst opcoes = [\n  { label: 'Todas', value: 'todas' },\n  { label: 'Em andamento', value: 'andamento' },\n  { label: 'Concluídas', value: 'concluidas' },\n]\nconst selects = [{ id: 'status', label: 'Status', value: 'todas', options: opcoes }]\n</script>\n\n<template>\n  <VFilterBar\n    v-model:search=\"busca\"\n    v-model:filters=\"filtros\"\n    v-model:chips=\"chips\"\n    :selects=\"selects\"\n    :results-count=\"24\"\n    :total-count=\"128\"\n    variant=\"chips\"\n    title=\"Tarefas do projeto\"\n  />\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -247,22 +247,22 @@
  "events": [
   {
    "name": "update:search",
-   "payload": "string",
+   "payload": "value: string",
    "description": ""
   },
   {
    "name": "update:filters",
-   "payload": "Record<string, string>",
+   "payload": "value: Record<string, string>",
    "description": ""
   },
   {
    "name": "update:dateRange",
-   "payload": "string",
+   "payload": "value: string",
    "description": ""
   },
   {
    "name": "update:chips",
-   "payload": "import('./VFilterBar.types').VFilterChip[]",
+   "payload": "value: VFilterChip[]",
    "description": ""
   },
   {
@@ -277,7 +277,7 @@
   },
   {
    "name": "chip-remove",
-   "payload": "string",
+   "payload": "id: string",
    "description": ""
   }
  ],

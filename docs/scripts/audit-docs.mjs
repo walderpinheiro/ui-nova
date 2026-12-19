@@ -63,7 +63,7 @@ for (const meta of pages) {
   if (meta.implemented && meta.kind !== 'module' && !hasPreview(meta)) noPreview.push(meta.name)
   if (meta.kind === 'module') {
     if (!(meta.example || '').trim() || !(meta.returns || []).length) noModuleUsage.push(meta.name)
-    if (meta.demo && !['gestures', 'springs', 'useAudioRecorder', 'usePointerDrag', 'useReducedMotion', 'useSpringValue', 'useTheme', 'useWarmTooltipGroup'].includes(meta.name)) {
+    if (meta.demo && !['motionTokens', 'gestures', 'springs', 'useAudioRecorder', 'usePointerDrag', 'useReducedMotion', 'useSpringValue', 'useTheme', 'useWarmTooltipGroup'].includes(meta.name)) {
       // demo flag without a known live demo
       noModuleDemo.push(meta.name)
     }

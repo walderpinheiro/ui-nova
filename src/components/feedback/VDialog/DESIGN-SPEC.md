@@ -6,6 +6,8 @@
 
 > Validação visual: surface branco, raio 16px, shadow modal `--v-shadow-xl`, overlay com blur, paddings 24px/16×24px, larguras 320/480/640px, close via `VIcon` + Keyline (`x`, 18px), z-index `--v-popover-z-index`, animação de entrada/saída e reduced motion.
 
+> Estado atual do código (depois dessa validação): o painel usa raio 20px (`--v-radius-xl`), o backdrop é um scrim chapado, sem blur, e o ícone de contexto fica solto, sem selo de fundo.
+
 ## 0) Contrato implementado
 
 - `v-model`/`modelValue` controla a abertura; `open` é alias explícito para `v-model:open`.
@@ -27,7 +29,7 @@ and important activity." com ações "Not now" + "Enable notifications".
 ## 2) Anatomia (partes, cada elemento visível na imagem)
 
 - **Container**: card central branco, fundo + borda + sombra (`background + border + shadow`).
-- **Backdrop/Overlay**: cobre a página ao fundo com blur + escurecimento; página desfocada visível atrás.
+- **Backdrop/Overlay**: cobre a página ao fundo com blur + escurecimento; página desfocada visível atrás. Na implementação atual o backdrop só escurece (`--v-color-overlay`), sem blur.
 - **Icon (optional)**: selo arredondado claro com sino (bell) no topo do exemplo hero e no diagrama de anatomia.
 - **Title**: "Turn on notifications?" / "Dialog title" — heading centralizado no exemplo, negrito.
 - **Description**: texto de apoio cinza abaixo do título ("Supporting description goes here.").
@@ -80,8 +82,9 @@ Storyboard de 3 quadros: Fade in → Idle → Fade out.
 - **Fade in**: "Backdrop fades in. Dialog scales up." Entrada = fade do overlay (opacity 0→100%) + scale do container (~0.98→1) + leve slide-up.
 - **Idle**: "Subtle elevation and presence." Repouso com sombra `xl` de modal.
 - **Fade out**: "Dialog scales down. Backdrop fades out." Saída = scale down + fade do overlay.
-- Mapeamento para tokens (DESIGN.md §10/§20): entrada usa `--v-motion-normal: 160ms` com `--v-ease-out` (ease-out = entrada); saída usa `--v-motion-fast: 100ms` a `--v-motion-normal` com `--v-ease-in` (ease-in = saída); scale dentro da faixa do pôster 0.98–1.02; fade 0–100%; animar só `transform`/`opacity`; `prefers-reduced-motion: reduce` zera durações.
-- Hover/pressed das ações: transição de `background` em `--v-motion-normal` + `transform` em `--v-motion-fast` com `--v-ease-standard: cubic-bezier(.2,.8,.2,1)`.
+- Mapeamento para tokens (DESIGN.md §10/§20): entrada usa `--v-motion-enter: 220ms` com `--v-ease-out` (ease-out = entrada); saída usa `--v-motion-exit: 150ms` com `--v-ease-in` (ease-in = saída); o painel entra de `scale(0.98)` e 4px abaixo; fade 0–100%; animar só `transform`/`opacity`; `prefers-reduced-motion: reduce` zera durações.
+- Hover/pressed das ações (`VButton`): transição de `background` em `--v-motion-hover: 150ms` e press em `--v-motion-press: 100ms`, com `--v-ease-out: cubic-bezier(.23,1,.32,1)`.
+- Diálogo que não pode ser dispensado (`persistent` ou `dismissible=false`): Escape ou clique fora fazem o painel pulsar (`scale(1.012)`) em `--v-motion-normal: 200ms` com `--v-ease-in-out`.
 
 ## 7) Acessibilidade observada
 
@@ -110,4 +113,4 @@ Checklist "Accessibility — Inclusive by design" (6 itens com check verde):
 - `dialog-action-loading`
 - `dialog-trigger-open`
 
-Tokens de design vistos na imagem (para implementação): container SM 320px / MD 480px / LG 640px; border radius 16px (`--v-radius-lg`); shadow `0 20px 60px rgba(0,0,0,0.15)` (`--v-shadow-xl`); overlay `rgba(0,0,0,0.5)` (`--v-color-overlay`); header padding 24px; content padding 24px; footer padding 16px 24px; close icon 18px; z-index 1000.
+Tokens de design vistos na imagem (para implementação): container SM 320px / MD 480px / LG 640px; border radius 16px (implementado com 20px, `--v-radius-xl`); shadow `0 20px 60px rgba(0,0,0,0.15)` (`--v-shadow-xl`); overlay `rgba(0,0,0,0.5)` (`--v-color-overlay`, hoje `rgba(24, 24, 27, 0.4)` no tema claro); header padding 24px; content padding 24px; footer padding 16px 24px; close icon 18px; z-index 1000.

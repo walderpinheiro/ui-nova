@@ -1,4 +1,4 @@
-import { computed, nextTick, onBeforeUnmount, ref, useId, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
 import { useAnchoredOverlay, type OverlaySide } from '../../_shared/useAnchoredOverlay'
 import type { VPopoverCloseReason, VPopoverEmits, VPopoverProps } from './VPopover.types'
 import { mountVPopover } from './mountVPopover'
@@ -118,6 +118,17 @@ export function useVPopover(props: VPopoverProps, emit: VPopoverEmitFn) {
     setOpen(false, reason)
   }
 
+  // O span do gatilho não tem role: leitores de tela só anunciam aria-expanded/haspopup
+  // no controle focável de dentro do slot, então os atributos são espelhados nele.
+  const syncTriggerAria = () => {
+    const control = triggerRef.value?.querySelector<HTMLElement>(focusableSelector)
+    if (!control) return
+    control.setAttribute('aria-haspopup', 'dialog')
+    control.setAttribute('aria-expanded', String(open.value))
+    if (open.value) control.setAttribute('aria-controls', panelId)
+    else control.removeAttribute('aria-controls')
+  }
+
   const focusInitialElement = async () => {
     await nextTick()
     const panel = panelRef.value
@@ -129,7 +140,12 @@ export function useVPopover(props: VPopoverProps, emit: VPopoverEmitFn) {
   const restoreFocus = () => {
     const target = previousFocus
     previousFocus = null
-    if (target && document.contains(target)) target.focus()
+    if (!target || !document.contains(target)) return
+    // Só devolve o foco se ele ainda está no painel (ou em lugar nenhum): se a pessoa
+    // já focou outra coisa, fechar o popover não pode puxar o foco de volta.
+    const active = document.activeElement
+    const focusIsFree = !active || active === document.body || panelRef.value?.contains(active)
+    if (focusIsFree) target.focus()
   }
 
   const onDocumentPointerDown = (event: PointerEvent) => {
@@ -205,14 +221,19 @@ export function useVPopover(props: VPopoverProps, emit: VPopoverEmitFn) {
   }
 
   watch(open, async (openValue) => {
+    syncTriggerAria()
     if (openValue) {
       bindGlobalListeners()
-      await focusInitialElement()
+      // Hover e focus abrem sem a pessoa pedir foco: mover o foco para o painel
+      // tiraria o cursor do campo/botão que ela está usando.
+      if (config.value.trigger === 'click') await focusInitialElement()
       return
     }
     unbindGlobalListeners()
     restoreFocus()
   })
+
+  onMounted(syncTriggerAria)
 
   onBeforeUnmount(() => {
     clearHoverTimer()

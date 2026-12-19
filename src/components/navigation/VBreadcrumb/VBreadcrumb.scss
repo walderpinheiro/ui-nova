@@ -88,17 +88,17 @@
     text-decoration: none;
     cursor: pointer;
     transition:
-      background var(--v-motion-fast) var(--v-ease-out),
-      color var(--v-motion-fast) var(--v-ease-out),
-      transform var(--v-motion-press) var(--v-ease-out);
+      background var(--v-motion-hover) var(--v-ease-out),
+      color var(--v-motion-hover) var(--v-ease-out);
 
     &:hover {
       color: var(--v-breadcrumb-item-hover-color);
       background: var(--v-breadcrumb-item-hover-bg);
     }
 
+    // Link de texto: o press só escurece o fundo (escala é para botões).
     &:active {
-      transform: scale(var(--v-state-press-scale));
+      transition-duration: var(--v-motion-press);
       background: var(--v-breadcrumb-item-pressed-bg);
     }
 
@@ -145,12 +145,15 @@
   }
 
   &__overflow-link {
-    @include v-interactive-transition;
+    // Item do menu de overflow: destaque rápido e raio concêntrico ao painel.
+    transition:
+      background var(--v-motion-fast) var(--v-ease-out),
+      color var(--v-motion-fast) var(--v-ease-out);
     display: block;
     box-sizing: border-box;
     width: 100%;
     padding: var(--v-space-2) var(--v-space-3);
-    border-radius: var(--v-radius-sm);
+    border-radius: var(--v-overlay-item-radius, var(--v-radius-sm));
     color: var(--v-breadcrumb-item-color);
     text-decoration: none;
 
@@ -160,7 +163,7 @@
     }
 
     @include v-pressed(var(--v-breadcrumb-item-pressed-bg), false);
-    @include v-focus-ring;
+    @include v-focus-ring(true);
 
     &[aria-disabled="true"] {
       opacity: var(--v-state-disabled-opacity);

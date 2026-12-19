@@ -15,7 +15,7 @@ Funções reativas exportadas por `vueui-nova-kit` e usadas pelos próprios comp
 | `usePointerDrag(elRef, opts?)` | Arraste por ponteiro com rubber band e velocidade |
 | `useWarmTooltipGroup()` | Tooltips "aquecidos": sem atraso ao trocar de item |
 | `useAudioRecorder(options?)` | Gravação de áudio via `MediaRecorder` com duração e estados |
-| `isClient()` | Utilitário SSR-safe que retorna `true` no navegador |
+| `isClient` | Constante booleana (não é função): `true` no navegador, `false` no servidor (SSR) |
 
 ## useTheme
 <Canvas of={ComposablesStories.UseThemeStory} />

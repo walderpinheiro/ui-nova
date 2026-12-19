@@ -12,7 +12,7 @@
  "description": "Seleção de intervalo start-end com calendário duplo, presets e ações Apply/Cancel.",
  "tagline": "A start-and-end date selection component for reporting, booking, and filtering workflows.",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { VDateRangePicker } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VDateRangePicker size=\"md\" placeholder=\"Select date range\" />\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -244,8 +244,12 @@
     "size": "md",
     "placeholder": "Select date range",
     "modelValue": {
-     "start": "2024-04-01T03:00:00.000Z",
-     "end": "2024-04-30T03:00:00.000Z"
+     "start": {
+      "$date": "2024-04-01T00:00:00"
+     },
+     "end": {
+      "$date": "2024-04-30T00:00:00"
+     }
     }
    },
    "render": null
@@ -270,8 +274,12 @@
     "placeholder": "Select date range",
     "variant": "compact",
     "modelValue": {
-     "start": "2024-04-01T03:00:00.000Z",
-     "end": "2024-04-30T03:00:00.000Z"
+     "start": {
+      "$date": "2024-04-01T00:00:00"
+     },
+     "end": {
+      "$date": "2024-04-30T00:00:00"
+     }
     }
    },
    "render": null
@@ -286,8 +294,12 @@
     "variant": "with-time",
     "enableTime": true,
     "modelValue": {
-     "start": "2024-04-01T13:00:00.000Z",
-     "end": "2024-04-05T21:00:00.000Z"
+     "start": {
+      "$date": "2024-04-01T10:00:00"
+     },
+     "end": {
+      "$date": "2024-04-05T18:00:00"
+     }
     }
    },
    "render": null
@@ -331,10 +343,16 @@
     "size": "md",
     "placeholder": "Select date range",
     "label": "Período",
-    "min": "2026-06-05T03:00:00.000Z",
-    "max": "2026-06-25T03:00:00.000Z",
+    "min": {
+     "$date": "2026-06-05T00:00:00"
+    },
+    "max": {
+     "$date": "2026-06-25T00:00:00"
+    },
     "disabledDates": [
-     "2026-06-10T03:00:00.000Z"
+     {
+      "$date": "2026-06-10T00:00:00"
+     }
     ]
    },
    "render": null
@@ -356,12 +374,16 @@
   "size": "md",
   "placeholder": "Select date range",
   "modelValue": {
-   "start": "2024-04-01T03:00:00.000Z",
-   "end": "2024-04-30T03:00:00.000Z"
+   "start": {
+    "$date": "2024-04-01T00:00:00"
+   },
+   "end": {
+    "$date": "2024-04-30T00:00:00"
+   }
   }
  },
  "docs": {
-  "accessibility": "1. **Keyboard range selection (Tab, Arrow keys, Enter)** — fluxo completo por teclado: abrir, navegar dias, confirmar.\n2. **Announces selected date range to screen readers** — start/end anunciados via `aria-live` a cada mudança e no Apply.\n3. **Logical focus order (input → calendar → actions)** — foco segue campo → calendário → presets → Cancel → Apply.\n4. **Clear and descriptive labels** — `label` + placeholder `Select date range`; ícone decorativo com `aria-hidden`.\n5. **Disabled dates are properly announced** — dias indisponíveis com `aria-disabled=\"true\"` e anúncio \"indisponível\".\n6. **Meets WCAG 2.1 AA contrast requirements** — texto, dias selecionados (branco sobre `#6366F1`) e labels dentro do mínimo AA.",
+  "accessibility": "1. **Keyboard range selection (Tab, Arrow keys, Enter)** — fluxo completo por teclado: abrir, navegar dias, confirmar.\n2. **Announces selected date range to screen readers** — start/end anunciados via `aria-live` a cada mudança e no Apply.\n3. **Logical focus order (input → calendar → actions)** — foco segue campo → calendário → presets → Cancel → Apply.\n4. **Clear and descriptive labels** — `label` + placeholder `Select date range`; ícone decorativo com `aria-hidden`.\n5. **Disabled dates are properly announced** — dias indisponíveis com `aria-disabled=\"true\"` e anúncio \"indisponível\".\n6. **Meets WCAG 2.1 AA contrast requirements** — texto, dias selecionados (`--v-color-on-primary` sobre `--v-color-primary`, `#27272a`) e labels dentro do mínimo AA.",
   "states": "",
   "motion": "",
   "anatomy": ""

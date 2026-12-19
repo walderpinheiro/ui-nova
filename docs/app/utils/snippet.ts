@@ -1,6 +1,9 @@
+import { dateLiteral, isTaggedDate, tagDates } from '~/utils/dates'
+
 const kebab = (s: string) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase()
 
 function jsLiteral(v: unknown, indent = ''): string {
+  if (v instanceof Date || isTaggedDate(v)) return dateLiteral(v)
   if (typeof v === 'string') return `'${v.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`
   if (v === null || typeof v !== 'object') return String(v)
   const next = indent + '  '
@@ -39,7 +42,7 @@ export function buildSnippet(opts: {
       modelDecl = `const value = ref(${jsLiteral(v)})`
       continue
     }
-    if (JSON.stringify(v) === JSON.stringify(defaults[k])) continue
+    if (JSON.stringify(tagDates(v)) === JSON.stringify(tagDates(defaults[k]))) continue
     const attr = kebab(k)
     if (typeof v === 'string') attrs.push(`${attr}="${v.replace(/"/g, '&quot;')}"`)
     else if (v === true) attrs.push(attr)

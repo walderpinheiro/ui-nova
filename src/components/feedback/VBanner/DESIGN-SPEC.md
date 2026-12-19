@@ -83,9 +83,9 @@ Todas as variantes de cartão exibem botão `×` de dispensa.
 
 | Movimento | Duração / easing (literal da imagem) | Token `--v-*` correspondente |
 |---|---|---|
-| Fade in | Entrada por opacidade (aparecimento) | `--v-motion-normal: 160ms` + `--v-ease-out` (entrada) |
-| Slide in | Entrada por deslizamento subtil | `--v-motion-normal: 160ms` + `--v-ease-out` (`transform`/`opacity`) |
-| Fade out | Saída por opacidade (dispensa) | `--v-motion-fast: 100ms` + `--v-ease-in` (saída) |
+| Fade in | Entrada por opacidade (aparecimento) | `--v-motion-enter: 220ms` + `--v-ease-out` (entrada) |
+| Slide in | Entrada por deslizamento subtil | `--v-motion-enter: 220ms` + `--v-ease-out` (`transform`/`opacity`, 4px) |
+| Fade out | Saída por opacidade (dispensa) | `--v-motion-exit: 150ms` + `--v-ease-in` (saída, `opacity` e `transform`) |
 
 Regras gerais: animar apenas `transform`/`opacity`; saída usa `ease-in`; `prefers-reduced-motion: reduce` desativa slide/fade (dispensa instantânea).
 

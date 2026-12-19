@@ -12,7 +12,7 @@
  "description": "Explorador hierárquico expansível para file systems, settings, documentação e qualquer conteúdo nested.",
  "tagline": "",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\nimport { VTreeNavigation } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VTreeNavigation size=\"md\" variant=\"file\" showCounts active=\"vueui-nova\" />\n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { VTreeNavigation } from 'vueui-nova-kit'\n\nconst ativo = ref<string | string[]>('contrato')\nconst expandidos = ref(['clientes'])\nconst pastas = [\n  {\n    key: 'clientes',\n    label: 'Clientes',\n    icon: 'folder',\n    count: 2,\n    children: [\n      { key: 'contrato', label: 'Contrato Aurora.pdf', icon: 'file' },\n      { key: 'proposta', label: 'Proposta comercial.pdf', icon: 'file' },\n    ],\n  },\n  { key: 'notas', label: 'Notas fiscais', icon: 'folder', count: 14 },\n  { key: 'lixeira', label: 'Lixeira', icon: 'trash' },\n]\n</script>\n\n<template>\n  <VTreeNavigation\n    v-model:active=\"ativo\"\n    v-model:expanded-keys=\"expandidos\"\n    :items=\"pastas\"\n    show-counts\n    aria-label=\"Arquivos\"\n  />\n  <p>Selecionado: {{ ativo }}</p>\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -1030,10 +1030,10 @@
   "active": "vueui-nova"
  },
  "docs": {
-  "accessibility": "- `role=\"tree\"` no container, `role=\"treeitem\"` nos nós\n- `aria-expanded`, `aria-selected`, `aria-level`\n- Teclado: Arrow keys, Enter, Space, Home, End\n- Foco visível com `--v-tree-focus-ring-*`\n- Suporta seleção single e multiple (`aria-multiselectable`)",
-  "states": "Collapsed · Expanded · Hover · Focus-visible · Selected · Disabled · Loading (lazy children)",
-  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Expand | height/opacity/chevron | 200ms | ease-out |\n| Collapse | height/opacity/chevron | 200ms | ease-in |\n| Hover | background | 200ms | ease-out |\n| Focus | outline | 200ms | ease-out |\n\nRespeitar `prefers-reduced-motion`.",
-  "anatomy": "1. **Toggle** — chevron que expande/colapsa o nó\n2. **Node icon** — ícone do tipo (pasta, documento, engrenagem…)\n3. **Label** — texto do nó\n4. **Count badge** — pill opcional com contagem de filhos\n5. **Children** — nós aninhados com indentação (`--v-tree-indent-size`)"
+  "accessibility": "- `role=\"tree\"` no container, `role=\"treeitem\"` nos nós\n- `aria-expanded`, `aria-selected`, `aria-level`\n- Teclado: Arrow keys, Enter, Space, Home, End\n- Foco visível com anel em `--v-color-focus`; só o nó em foco entra na tabulação\n- Suporta seleção single e multiple (`aria-multiselectable`)",
+  "states": "Collapsed · Expanded · Hover · Focus-visible · Pressed · Selected · Disabled · Loading (lazy children)",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Expand (filhos entram) | opacity, transform | 220ms | ease-out |\n| Seta gira | transform | 200ms | ease-out |\n| Hover | background-color | 150ms | ease-out |\n| Press | background-color | 100ms | ease-out |\n\nFechar um ramo é imediato, e na montagem inicial os nós não animam.",
+  "anatomy": "1. **Toggle** — chevron que expande/colapsa o nó\n2. **Node icon** — ícone do tipo (pasta, documento, engrenagem…)\n3. **Label** — texto do nó\n4. **Count badge** — contagem opcional do nó, em texto discreto no fim da linha (sem pílula)\n5. **Children** — nós aninhados com indentação (`--v-tree-indent-size`) e conector fino de canto arredondado por nível (`--v-tree-guide`; use `transparent` para esconder a linha)"
  },
  "libCategory": "navigation",
  "navParent": null

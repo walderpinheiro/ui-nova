@@ -25,16 +25,13 @@ Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variaç�
 ## Props
 <Controls />
 ## States
-Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.
+Default · Compact · Sem ilustração (`showIllustration=false`) · Disabled (esmaecido, sem interação) · Loading (`aria-busy`, spinner abaixo do conteúdo e ação desabilitada).
 ## Motion
-| Trigger | Property | Duration | Easing |
-|---|---|---:|---|
-| Hover | background/transform | 100ms | standard |
-| Focus | outline/box-shadow | 100ms | standard |
-| Enter/Exit | opacity/transform | 160ms | standard |
-
-Respeitar `prefers-reduced-motion`.
+Sem animação própria.
 ## Accessibility
-Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.
+- A raiz tem `role="region"` e aceita `ariaLabel`; `loading` expõe `aria-busy` e `disabled` expõe `aria-disabled`.
+- O título é um heading (`h2` por padrão; `headingLevel` aceita 2, 3 ou 4) e a descrição é um `<p>`.
+- A ilustração tem `aria-hidden="true"`: a informação está no título e na descrição.
+- A ação padrão é um `VButton` nativo, desabilitado em `disabled` e `loading`.
 ## Anatomy
-Root → optional leading visual → content/slot → optional actions/feedback.
+Root → ilustração opcional (ícone da variante ou slot `illustration`) → título → descrição → ação → spinner em loading.

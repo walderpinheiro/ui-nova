@@ -1,17 +1,9 @@
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
-import type { VFilterBarProps, VFilterChip, VFilterChipSeverity } from './VFilterBar.types'
+import type { VFilterBarEmits, VFilterBarProps, VFilterChipSeverity } from './VFilterBar.types'
 import type { VBadgeVariant } from '../../feedback/VBadge/VBadge.types'
 import { mountVFilterBar } from './mountVFilterBar'
 
-type VFilterBarEmit = {
-  (event: 'update:search', payload: string): void
-  (event: 'update:filters', payload: Record<string, string>): void
-  (event: 'update:dateRange', payload: string): void
-  (event: 'update:chips', payload: VFilterChip[]): void
-  (event: 'change'): void
-  (event: 'clear'): void
-  (event: 'chip-remove', payload: string): void
-}
+type VFilterBarEmit = <K extends keyof VFilterBarEmits>(event: K, ...args: VFilterBarEmits[K]) => void
 
 function chipBadgeVariant(severity?: VFilterChipSeverity): VBadgeVariant {
   switch (severity) {

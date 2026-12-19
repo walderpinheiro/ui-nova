@@ -12,7 +12,7 @@
  "description": "Caixa de verificação para escolhas booleanas e multisseleção, com estados checked, unchecked e indeterminate.",
  "tagline": "A checkbox component for boolean choices and multi-select interfaces.",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { VCheckbox } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VCheckbox size=\"md\" label=\"Product updates\" :model-value=\"false\" />\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -632,8 +632,8 @@
  "docs": {
   "accessibility": "Label associado via `<label>`, `aria-checked=\"mixed\"` no indeterminate, Space para alternar, foco visível, área mínima 44×44px, `aria-invalid` no erro.",
   "states": "Default · Hover · Focus-visible · Pressed · Checked · Indeterminate · Disabled · Error.",
-  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Check icon | opacity/scale | 100ms | ease-out |\n| Hover background | background-color | 100ms | ease-out |\n| Focus ring | box-shadow | 100ms | ease-out |\n\nRespeitar `prefers-reduced-motion`.",
-  "anatomy": ""
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Check icon | opacity/scale(.85→1) | 150ms | ease-out |\n| Hover | background-color/border-color | 150ms | ease-out |\n| Press | scale(.96) | 100ms | ease-out |\n| Error message | opacity/translateY | 200ms | ease-out |\n| Check (`motion=\"expressive\"`) | fill/tick/label via JS | ~200ms | spring |",
+  "anatomy": "Root (`v-checkbox`) → input nativo → box → icon → label/description → helper/error. Data-test-ids: `v-checkbox`, `v-checkbox-input`, `v-checkbox-box`, `v-checkbox-icon`, `v-checkbox-label`, `v-checkbox-description`, `v-checkbox-helper`, `v-checkbox-terms-link`."
  },
  "libCategory": "form",
  "navParent": null

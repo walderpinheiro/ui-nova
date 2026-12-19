@@ -7,7 +7,7 @@ import * as RadiusStories from './Radius.stories';
 
 **Categoria:** Foundations
 
-Tokens de canto arredondado. Toda forma na lib passa por `--v-radius-*` ou aliases de componente (`--v-chip-radius`, `--v-card-radius`).
+Tokens de canto arredondado. As formas da lib passam por `--v-radius-*` ou por tokens de componente (`--v-card-radius`, `--v-panel-radius`, `--v-overlay-radius`).
 
 ## 1. Classes funcionais
 
@@ -23,11 +23,11 @@ Escala sm→lg, comparação **circle vs pill**, e uso real em `VTag`, `VCard` e
 
 ## 3. Como customizar
 
-Altere tokens base; componentes que derivam (`--v-chip-radius`, `--v-tabs-pill-radius`) herdam automaticamente se apontarem para `--v-radius-pill`.
+Altere tokens base: tags e abas pill leem `var(--v-radius-pill)` direto e acompanham a mudança. Os tokens de componente (`--v-chip-radius`, `--v-tabs-pill-radius`, `--v-card-radius`, `--v-panel-radius`) são emitidos com valor fixo, não como `var()` do token base; sobrescreva-os também quando precisar.
 
 <Canvas of={RadiusStories.Customize} />
 
-**Regra:** retângulos largos → `--v-radius-pill`. Quadrados → `--v-radius-circle`. Cards/panels → `--v-radius-md` ou `--v-card-radius`.
+**Regra:** retângulos largos → `--v-radius-pill`. Quadrados → `--v-radius-circle`. Cards e panels → `--v-card-radius` e `--v-panel-radius` (16px). Menus e popovers → `--v-overlay-radius` e `--v-popover-radius` (14px), com itens em `--v-overlay-item-radius` (8px) e respiro `--v-overlay-inset` (6px): raio de fora = raio do item + respiro.
 
 ## 4. Tokens (busca)
 

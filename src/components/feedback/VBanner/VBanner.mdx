@@ -13,16 +13,16 @@ Faixa de aviso **da página ou do app**: ocupa a largura toda no topo, sem canto
 
 <Canvas of={VBannerStories.Default} />
 
-O banner comunica informação sem bloquear o fluxo. `info` e `neutral` anunciam com `role="status"`; `warning` e `error` usam `role="alert"`. O estado controlado usa `v-model` e o fechamento emite `update:modelValue` e `close`.
+O banner comunica informação sem bloquear o fluxo. `info`, `success` e `neutral` anunciam com `role="status"`; `warning` e `error` usam `role="alert"`. O estado controlado usa `v-model` e o fechamento emite `update:modelValue` e `close`.
 
 ## Anatomy
 
 - **Icon** — glifo de 16px na cor da variante: `info`, `circle-check`, `triangle-alert`, `circle-alert` e `megaphone` (neutral, anúncio de produto); substituível pelo slot `icon`.
 - **Title** — título curto, via `title` ou slot `title`.
 - **Description** — contexto opcional, via `description` ou slot `description`.
-- **Action(s)** — conteúdo interativo no slot `action`.
+- **Action(s)** — conteúdo interativo no slot `action`. Quando texto e ações não cabem lado a lado, as ações descem para a linha de baixo.
 - **Dismiss** — botão de fechar opcional (ícone `x`).
-- **Container** — fundo `*-soft` da variante e uma linha inferior; sem raio e sem sombra. Alturas: `sm` 36px, `md` 44px, `lg` 52px.
+- **Container** — fundo `*-soft` da variante e uma linha inferior; sem raio e sem sombra. Alturas mínimas: `sm` 36px, `md` 44px, `lg` 52px.
 
 ## Variants and sizes
 
@@ -66,11 +66,11 @@ O banner comunica informação sem bloquear o fluxo. `info` e `neutral` anunciam
 
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Entrada | `opacity`, `transform` | `--v-motion-normal` | `--v-ease-out` |
-| Dismiss | `opacity`, `transform` | `--v-motion-fast` | `--v-ease-in` |
-| Hover / press do dismiss | `background`, `color`, `transform` | `--v-motion-fast` / `--v-motion-press` | `--v-ease-out` |
-
-`prefers-reduced-motion: reduce` remove transições, animações e deslocamento.
+| Entrada (banner ou placeholder) | opacidade, translateY | `220ms` | `ease-out` |
+| Dismiss | opacidade, translateY | `150ms` | `ease-in` |
+| Troca de variante | fundo, borda | `200ms` | `ease-out` |
+| Hover no dismiss | fundo (do `VButton`) | `150ms` | `ease-out` |
+| Loading | rotação do spinner | `700ms` | `linear` |
 
 ## Accessibility
 

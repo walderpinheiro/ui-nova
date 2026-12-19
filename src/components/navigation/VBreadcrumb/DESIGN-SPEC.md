@@ -63,9 +63,9 @@ Fileira States (6 pills "Home > Projects"):
 - **Default** — texto muted, fundo transparente.
 - **Hover** — fundo tintado (pill cinza-azulada) + cursor pointer; cursor
   customizado visível no pôster.
-- **Focus** — anel/borda azul 2px + texto azul (`:focus-visible`).
+- **Focus** — anel de foco 2px (`--v-color-focus`) + texto na cor primária, que hoje é tinta escura (`:focus-visible`).
 - **Pressed** — fundo mais escuro (pill cinza).
-- **Current page** — texto azul (link ativo), não-clicável.
+- **Current page** — texto na cor padrão em semibold (no pôster era azul), não-clicável.
 - **Disabled** — texto apagado (opacidade reduzida), sem interação.
 - Sem estado `loading` (navegação é síncrona; skeleton não se aplica).
 
@@ -84,13 +84,15 @@ Fileira States (6 pills "Home > Projects"):
 Painel Motion: "Smooth and subtle by default." / "Fades and slides with
 150ms ease-out." Diagrama: pill ">" → abre dropdown com linhas → volta a ">".
 
-- Abertura do overflow: fade (`0–100%`) + slide (4–24px) em **150ms ease-out**
-  → mapear para `var(--v-motion-normal) (160ms)` + `var(--v-ease-out)`
-  (150ms não existe como token; usar `normal` e documentar).
-- Hover/focus dos itens: transição de `background-color`/`color` em
-  `var(--v-motion-fast) (100ms) var(--v-ease-out)`.
-- Pressed: `transform: scale(0.98)` (faixa 0.98–1.02 do DESIGN.md §10).
-- `prefers-reduced-motion`: sem fade/slide (abertura instantânea).
+- Abertura do overflow: o painel é o do `VDropdownMenu`: fade + deslocamento de
+  4px + escala a partir de 0.98 em `var(--v-overlay-motion-open) (180ms)` +
+  `var(--v-ease-out)`; fecha em `var(--v-overlay-motion-close) (120ms)` +
+  `var(--v-ease-in)`.
+- Hover/focus dos itens: transição de `background`/`color` em
+  `var(--v-motion-hover) (150ms) var(--v-ease-out)`.
+- Pressed: só escurece o fundo, em `var(--v-motion-press) (100ms)`; não há
+  escala (escala fica para botões).
+- `prefers-reduced-motion`: sem transição (troca instantânea).
 
 ## 7) Acessibilidade observada
 

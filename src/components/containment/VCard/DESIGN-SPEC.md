@@ -69,15 +69,17 @@ Padding de referência: `Padding (MD) 24px`; `Gap (content) 12px`.
 | Disabled | Opacidade reduzida, sem interação ("Reduced opacity and no interaction") |
 | (Skeleton/loading implícito) | Blocos de skeleton nos cartões de Sizes (carregamento) |
 
+Implementação atual: o hover não levanta o cartão (a borda escurece e, no cartão acionável, a sombra sobe um degrau) e o pressed não reduz a escala (a sombra recolhe e a borda firma). Selected usa borda primary com fundo neutro e o check entra com fade e escala em 200ms.
+
 ## 5) Micro-interações
 
 | Interação | Comportamento |
 |---|---|
-| Hover (interactive) | Sombra aumenta e cartão eleva-se (150ms ease-out); cursor pointer |
-| Click (interactive) | Navega/dispara ação do cartão; feedback press (escala 0.98, 100ms); `:active { transform: scale(0.98) }` |
+| Hover (interactive) | A borda escurece e a sombra sobe um degrau, sem deslocar o cartão (150ms ease-out); cursor pointer |
+| Click (interactive) | Navega/dispara ação do cartão; feedback press sem escala: em `:active` a sombra recolhe e a borda firma (100ms) |
 | Focus / Tab | Anel de foco de 2px visível; `:focus-visible`; Tab alcança o cartão interativo e os controlos internos (botão `→`, `…`, "Get Started") |
 | Teclado Enter / Space | Ativa o cartão interativo focado (semântica de botão/link; `role` adequado) |
-| Pressed | Escala reduzida enquanto pressionado, retorno ao largar |
+| Pressed | Sombra recolhida e borda mais forte enquanto pressionado, retorno ao largar |
 | Selected | Click (em contexto de seleção) alterna o estado com check `✓`; exposto via `aria-selected`/`aria-pressed` |
 | Disabled | Sem ação de pointer/teclado; `aria-disabled="true"` |
 | Botão interno (`→`, `…`, "Get Started") | Click propaga conforme composição (ação interna vs. ação do cartão); `…` abre menu de contexto |
@@ -87,12 +89,12 @@ Padding de referência: `Padding (MD) 24px`; `Gap (content) 12px`.
 
 | Movimento | Duração / easing (literal da imagem) | Token `--v-*` correspondente |
 |---|---|---|
-| Default → Hover (shadow increases and lifts) | **150ms ease-out** | `--v-motion-normal` (150ms standard) + `--v-ease-out`; sombra `0 4px 24px → 0 8px 32px rgba(16,24,40,…)` |
-| Hover → Pressed (slight scale down 0.98) | **100ms ease-out** | `--v-motion-fast: 100ms` + `--v-ease-out`; `transform: scale(0.98)` |
-| Focus (focus ring appears) | **150ms ease-out** | `--v-motion-normal` + `--v-ease-out` (anel via `outline`/`box-shadow`) |
+| Default → Hover (shadow increases and lifts) | **150ms ease-out** | `--v-motion-hover` (150ms) + `--v-ease-out`; no repo o cartão não levanta: muda `border-color` e a sombra vai de `--v-card-shadow` a `--v-shadow-sm` |
+| Hover → Pressed (slight scale down 0.98) | **100ms ease-out** | `--v-motion-press: 100ms` + `--v-ease-out`; no repo não há `transform: scale`: a sombra volta a `--v-card-shadow` e a borda passa a `--v-color-border-strong` |
+| Focus (focus ring appears) | **150ms ease-out** | Anel via `outline`, sem transição no repo (aparece de imediato) |
 
 Tokens da página confirmam: `Transition duration 150ms (standard)` e `Elevation (hover) 0 8px 32px rgba(16, 24, 40, 0.12)`.
-Regras gerais: motion apenas em `transform`/`opacity`/`box-shadow`; `prefers-reduced-motion: reduce` desativa lift/escala (mudança instantânea de estado).
+Regras gerais: o cartão anima `box-shadow`, `border-color` e `background-color`; `transform`/`opacity` ficam para o check de seleção, o flip (`motion="expressive"`, 300ms ease-in-out) e o pulso do refine frame (1600ms ease-in-out). `prefers-reduced-motion: reduce` desliga transições e animações (mudança instantânea de estado).
 
 Exemplo SCSS (tokens `--v-*`, convenção do repo):
 
@@ -102,18 +104,23 @@ Exemplo SCSS (tokens `--v-*`, convenção do repo):
   border: 1px solid var(--v-color-border);
   border-radius: 16px; // lg
   padding: 24px;
-  box-shadow: 0 4px 24px rgba(16, 24, 40, 0.08);
+  box-shadow: var(--v-card-shadow); // 0 1px 2px rgba(16, 24, 40, 0.04)
   transition:
-    box-shadow 150ms var(--v-ease-out),
-    transform 100ms var(--v-ease-out);
+    box-shadow var(--v-motion-hover) var(--v-ease-out),
+    border-color var(--v-motion-hover) var(--v-ease-out),
+    background-color var(--v-motion-hover) var(--v-ease-out);
 
-  &--interactive:hover { box-shadow: 0 8px 32px rgba(16, 24, 40, 0.12); }
-  &--interactive:active { transform: scale(0.98); }
+  &--interactive:hover { box-shadow: var(--v-shadow-sm); border-color: var(--v-color-neutral-300); }
+  &--interactive:active {
+    box-shadow: var(--v-card-shadow);
+    border-color: var(--v-color-border-strong);
+    transition-duration: var(--v-motion-press);
+  }
   &--interactive:focus-visible {
     outline: 2px solid var(--v-color-focus);
     outline-offset: 2px;
   }
-  &--selected { border-color: var(--v-color-primary); }
+  &--selected { border-color: var(--v-color-primary); background: var(--v-color-neutral-100); }
   &:disabled, &--disabled { opacity: 0.5; pointer-events: none; }
 
   @media (prefers-reduced-motion: reduce) { transition: none; }
@@ -161,7 +168,7 @@ Exemplo SCSS (tokens `--v-*`, convenção do repo):
 | Transition duration | `150ms (standard)` |
 | Elevation (hover) | `0 8px 32px rgba(16, 24, 40, 0.12)` |
 
-No repo equivalem a `--v-color-surface/border/primary/focus`, `--v-radius-lg`, `--v-space-*`, `--v-font-size-*/--v-font-weight-*`, `--v-shadow-*`, `--v-motion-normal/fast`, `--v-ease-out`.
+No repo equivalem a `--v-color-surface/border/primary/focus`, `--v-radius-lg`, `--v-space-*`, `--v-font-size-*/--v-font-weight-*`, `--v-shadow-*`, `--v-motion-hover/press`, `--v-ease-out`. As sombras do repo são mais baixas que as do poster: repouso `--v-card-shadow: 0 1px 2px rgba(16, 24, 40, 0.04)` e hover `--v-shadow-sm`, sem a elevação `0 8px 32px`.
 
 ## Uso Vue (transcrição literal do card "Code — Simple and flexible to use in Vue")
 

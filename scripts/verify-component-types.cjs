@@ -8,8 +8,6 @@ const path = require('path')
 const root = path.resolve(__dirname, '..')
 const indexTs = path.join(root, 'src/index.ts')
 const indexDts = path.join(root, 'dist/index.d.ts')
-const componentsDist = path.join(root, 'dist/components')
-
 function walkFiles(dir, matcher) {
   const results = []
   if (!fs.existsSync(dir)) return results
@@ -43,7 +41,6 @@ const missingComponents = componentExports.filter((name) => {
 
 const missingProps = componentExports.filter((name) => {
   const propsType = `${name}Props`
-  const typesFile = path.join(componentsDist, '**', `${name}.types.d.ts`)
   const foundTypesFile = allDts.find((file) => file.endsWith(`${name}.types.d.ts`))
   if (foundTypesFile) {
     return !fs.readFileSync(foundTypesFile, 'utf8').includes(propsType)

@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import './VSheet.scss'
 import xIcon from '@iconify-icons/keyline-icons/x'
 import { VIcon } from '../../primitives/VIcon'
 import { VButton } from '../../form/VButton'
 import VSpinner from '../../feedback/VSpinner/VSpinner.vue'
 import { useVSheet } from './useVSheet'
 import type { VSheetEmits, VSheetProps } from './VSheet.types'
+import './VSheet.scss'
 
 const props = withDefaults(defineProps<VSheetProps>(), {
   open: undefined,

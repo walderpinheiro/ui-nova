@@ -3,7 +3,7 @@
   width: 100%;
   gap: var(--v-cardgrid-gap, var(--v-space-6));
   grid-template-columns: repeat(var(--v-cardgrid-cols, 3), minmax(0, 1fr));
-  transition: gap var(--v-motion-normal) var(--v-ease-standard);
+  transition: gap var(--v-motion-layout) var(--v-ease-in-out);
 
   > * {
     min-width: 0;
@@ -20,15 +20,21 @@
     }
   }
 
-  > * > * {
-    transition:
-      transform var(--v-motion-normal) var(--v-ease-standard),
-      opacity var(--v-motion-normal) var(--v-ease-standard);
-  }
-
   @media (prefers-reduced-motion: reduce) {
-    > * > * {
-      transition: none;
-    }
+    transition: none;
+  }
+}
+
+// Reordenar/filtrar: movimento em tela no token de layout. Especificidade zero
+// (:where) para não sobrepor a transição própria do card (hover/press).
+:where(.v-cardgrid) > * > * {
+  transition:
+    transform var(--v-motion-layout) var(--v-ease-in-out),
+    opacity var(--v-motion-normal) var(--v-ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.v-cardgrid) > * > * {
+    transition: none;
   }
 }

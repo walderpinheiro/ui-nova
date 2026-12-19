@@ -25,11 +25,15 @@
     }
   }
 
+  // A linha quebra: em tela estreita "itens por página" e a contagem descem para baixo dos botões
+  // em vez de sair pela lateral do cartão.
   &__toolbar {
-    display: inline-flex;
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: var(--v-space-4);
+    gap: var(--v-space-3) var(--v-space-4);
     width: 100%;
+    min-width: 0;
 
     &--with-meta {
       justify-content: space-between;
@@ -38,7 +42,8 @@
 
   &__meta {
     display: inline-flex;
-    flex-shrink: 0;
+    min-width: 0;
+    max-width: 100%;
     flex-wrap: wrap;
     align-items: center;
     justify-content: flex-end;
@@ -74,12 +79,15 @@
   &__controls {
     position: relative;
     display: inline-flex;
-    flex-shrink: 0;
+    // Cabe no pai: se as páginas não couberem, o grupo rola de lado em vez de sair do cartão.
+    min-width: 0;
+    max-width: 100%;
     align-items: stretch;
-    overflow: hidden;
+    overflow: auto hidden;
+    scrollbar-width: none;
     background: var(--v-color-surface);
     border: var(--v-border-width) solid var(--v-color-border);
-    border-radius: var(--v-radius-sm);
+    border-radius: var(--v-radius-md);
 
     &--loading {
       opacity: var(--v-state-loading-opacity);
@@ -115,23 +123,25 @@
     font-family: var(--v-font-family-sans);
     font-variant-numeric: tabular-nums;
     cursor: pointer;
+    // Hover/cor em --v-motion-hover; o press só escurece o fundo. As células são coladas
+    // (grupo com divisórias), então encolher uma delas no press abria frestas nas bordas.
     transition:
-      background var(--v-motion-normal) var(--v-ease-out),
-      transform var(--v-motion-press) var(--v-ease-in),
-      color var(--v-motion-slow) var(--v-ease-in-out),
-      box-shadow var(--v-motion-slow) var(--v-ease-in-out);
+      background var(--v-motion-hover) var(--v-ease-out),
+      color var(--v-motion-hover) var(--v-ease-out),
+      box-shadow var(--v-motion-hover) var(--v-ease-out);
 
     &:last-child {
       border-right: 0;
     }
 
     &:hover:not(:disabled):not(.v-pagination__btn--active) {
-      background: color-mix(in srgb, var(--v-color-primary) var(--v-state-hover-mix), var(--v-color-surface));
+      background: var(--v-color-neutral-100);
     }
 
     &:active:not(:disabled) {
-      transform: scale(var(--v-state-press-scale));
-      background: color-mix(in srgb, var(--v-color-primary) var(--v-state-pressed-mix), var(--v-color-surface));
+      transform: none;
+      transition-duration: var(--v-motion-press);
+      background: var(--v-color-neutral-200);
     }
 
     &:focus-visible {
@@ -152,10 +162,14 @@
       min-width: var(--v-pagination-item-width, var(--v-space-8));
     }
 
-    // Página ativa: variant="secondary" do VButton; aqui só a ordem e a leitura de foco.
+    // Página ativa. O fundo precisa estar aqui: a regra-base acima (.v-pagination__controls
+    // .v-pagination__btn) vence o .v-button--secondary, e a ativa ficava igual às outras.
+    // Um degrau acima do hover (neutral-100), para "onde estou" não se confundir com "passei por cima".
     &--active {
       z-index: 1;
-      font-weight: var(--v-font-weight-medium);
+      color: var(--v-color-text);
+      background: var(--v-color-neutral-200);
+      font-weight: var(--v-font-weight-semibold);
     }
 
     &--nav {

@@ -12,7 +12,7 @@
  "description": "Barra de prompt para superfícies de IA com anexo, dictation (Voice Pill) e ação send/stop.",
  "tagline": "",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { VPromptBar } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VPromptBar />\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -253,7 +253,7 @@
    "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo. Interativo: o estado é mantido na própria story (`v-model`).",
    "args": {},
    "render": {
-    "template": "<VPromptBar v-model=\"prompt\" placeholder=\"Ask anything…\" />",
+    "template": "<VPromptBar v-model=\"prompt\" placeholder=\"Describe the change you need…\" />",
     "state": {
      "prompt": ""
     },
@@ -291,7 +291,7 @@
    "description": "Variação **Busy**. Interativo: o estado é mantido na própria story (`v-model`).",
    "args": {},
    "render": {
-    "template": "<VPromptBar v-model=\"prompt\" busy placeholder=\"Ask anything…\" />",
+    "template": "<VPromptBar v-model=\"prompt\" busy placeholder=\"Describe the change you need…\" />",
     "state": {
      "prompt": "Summarize the latest release notes"
     },
@@ -355,8 +355,8 @@
  "docs": {
   "accessibility": "Textarea com `aria-label`, botões com labels dedicados, `aria-pressed` no mic, `aria-busy` quando ocupado.",
   "states": "Idle · Ready to send · Busy (stop) · Dictation recording · Disabled.",
-  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Voice expand | min-width/background | spring | ease-spring |\n| Busy morph | border-radius/scale | spring | ease-spring |\n| EQ bars | scaleY | 600ms | ease-in-out |\n\nRespeitar `prefers-reduced-motion`.",
-  "anatomy": ""
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Focus | border-color/box-shadow | 150ms | ease-out |\n| Voice expand | min-width | 250ms | ease-in-out |\n| Busy morph | border-radius | 200ms | ease-in-out |\n| Send/stop icon | opacity/transform | 150ms | ease-out |\n| Press | transform scale(.96) | 100ms | ease-out |\n| EQ bars | scaleY (loop alternado) | 300ms | ease-in-out |\n\nCom movimento reduzido, as barras do equalizador ficam paradas em alturas fixas.",
+  "anatomy": "Attach → textarea → voice pill (opcional) → send/stop action."
  },
  "libCategory": "form",
  "navParent": null

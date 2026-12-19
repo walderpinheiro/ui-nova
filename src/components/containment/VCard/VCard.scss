@@ -14,13 +14,12 @@
   font-family: var(--v-font-family-sans);
   font-size: var(--v-font-size-text-medium);
   line-height: var(--v-line-height-text-medium);
+  // Hover responde em --v-motion-hover; o press encurta para --v-motion-press (ver &--actionable:active).
+  // Superfície em repouso não levita: o hover escurece a borda, sem translate.
   transition:
-    box-shadow var(--v-motion-card-hover) var(--v-ease-out),
-    transform var(--v-motion-fast) var(--v-ease-out),
-    outline var(--v-motion-card-hover) var(--v-ease-out),
-    outline-offset var(--v-motion-card-hover) var(--v-ease-out),
-    border-color var(--v-motion-fast) var(--v-ease-out),
-    background var(--v-motion-fast) var(--v-ease-out);
+    box-shadow var(--v-motion-hover) var(--v-ease-out),
+    border-color var(--v-motion-hover) var(--v-ease-out),
+    background-color var(--v-motion-hover) var(--v-ease-out);
 
   &--elevated {
     @apply shadow-lg;
@@ -51,20 +50,24 @@
     box-shadow: var(--v-card-shadow);
 
     &:hover {
-      box-shadow: var(--v-card-shadow-hover);
+      border-color: var(--v-color-neutral-300);
     }
   }
 
   &--actionable {
     cursor: pointer;
 
+    // Hover: a borda escurece e a sombra sobe um degrau; o card não sai do lugar.
     &:hover {
-      box-shadow: var(--v-card-shadow-hover);
-      transform: translateY(-2px);
+      box-shadow: var(--v-shadow-sm);
+      border-color: var(--v-color-neutral-300);
     }
 
+    // Press: superfície grande não encolhe; a sombra recolhe e a borda firma.
     &:active {
-      transform: scale(var(--v-state-press-scale));
+      box-shadow: var(--v-card-shadow);
+      border-color: var(--v-color-border-strong);
+      transition-duration: var(--v-motion-press);
     }
 
     &:focus-visible {
@@ -82,9 +85,10 @@
     border-radius: var(--v-card-radius);
   }
 
+  // Selecionado: a borda marca o estado; o fundo fica neutro (sem tint da marca).
   &--selected {
     border-color: var(--v-color-primary);
-    background: color-mix(in srgb, var(--v-color-primary) 16%, var(--v-color-surface));
+    background: var(--v-color-neutral-100);
   }
 
   &__main {
@@ -225,25 +229,24 @@
   &__refine-frame {
     @apply relative flex h-full w-full items-center justify-center overflow-hidden;
     min-height: 12rem;
-    background: linear-gradient(180deg,
-        color-mix(in srgb, var(--v-color-primary) 4%, var(--v-color-elevated)),
-        var(--v-color-elevated));
+    background: var(--v-color-surface-muted);
   }
 
   &__refine-sweep {
     position: absolute;
     inset: auto 0 0;
     height: var(--v-card-accent-height);
-    background: linear-gradient(90deg,
-        transparent,
-        var(--v-color-primary),
-        transparent);
-    animation: v-card-refine-sweep var(--v-motion-ambient) var(--v-ease-out) infinite;
+    // Trabalho em andamento (generating/refining): linha chapada que pulsa, o mesmo padrão de loading da lib.
+    background: var(--v-color-text-muted);
+    animation: v-card-refine-pulse var(--v-motion-ambient) var(--v-ease-in-out) infinite;
   }
 
   &__refine-chip {
     @apply absolute left-4 top-4;
-    backdrop-filter: blur(8px);
+    background: var(--v-color-surface);
+    color: var(--v-color-text);
+    border: var(--v-border-width) solid var(--v-color-border);
+    box-shadow: none;
   }
 
   &--refine-complete &__refine-chip {
@@ -278,6 +281,8 @@
     background: var(--v-color-text);
     color: var(--v-color-surface);
     pointer-events: none;
+    // O check entra uma vez ao selecionar (o elemento só existe com selected).
+    animation: v-card-check-in var(--v-motion-normal) var(--v-ease-out) both;
   }
 
   &--selected &__icon,
@@ -298,6 +303,7 @@
     justify-content: space-between;
     gap: var(--v-space-3);
     width: 100%;
+    min-width: 0;
   }
 
   &__header-trailing {
@@ -321,6 +327,9 @@
     font-size: var(--v-font-size-text-large);
     line-height: var(--v-line-height-text-large);
     font-weight: var(--v-font-weight-semibold);
+    // Card estreito: uma palavra longa quebra em vez de sair pela lateral.
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   &__description {
@@ -328,6 +337,8 @@
     color: var(--v-color-text-muted);
     font-size: var(--v-font-size-text-small);
     line-height: var(--v-line-height-text-small);
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   &__footer {
@@ -375,7 +386,8 @@
   &__flip {
     position: relative;
     transform-style: preserve-3d;
-    transition: transform var(--v-motion-slow) var(--v-ease-out);
+    // Virar é mover o que já está na tela: ease-in-out.
+    transition: transform var(--v-motion-slow) var(--v-ease-in-out);
   }
 
   &--flipped &__flip {
@@ -414,13 +426,26 @@
   }
 }
 
-@keyframes v-card-refine-sweep {
-  0% {
-    transform: translateX(-100%);
+@keyframes v-card-check-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
   }
 
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes v-card-refine-pulse {
+  0%,
   100% {
-    transform: translateX(100%);
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.55;
   }
 }
 
@@ -428,12 +453,8 @@
   .v-card {
     transition: none;
 
-    &--actionable:hover,
-    &--actionable:active {
-      transform: none;
-    }
-
-    &__refine-sweep {
+    &__refine-sweep,
+    &__selected-check {
       animation: none;
     }
 

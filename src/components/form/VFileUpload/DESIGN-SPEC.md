@@ -38,8 +38,8 @@ Tamanhos (3 botões "Choose files"):
 Faixa "States — Visual states for clear interaction feedback" (7 dropzones em miniatura):
 - **Idle** — tracejada cinza com nuvem.
 - **Hover** — leve destaque.
-- **Drag over** — borda azul + fundo azul claro com nuvem.
-- **Uploading** — spinner circular azul.
+- **Drag over** — borda `--v-color-primary` + fundo com 12% dessa cor, com nuvem (no poster, azul).
+- **Uploading** — spinner circular (no poster, azul); a dropzone fica com borda `--v-color-primary`.
 - **Success** — check verde em fundo verde claro, borda verde tracejada.
 - **Error** — "!" vermelho em fundo vermelho claro, borda vermelha tracejada.
 - **Disabled** — nuvem cinza apagada, não interativa.
@@ -58,7 +58,7 @@ Faixa "States — Visual states for clear interaction feedback" (7 dropzones em 
 
 Faixa "Motion — Smooth and subtle by default": diagrama nuvem cinza → nuvem azul → check verde.
 - "Includes smooth transitions for hover, drag, upload progress, and success feedback."
-- Mapeamento para tokens (DESIGN.md §10/§20, sem valores numéricos na imagem): hover/drag em `--v-motion-fast: 100ms` a `--v-motion-normal: 160ms` com `--v-ease-standard: cubic-bezier(.2,.8,.2,1)` / `--v-ease-out` (entrada); progresso do fill contínuo/reativo; spinner de uploading em loop (`--v-motion-spin-duration`, linear); sucesso com scale sutil 0.98→1; fade 0–100%; só `transform`/`opacity`; `prefers-reduced-motion` zera.
+- Mapeamento para tokens (DESIGN.md §10/§20, sem valores numéricos na imagem): hover/drag em `--v-motion-hover: 150ms` com `--v-ease-out` (no drag-over o ícone sobe 4px); press em `--v-motion-press: 100ms`; linhas da lista entram em `--v-motion-enter: 220ms` ease-out, saem em `--v-motion-exit: 150ms` ease-in e as vizinhas deslizam em `--v-motion-layout: 250ms` ease-in-out; mensagem de status entra em `--v-motion-normal: 200ms` ease-out; progresso do fill contínuo/reativo; spinner de uploading em loop (`--v-motion-spin-duration`, linear); só `transform`/`opacity`; `prefers-reduced-motion` zera.
 
 ## 7) Acessibilidade observada
 

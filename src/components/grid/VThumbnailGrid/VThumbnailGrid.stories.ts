@@ -4,17 +4,16 @@ import VButton from '../../form/VButton/VButton.vue'
 import VThumbnailGrid from './VThumbnailGrid.vue'
 import type { VThumbnailItem } from './VThumbnailGrid.types'
 
-/** Arte local em SVG (sem rede): gradiente com montanhas, para as stories rodarem offline. */
+/** Arte local em SVG (sem rede): fundo chapado com uma forma simples, para as stories rodarem offline. */
 function art(hue: number, shape: 'mountain' | 'sun' | 'wave' = 'mountain') {
-  const a = `hsl(${hue} 70% 62%)`
-  const b = `hsl(${(hue + 40) % 360} 65% 38%)`
+  const a = `hsl(${hue} 28% 58%)`
   const fg =
     shape === 'mountain'
       ? '<path d="M0 150 L60 80 L95 115 L135 60 L200 150 Z" fill="rgba(255,255,255,0.55)"/>'
       : shape === 'sun'
         ? '<circle cx="140" cy="60" r="28" fill="rgba(255,255,255,0.7)"/><path d="M0 160 Q100 110 200 160 Z" fill="rgba(255,255,255,0.4)"/>'
         : '<path d="M0 120 Q50 95 100 120 T200 120 V200 H0 Z" fill="rgba(255,255,255,0.45)"/>'
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="200" height="200" fill="url(#g)"/>${fg}</svg>`
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="${a}"/>${fg}</svg>`
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`
 }
 
@@ -135,7 +134,7 @@ export const Sizes: Story = {
 
 export const States: Story = {
   parameters: {
-    docs: { description: { story: 'Estados por item: **padrão**, **hover** com ações rápidas, **selecionado** (anel, ✓ e `aria-pressed`), **carregando** (esqueleto com shimmer e `aria-busy`) e **desativado**.' } },
+    docs: { description: { story: 'Estados por item: **padrão**, **hover** com ações rápidas, **selecionado** (anel, ✓ e `aria-pressed`), **carregando** (esqueleto com pulso discreto e `aria-busy`) e **desativado**.' } },
   },
   render: () => ({
     components: { VThumbnailGrid },

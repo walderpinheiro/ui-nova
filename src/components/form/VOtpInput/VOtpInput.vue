@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import './VOtpInput.scss'
 import { VIcon } from '../../primitives/VIcon'
 import { VButton } from '../VButton'
 import { useVOtpInput } from './useVOtpInput'
 import { useVOtpInputSpring } from './useVOtpInputSpring'
 import type { VOtpInputProps } from './VOtpInput.types'
 import { V_MOTION_DEFAULT } from '../../../motion/types'
+import './VOtpInput.scss'
 
 const props = withDefaults(defineProps<VOtpInputProps>(), {
   modelValue: '',

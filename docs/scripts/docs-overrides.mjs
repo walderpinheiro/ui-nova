@@ -8,6 +8,10 @@
  * api (descrições por símbolo), demo (módulo com demo ao vivo).
  */
 export const docsOverrides = {
+  VDrawer: {
+    // right/md são aplicados no código, depois de olhar os aliases `side` e `width`; não estão no withDefaults.
+    propDefaults: { placement: 'right', size: 'md' },
+  },
   VAccordionItem: {
     description:
       'Item de um VAccordion: o gatilho mostra o título e o slot default é o corpo que se expande. Precisa viver dentro de um VAccordion — o contexto do pai controla o que está aberto.',
@@ -146,7 +150,7 @@ import { VNotificationItem } from 'vueui-nova-kit'
     description:
       'Pilha de toasts ligada à fila `useVToastQueue()`. Teleporta os VToast para o `body` e empilha conforme o `placement` (cantos ou centros).',
     usageNotes:
-      'Monte um `VToastStack` no layout da aplicação e chame `push` no ref (ou use a fila compartilhada) para enfileirar mensagens. Cada item some sozinho quando `duration` acaba, ou pelo botão de fechar.',
+      'Monte um `VToastStack` no layout da aplicação e chame `push` no ref (ou use a fila compartilhada) para enfileirar mensagens. Cada item some sozinho quando `duration` acaba, pelo botão de fechar ou arrastando o aviso para fora. `placement` escolhe o canto ou o centro (padrão `top-right`). Com `depth`, o aviso mais novo fica nítido e os anteriores recuam, um pouco menores e mais apagados; passar o ponteiro ou focar a pilha traz todos de volta.',
     example: `<script setup lang="ts">
 import { ref } from 'vue'
 import { VToastStack, VButton } from 'vueui-nova-kit'
@@ -233,15 +237,154 @@ import { VToolbar, VToolbarButton, VToolbarSpacer } from 'vueui-nova-kit'
 </template>`,
   },
 
+  VActionList: {
+    example: `<script setup lang="ts">
+import { ref } from 'vue'
+import { VActionList, iconRegistry } from 'vueui-nova-kit'
+
+const sections = [
+  {
+    id: 'ambiente',
+    label: 'Ambiente',
+    items: [
+      { value: 'branch', label: 'feat/checkout-pix', icon: iconRegistry.workflow },
+      { value: 'publicar', label: 'Publicar alterações', icon: iconRegistry.cloud },
+      { value: 'servidores', label: 'Servidores locais', icon: iconRegistry.globe, hint: '2' },
+    ],
+  },
+  {
+    id: 'projeto',
+    label: 'Projeto',
+    items: [{ value: 'pasta', label: 'Abrir pasta do projeto', icon: iconRegistry.folder }],
+  },
+]
+const ultima = ref('nenhuma')
+</script>
+
+<template>
+  <VActionList :sections="sections" aria-label="Ambiente" @select="(item) => (ultima = item.label)" />
+  <p>Última ação: {{ ultima }}</p>
+</template>`,
+  },
+
+  VAppShell: {
+    example: `<script setup lang="ts">
+import { ref } from 'vue'
+import { VAppShell, VButton } from 'vueui-nova-kit'
+
+const navItems = [
+  { value: 'dashboard', label: 'Painel' },
+  { value: 'projects', label: 'Projetos' },
+  { value: 'team', label: 'Equipe' },
+  { value: 'settings', label: 'Ajustes' },
+]
+const pagina = ref('dashboard')
+const recolhida = ref(true)
+</script>
+
+<template>
+  <div style="height: 360px; overflow: hidden">
+    <VAppShell
+      v-model:active-nav-item="pagina"
+      v-model:sidebar-collapsed="recolhida"
+      :nav-items="navItems"
+      :show-utility="false"
+      brand-name="Loja Aurora"
+      search-placeholder="Buscar pedidos…"
+    >
+      <h2>{{ navItems.find((item) => item.value === pagina)?.label }}</h2>
+      <VButton size="sm" variant="secondary" @click="recolhida = !recolhida">
+        {{ recolhida ? 'Abrir menu' : 'Recolher menu' }}
+      </VButton>
+    </VAppShell>
+  </div>
+</template>`,
+  },
+
+  VAudioRecorder: {
+    example: `<script setup lang="ts">
+import { VAudioRecorder, VButton, useAudioRecorder } from 'vueui-nova-kit'
+
+const { status, elapsed, duration, levels, start, pause, resume, save, play, stop, discard } = useAudioRecorder()
+</script>
+
+<template>
+  <VButton v-if="status === 'idle'" @click="start()">Gravar nota de voz</VButton>
+  <VAudioRecorder
+    v-else
+    :state="status"
+    :elapsed="elapsed"
+    :duration="duration"
+    :levels="levels"
+    aria-label="Nota de voz"
+    @pause="pause"
+    @resume="resume"
+    @save="save"
+    @play="play"
+    @stop="stop"
+    @discard="discard"
+    @close="discard"
+  />
+</template>`,
+  },
+
+  VAutoLayoutGrid: {
+    example: `<script setup lang="ts">
+import { VAutoLayoutGrid, VAutoLayoutGridItem, VCard } from 'vueui-nova-kit'
+
+const projetos = [
+  { id: 'site', titulo: 'Site institucional', etapa: 'Em revisão' },
+  { id: 'app', titulo: 'Aplicativo de entregas', etapa: 'Sprint 4' },
+  { id: 'crm', titulo: 'Integração com o CRM', etapa: 'Planejado' },
+  { id: 'loja', titulo: 'Loja virtual', etapa: 'Publicado' },
+]
+</script>
+
+<template>
+  <VAutoLayoutGrid :min-item-width="200" :gap="12" aria-label="Projetos">
+    <VAutoLayoutGridItem v-for="projeto in projetos" :id="projeto.id" :key="projeto.id" :interactive="false">
+      <VCard :title="projeto.titulo" :description="projeto.etapa" variant="outlined" />
+    </VAutoLayoutGridItem>
+  </VAutoLayoutGrid>
+</template>`,
+  },
+
+  VBarChart: {
+    example: `<script setup lang="ts">
+import { ref } from 'vue'
+import { VBarChart } from 'vueui-nova-kit'
+
+const vendas = [
+  { label: 'Jan', value: 62, display: 'R$ 62 mil' },
+  { label: 'Fev', value: 71, display: 'R$ 71 mil' },
+  { label: 'Mar', value: 68, display: 'R$ 68 mil' },
+  { label: 'Abr', value: 84, display: 'R$ 84 mil' },
+  { label: 'Mai', value: 93, display: 'R$ 93 mil' },
+]
+const ativo = ref(4)
+</script>
+
+<template>
+  <VBarChart
+    v-model:active="ativo"
+    :data="vendas"
+    :threshold="80"
+    threshold-label="Meta 80"
+    interactive
+    aria-label="Vendas por mês, em milhares de reais"
+  />
+</template>`,
+  },
+
   VCanvasGrid: {
     tagline: 'Workspace infinito com grade de encaixe, pan, zoom e minimapa para editores e construtores visuais.',
     usageNotes:
       'Dê ao canvas uma altura (`height`) e ligue `v-model:objects` e `v-model:selected`. Com o canvas focado, as setas movem a vista e Ctrl +/−/0 controlam o zoom; Ctrl + roda (ou pinça) dá zoom no cursor, e a roda sem modificador continua rolando a página. Espaço + arrastar, o botão do meio ou o modo mão movem a vista. Com um objeto focado, setas deslocam 1px (Shift: um passo da grade), Enter seleciona, Delete exclui e Esc devolve o foco ao canvas. O slot `object` desenha o conteúdo de cada bloco.',
     example: `<script setup lang="ts">
 import { ref } from 'vue'
-import { VCanvasGrid, type VCanvasGridObject } from 'vueui-nova-kit'
+import { VCanvasGrid } from 'vueui-nova-kit'
 
-const objects = ref<VCanvasGridObject[]>([
+const objects = ref([
   { id: 'header', label: 'Cabeçalho', x: 48, y: 32, w: 320, h: 64 },
   { id: 'card', label: 'Card', x: 48, y: 128, w: 160, h: 144 },
 ])
@@ -257,7 +400,6 @@ const zoom = ref(1)
     variant="dots"
     :height="420"
     aria-label="Quadro do editor"
-    @comment="({ id }) => abrirComentarios(id)"
   />
 </template>`,
     playgroundArgs: {
@@ -270,6 +412,28 @@ const zoom = ref(1)
     },
   },
 
+  VCardGrid: {
+    example: `<script setup lang="ts">
+import { VBadge, VCard, VCardGrid } from 'vueui-nova-kit'
+
+const projetos = [
+  { id: 'site', titulo: 'Site institucional', resumo: 'Novo layout e textos revisados.', etapa: 'Em revisão' },
+  { id: 'app', titulo: 'Aplicativo de entregas', resumo: 'Rastreio do pedido em tempo real.', etapa: 'Sprint 4' },
+  { id: 'crm', titulo: 'Integração com o CRM', resumo: 'Sincroniza contatos e negócios.', etapa: 'Planejado' },
+]
+</script>
+
+<template>
+  <VCardGrid :min-card-width="220" :gap="4" aria-label="Projetos">
+    <VCard v-for="projeto in projetos" :key="projeto.id" :title="projeto.titulo" :description="projeto.resumo" variant="outlined">
+      <template #header-trailing>
+        <VBadge size="sm">{{ projeto.etapa }}</VBadge>
+      </template>
+    </VCard>
+  </VCardGrid>
+</template>`,
+  },
+
   VDashboardColumn: {
     tagline: 'Coluna do dashboard que empilha widgets, com cabeçalho, recolhimento, redimensionamento e zona de largada.',
     usageNotes:
@@ -279,16 +443,18 @@ import { ref } from 'vue'
 import { VDashboardColumn, VStatCard } from 'vueui-nova-kit'
 
 const collapsed = ref(false)
+const soltos = ref(0)
 </script>
 
 <template>
   <div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
-    <VDashboardColumn title="Visão geral" variant="collapsible" v-model:collapsed="collapsed" menu>
+    <VDashboardColumn title="Visão geral" variant="collapsible" v-model:collapsed="collapsed">
       <VStatCard label="Usuários" value="12.486" delta="+12%" size="sm" />
       <VStatCard label="Sessões" value="8.421" delta="+8%" size="sm" />
     </VDashboardColumn>
-    <VDashboardColumn title="Conversões" variant="fluid" droppable @drop="onDrop">
+    <VDashboardColumn title="Conversões" variant="fluid" droppable @drop="soltos++">
       <VStatCard label="Conversão" value="3,6%" delta="+0,8%" size="sm" />
+      <p v-if="soltos">Itens soltos aqui: {{ soltos }}</p>
     </VDashboardColumn>
   </div>
 </template>`,
@@ -316,15 +482,276 @@ import { VButton, VDashboardRow, VStatCard } from 'vueui-nova-kit'
 </template>`,
   },
 
+  VDashboardWidgetGrid: {
+    example: `<script setup lang="ts">
+import { ref } from 'vue'
+import { VButton, VDashboardWidget, VDashboardWidgetGrid, VProgress } from 'vueui-nova-kit'
+
+const editando = ref(false)
+</script>
+
+<template>
+  <VDashboardWidgetGrid
+    v-model:edit-mode="editando"
+    :cols="{ default: 1, sm: 4 }"
+    :row-height="96"
+    aria-label="Painel de vendas"
+  >
+    <template #toolbar="{ editMode, toggle }">
+      <VButton size="sm" variant="ghost" @click="toggle">
+        {{ editMode ? 'Concluir edição' : 'Editar layout' }}
+      </VButton>
+    </template>
+    <VDashboardWidget id="receita" title="Receita do mês" :x="0" :y="0" :w="2" :h="1">R$ 84.620</VDashboardWidget>
+    <VDashboardWidget id="pedidos" title="Pedidos" :x="2" :y="0" :w="2" :h="1">1.248</VDashboardWidget>
+    <VDashboardWidget id="meta" title="Meta do trimestre" :x="0" :y="1" :w="4" :h="1">
+      <VProgress :value="72" label="72% da meta" />
+    </VDashboardWidget>
+  </VDashboardWidgetGrid>
+</template>`,
+  },
+
+  VDescriptionList: {
+    example: `<script setup lang="ts">
+import { VDescriptionList } from 'vueui-nova-kit'
+
+const itens = [
+  { label: 'Plano Profissional', hint: '5 usuários, cobrança mensal', value: 'R$ 249,00' },
+  { label: 'Armazenamento extra', hint: '100 GB', value: 'R$ 39,90' },
+  { label: 'Suporte prioritário', hint: 'Resposta em até 2 horas', value: 'R$ 59,00' },
+]
+</script>
+
+<template>
+  <VDescriptionList
+    :items="itens"
+    :total="{ label: 'Total', value: 'R$ 347,90' }"
+    dividers
+    aria-label="Resumo da assinatura"
+  />
+</template>`,
+  },
+
+  VFilterBar: {
+    example: `<script setup lang="ts">
+import { ref } from 'vue'
+import { VFilterBar } from 'vueui-nova-kit'
+
+const busca = ref('')
+const filtros = ref<Record<string, string>>({ status: 'todas' })
+const chips = ref([
+  { id: 'design', label: 'Design' },
+  { id: 'prioridade', label: 'Prioridade alta' },
+])
+const opcoes = [
+  { label: 'Todas', value: 'todas' },
+  { label: 'Em andamento', value: 'andamento' },
+  { label: 'Concluídas', value: 'concluidas' },
+]
+const selects = [{ id: 'status', label: 'Status', value: 'todas', options: opcoes }]
+</script>
+
+<template>
+  <VFilterBar
+    v-model:search="busca"
+    v-model:filters="filtros"
+    v-model:chips="chips"
+    :selects="selects"
+    :results-count="24"
+    :total-count="128"
+    variant="chips"
+    title="Tarefas do projeto"
+  />
+</template>`,
+  },
+
+  VFlowPath: {
+    example: `<script setup lang="ts">
+import { VFlowPath } from 'vueui-nova-kit'
+
+const nodes = [
+  { id: 'pedido', title: 'Pedido recebido', subtitle: 'Loja virtual, 14h02' },
+  { id: 'pagamento', title: 'Pagamento aprovado', subtitle: 'Pix, R$ 189,90' },
+  { id: 'envio', title: 'Pedido enviado', subtitle: 'Entrega em 2 dias úteis' },
+]
+const edges = [
+  { label: 'Cobrança', metrics: [{ value: '4 s', label: 'para aprovar' }] },
+  { label: 'Separação', metrics: [{ value: '35 min', label: 'no estoque' }] },
+]
+</script>
+
+<template>
+  <VFlowPath :nodes="nodes" :edges="edges" aria-label="Caminho do pedido" />
+</template>`,
+  },
+
+  VFunnelChart: {
+    example: `<script setup lang="ts">
+import { VFunnelChart } from 'vueui-nova-kit'
+
+const etapas = [
+  { label: 'Visitas', value: 12000, display: '12 mil', caption: 'no mês' },
+  { label: 'Carrinho', value: 3000, display: '3 mil', caption: 'com produto' },
+  { label: 'Pagamento', value: 1800, display: '1.800', caption: 'iniciados' },
+  { label: 'Pedidos', value: 1440, display: '1.440', caption: 'concluídos' },
+]
+</script>
+
+<template>
+  <VFunnelChart :stages="etapas" show-dropoff share-label="do início" aria-label="Funil de compra" />
+</template>`,
+  },
+
+  VGroupedTable: {
+    example: `<script setup lang="ts">
+import { ref } from 'vue'
+import { VGroupedTable } from 'vueui-nova-kit'
+import type { VGroupedTableColumn } from 'vueui-nova-kit'
+
+const columns: VGroupedTableColumn[] = [
+  { key: 'cliente', label: 'Cliente' },
+  { key: 'valor', label: 'Valor', align: 'end' },
+  { key: 'fechamento', label: 'Fechamento', align: 'end', minWidth: 480, collapseInto: 'cliente' },
+]
+const groups = [
+  {
+    id: 'proposta',
+    label: 'Proposta',
+    rows: [
+      { id: 1, cliente: 'Padaria Estrela', valor: 'R$ 4.500', fechamento: '27 ago' },
+      { id: 2, cliente: 'Clínica Vida', valor: 'R$ 24.000', fechamento: '15 out' },
+    ],
+  },
+  {
+    id: 'negociacao',
+    label: 'Negociação',
+    rows: [
+      { id: 3, cliente: 'Estúdio Lume', valor: 'R$ 18.000', fechamento: '22 out' },
+      { id: 4, cliente: 'Mercado Bom Dia', valor: 'R$ 9.800', fechamento: '3 nov' },
+    ],
+  },
+]
+const recolhidos = ref<string[]>([])
+</script>
+
+<template>
+  <VGroupedTable v-model:collapsed="recolhidos" :columns="columns" :groups="groups" aria-label="Negócios por etapa" />
+</template>`,
+  },
+
+  VIcon: {
+    example: `<script setup lang="ts">
+import { VIcon, iconRegistry } from 'vueui-nova-kit'
+
+const calendario = iconRegistry.calendar
+</script>
+
+<template>
+  <span style="display: inline-flex; align-items: center; gap: 8px">
+    <VIcon :icon="calendario" size="sm" />
+    Reunião de planejamento, quinta às 14h
+  </span>
+</template>`,
+  },
+
+  VImageGallery: {
+    example: `<script setup lang="ts">
+import { ref } from 'vue'
+import { VImageGallery } from 'vueui-nova-kit'
+
+// Imagem de exemplo gerada aqui mesmo; no seu projeto, use o endereço de cada foto.
+const capa = (tom: number) =>
+  \`data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3Crect width='4' height='3' fill='gray' fill-opacity='\${tom}'/%3E%3C/svg%3E\`
+
+const fotos = [
+  { id: 'serra', src: capa(0.3), alt: 'Serra ao amanhecer' },
+  { id: 'praia', src: capa(0.45), alt: 'Praia vazia no fim da tarde' },
+  { id: 'feira', src: capa(0.6), alt: 'Feira de rua' },
+  { id: 'ponte', src: capa(0.75), alt: 'Ponte iluminada à noite' },
+]
+const selecionadas = ref<number[]>([])
+</script>
+
+<template>
+  <VImageGallery v-model="selecionadas" :images="fotos" :columns="2" selectable multiple />
+  <p>Fotos selecionadas: {{ selecionadas.length }}</p>
+</template>`,
+  },
+
+  VKanbanBoard: {
+    example: `<script setup lang="ts">
+import { ref } from 'vue'
+import { VKanbanBoard } from 'vueui-nova-kit'
+import type { VKanbanColumn } from 'vueui-nova-kit'
+
+const colunas = ref<VKanbanColumn[]>([
+  {
+    id: 'a-fazer',
+    title: 'A fazer',
+    items: [
+      { id: 'WEB-148', code: 'WEB-148', title: 'Migrar o blog para o novo CMS', priority: 2, due: '21 out' },
+      { id: 'WEB-130', code: 'WEB-130', title: 'Escrever os textos da home', priority: 1, due: '11 out' },
+    ],
+  },
+  {
+    id: 'andamento',
+    title: 'Em andamento',
+    items: [
+      { id: 'WEB-112', code: 'WEB-112', title: 'Finalizar a navegação', priority: 3, progress: { done: 1, total: 3 }, due: 'Hoje', dueTone: 'warning' },
+    ],
+  },
+  {
+    id: 'concluido',
+    title: 'Concluído',
+    items: [{ id: 'WEB-101', code: 'WEB-101', title: 'Reunião de início com o cliente', done: true }],
+  },
+])
+</script>
+
+<template>
+  <VKanbanBoard v-model:columns="colunas" :addable="false" aria-label="Quadro do site" />
+</template>`,
+  },
+
+  VMasonryGrid: {
+    example: `<script setup lang="ts">
+import { VMasonryGrid, VMasonryItem } from 'vueui-nova-kit'
+
+const fotos = [
+  { id: 'serra', titulo: 'Serra ao amanhecer', categoria: 'Natureza', curtidas: 342, altura: 180 },
+  { id: 'mesa', titulo: 'Mesa de trabalho', categoria: 'Design', curtidas: 128, altura: 110 },
+  { id: 'vila', titulo: 'Vila de pescadores', categoria: 'Viagem', curtidas: 521, altura: 150 },
+  { id: 'trilha', titulo: 'Trilha do cânion', categoria: 'Aventura', curtidas: 299, altura: 200 },
+]
+</script>
+
+<template>
+  <VMasonryGrid :cols="{ xs: 2, md: 3 }" :gap="4" aria-label="Fotos em destaque">
+    <VMasonryItem
+      v-for="foto in fotos"
+      :id="foto.id"
+      :key="foto.id"
+      :title="foto.titulo"
+      :category="foto.categoria"
+      :likes="foto.curtidas"
+    >
+      <template #media>
+        <div :style="{ height: foto.altura + 'px', background: 'var(--v-color-surface-muted)' }" />
+      </template>
+    </VMasonryItem>
+  </VMasonryGrid>
+</template>`,
+  },
+
   VSnapGrid: {
     tagline: 'Canvas de construção com grade de encaixe, guias de alinhamento e réguas para editores e builders.',
     usageNotes:
       'Ligue `v-model:objects` (posições em px) e `v-model:selected`. Arrastar encaixa na grade e nas bordas/centros dos vizinhos, com guias tracejadas e um rótulo de posição; as 8 alças redimensionam com encaixe. Pelo teclado: Tab chega aos objetos, Enter seleciona, setas deslocam 1px e Shift + setas um passo da grade; cada mudança é anunciada num `aria-live`. Objetos com `disabled` ficam travados. O canvas rola por dentro quando os objetos passam da largura, sem estourar a página.',
     example: `<script setup lang="ts">
 import { ref } from 'vue'
-import { VSnapGrid, type VSnapGridObject } from 'vueui-nova-kit'
+import { VSnapGrid } from 'vueui-nova-kit'
 
-const objects = ref<VSnapGridObject[]>([
+const objects = ref([
   { id: 'hero', label: 'Hero', x: 24, y: 24, w: 216, h: 96 },
   { id: 'card', label: 'Card', x: 24, y: 144, w: 192, h: 120 },
 ])
@@ -349,6 +776,66 @@ const selected = ref<string | null>('card')
       ],
       selected: 'card',
     },
+  },
+
+  VSwipeRow: {
+    example: `<script setup lang="ts">
+import { ref } from 'vue'
+import { VSwipeRow } from 'vueui-nova-kit'
+
+const ultima = ref('nenhuma')
+</script>
+
+<template>
+  <VSwipeRow
+    :actions="[
+      { key: 'arquivar', label: 'Arquivar' },
+      { key: 'excluir', label: 'Excluir', intent: 'destructive' },
+    ]"
+    motion="expressive"
+    @action="(acao) => (ultima = acao.label)"
+  >
+    <div style="padding: 16px; background: var(--v-color-surface)">
+      <strong>Marina Duarte</strong>
+      <div>Proposta revisada em anexo</div>
+    </div>
+  </VSwipeRow>
+  <p>Última ação: {{ ultima }}</p>
+</template>`,
+  },
+
+  VTable: {
+    example: `<script setup lang="ts">
+import { ref } from 'vue'
+import { VTable } from 'vueui-nova-kit'
+
+const columns = [
+  { key: 'name', label: 'Nome', sortable: true },
+  { key: 'role', label: 'Cargo', sortable: true },
+  { key: 'lastActive', label: 'Último acesso' },
+]
+const rows = [
+  { id: 1, name: 'Ana Carvalho', role: 'Designer de produto', lastActive: 'há 2 horas' },
+  { id: 2, name: 'Bruno Lima', role: 'Engenheiro de front-end', lastActive: 'ontem' },
+  { id: 3, name: 'Carla Souza', role: 'Gerente de produto', lastActive: 'há 5 horas' },
+  { id: 4, name: 'Diego Rocha', role: 'Analista de dados', lastActive: 'há 3 dias' },
+]
+const rowActions = [
+  { value: 'editar', label: 'Editar' },
+  { value: 'remover', label: 'Remover', destructive: true },
+]
+const selecionados = ref<Array<string | number>>([])
+</script>
+
+<template>
+  <VTable
+    v-model:selected="selecionados"
+    :columns="columns"
+    :rows="rows"
+    :row-actions="rowActions"
+    :show-toolbar="false"
+  />
+</template>`,
   },
 
   VThumbnailGrid: {
@@ -378,13 +865,58 @@ const selected = ref<string[]>([])
 </template>`,
   },
 
+  VTimeline: {
+    example: `<script setup lang="ts">
+import { VTimeline } from 'vueui-nova-kit'
+import type { VTimelineItem } from 'vueui-nova-kit'
+
+const etapas: VTimelineItem[] = [
+  { id: 'pedido', title: 'Pedido confirmado', description: 'Pagamento aprovado por Pix.', time: '09:14' },
+  { id: 'separacao', title: 'Separação no estoque', description: '3 itens conferidos.', time: '10:02' },
+  { id: 'transporte', title: 'Em transporte', description: 'Saiu do centro de distribuição.', time: '11:30', state: 'current' },
+  { id: 'entrega', title: 'Entrega', description: 'Prevista para amanhã.', state: 'upcoming' },
+]
+</script>
+
+<template>
+  <VTimeline :items="etapas" running :progress="0.6" aria-label="Andamento do pedido" />
+</template>`,
+  },
+
+  VTimeRange: {
+    example: `<script setup lang="ts">
+import { ref } from 'vue'
+import { VTimeRange } from 'vueui-nova-kit'
+
+const inicio = ref('14:00')
+const fim = ref('15:30')
+</script>
+
+<template>
+  <VTimeRange
+    v-model:start="inicio"
+    v-model:end="fim"
+    :step="15"
+    :closable="false"
+    start-label="Início"
+    end-label="Fim"
+  />
+</template>`,
+  },
+
   VWidgetCell: {
     tagline: 'Célula de dashboard para KPIs, gráficos, listas e chamadas, com cabeçalho, rodapé e estados.',
     usageNotes:
-      'Escolha `variant` pelo conteúdo: `stat` (`value`, `delta`, `deltaCaption`), `chart` (gráfico no slot padrão), `list` (`items`), `action` (`description` + `actionLabel` → `action`) e `placeholder` (o tile inteiro vira botão e emite `add`). Dentro de grades, use `stretch` para ocupar a célula. `menu`, `closable` e `draggable` mostram os controles do cabeçalho; `selectable` adiciona um botão de seleção com `aria-pressed`; `loading` aplica spinner, shimmer e `aria-busy`.',
+      'Escolha `variant` pelo conteúdo: `stat` (`value`, `delta`, `deltaCaption`), `chart` (gráfico no slot padrão), `list` (`items`), `action` (`description` + `actionLabel` → `action`) e `placeholder` (o tile inteiro vira botão e emite `add`). Dentro de grades, use `stretch` para ocupar a célula. `menu`, `closable` e `draggable` mostram os controles do cabeçalho; `selectable` adiciona um botão de seleção com `aria-pressed`; `loading` mostra um spinner sobre um véu e aplica `aria-busy`.',
     example: `<script setup lang="ts">
-import { VCardGrid, VWidgetCell } from 'vueui-nova-kit'
-import wallet from '@iconify-icons/keyline-icons/wallet'
+import { VCardGrid, VWidgetCell, iconRegistry } from 'vueui-nova-kit'
+
+const carteira = iconRegistry.wallet
+const maisVendidos = [
+  { label: 'Plano Profissional', value: 128 },
+  { label: 'Plano Equipe', value: 64 },
+  { label: 'Plano Inicial', value: 37 },
+]
 </script>
 
 <template>
@@ -393,17 +925,50 @@ import wallet from '@iconify-icons/keyline-icons/wallet'
       stretch
       title="Receita total"
       subtitle="Este mês"
-      :icon="wallet"
+      :icon="carteira"
       value="R$ 24.780"
       delta="+12%"
       delta-caption="vs. mês passado"
-      footer-label="Ver detalhes"
       updated-label="Atualizado há 2 min"
-      menu
     />
-    <VWidgetCell stretch variant="placeholder" action-label="Adicionar widget" @add="abrirSeletor" />
+    <VWidgetCell stretch variant="list" title="Mais vendidos" subtitle="Este mês" :items="maisVendidos" />
   </VCardGrid>
 </template>`,
+  },
+
+  motionTokens: {
+    title: 'Tokens de motion em JS',
+    description:
+      'As durações e curvas da lib como constantes JavaScript, com os mesmos valores das variáveis CSS `--v-motion-*` e `--v-ease-*`. Servem para animação feita por script.',
+    usageNotes:
+      'No CSS, use as variáveis `--v-motion-*` e `--v-ease-*`. Use estas constantes quando quem anima é o script (Web Animations API, `requestAnimationFrame`) ou quando o código fica fora dos componentes, como numa landing. `vMotionDuration(nome)` devolve `0` quando o sistema pede movimento reduzido. A regra da lib: entrar com `out`, mover o que já está na tela com `inOut`, sair com `in` e mais rápido que a entrada.',
+    example: `import { V_MOTION_EASING, vMotionDuration } from 'vueui-nova-kit'
+
+// entrada de um painel com a Web Animations API
+painel.animate(
+  [
+    { opacity: 0, transform: 'translateY(4px)' },
+    { opacity: 1, transform: 'none' },
+  ],
+  { duration: vMotionDuration('enter'), easing: V_MOTION_EASING.out },
+)`,
+    returns: [
+      { name: 'V_MOTION_DURATION', type: '{ press: 100, hover: 150, ui: 200, enter: 220, exit: 150, layout: 250, emphasis: 300 }', description: 'Durações em ms, por intenção.' },
+      { name: 'V_MOTION_EASING', type: '{ out, inOut, in, spring }', description: 'Curvas como texto `cubic-bezier(...)`, prontas para CSS ou Web Animations.' },
+      { name: 'V_MOTION_DISTANCE', type: '{ rise: 4, scaleFrom: 0.98, pressScale: 0.98, stagger: 40 }', description: 'Deslocamento (px), escalas e intervalo de cascata (ms) usados nas entradas.' },
+      { name: 'vPrefersReducedMotion', type: '() => boolean', description: 'Verdadeiro quando o sistema pede menos movimento. Seguro no servidor.' },
+      { name: 'vMotionDuration', type: '(name) => number', description: 'A duração em ms, ou 0 com movimento reduzido.' },
+    ],
+    api: {
+      V_MOTION_DURATION: 'Durações em ms: press, hover, ui, enter, exit, layout e emphasis.',
+      V_MOTION_EASING: 'Curvas out, inOut, in e spring (sem quique visível).',
+      V_MOTION_DISTANCE: 'Subida de 4px, escala inicial de overlays, escala do press e intervalo de cascata.',
+      vPrefersReducedMotion: 'Lê `prefers-reduced-motion: reduce`; devolve false fora do navegador.',
+      vMotionDuration: 'Duração efetiva em ms: 0 quando o sistema pede movimento reduzido.',
+      VMotionDurationName: 'Nomes aceitos por `vMotionDuration`.',
+      VMotionEasingName: 'Nomes das curvas de `V_MOTION_EASING`.',
+    },
+    demo: true,
   },
 
   gestures: {

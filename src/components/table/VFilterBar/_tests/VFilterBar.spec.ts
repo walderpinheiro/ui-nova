@@ -1,5 +1,7 @@
 // @vitest-environment jsdom
 
+import { readFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { nextTick } from 'vue'
@@ -82,6 +84,13 @@ describe('VFilterBar', () => {
     expect(value.start?.getDate()).toBe(1)
     expect(value.end?.getMonth()).toBe(0)
     expect(value.end?.getDate()).toBe(31)
+  })
+
+  it('quebra os controles em vez de usar colunas de largura mínima fixa', () => {
+    const scss = readFileSync(resolve(__dirname, '../VFilterBar.scss'), 'utf8')
+    expect(scss).toContain('flex-wrap: wrap')
+    expect(scss).toContain('max-width: 100%')
+    expect(scss).not.toMatch(/minmax\(\s*\d{3,}px/)
   })
 
   it('clears the date range picker when clearAll runs', async () => {

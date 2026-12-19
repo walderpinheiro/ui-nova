@@ -54,7 +54,9 @@ export function useVCheckboxSpring(
       return
     }
     const stiffness = 200 / VISUAL_DURATION
-    const damping = 18 + zetaFromBounce(options.bounce.value) * 8
+    // Mola quase crítica (zeta >= 0.7): a caixa passa do alvo menos de 2%, sem quique visível.
+    const zeta = Math.max(0.7, zetaFromBounce(options.bounce.value))
+    const damping = 2 * Math.sqrt(stiffness) * zeta
     const step = () => {
       const result = springStep(t.value, target, velocity, stiffness, damping)
       t.value = result.value

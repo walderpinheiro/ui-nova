@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import './VDateRangePicker.scss'
 import { VButton } from '../VButton'
 import { VIcon } from '../../primitives/VIcon'
 import { useVDateRangePicker } from './useVDateRangePicker'
 import type { VDateRangePickerProps } from './VDateRangePicker.types'
+import './VDateRangePicker.scss'
 
 const props = withDefaults(defineProps<VDateRangePickerProps>(), {
   modelValue: null,

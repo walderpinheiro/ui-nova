@@ -1,12 +1,15 @@
 .v-window {
-  @apply relative flex flex-col overflow-hidden bg-surface text-text rounded-md shadow-lg font-sans text-text-medium outline-none;
+  @apply relative flex flex-col overflow-hidden bg-surface text-text rounded-lg shadow-lg font-sans text-text-medium outline-none;
   border: var(--v-border-width) solid var(--v-color-border);
+  // Foco/ativação respondem no token de hover; o transform nunca transiciona
+  // (arrastar pela titlebar tem de seguir o ponteiro sem atraso).
   transition:
-    border-color var(--v-motion-fast) var(--v-ease-standard),
-    box-shadow var(--v-motion-fast) var(--v-ease-standard),
-    opacity var(--v-motion-normal) var(--v-ease-out),
-    transform var(--v-motion-normal) var(--v-ease-out);
-  animation: v-window-enter var(--v-motion-normal) var(--v-ease-out);
+    border-color var(--v-motion-hover) var(--v-ease-out),
+    box-shadow var(--v-motion-hover) var(--v-ease-out),
+    opacity var(--v-motion-normal) var(--v-ease-out);
+  // Entrada usa `translate`/`scale` individuais para não brigar com o
+  // `transform: translate()` inline de uma janela já movida.
+  animation: v-window-enter var(--v-motion-enter) var(--v-ease-out);
 
   &:focus-visible {
     outline: var(--v-focus-ring-width) solid var(--v-color-focus);
@@ -16,19 +19,19 @@
   // ---- Sizes (spec §3 presets exatos via tokens --v-window-*) ----
   &--sm {
     @apply max-w-window-sm;
-    max-width: var(--v-window-sm-width);
+    max-width: min(100%, var(--v-window-sm-width));
     min-height: var(--v-window-sm-height);
   }
 
   &--md {
     @apply max-w-window-md;
-    max-width: var(--v-window-md-width);
+    max-width: min(100%, var(--v-window-md-width));
     min-height: var(--v-window-md-height);
   }
 
   &--lg {
     @apply max-w-window-lg;
-    max-width: var(--v-window-lg-width);
+    max-width: min(100%, var(--v-window-lg-width));
     min-height: var(--v-window-lg-height);
   }
 
@@ -58,21 +61,20 @@
   }
 
   &--modal {
-    @apply shadow-xl duration-normal ease-out;
+    @apply shadow-xl;
     margin-inline: auto;
     background: var(--v-color-surface);
-    transition-property: opacity, transform;
-    transition-duration: var(--v-motion-normal);
-    transition-timing-function: var(--v-ease-out);
   }
 
   // ---- States (spec: Normal / Active / Inactive / Disabled) ----
+  // Janela ativa: sobe um degrau de sombra e firma a borda. Sem borda nem titlebar na cor da marca
+  // (o anel de foco do teclado continua em :focus-visible).
   &--active {
-    border-color: var(--v-color-focus);
+    border-color: var(--v-color-border-strong);
     box-shadow: var(--v-shadow-xl);
 
     .v-window__titlebar {
-      background: color-mix(in srgb, var(--v-color-primary) var(--v-state-hover-mix), var(--v-color-surface));
+      background: var(--v-color-surface);
     }
 
     .v-window__title {
@@ -118,30 +120,26 @@
     overflow: auto;
   }
 
-  // Abertura: ease-out (scale 0.98→1 + fade); fecho: ease-in (spec §6).
+  // Abertura: ease-out (fade + 4px + scale 0.98→1); fecho: ease-in, mais curto (spec §6).
   &--open {
-    @apply duration-normal ease-out;
     visibility: visible;
     opacity: 1;
     transform: scale(1);
-    transition-property: opacity, transform;
-    transition-duration: var(--v-motion-normal);
-    transition-timing-function: var(--v-ease-out);
   }
 
+  // Fecho real: `display` só vira `none` no fim da saída (allow-discrete);
+  // onde não há suporte, some na hora como antes.
   &--closed {
-    @apply hidden duration-fast ease-in;
-    transition-property: opacity, transform;
-    transition-duration: var(--v-motion-fast);
-    transition-timing-function: var(--v-ease-in);
+    @apply hidden;
+    opacity: 0;
+    scale: var(--v-state-enter-scale);
+    transition:
+      opacity var(--v-motion-exit) var(--v-ease-in),
+      scale var(--v-motion-exit) var(--v-ease-in),
+      display var(--v-motion-exit) allow-discrete;
   }
 
-  &--moved {
-    @apply duration-fast ease-out;
-    transition-property: transform;
-    transition-duration: var(--v-motion-fast);
-    transition-timing-function: var(--v-ease-out);
-  }
+  // Movida: a posição vem do transform inline, sem transição (segue o ponteiro).
 
   // ---- Titlebar (anatomia: traffic-lights + app icon + title + window actions) ----
   &__titlebar {
@@ -174,9 +172,9 @@
   }
 
   &__icon {
-    @apply inline-flex shrink-0 items-center justify-center w-4 h-4 rounded-4 text-primary;
-    color: var(--v-color-primary-text);
-    background: var(--v-color-primary-100);
+    @apply inline-flex shrink-0 items-center justify-center w-4 h-4 rounded-4;
+    color: var(--v-color-text-muted);
+    background: var(--v-color-neutral-100);
   }
 
   &__glyph {
@@ -228,12 +226,9 @@
   }
 
   &__backdrop {
-    @apply fixed inset-0 duration-normal ease-out;
+    @apply fixed inset-0;
     background: var(--v-color-overlay);
     opacity: 1;
-    transition-property: opacity;
-    transition-duration: var(--v-motion-normal);
-    transition-timing-function: var(--v-ease-out);
 
     &--hidden {
       opacity: 0;
@@ -243,17 +238,18 @@
 
   // ---- Resize handle (anatomia: item 4/5) ----
   &__resize {
-    @apply absolute bottom-0 right-0 inline-flex cursor-pointer items-center justify-center w-8 h-8 rounded-8 outline-none duration-fast ease-standard;
+    @apply absolute bottom-0 right-0 inline-flex cursor-pointer items-center justify-center w-8 h-8 rounded-8 outline-none;
     color: var(--v-color-text-muted);
     background: transparent;
     border: var(--v-border-width) solid transparent;
-    transition-property: background-color, color;
-    transition-duration: var(--v-motion-fast);
-    transition-timing-function: var(--v-ease-standard);
+    transition:
+      background-color var(--v-motion-hover) var(--v-ease-out),
+      color var(--v-motion-hover) var(--v-ease-out),
+      transform var(--v-motion-hover) var(--v-ease-out);
 
     &:hover {
-      background: color-mix(in srgb, var(--v-color-primary) var(--v-state-hover-mix), transparent);
-      color: var(--v-color-primary-text);
+      background: color-mix(in srgb, var(--v-color-text) var(--v-state-hover-mix), transparent);
+      color: var(--v-color-text);
     }
 
     &:focus-visible {
@@ -264,6 +260,7 @@
     &:active {
       transform: scale(var(--v-state-press-scale));
       background: color-mix(in srgb, var(--v-color-neutral-900) var(--v-state-pressed-mix), transparent);
+      transition-duration: var(--v-motion-press);
     }
 
     &:disabled {
@@ -297,34 +294,38 @@
 @keyframes v-window-enter {
   from {
     opacity: 0;
-    transform: scale(var(--v-state-press-scale));
+    translate: 0 var(--v-overlay-offset);
+    scale: var(--v-state-enter-scale);
   }
 
   to {
     opacity: 1;
-    transform: scale(1);
+    translate: 0 0;
+    scale: 1;
   }
 }
 
-@keyframes v-window-exit {
-  from {
-    opacity: 1;
-    transform: scale(1);
-  }
-
-  to {
-    opacity: 0;
-    transform: scale(var(--v-state-press-scale));
-  }
+// Backdrop do modal: fade de entrada e de saída (Transition no .vue).
+.v-window__backdrop.v-window-backdrop-enter-active {
+  transition: opacity var(--v-motion-enter) var(--v-ease-out);
 }
 
-.v-window--closed {
-  animation: v-window-exit var(--v-motion-fast) var(--v-ease-in);
+.v-window__backdrop.v-window-backdrop-leave-active {
+  pointer-events: none;
+  transition: opacity var(--v-motion-exit) var(--v-ease-in);
+}
+
+.v-window__backdrop.v-window-backdrop-enter-from,
+.v-window__backdrop.v-window-backdrop-leave-to {
+  opacity: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .v-window,
+  .v-window--closed,
   .v-window__backdrop,
+  .v-window__backdrop.v-window-backdrop-enter-active,
+  .v-window__backdrop.v-window-backdrop-leave-active,
   .v-window__action,
   .v-window__resize {
     transition: none;

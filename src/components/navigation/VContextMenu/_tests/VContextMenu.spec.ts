@@ -186,7 +186,7 @@ describe('VContextMenu', () => {
   })
 
   it('exposes ARIA label on menu when provided', async () => {
-    const w = mountContextMenu({ items, ariaLabel: 'Actions menu', modelValue: true, x: 10, y: 10 })
+    mountContextMenu({ items, ariaLabel: 'Actions menu', modelValue: true, x: 10, y: 10 })
     expect(menuInBody()?.getAttribute('aria-label')).toBe('Actions menu')
   })
 })

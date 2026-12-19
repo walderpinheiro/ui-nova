@@ -373,7 +373,13 @@ export function useVMenuBar(props: VMenuBarProps, emit: VMenuBarEmit) {
       'v-dropdown-menu__menu',
       'v-menu-bar__menu',
       `v-dropdown-menu__menu--${menuPlacement.value}`,
-      { 'v-dropdown-menu__menu--open': Boolean(openMenuValue.value) },
+      {
+        'v-dropdown-menu__menu--open': Boolean(openMenuValue.value),
+        // Sem isto o painel (overflow: auto) recortava o submenu, que é absoluto ao lado.
+        'v-dropdown-menu__menu--has-submenu': Boolean(
+          openMenu.value?.children?.some((child) => child.children?.length),
+        ),
+      },
     ],
     role: 'menu' as const,
     'data-test-id': 'menu-bar-panel',

@@ -9,10 +9,10 @@
  "typesFile": "src/components/containment/VPanel/VPanel.types.ts",
  "storyFile": "src/components/containment/VPanel/VPanel.stories.ts",
  "title": "Panel",
- "description": "O `VPanel` é um contentor flexível para agrupar conteúdo relacionado — informação, ações e media — em secções claras e autocontidas. Cabeçalho do poster: **\"Panel — A flexible container for grouped content\"**. Promessa do hero: *\"Panel provides a flexible content container for related information, actions, and media.",
+ "description": "Contêiner para agrupar conteúdo relacionado em um bloco com cabeçalho (ícone, título, descrição e ações), corpo e rodapé opcional; use para dividir uma página ou um formulário em partes independentes.",
  "tagline": "",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { VButton, VPanel } from 'vueui-nova-kit'\n\nconst membros = ['Ana Lima', 'Bruno Costa', 'Carla Dias']\n</script>\n\n<template>\n  <VPanel\n    variant=\"bordered\"\n    icon=\"folder\"\n    title=\"Equipe do projeto\"\n    description=\"Quem pode editar o Site institucional.\"\n  >\n    <template #actions>\n      <VButton variant=\"secondary\" size=\"sm\">Convidar</VButton>\n    </template>\n    <ul>\n      <li v-for=\"membro in membros\" :key=\"membro\">{{ membro }}</li>\n    </ul>\n    <template #footer>3 membros ativos</template>\n  </VPanel>\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -123,7 +123,7 @@
     "kind": "boolean"
    },
    "declaredIn": "src/components/containment/VPanel/VPanel.types.ts",
-   "default": "undefined"
+   "default": null
   },
   {
    "name": "modelValue",
@@ -136,7 +136,7 @@
     "kind": "boolean"
    },
    "declaredIn": "src/components/containment/VPanel/VPanel.types.ts",
-   "default": "undefined"
+   "default": null
   },
   {
    "name": "interactive",
@@ -224,21 +224,21 @@
   {
    "key": "Default",
    "name": "Default",
-   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo. Props: `title=\"Panel Title\"`, `description=\"Brief description of the pa…\"`.",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo. Props: `title=\"Billing contact\"`, `description=\"Invoices are sent to this …\"`.",
    "args": {
     "size": "md",
     "variant": "default",
-    "title": "Panel Title",
-    "description": "Brief description of the panel."
+    "title": "Billing contact",
+    "description": "Invoices are sent to this address."
    },
    "render": {
-    "template": "<VPanel v-bind=\"args\"><p>Panel content goes here.</p></VPanel>",
+    "template": "<VPanel v-bind=\"args\"><p>Marta Reyes, 12 Canal Street, Leeds LS1 4AB.</p></VPanel>",
     "state": {
      "args": {
       "size": "md",
       "variant": "default",
-      "title": "Panel Title",
-      "description": "Brief description of the panel."
+      "title": "Billing contact",
+      "description": "Invoices are sent to this address."
      }
     },
     "kinds": {
@@ -252,21 +252,21 @@
   {
    "key": "Bordered",
    "name": "Bordered",
-   "description": "Variação **Bordered**. Props: `variant=\"bordered\"`, `title=\"Panel Title\"`, `description=\"Subtle border for separatio…\"`.",
+   "description": "Variação **Bordered**. Props: `variant=\"bordered\"`, `title=\"Billing contact\"`, `description=\"Hairline border, no shadow.\"`.",
    "args": {
     "size": "md",
     "variant": "bordered",
-    "title": "Panel Title",
-    "description": "Subtle border for separation."
+    "title": "Billing contact",
+    "description": "Hairline border, no shadow."
    },
    "render": {
-    "template": "<VPanel v-bind=\"args\"><p>Content.</p></VPanel>",
+    "template": "<VPanel v-bind=\"args\"><p>Marta Reyes, 12 Canal Street, Leeds LS1 4AB.</p></VPanel>",
     "state": {
      "args": {
       "size": "md",
       "variant": "bordered",
-      "title": "Panel Title",
-      "description": "Subtle border for separation."
+      "title": "Billing contact",
+      "description": "Hairline border, no shadow."
      }
     },
     "kinds": {
@@ -280,21 +280,21 @@
   {
    "key": "Elevated",
    "name": "Elevated",
-   "description": "Variação **Elevated**. Props: `variant=\"elevated\"`, `title=\"Panel Title\"`, `description=\"Raised surface with shadow.\"`.",
+   "description": "Variação **Elevated**. Props: `variant=\"elevated\"`, `title=\"Billing contact\"`, `description=\"Border plus a resting shad…\"`.",
    "args": {
     "size": "md",
     "variant": "elevated",
-    "title": "Panel Title",
-    "description": "Raised surface with shadow."
+    "title": "Billing contact",
+    "description": "Border plus a resting shadow."
    },
    "render": {
-    "template": "<VPanel v-bind=\"args\"><p>Content.</p></VPanel>",
+    "template": "<VPanel v-bind=\"args\"><p>Marta Reyes, 12 Canal Street, Leeds LS1 4AB.</p></VPanel>",
     "state": {
      "args": {
       "size": "md",
       "variant": "elevated",
-      "title": "Panel Title",
-      "description": "Raised surface with shadow."
+      "title": "Billing contact",
+      "description": "Border plus a resting shadow."
      }
     },
     "kinds": {
@@ -308,21 +308,21 @@
   {
    "key": "Filled",
    "name": "Filled",
-   "description": "Variação **Preenchido**. Props: `variant=\"filled\"`, `title=\"Panel Title\"`, `description=\"Subtle background tint.\"`.",
+   "description": "Variação **Preenchido**. Props: `variant=\"filled\"`, `title=\"Billing contact\"`, `description=\"Muted background, no borde…\"`.",
    "args": {
     "size": "md",
     "variant": "filled",
-    "title": "Panel Title",
-    "description": "Subtle background tint."
+    "title": "Billing contact",
+    "description": "Muted background, no border."
    },
    "render": {
-    "template": "<VPanel v-bind=\"args\"><p>Content.</p></VPanel>",
+    "template": "<VPanel v-bind=\"args\"><p>Marta Reyes, 12 Canal Street, Leeds LS1 4AB.</p></VPanel>",
     "state": {
      "args": {
       "size": "md",
       "variant": "filled",
-      "title": "Panel Title",
-      "description": "Subtle background tint."
+      "title": "Billing contact",
+      "description": "Muted background, no border."
      }
     },
     "kinds": {
@@ -342,7 +342,7 @@
     "variant": "default"
    },
    "render": {
-    "template": "<div style=\"display:flex;gap:16px;align-items:flex-start\">\n  <VPanel size=\"sm\" title=\"Small\"><p>Compact content.</p></VPanel>\n  <VPanel size=\"md\" title=\"Medium\"><p>Everyday use.</p></VPanel>\n  <VPanel size=\"lg\" title=\"Large\"><p>Content-heavy sections.</p></VPanel>\n</div>",
+    "template": "<div style=\"display:flex;gap:16px;align-items:flex-start\">\n  <VPanel size=\"sm\" title=\"Small\"><p>Padding 8, for sidebars.</p></VPanel>\n  <VPanel size=\"md\" title=\"Medium\"><p>Padding 16, the default.</p></VPanel>\n  <VPanel size=\"lg\" title=\"Large\"><p>Padding 24, for long forms.</p></VPanel>\n</div>",
     "state": {},
     "kinds": {},
     "fns": {},
@@ -353,21 +353,21 @@
   {
    "key": "WithActions",
    "name": "With Actions",
-   "description": "Variação **Com ações**. Props: `title=\"Project Overview\"`, `description=\"Key information about your …\"`. Slots usados: `#actions`, `#footer`.",
+   "description": "Variação **Com ações**. Props: `title=\"Billing contact\"`, `description=\"Invoices are sent to this …\"`. Slots usados: `#actions`, `#footer`.",
    "args": {
     "size": "md",
     "variant": "default",
-    "title": "Project Overview",
-    "description": "Key information about your project."
+    "title": "Billing contact",
+    "description": "Invoices are sent to this address."
    },
    "render": {
-    "template": "<VPanel v-bind=\"args\">\n  <template #actions><VButton variant=\"ghost\" size=\"sm\" aria-label=\"Mais ações\">•••</VButton></template>\n  <p>Panel content goes here.</p>\n  <template #footer><VButton variant=\"secondary\">Cancel</VButton><VButton variant=\"primary\">Save changes</VButton></template>\n</VPanel>",
+    "template": "<VPanel v-bind=\"args\">\n  <template #actions><VButton variant=\"ghost\" size=\"sm\" aria-label=\"Mais ações\">•••</VButton></template>\n  <p>Marta Reyes, 12 Canal Street, Leeds LS1 4AB.</p>\n  <template #footer><VButton variant=\"secondary\">Cancel</VButton><VButton variant=\"primary\">Save changes</VButton></template>\n</VPanel>",
     "state": {
      "args": {
       "size": "md",
       "variant": "default",
-      "title": "Project Overview",
-      "description": "Key information about your project."
+      "title": "Billing contact",
+      "description": "Invoices are sent to this address."
      }
     },
     "kinds": {
@@ -381,12 +381,12 @@
   {
    "key": "Interactive",
    "name": "Interactive",
-   "description": "Variação **Interativo**. Props: `interactive=true`, `title=\"Focusable panel\"`.",
+   "description": "Variação **Interativo**. Props: `interactive=true`, `title=\"Open billing settings\"`.",
    "args": {
     "size": "md",
     "variant": "default",
     "interactive": true,
-    "title": "Focusable panel"
+    "title": "Open billing settings"
    },
    "render": null
   },
@@ -434,13 +434,13 @@
   "size": "md",
   "variant": "default",
   "interactive": true,
-  "title": "Focusable panel"
+  "title": "Open billing settings"
  },
  "docs": {
-  "accessibility": "Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.",
-  "states": "Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.",
-  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | background/transform | 100ms | standard |\n| Focus | outline/box-shadow | 100ms | standard |\n| Enter/Exit | opacity/transform | 160ms | standard |\n\nRespeitar `prefers-reduced-motion`.",
-  "anatomy": ""
+  "accessibility": "- Raiz `<section>` com `aria-labelledby` apontando para o título (`h2` ou `h3`, conforme `headingLevel`); sem a prop `title`, o nome vem de `ariaLabel`.\n- Com `interactive`, a raiz recebe `role=\"button\"` e `tabindex=\"0\"`; Enter e Espaço emitem `click` só quando o foco está no próprio painel (teclas de um botão ou link interno ficam com ele).\n- Ícone do cabeçalho com `aria-hidden=\"true\"`; anel de foco de 2px em `:focus-visible`.",
+  "states": "Default · Hover e Pressed (só com `interactive`) · Focus-visible (só com `interactive`) · Aberto ou fechado (`open` / `v-model:open`).",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover (`interactive`) | background-color | 150ms | ease-out |\n| Press (`interactive`) | background-color | 100ms | ease-out |\n| Abrir | opacity, translateY 4px, scale .98 | 220ms | ease-out |\n| Fechar | opacity, translateY 4px, scale .98 | 150ms | ease-in |",
+  "anatomy": "Root (`section`) → header (ícone → título + descrição → ações) → content (slot padrão) → footer (slot `footer`)."
  },
  "libCategory": "containment",
  "navParent": null

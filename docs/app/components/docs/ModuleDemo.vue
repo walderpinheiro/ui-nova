@@ -8,7 +8,11 @@ import {
   isAudioRecordingSupported,
   rubberBand,
   springStep,
+  V_MOTION_DURATION,
+  V_MOTION_EASING,
+  vMotionDuration,
 } from 'vueui-nova-kit'
+import type { VMotionDurationName } from 'vueui-nova-kit'
 
 const props = defineProps<{ name: string }>()
 
@@ -42,6 +46,21 @@ const { offset, dragging, onPointerDown, onPointerMove, onPointerUp } = usePoint
 const rubberPreview = computed(() => rubberBand(offset.value, -72, 72))
 
 const actions = ['Cortar', 'Copiar', 'Colar']
+
+// motionTokens: as três curvas lado a lado, com a duração escolhida
+const motionOptions = (Object.keys(V_MOTION_DURATION) as VMotionDurationName[]).map((k) => ({
+  value: k,
+  label: `${k} · ${V_MOTION_DURATION[k]}ms`,
+}))
+const motionName = ref<VMotionDurationName>('layout')
+const motionSlow = ref(false)
+const motionOn = ref(false)
+const motionCurves = [
+  { key: 'out', hint: 'entrar' },
+  { key: 'inOut', hint: 'mover' },
+  { key: 'in', hint: 'sair' },
+] as const
+const motionMs = computed(() => vMotionDuration(motionName.value) * (motionSlow.value ? 4 : 1))
 
 const rec = useAudioRecorder()
 const recSupported = isAudioRecordingSupported()
@@ -109,6 +128,32 @@ const recError = computed(() => rec.error.value)
       </div>
     </div>
 
+    <div v-else-if="name === 'motionTokens'" class="mdemo__card">
+      <p class="mdemo__kicker">
+        <code>vMotionDuration('{{ motionName }}')</code> agora: <strong>{{ motionMs }}ms</strong>
+      </p>
+      <p class="mdemo__hint">As três curvas de `V_MOTION_EASING` com a mesma duração. Com movimento reduzido no sistema, a duração é 0 e as bolinhas pulam direto.</p>
+      <div class="mdemo__row mdemo__row--controls">
+        <VSelect v-model="motionName" :options="motionOptions" size="sm" aria-label="Duração" class="mdemo__select" />
+        <VSwitch v-model="motionSlow" size="sm" label="4× mais lento" />
+      </div>
+      <div class="mdemo__curves" aria-hidden="true">
+        <div v-for="c in motionCurves" :key="c.key" class="mdemo__curve">
+          <span class="mdemo__curve-name"><code>{{ c.key }}</code> {{ c.hint }}</span>
+          <span class="mdemo__rail">
+            <span
+              class="mdemo__dot"
+              :data-on="motionOn"
+              :style="{ transitionDuration: motionMs + 'ms', transitionTimingFunction: V_MOTION_EASING[c.key] }"
+            />
+          </span>
+        </div>
+      </div>
+      <div class="mdemo__row">
+        <VButton size="sm" variant="primary" @click="motionOn = !motionOn">Mover</VButton>
+      </div>
+    </div>
+
     <div v-else-if="name === 'useAudioRecorder'" class="mdemo__card">
       <p v-if="!recSupported" class="mdemo__hint">Este navegador não expõe MediaRecorder / getUserMedia.</p>
       <p v-else-if="recError" class="mdemo__hint">{{ recError }}</p>
@@ -167,7 +212,47 @@ const recError = computed(() => rec.error.value)
 .mdemo__fill {
   height: 100%;
   border-radius: inherit;
-  background: var(--v-color-primary, #6366f1);
+  background: var(--v-color-primary);
+}
+.mdemo__row--controls {
+  gap: 12px 20px;
+}
+.mdemo__select {
+  flex: 1 1 180px;
+  max-width: 240px;
+  min-width: 0;
+}
+.mdemo__curves {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0;
+}
+.mdemo__curve {
+  display: grid;
+  grid-template-columns: minmax(0, 104px) minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--site-text-muted);
+}
+.mdemo__rail {
+  position: relative;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--site-accent-softer);
+}
+.mdemo__dot {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--v-color-primary);
+  transition-property: left;
+}
+.mdemo__dot[data-on='true'] {
+  left: calc(100% - 14px);
 }
 .mdemo__stage {
   height: 88px;

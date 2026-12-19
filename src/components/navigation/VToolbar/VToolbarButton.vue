@@ -19,7 +19,7 @@ const vm = useVToolbarButton(props, emit)
 </script>
 
 <template>
-  <span class="v-toolbar__button-wrap">
+  <span :ref="vm.bindWrapRef" class="v-toolbar__button-wrap">
     <VButton
       v-bind="vm.rootAttrs.value"
       variant="ghost"
@@ -38,11 +38,13 @@ const vm = useVToolbarButton(props, emit)
     <!-- Painel de overflow: VDropdownMenu não serve aqui. Seu painel é acoplado ao próprio
          trigger e ao estado interno, e expõe test ids `dropdown-*`, quebrando os
          `v-toolbar-overflow-*` existentes. Itens seguem como VButton ghost com role=menuitem. -->
+    <Transition name="v-toolbar-menu">
     <div
       v-if="vm.config.value.hasMenu && vm.menuOpen.value"
       class="v-toolbar__menu"
       role="menu"
       data-test-id="v-toolbar-overflow-menu"
+      @keydown="vm.onMenuKeydown"
     >
       <VButton
         v-for="item in menu"
@@ -64,5 +66,6 @@ const vm = useVToolbarButton(props, emit)
         <span class="v-toolbar__menu-label">{{ item.label }}</span>
       </VButton>
     </div>
+    </Transition>
   </span>
 </template>

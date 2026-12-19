@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import './VAlert.scss'
 import { VIcon } from '../../primitives/VIcon'
 import { VButton } from '../../form/VButton'
 import VSpinner from '../VSpinner/VSpinner.vue'
+import { onCollapseAfterLeave, onCollapseBeforeLeave, onCollapseLeave } from '../../_shared/collapseTransition'
 import { useVAlert } from './useVAlert'
 import type { VAlertEmit, VAlertProps } from './VAlert.types'
+import './VAlert.scss'
 
 const props = withDefaults(defineProps<VAlertProps>(), {
   modelValue: undefined,
@@ -21,7 +22,12 @@ const { canDismiss, config, dismiss, dismissLabel, rootAttrs, visible } = useVAl
 </script>
 
 <template>
-  <Transition name="v-alert">
+  <Transition
+    name="v-alert"
+    @before-leave="onCollapseBeforeLeave"
+    @leave="onCollapseLeave"
+    @after-leave="onCollapseAfterLeave"
+  >
     <div v-if="visible" v-bind="rootAttrs" role="alert">
       <span
         v-if="loading"

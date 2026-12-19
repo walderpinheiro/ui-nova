@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import './VWidgetCell.scss'
 import { computed, useSlots } from 'vue'
 import { VButton } from '../../form/VButton'
 import { VSpinner } from '../../feedback/VSpinner'
@@ -7,6 +6,7 @@ import { VIcon } from '../../primitives/VIcon'
 import { WIDGET_CELL_UI_ICONS } from './mountVWidgetCell'
 import { useVWidgetCell } from './useVWidgetCell'
 import type { VWidgetCellEmits, VWidgetCellProps } from './VWidgetCell.types'
+import './VWidgetCell.scss'
 
 const props = withDefaults(defineProps<VWidgetCellProps>(), {
   variant: 'stat',

@@ -9,10 +9,10 @@
  "typesFile": "src/components/data/VTimeline/VTimeline.types.ts",
  "storyFile": "src/components/data/VTimeline/VTimeline.stories.ts",
  "title": "Timeline",
- "description": "Linha do tempo vertical. `steps` mostra o andamento de um processo (concluído, atual, próximo, erro); `feed` é um log de atividade agrupado por período. Slots: `marker`, `title`, `description`, `extra` (recebem `item`).",
+ "description": "Linha do tempo vertical. `steps` mostra o andamento de um processo (concluído, atual, próximo, erro); `feed` é um log de atividade agrupado por período. Slots: `marker`, `title`, `description`, `extra` (recebem `item`). Em `steps`, `running` troca o marcador do passo atual por um indicador girando e `progress` (0 a 1) enche a linha até o próximo passo; `mono` põe descrição e tempo em fonte mono.",
  "tagline": "",
  "usageNotes": "",
- "example": "<VTimeline :items=\"steps\" />\n<VTimeline variant=\"feed\" :items=\"activity\" />",
+ "example": "<script setup lang=\"ts\">\nimport { VTimeline } from 'vueui-nova-kit'\nimport type { VTimelineItem } from 'vueui-nova-kit'\n\nconst etapas: VTimelineItem[] = [\n  { id: 'pedido', title: 'Pedido confirmado', description: 'Pagamento aprovado por Pix.', time: '09:14' },\n  { id: 'separacao', title: 'Separação no estoque', description: '3 itens conferidos.', time: '10:02' },\n  { id: 'transporte', title: 'Em transporte', description: 'Saiu do centro de distribuição.', time: '11:30', state: 'current' },\n  { id: 'entrega', title: 'Entrega', description: 'Prevista para amanhã.', state: 'upcoming' },\n]\n</script>\n\n<template>\n  <VTimeline :items=\"etapas\" running :progress=\"0.6\" aria-label=\"Andamento do pedido\" />\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -64,6 +64,45 @@
    "declaredIn": "src/components/data/VTimeline/VTimeline.types.ts",
    "default": "\"md\"",
    "defaultValue": "md"
+  },
+  {
+   "name": "running",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Steps: o passo atual está em execução; o marcador mostra o indicador girando.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/data/VTimeline/VTimeline.types.ts",
+   "default": null
+  },
+  {
+   "name": "progress",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "Steps: avanço do passo atual, de 0 a 1; a linha até o próximo passo enche nessa proporção.",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/data/VTimeline/VTimeline.types.ts",
+   "default": null
+  },
+  {
+   "name": "mono",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Descrição e tempo em fonte mono, para registros como \"copiando para a borda\" e \"1.1s\".",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/data/VTimeline/VTimeline.types.ts",
+   "default": null
   },
   {
    "name": "ariaLabel",
@@ -400,6 +439,101 @@
     "ariaLabel": "Claim timeline"
    },
    "render": null
+  },
+  {
+   "key": "Deploy",
+   "name": "Deploy em andamento",
+   "description": "Processo em execução: indicador girando no passo atual, linha que enche até o próximo passo e registro em mono. Props: `running`, `progress`, `mono`.",
+   "args": {
+    "items": [
+     {
+      "id": 1,
+      "title": "Compressor replaced",
+      "description": "Job #4821 · 4.5 h labor · R-410A recharged.",
+      "time": "Sep 18"
+     },
+     {
+      "id": 2,
+      "title": "Claim prepared",
+      "description": "Warranty matched, 9 of 10 evidence items, priced to the Carrier labor guide.",
+      "time": "Sep 21"
+     },
+     {
+      "id": 3,
+      "title": "Submitted to Carrier",
+      "description": "Confirmation CW-7730418, filed as Copperline Home Services.",
+      "time": "Today, 9:14 AM"
+     },
+     {
+      "id": 4,
+      "title": "Carrier review",
+      "description": "Clawback checks the Carrier portal every morning.",
+      "time": "By Oct 13",
+      "state": "current"
+     },
+     {
+      "id": 5,
+      "title": "Payment",
+      "description": "Credit memo, usually 6 days after approval.",
+      "time": "About Oct 19",
+      "state": "upcoming",
+      "icon": {
+       "width": 24,
+       "height": 24,
+       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M8 9H12M8 13H16M4 5C4 3.34315 5.34315 2 7 2H17C18.6569 2 20 3.34315 20 5V20L16 22L12 20L8 22L4 20V5Z\"/>"
+      }
+     }
+    ],
+    "variant": "steps",
+    "size": "md",
+    "ariaLabel": "Claim timeline"
+   },
+   "render": {
+    "template": "<div style=\"display:grid;gap:var(--v-space-4);padding:var(--v-space-4);border:1px solid var(--v-color-border);border-radius:var(--v-radius-lg);background:var(--v-color-surface);\">\n      <VTimeline :items=\"items\" :running=\"active\" :progress=\"active ? progress : undefined\" mono aria-label=\"Etapas do deploy\" />\n      <div style=\"display:flex;align-items:center;justify-content:space-between;gap:var(--v-space-3);\">\n        <p style=\"margin:0;font:var(--v-font-size-text-small)/1.4 var(--v-font-family-sans);color:var(--v-color-text-muted);\" role=\"status\">{{ status }}</p>\n        <VButton v-if=\"active\" variant=\"outline\" size=\"sm\" @click=\"stop\">Cancelar</VButton>\n        <VButton v-else size=\"sm\" @click=\"start\">{{ done ? 'Publicar de novo' : 'Publicar' }}</VButton>\n      </div>\n    </div>",
+    "state": {
+     "items": [
+      {
+       "id": "build",
+       "title": "Build",
+       "state": "upcoming"
+      },
+      {
+       "id": "test",
+       "title": "Testes",
+       "state": "upcoming"
+      },
+      {
+       "id": "upload",
+       "title": "Upload",
+       "state": "upcoming"
+      },
+      {
+       "id": "live",
+       "title": "Publicar",
+       "state": "upcoming"
+      }
+     ],
+     "active": false,
+     "done": false,
+     "status": "Pronto para publicar",
+     "progress": 0
+    },
+    "kinds": {
+     "items": "ref",
+     "active": "ref",
+     "done": "ref",
+     "start": "plain",
+     "stop": "plain",
+     "status": "ref",
+     "progress": "ref"
+    },
+    "fns": {
+     "start": "() => {\n        stop();\n        elapsed.value = 0;\n        active.value = true;\n        timer = setInterval(() => {\n          elapsed.value = Math.min(DEPLOY.length, elapsed.value + 0.125);\n          if (elapsed.value >= DEPLOY.length) stop();\n        }, 300);\n      }",
+     "stop": "() => {\n        if (timer) clearInterval(timer);\n        timer = void 0;\n        active.value = false;\n      }"
+    },
+    "aliases": {},
+    "icons": {}
+   }
   }
  ],
  "playgroundArgs": {

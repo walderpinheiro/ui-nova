@@ -64,10 +64,10 @@ Tamanhos: `sm`, `md` (padrão), `lg`. Cada um define `--v-slider-track-size-*` e
 
 | Estado | Como aparece no código |
 |---|---|
-| Default | Thumb `--v-color-surface` com borda `--v-color-primary-500` |
-| Hover | `box-shadow: 0 0 4px` com primary a 25% |
-| Focus (`:focus-visible`) | `outline: none` e `box-shadow: 0 0 0 3px` com primary a 30% |
-| Dragging / `:active` | `scale(1.15)`, `cursor: grabbing`, fundo `--v-color-primary-500`, classe `v-slider__thumb--dragging` |
+| Default | Thumb `--v-color-surface` com borda `--v-color-primary-600` |
+| Hover | Borda `--v-color-primary-hover` e `box-shadow: var(--v-shadow-sm)` (sem halo colorido) |
+| Focus (`:focus-visible`) | `outline` de 2px em `--v-color-focus`, afastado 2px |
+| Dragging / `:active` | `scale(1.08)`, `cursor: grabbing`, fundo `--v-color-primary-600`, classe `v-slider__thumb--dragging` |
 | Disabled | `.v-slider--disabled`: `opacity: 0.55`, `pointer-events: none`; thumb com `tabindex="-1"` e `aria-disabled` |
 
 ## 6) Interações
@@ -88,9 +88,10 @@ Tokens usados (todos em `src/tokens/_tokens.scss`):
 
 | Movimento | Implementação | Token |
 |---|---|---|
-| Transições do thumb (`box-shadow`, `transform`, `background`) | `transition` com `--v-ease-out` | `--v-motion-fast` (100ms) |
-| Opacidade do wake (intensidade pela velocidade do arraste: `min(1, velocidade × 0.08)`) | `transition: opacity` | `--v-motion-fast` |
-| Wake bars (5 barras, `scaleY` 0.4 → 1.2 → 0.5, opacidade 0.2 → 0.9 → 0.2) | `animation: v-slider-wake`, `infinite`, `transform-origin: center bottom` | `--v-motion-emphasis` (420ms) + `--v-ease-out` |
+| Transições do thumb (`box-shadow`, `border-color`, `transform`, `background-color`) | `transition` com `--v-ease-out`; no press/arraste a duração cai para `--v-motion-press` (100ms) | `--v-motion-hover` (150ms) |
+| Passo de teclado ou valor vindo de fora (`left`/`bottom` do thumb, `width`/`height` do fill) | `transition` com `--v-ease-out`, só fora do arraste | `--v-motion-fast` (100ms) |
+| Opacidade do wake (intensidade pela velocidade do arraste: `min(1, velocidade × 0.08)`) | `transition: opacity` | `--v-motion-hover` (150ms) |
+| Wake bars (5 barras, `scaleY` 0.4 → 1, opacidade 0.25 → 0.9, indo e voltando) | `animation: v-slider-wake`, `infinite alternate`, pausada fora do arraste, `transform-origin: center bottom` | `--v-motion-emphasis` (300ms) + `--v-ease-in-out` |
 | Stagger entre as barras | `animation-delay: index × stagger` | `--v-motion-stagger-tight` (40ms) |
 | Fill e thumb durante arraste | Sem transição (resposta 1:1 ao ponteiro) | — |
 
@@ -99,7 +100,7 @@ Referência: *"Thumb follows cursor or touch with smooth easing"*, *"Value toolt
 Regras:
 
 - O movimento decorativo (wake) só existe em `motion="expressive"`. Os outros níveis mantêm o slider estático.
-- `prefers-reduced-motion: reduce`: `.v-slider__thumb`, `.v-slider__wake` e `.v-slider__wake-bar` ficam com `transition: none` e `animation: none`. Além disso, o mixin global zera os tokens `--v-motion-*` (`fast`, `emphasis`, `stagger-tight` etc.) em `:root` e temas.
+- `prefers-reduced-motion: reduce`: `.v-slider__thumb`, `.v-slider__fill`, `.v-slider__wake` e `.v-slider__wake-bar` ficam com `transition: none` e `animation: none`, e o wake some (`display: none`). Além disso, o mixin global zera os tokens `--v-motion-*` (`fast`, `emphasis`, `stagger-tight` etc.) em `:root` e temas.
 
 ## 8) Acessibilidade
 
@@ -111,9 +112,9 @@ Implementado em `thumbAttrs` (`useVSlider.ts`):
 - `aria-label`: padrão `"Slider value"`, `"Minimum value"` ou `"Maximum value"` (no range); sobrescrito por `ariaLabel`.
 - `aria-disabled` e `tabindex="-1"` quando desabilitado; `tabindex="0"` caso contrário.
 - Teclado completo (setas conforme orientação, Page Up/Down, Home/End).
-- Foco visível via `:focus-visible` (anel de 3px).
+- Foco visível via `:focus-visible` (contorno de 2px em `--v-color-focus`, afastado 2px).
 - Marcos e wake são `aria-hidden`; o valor é anunciado pelo thumb.
-- Contraste: fill `--v-color-primary-500` sobre track `--v-color-neutral-200` e tooltip do `VTooltip`, conforme os tokens do tema.
+- Contraste: fill `--v-color-primary-600` sobre track `--v-color-neutral-200` e tooltip do `VTooltip`, conforme os tokens do tema.
 
 ## 9) data-test-ids e atributos de dados
 
@@ -126,13 +127,13 @@ Implementado em `thumbAttrs` (`useVSlider.ts`):
 
 | Token | Uso |
 |---|---|
-| `--v-color-primary-500` | Fill, borda e fundo no arraste |
+| `--v-color-primary-600` | Fill, borda e fundo no arraste |
 | `--v-color-neutral-200` | Track |
 | `--v-color-surface` | Fundo do thumb |
 | `--v-color-text` / `--v-color-text-muted` | Valor e rótulos de marcos |
 | `--v-radius-sm` / `--v-radius-circle` | Track / thumb e barras do wake |
 | `--v-slider-track-size-{sm,md,lg}`, `--v-slider-thumb-size-{sm,md,lg}`, `--v-slider-thumb-hit-size`, `--v-slider-focus-ring-width`, `--v-slider-vertical-height`, `--v-slider-vertical-min-height`, `--v-slider-wake-bar-width` | Dimensões |
-| `--v-motion-fast`, `--v-motion-emphasis`, `--v-motion-stagger-tight`, `--v-ease-out` | Motion (seção 7) |
+| `--v-motion-hover`, `--v-motion-press`, `--v-motion-fast`, `--v-motion-emphasis`, `--v-motion-stagger-tight`, `--v-ease-out`, `--v-ease-in-out` | Motion (seção 7) |
 | `--v-space-2`, `--v-field-gap-tight`, `--v-font-size-text-small`, `--v-font-size-caption` | Espaçamento e texto |
 
 Os valores hex da página de referência (`#E5EAF9`, `#6366F1`, `#1F2937`) são a amostra visual da marca e não são os tokens usados pelo código.

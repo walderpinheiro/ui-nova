@@ -17,8 +17,8 @@
   --v-select-option-height: var(--v-field-height-md);
   --v-select-focus-spread: var(--v-field-focus-spread);
   --v-select-focus-shell-padding: calc(var(--v-select-focus-spread) + var(--v-space-1));
-  --v-select-focus-ring: 0 0 0 var(--v-select-focus-spread) color-mix(in srgb, var(--v-color-primary) 30%, transparent);
-  --v-select-focus-ring-error: 0 0 0 var(--v-select-focus-spread) color-mix(in srgb, var(--v-color-error-base) 25%, transparent);
+  --v-select-focus-ring: 0 0 0 var(--v-select-focus-spread) color-mix(in srgb, var(--v-color-primary) var(--v-field-focus-halo-mix, 24%), transparent);
+  --v-select-focus-ring-error: 0 0 0 var(--v-select-focus-spread) color-mix(in srgb, var(--v-color-error-base) var(--v-field-focus-halo-mix, 24%), transparent);
 
   &--sm {
     --v-select-height: var(--v-field-height-sm);
@@ -61,12 +61,7 @@
     border: var(--v-border-width) solid var(--v-color-border);
     border-radius: var(--v-radius-md);
     box-shadow: var(--v-shadow-sm);
-    transform-origin: center center;
-    transition:
-      border-color var(--v-motion-fast) var(--v-ease-out),
-      box-shadow var(--v-motion-fast) var(--v-ease-out),
-      transform var(--v-motion-fast) var(--v-ease-out),
-      background var(--v-motion-fast) var(--v-ease-out);
+    @include field-shell-transition;
 
     &:hover {
       border-color: var(--v-color-neutral-300);
@@ -78,7 +73,6 @@
   &--open &__control {
     border-color: var(--v-color-primary);
     box-shadow: var(--v-select-focus-ring);
-    transform: scale(1.005);
   }
 
   &--has-value &__value {
@@ -173,7 +167,8 @@
   }
 
   &__chevron {
-    transition: transform var(--v-motion-fast) var(--v-ease-standard);
+    // O chevron já está na tela e gira no lugar: curva de layout.
+    transition: transform var(--v-motion-normal) var(--v-ease-in-out);
   }
 
   &--open &__chevron {
@@ -190,7 +185,8 @@
     --v-select-option-height: var(--v-field-height-md);
     box-sizing: border-box;
     min-width: var(--v-dropdown-menu-min-width);
-    padding: var(--v-space-1);
+    // Raio concêntrico: painel (--v-overlay-radius) = opção (--v-radius-sm) + respiro.
+    padding: var(--v-overlay-inset, var(--v-space-1));
     overflow-x: hidden;
 
     // Classe de tamanho aplicada pelo VSelect.vue (mesmo size do campo).
@@ -210,9 +206,10 @@
   &__option {
     @include v-listbox-option(var(--v-select-option-height), var(--v-select-padding-x));
 
-    // Selecionado: só check e peso (via [aria-selected] do mixin). Fundo fica com [data-active] apenas.
+    // Selecionado: check e peso; o texto fica na cor do texto (o mixin pintava de indigo). Fundo fica com [data-active] apenas.
+    &[aria-selected='true'],
     &--selected {
-      color: var(--v-color-primary-text);
+      color: var(--v-color-text);
     }
 
     &--disabled {
@@ -242,10 +239,10 @@
     height: var(--v-icon-size-sm);
     color: var(--v-color-primary-text);
     opacity: 0;
-    transform: scale(0.92);
+    transform: scale(var(--v-state-enter-scale));
     transition:
-      opacity var(--v-motion-fast) var(--v-ease-out),
-      transform var(--v-motion-fast) var(--v-ease-out);
+      opacity var(--v-motion-hover) var(--v-ease-out),
+      transform var(--v-motion-hover) var(--v-ease-out);
   }
 
   &__option[aria-selected='true'] &__check {
@@ -263,6 +260,7 @@
     font-size: var(--v-font-size-text-small);
     line-height: var(--v-line-height-text-small);
     color: var(--v-color-error-strong);
+    @include field-message-enter;
   }
 
   &__error-icon {
@@ -275,6 +273,8 @@
     line-height: 0;
   }
 }
+
+@include field-message-keyframes;
 
 // Transição de abrir/fechar do painel (<Transition name="v-overlay">).
 // Fica no nível raiz: as regras são seletores de classe no próprio elemento do painel.
@@ -289,12 +289,12 @@
     transition: none;
   }
 
-  .v-select--focused .v-select__control,
-  .v-select--open .v-select__control {
+  // O chevron continua virando (sem transição): é ele que mostra que o painel está aberto.
+  .v-select__check {
     transform: none;
   }
 
-  .v-select--open .v-select__chevron {
-    transform: none;
+  .v-select__error {
+    animation: none;
   }
 }

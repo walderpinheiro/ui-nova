@@ -8,7 +8,7 @@
   --v-resizable-handle-active-h: var(--v-space-6);
   --v-resizable-handle-active-grip-h: var(--v-space-3);
 
-  @apply relative bg-surface text-text border-border rounded-md shadow-sm font-sans text-text-medium duration-normal ease-out;
+  @apply relative bg-surface text-text border-border rounded-md font-sans text-text-medium duration-normal ease-out;
   position: relative;
   display: block;
   box-sizing: border-box;
@@ -17,17 +17,20 @@
   background: var(--v-color-surface);
   border: var(--v-border-width) solid var(--v-color-border);
   border-radius: var(--v-radius-md);
-  box-shadow: var(--v-shadow-sm);
+  // Painel encaixado: a borda separa, sem sombra em repouso.
+  box-shadow: none;
   font-family: var(--v-font-family-sans);
   font-size: var(--v-font-size-text-medium);
   line-height: var(--v-line-height-text-medium);
   font-weight: var(--v-font-weight-regular);
+  // Colapsar, expandir e redimensionar por teclado são layout (250ms ease-in-out);
+  // durante o arraste (&--dragging) tudo isso desliga e o painel segue o ponteiro.
   transition:
-    width var(--v-motion-normal) var(--v-ease-out),
-    height var(--v-motion-normal) var(--v-ease-out),
-    background var(--v-motion-fast) var(--v-ease-standard),
-    box-shadow var(--v-motion-fast) var(--v-ease-standard),
-    opacity var(--v-motion-fast) var(--v-ease-standard);
+    width var(--v-motion-layout) var(--v-ease-in-out),
+    height var(--v-motion-layout) var(--v-ease-in-out),
+    background-color var(--v-motion-hover) var(--v-ease-out),
+    box-shadow var(--v-motion-hover) var(--v-ease-out),
+    opacity var(--v-motion-hover) var(--v-ease-out);
 
   &--horizontal {
     @apply flex-col;
@@ -137,7 +140,7 @@
       position: absolute;
       opacity: 0;
       pointer-events: none;
-      transition: opacity var(--v-motion-fast) var(--v-ease-out);
+      transition: opacity var(--v-motion-hover) var(--v-ease-out);
     }
   }
 
@@ -147,7 +150,8 @@
     right: 0;
     bottom: 0;
     width: var(--v-resizable-rail-size);
-    border-left: var(--v-border-width) solid var(--v-color-border);
+    // Em repouso o trilho não desenha linha: a borda do painel já separa. A linha aparece ao arrastar ou focar.
+    border-left: var(--v-border-width) solid transparent;
 
     &::before {
       top: var(--v-space-3);
@@ -163,7 +167,8 @@
     left: 0;
     bottom: 0;
     width: var(--v-resizable-rail-size);
-    border-right: var(--v-border-width) solid var(--v-color-border);
+    // Em repouso o trilho não desenha linha: a borda do painel já separa. A linha aparece ao arrastar ou focar.
+    border-right: var(--v-border-width) solid transparent;
 
     &::before {
       top: var(--v-space-3);
@@ -180,7 +185,8 @@
     left: 0;
     right: 0;
     height: var(--v-resizable-rail-size);
-    border-bottom: var(--v-border-width) solid var(--v-color-border);
+    // Em repouso o trilho não desenha linha: a borda do painel já separa. A linha aparece ao arrastar ou focar.
+    border-bottom: var(--v-border-width) solid transparent;
 
     &::before {
       left: var(--v-space-3);
@@ -228,11 +234,20 @@
     border-bottom-color: color-mix(in srgb, var(--v-color-primary) 28%, var(--v-color-border));
   }
 
+  // Marcas de mínimo e máximo: só aparecem enquanto a pessoa redimensiona (arraste ou teclado).
   &__limit {
     position: absolute;
     pointer-events: none;
-    background: color-mix(in srgb, var(--v-color-border) 85%, transparent);
-    opacity: 0.85;
+    background: var(--v-color-border-strong);
+    opacity: 0;
+    transition: opacity var(--v-motion-hover) var(--v-ease-out);
+  }
+
+  &--dragging &__limit,
+  &--state-focus &__limit,
+  &--state-dragging &__limit,
+  &__edge:has(.v-resizable-panel__handle:focus-visible) &__limit {
+    opacity: 1;
   }
 
   &--vertical &__limit,
@@ -276,7 +291,9 @@
     right: var(--v-space-2);
   }
 
-  &__handle-anchor {
+  // A âncora é a raiz de um VTooltip, que também define `position`. Classe dobrada: a âncora vence
+  // em qualquer ordem de carga do CSS e a alça fica centrada no trilho, não presa no topo.
+  & &__handle-anchor {
     position: absolute;
     top: 0;
     bottom: 0;
@@ -329,7 +346,7 @@
       transform: translateX(-50%);
       opacity: 0;
       pointer-events: none;
-      transition: opacity var(--v-motion-fast) var(--v-ease-standard);
+      transition: opacity var(--v-motion-hover) var(--v-ease-out);
     }
   }
 
@@ -371,15 +388,30 @@
     border-radius: var(--v-radius-pill);
     background: var(--v-color-border);
     transition:
-      background var(--v-motion-fast) var(--v-ease-standard),
-      width var(--v-motion-fast) var(--v-ease-standard),
-      height var(--v-motion-fast) var(--v-ease-standard);
+      background-color var(--v-motion-hover) var(--v-ease-out),
+      transform var(--v-motion-hover) var(--v-ease-out);
   }
 
   &--horizontal &__handle-grip,
   &--bottom &__handle-grip {
     width: var(--v-space-8);
     height: var(--v-space-1);
+  }
+
+  // Pegar a alça: o grip engrossa (feedback de "peguei"), sem mexer no layout.
+  &__handle:active &__handle-grip,
+  &__handle--dragging &__handle-grip,
+  &--dragging &__handle-grip {
+    transform: scaleX(1.5);
+  }
+
+  &--horizontal &__handle:active &__handle-grip,
+  &--horizontal &__handle--dragging &__handle-grip,
+  &--horizontal.v-resizable-panel--dragging &__handle-grip,
+  &--bottom &__handle:active &__handle-grip,
+  &--bottom &__handle--dragging &__handle-grip,
+  &--bottom.v-resizable-panel--dragging &__handle-grip {
+    transform: scaleY(1.5);
   }
 
   &__handle-icon {
@@ -393,6 +425,9 @@
     z-index: 5;
     transform: translate(-50%, -50%);
     pointer-events: none;
+    font-variant-numeric: tabular-nums;
+    // O readout só existe durante o arraste: entra uma vez, sem quique.
+    animation: v-resizable-panel-readout-in var(--v-motion-hover) var(--v-ease-out) both;
   }
 
   &__collapse {
@@ -406,9 +441,9 @@
     padding: 0;
     box-shadow: var(--v-shadow-sm);
     transition:
-      transform var(--v-motion-normal) var(--v-ease-out),
-      background var(--v-motion-fast) var(--v-ease-standard),
-      color var(--v-motion-fast) var(--v-ease-standard);
+      transform var(--v-motion-hover) var(--v-ease-out),
+      background-color var(--v-motion-hover) var(--v-ease-out),
+      color var(--v-motion-hover) var(--v-ease-out);
   }
 
   &--right &__collapse {
@@ -423,7 +458,27 @@
   }
 }
 
+@keyframes v-resizable-panel-readout-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+
+  .v-resizable-panel__readout {
+    animation: none;
+  }
+
+  .v-resizable-panel__handle-grip {
+    transform: none !important;
+  }
 
   .v-resizable-panel,
   .v-resizable-panel__handle,

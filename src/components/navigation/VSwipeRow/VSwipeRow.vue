@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { VButton } from '../../form/VButton'
 import { V_MOTION_DEFAULT } from '../../../motion/types'
-import './VSwipeRow.scss'
 import { useVSwipeRow } from './useVSwipeRow'
 import type { VSwipeRowAction, VSwipeRowProps } from './VSwipeRow.types'
+import './VSwipeRow.scss'
 
 const props = withDefaults(defineProps<VSwipeRowProps>(), {
   actions: () => [],

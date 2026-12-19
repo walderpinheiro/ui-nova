@@ -15,7 +15,8 @@
   font-size: var(--v-font-size-text-medium);
   line-height: var(--v-line-height-text-medium);
   transition:
-    background var(--v-section-transition) var(--v-ease-out),
+    background-color var(--v-section-transition) var(--v-ease-out),
+    border-color var(--v-section-transition) var(--v-ease-out),
     box-shadow var(--v-section-transition) var(--v-ease-out);
 
   &:focus-visible {
@@ -29,9 +30,10 @@
     box-shadow: none;
   }
 
+  // Seção fica em repouso: a borda continua e a sombra é só a do token.
   &--elevated {
     background: var(--v-section-bg);
-    border-color: transparent;
+    border-color: var(--v-section-border);
     box-shadow: var(--v-section-shadow);
   }
 
@@ -93,17 +95,18 @@
     margin-bottom: var(--v-section-header-gap);
   }
 
+  // Ícone solto, sem tile tingido (mesmo padrão do VPanel).
   &__icon {
-    @apply inline-flex items-center justify-center rounded-8 bg-primary-50 text-primary;
+    @apply inline-flex items-center justify-center;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    width: var(--v-space-8);
-    height: var(--v-space-8);
-    background: var(--v-color-primary-50);
-    color: var(--v-color-primary-text);
-    border-radius: var(--v-radius-8);
+    min-width: var(--v-space-6);
+    height: var(--v-space-6);
+    background: transparent;
+    color: var(--v-color-text-muted);
+    border-radius: var(--v-radius-sm);
     font-size: var(--v-font-size-text-small);
     font-weight: var(--v-font-weight-semibold);
   }
@@ -175,7 +178,7 @@
   }
 
   &--tinted:hover {
-    background: color-mix(in srgb, var(--v-color-primary-50) 40%, var(--v-section-bg-tinted));
+    background: color-mix(in srgb, var(--v-color-text) var(--v-state-hover-mix), var(--v-section-bg-tinted));
   }
 }
 

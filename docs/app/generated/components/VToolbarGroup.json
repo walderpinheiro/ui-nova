@@ -15,7 +15,21 @@
  "example": "<script setup lang=\"ts\">\nimport { VToolbar, VToolbarButton, VToolbarGroup } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VToolbar aria-label=\"Formatação\">\n    <VToolbarGroup>\n      <VToolbarButton label=\"N\" />\n      <VToolbarButton label=\"I\" />\n      <VToolbarButton label=\"S\" />\n    </VToolbarGroup>\n  </VToolbar>\n</template>",
  "returns": [],
  "demo": false,
- "props": [],
+ "props": [
+  {
+   "name": "ariaLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VToolbar/VToolbarGroup.vue",
+   "default": null
+  }
+ ],
  "events": [],
  "slots": [
   {

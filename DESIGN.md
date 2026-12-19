@@ -34,12 +34,14 @@ Uso: texto, fundos, bordas sutis, superfícies.
 
 ### Brand (Primary) 50–900
 
-Escala de 10 passos (50–900). Ancoragem confirmada no pôster (seção 16):
+Escala de 10 passos (50–900). A cor de destaque é tinta escura (escala zinc), não mais o indigo do pôster:
 
-- `primary-500: #6366F1`
-- `primary-600: #4F46E5`
+- `primary-500: #3F3F46`
+- `primary-600: #27272A`
 
-Uso: ações primárias, foco, estados ativos, links.
+No tema escuro a escala inverte: `primary-600: #F4F4F5`, e o texto por cima (`--v-color-on-primary`) passa a `#18181B`.
+Uso: ações primárias, foco, estados ativos, links. Como a tinta não se distingue do texto pela cor, link leva sublinhado.
+Para voltar a uma marca colorida, sobrescreva `--v-color-primary-50…900` e `--v-color-on-primary` (ver `src/templates/_shared/templateThemes.ts`).
 
 ### Semânticas
 
@@ -123,7 +125,7 @@ Bordas consistentes e delicadas:
 | Hover | 1px |
 | Focus | 2px |
 
-Cor base: `--v-color-border: #dbe3f0`. Foco usa cor de foco (`--v-color-focus: #6366f1`) com 2px + anel visível via `:focus-visible`.
+Cor base: `--v-color-border: #dbe3f0`. Foco usa cor de foco (`--v-color-focus`, igual a `primary-500`) com 2px + anel visível via `:focus-visible`.
 
 ## 8. Superfícies (07)
 
@@ -157,7 +159,7 @@ Animações suaves e naturais:
 | Slide | 4–24px |
 | Spring | suave |
 
-Implementado hoje: `--v-motion-fast: 100ms`, `--v-motion-normal: 160ms`, `--v-ease-standard: cubic-bezier(.2,.8,.2,1)`, com `prefers-reduced-motion` zerando durações. Motion apenas em `transform`, `opacity` e propriedades baratas.
+Implementado hoje, por intenção: `--v-motion-press: 100ms`, `--v-motion-hover: 150ms`, `--v-motion-normal: 200ms` (troca de estado), `--v-motion-enter: 220ms`, `--v-motion-exit: 150ms`, `--v-motion-layout: 250ms` e `--v-motion-emphasis: 300ms`, com `prefers-reduced-motion` zerando durações. Entrar usa `--v-ease-out`, mover o que já está na tela usa `--v-ease-in-out`, sair usa `--v-ease-in` e é mais rápido que a entrada; não há quique visível. Os mesmos valores existem em JS (`V_MOTION_DURATION`, `V_MOTION_EASING` em `src/motion/tokens.ts`).
 
 ## 11. Easings (10)
 
@@ -225,7 +227,7 @@ Estrutura `primitive → semantic → component`, conforme o pôster:
 ```json
 {
   "colors": {
-    "primary": { "500": "#6366F1", "600": "#4F46E5" }
+    "primary": { "500": "#3F3F46", "600": "#27272A" }
   },
   "surface": {
     "default": "#FFFFFF",
@@ -270,12 +272,12 @@ import { VButton } from '@/components/actions/VButton'
 // VButton.scss — BEM leve + nesting + tokens (fonte: src/tokens/_tokens.scss via var(--v-*))
 .v-button {
   background: var(--v-color-primary);
-  color: var(--v-color-surface);
+  color: var(--v-color-on-primary);
   border-radius: var(--v-radius-md);
   padding: var(--v-space-3) var(--v-space-4);
   transition:
-    background var(--v-motion-normal) var(--v-ease-standard),
-    transform var(--v-motion-fast) var(--v-ease-standard);
+    background var(--v-motion-hover) var(--v-ease-out),
+    transform var(--v-motion-press) var(--v-ease-out);
 
   &:hover { background: var(--v-color-primary-hover); }
   &:active { transform: scale(0.98); }
@@ -293,7 +295,7 @@ Estrutura por componente (skill): `VButton.vue` (SFC enxuto) · `VButton.scss` �
 
 ## 20. Correspondência com `src/tokens/_tokens.scss` (fonte única; emite `:root --v-*` para live editing)
 
-Expansão total: 145 tokens. Paleta base Tailwind v3 documentada no topo de `_tokens.scss` (indigo bate exato nas âncoras 500 `#6366F1` / 600 `#4F46E5`).
+Expansão total: 145 tokens. Paleta base Tailwind v3 documentada no topo de `_tokens.scss` (primária em tinta: 500 `#3F3F46` / 600 `#27272A`).
 
 | Conceito do pôster | Token `--v-*` real | Status |
 |---|---|---|
@@ -312,7 +314,7 @@ Expansão total: 145 tokens. Paleta base Tailwind v3 documentada no topo de `_to
 | Raios 0–24 | `--v-radius-0/4/8/12/16/24` + alias sm/md/lg/full | OK |
 | Sombras sm–xl | `--v-shadow-sm/md/lg/xl` | OK |
 | Bordas default/focus/disabled | `--v-border-width(-focus)`, `--v-color-border(-disabled)` | OK |
-| Motion 100/160/300 + spin | `--v-motion-fast/normal/slow/spin-duration` | OK |
+| Motion 100–300 + spin | `--v-motion-press/hover/normal/enter/exit/layout/emphasis` (+ `fast/slow/spin-duration`) | OK |
 | Easings out/in/in-out/spring | `--v-ease-out/in/in-out/spring` (+ standard) | OK |
 | Estados hover/pressed/disabled/loading | `--v-state-hover-mix/pressed-mix/disabled-opacity/loading-opacity` | OK |
 | Breakpoints xs–2xl + grid | `--v-breakpoint-*`, `--v-grid-columns/gutter/margins/max-width` | OK |

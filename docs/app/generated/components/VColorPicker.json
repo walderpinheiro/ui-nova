@@ -12,7 +12,7 @@
  "description": "Seleção de cor para temas, branding e ferramentas criativas com popover, paletas, HEX e alpha.",
  "tagline": "A color selection component for themes, branding, and creative tools.",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { VColorPicker } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VColorPicker size=\"md\" model-value=\"#6366F1\" />\n</template>",
  "returns": [],
  "demo": false,
  "props": [

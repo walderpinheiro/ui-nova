@@ -48,7 +48,7 @@ Seção "States — Visual states for interaction feedback" (6 cards):
 
 ## 5) Micro-interações (click, hover, teclado, overlays)
 
-- **Hover**: card eleva suavemente (lift + sombra).
+- **Hover**: no código o card não se desloca; a borda escurece e a sombra sobe um degrau (hover do `VCard`).
 - **Click/toque**: abre/aciona o item (botão de seta); no modo selecionável, alterna o estado Selected (checkbox).
 - **Teclado**: Tab foca os cards; Enter/Space ativam.
 - **Reordenação**: a grade se rearranja suavemente quando o conteúdo muda (adição/remoção/filtro).
@@ -59,9 +59,9 @@ Seção "States — Visual states for interaction feedback" (6 cards):
 
 Valor literal ("Motion — Smooth and subtle by default"): "Cards gently lift on hover and smoothly rearrange when content changes." (ilustração card → card elevado, sem números impressos). Cruzamento com o sistema (DESIGN.md §10/§20):
 
-- Hover lift: `--v-motion-fast: 100ms` a `--v-motion-normal: 160ms` + `--v-ease-out` em `transform: translateY` (poucos px, faixa slide 4–24px) + `box-shadow` (`--v-shadow-*` → hover-shadow).
-- Rearranjo da grade: `--v-motion-normal: 160ms` + `--v-ease-standard: cubic-bezier(.2,.8,.2,1)` em `transform`/`opacity` dos cards.
-- Focus/pressed/selected: mesmo vocabulário dos demais controles (anel 120ms ease-out; compress 70ms ease-in; highlight ~140ms ease-out).
+- Hover: `--v-motion-hover: 150ms` + `--v-ease-out` em `border-color` e `box-shadow` do `VCard`, sem `translateY` (no código o card não levita).
+- Rearranjo da grade: `transform` dos cards em `--v-motion-layout: 250ms` + `--v-ease-in-out` e `opacity` em `--v-motion-normal: 200ms` + `--v-ease-out`; o `gap` da grade transiciona em `--v-motion-layout: 250ms` + `--v-ease-in-out`.
+- Focus/pressed/selected: vêm do `VCard`. Press em `--v-motion-press: 100ms` (a sombra recolhe e a borda firma, sem encolher o card); a seleção troca borda e fundo em `--v-motion-hover: 150ms` + `--v-ease-out`.
 - `prefers-reduced-motion`: sem lift/rearranjo animado.
 
 ## 7) Acessibilidade observada

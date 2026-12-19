@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import './VContextMenu.scss'
-
 import { VIcon } from '../../primitives/VIcon'
 
 import VSpinner from '../../feedback/VSpinner/VSpinner.vue'
@@ -8,6 +6,7 @@ import VSpinner from '../../feedback/VSpinner/VSpinner.vue'
 import { CONTEXT_MENU_UI_ICONS } from './mountVContextMenu'
 import { useVContextMenu } from './useVContextMenu'
 import type { VContextMenuItem, VContextMenuProps } from './VContextMenu.types'
+import './VContextMenu.scss'
 
 const props = withDefaults(defineProps<VContextMenuProps>(), {
   size: 'md',
@@ -55,6 +54,8 @@ function submenuItems(item: VContextMenuItem) {
   </div>
 
   <Teleport to="body">
+    <!-- O menu montava já com --open, então a transição nunca rodava: agora entra e sai pelo Transition. -->
+    <Transition name="v-context-menu">
     <div
       v-if="isOpen"
       :ref="bindMenuRef"
@@ -99,6 +100,7 @@ function submenuItems(item: VContextMenuItem) {
               />
             </button>
 
+            <Transition name="v-context-submenu">
             <div
               v-if="item.children?.length && activeSubmenu === item.value"
               class="v-context-menu__submenu"
@@ -127,9 +129,11 @@ function submenuItems(item: VContextMenuItem) {
                 <span class="v-context-menu__item-label">{{ child.label }}</span>
               </button>
             </div>
+            </Transition>
           </div>
         </template>
       </template>
     </div>
+    </Transition>
   </Teleport>
 </template>

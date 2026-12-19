@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import './VProgress.scss'
 import { VIcon } from '../../primitives/VIcon'
 import { useVProgress } from './useVProgress'
 import type { VProgressProps } from './VProgress.types'
+import './VProgress.scss'
 
 const props = withDefaults(defineProps<VProgressProps>(), {
   variant: 'linear',
@@ -37,10 +37,21 @@ const vm = useVProgress(props)
         </span>
         <div
           class="v-progress__track"
+          :class="{ 'v-progress__track--segmented': vm.segments.value }"
           data-test-id="progress-track"
           v-bind="(vm.progressAttrs.value as Record<string, unknown>)"
         >
+          <template v-if="vm.segments.value">
+            <span
+              v-for="n in vm.segments.value.total"
+              :key="n"
+              class="v-progress__segment"
+              :class="{ 'is-on': n <= vm.segments.value.on }"
+              data-test-id="progress-segment"
+            />
+          </template>
           <div
+            v-else
             class="v-progress__value"
             :class="{ 'v-progress__value--indeterminate': vm.config.value.state === 'indeterminate' }"
             :style="vm.linearValueStyle.value"

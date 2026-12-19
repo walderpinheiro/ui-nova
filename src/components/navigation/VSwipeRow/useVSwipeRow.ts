@@ -10,6 +10,11 @@ const DRAG_THRESHOLD = 4
 const RESISTANCE = 0.2
 const MAX_OVERSHOOT = 24
 const FLING_VELOCITY = 0.5 // px/ms
+// Um quarto do caminho já decide: abrir pede 25% de arraste, fechar pede 25% de volta.
+const COMMIT_RATIO = 0.25
+// O assentar depois de soltar herda a velocidade do gesto, dentro destes limites (ms).
+const SETTLE_MIN_MS = 100
+const SETTLE_MAX_MS = 250
 
 export function useVSwipeRow(props: VSwipeRowProps, emit: VSwipeRowEmit) {
   const config = computed(() => mountVSwipeRow(props))
@@ -22,6 +27,8 @@ export function useVSwipeRow(props: VSwipeRowProps, emit: VSwipeRowEmit) {
   const dragging = ref(false)
   const offset = ref(0)
   const width = ref(0)
+  // Duração do assentar depois de um arraste (ms). null = usa a do CSS (teclado, clique fora).
+  const settleMs = ref<number | null>(null)
 
   const measure = () => {
     const w = actionsRef.value?.offsetWidth ?? 0
@@ -64,6 +71,7 @@ export function useVSwipeRow(props: VSwipeRowProps, emit: VSwipeRowEmit) {
     lastTime = performance.now()
     velocity = 0
     engaged = false
+    settleMs.value = null
   }
 
   const onContentPointerMove = (event: PointerEvent) => {
@@ -106,7 +114,16 @@ export function useVSwipeRow(props: VSwipeRowProps, emit: VSwipeRowEmit) {
     if (cancelled) next = open.value
     else if (velocity <= -FLING_VELOCITY) next = true
     else if (velocity >= FLING_VELOCITY) next = false
-    else next = offset.value < -w * 0.4
+    else {
+      const progress = w > 0 ? -offset.value / w : 0
+      next = open.value ? progress > 1 - COMMIT_RATIO : progress >= COMMIT_RATIO
+    }
+    if (!cancelled) {
+      // Mantém a velocidade na saída: quanto mais rápido o gesto, mais curto o assentar.
+      const remaining = Math.abs((next ? -w : 0) - offset.value)
+      const speed = Math.max(Math.abs(velocity), 0.6)
+      settleMs.value = Math.round(Math.min(SETTLE_MAX_MS, Math.max(SETTLE_MIN_MS, remaining / speed)))
+    }
     setOpen(next)
   }
 
@@ -122,6 +139,7 @@ export function useVSwipeRow(props: VSwipeRowProps, emit: VSwipeRowEmit) {
 
   const onContentKeydown = (event: KeyboardEvent) => {
     if (config.value.disabled || !hasActions.value) return
+    settleMs.value = null
     if (event.key === 'ArrowLeft') {
       measure()
       setOpen(true)
@@ -173,6 +191,8 @@ export function useVSwipeRow(props: VSwipeRowProps, emit: VSwipeRowEmit) {
     return {
       transform: x === 0 ? undefined : `translate3d(${x}px, 0, 0)`,
       transition: dragging.value || props.motion === 'none' ? 'none' : undefined,
+      transitionDuration:
+        !dragging.value && props.motion !== 'none' && settleMs.value !== null ? `${settleMs.value}ms` : undefined,
     }
   })
 

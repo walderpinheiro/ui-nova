@@ -31,6 +31,8 @@ Anatomia oficial exibida no diagrama "Anatomy — Key parts of the VInspectorPan
 | 7. Divider | não | Separação visual entre secções (Visual separation between sections); linha `#EEF2F7` |
 | 8. Close / collapse action | sim | Fecha o painel ou colapsa uma secção (Close the panel or collapse a section); `×` no header, `˅/›` nas secções |
 
+Implementação atual: o painel encaixado separa-se pela borda, sem sombra; a sombra `--v-inspector-shadow` fica só na variante `floating`. O divisor usa `--v-inspector-divider: #f0f0f2`.
+
 Elementos da secção "In context" (janela Design Studio com semáforo vermelho/amarelo/verde, título "Design Studio"):
 
 - Barra de ferramentas do canvas: undo, copy, layout, grid, redo, `+`, zoom `100%`.
@@ -68,6 +70,8 @@ Elementos da secção "In context" (janela Design Studio com semáforo vermelho/
 | Loading | Inspector comGPU skeletons cinzentos (linhas e blocos) a simular carregamento |
 | Disabled | Inspector esmaecido (opacidade reduzida), texto "Properties" claro, sem interação |
 
+Implementação atual: o hover de linha, de secção e dos botões do header é neutro (mistura de `--v-inspector-text` sobre o fundo), não azul.
+
 ## 5) Micro-interações
 
 | Interação | Comportamento |
@@ -87,9 +91,9 @@ Elementos da secção "In context" (janela Design Studio com semáforo vermelho/
 
 | Movimento | Duração / easing (literal da imagem) | Token `--v-*` correspondente |
 |---|---|---|
-| Slide in | **Slides in from the right with a smooth ease-out** (sem valor numérico no poster) | `--v-motion-normal: 160ms` ou `--v-motion-slow: 300ms` + `--v-ease-out` (`transform: translateX(100%) → 0`) |
-| Collapse | **Sections expand and collapse smoothly** (sem valor numérico) | `--v-motion-normal: 160ms` + `--v-ease-out` (altura/opacidade da secção) |
-| Tab switch | **Tabs transition with a subtle fade** (sem valor numérico) | `--v-motion-fast: 100ms` + `--v-ease-out` (`opacity`) |
+| Slide in | **Slides in from the right with a smooth ease-out** (sem valor numérico no poster) | Entrada: `--v-motion-layout: 250ms` + `--v-ease-out` (`transform: translateX(100%) → 0`), com `opacity` em `--v-motion-hover: 150ms`. Saída: `--v-motion-normal: 200ms` + `--v-ease-in` |
+| Collapse | **Sections expand and collapse smoothly** (sem valor numérico) | Altura (`grid-template-rows`): `--v-motion-layout: 250ms` + `--v-ease-in-out`; opacidade do conteúdo: `--v-motion-normal: 200ms` + `--v-ease-out` |
+| Tab switch | **Tabs transition with a subtle fade** (sem valor numérico) | `opacity`: entra em `--v-motion-hover: 150ms` + `--v-ease-out`, sai em `--v-motion-fast: 100ms` + `--v-ease-in` |
 
 Regras gerais: motion apenas em `transform`/`opacity` (e altura de secção com `grid-template-rows` ou `max-height`); saída usa `ease-in`; `prefers-reduced-motion: reduce` desativa slide/fade/colapso animado (mudança instantânea).
 
@@ -99,23 +103,36 @@ Exemplo SCSS (tokens `--v-*`, convenção do repo):
 .v-inspector-panel {
   width: var(--v-inspector-width, 360px); // --inspector-width: 360px
   background: var(--v-color-surface, #ffffff);
-  border-left: 1px solid var(--v-color-border, #e5e7eb);
+  border: 1px solid var(--v-inspector-border, #e4e4e7);
   border-radius: var(--v-radius-lg, 16px);
-  box-shadow: var(--v-shadow-lg);
-  transition:
-    transform var(--v-motion-normal) var(--v-ease-out),
-    opacity var(--v-motion-fast) var(--v-ease-out);
+  box-shadow: none; // sombra só em --variant-floating: var(--v-inspector-shadow)
 
-  &--entering { transform: translateX(100%); }
-  &--open { transform: translateX(0); }
-
-  .v-inspector-panel__tabs { height: 40px; } // --inspector-tab-h
+  .v-inspector-panel__tabs { min-height: 40px; } // --inspector-tab-h
   .v-inspector-panel__section {
-    border-top: 1px solid var(--v-color-divider, #eef2f7);
-    transition: opacity var(--v-motion-normal) var(--v-ease-out);
+    border-top: 1px solid var(--v-inspector-divider, #f0f0f2);
   }
+  .v-inspector-panel__section-collapse {
+    transition: grid-template-rows var(--v-motion-layout) var(--v-ease-in-out);
+  }
+}
 
-  @media (prefers-reduced-motion: reduce) { transition: none; }
+// Classes do <Transition name="v-inspector-panel-slide">
+.v-inspector-panel-slide-enter-active {
+  transition:
+    transform var(--v-motion-layout) var(--v-ease-out),
+    opacity var(--v-motion-hover) var(--v-ease-out);
+}
+.v-inspector-panel-slide-leave-active {
+  transition:
+    transform var(--v-motion-normal) var(--v-ease-in),
+    opacity var(--v-motion-normal) var(--v-ease-in);
+}
+.v-inspector-panel-slide-enter-from,
+.v-inspector-panel-slide-leave-to { transform: translateX(100%); opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .v-inspector-panel-slide-enter-active,
+  .v-inspector-panel-slide-leave-active { transition: none; }
 }
 ```
 
@@ -163,7 +180,7 @@ Exemplo SCSS (tokens `--v-*`, convenção do repo):
 | `--inspector-muted` | `#64748B` |
 | `--inspector-accent` | `#6366F1` |
 
-No repo equivalem a `--v-inspector-width`, `--v-color-surface`, `--v-color-border`, `--v-radius-lg`, `--v-shadow-lg`, `--v-color-divider`, `--v-color-text`, `--v-color-text-muted`, `--v-color-primary`.
+No repo equivalem a `--v-inspector-width`, `--v-color-surface`, `--v-color-border`, `--v-radius-lg`, `--v-shadow-lg`, `--v-color-divider`, `--v-color-text`, `--v-color-text-muted`, `--v-color-primary`. Valores atuais no tema claro: `--v-inspector-border: #e4e4e7`, `--v-inspector-divider: #f0f0f2`, `--v-inspector-text: #18181b`, `--v-inspector-muted: #71717a`. A primária do repo é tinta escura (escala zinc, `--v-color-primary: #27272a`), não o `#6366F1` do poster.
 
 ## Uso Vue (transcrição literal do card "Vue usage — A simple example to get you started")
 

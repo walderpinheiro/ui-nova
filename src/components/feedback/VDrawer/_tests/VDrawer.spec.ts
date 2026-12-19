@@ -138,3 +138,27 @@ describe('VDrawer', () => {
     host.remove()
   })
 })
+
+describe('VDrawer aliases side e width', () => {
+  it('side="left" e width="lg" valem quando placement e size não são passados', () => {
+    const wrapper = mount(VDrawer, { props: { modelValue: true, title: 'Filtros', side: 'left', width: 'lg' }, attachTo: document.body })
+    const root = document.querySelector('.v-drawer') as HTMLElement
+    expect(root.classList.contains('v-drawer--left')).toBe(true)
+    expect(root.classList.contains('v-drawer--lg')).toBe(true)
+    expect(root.getAttribute('data-placement')).toBe('left')
+    wrapper.unmount()
+  })
+
+  it('placement e size continuam vencendo os aliases; sem nada, right e md', () => {
+    const a = mount(VDrawer, { props: { modelValue: true, placement: 'top', side: 'left', size: 'sm', width: 'lg' }, attachTo: document.body })
+    const rootA = document.querySelector('.v-drawer') as HTMLElement
+    expect(rootA.classList.contains('v-drawer--top')).toBe(true)
+    expect(rootA.classList.contains('v-drawer--sm')).toBe(true)
+    a.unmount()
+    const b = mount(VDrawer, { props: { modelValue: true }, attachTo: document.body })
+    const rootB = document.querySelector('.v-drawer') as HTMLElement
+    expect(rootB.classList.contains('v-drawer--right')).toBe(true)
+    expect(rootB.classList.contains('v-drawer--md')).toBe(true)
+    b.unmount()
+  })
+})
