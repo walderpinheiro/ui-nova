@@ -19,7 +19,7 @@ const SECTION_ICON: Record<string, string> = {
   'ia-componentes': 'bot',
   'ia-a2ui': 'globe',
   fundamentos: 'grid',
-  acoes: 'zap',
+  acoes: 'integrations',
   formularios: 'file',
   selecao: 'sliders',
   navegacao: 'layers',
