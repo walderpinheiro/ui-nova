@@ -1,4 +1,4 @@
-<!-- GERADO por scripts/gen-skill-refs.mjs a partir de scripts/catalog.config.mjs + components/*.json — ui-nova 1.1.0. NÃO edite à mão. -->
+<!-- GERADO por scripts/gen-skill-refs.mjs a partir de scripts/catalog.config.mjs + components/*.json — ui-nova 1.1.1. NÃO edite à mão. -->
 
 | # | ui-nova | Categoria | Onda | Nome A2UI | Equivalente no catálogo básico | Observação |
 |---:|---|---|---|---|---|---|

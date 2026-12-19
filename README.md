@@ -13,7 +13,7 @@ pnpm install
 pnpm storybook
 ```
 
-> Versão **1.1.0**: todos os 93 componentes exportados em `src/index.ts` possuem implementação Vue 3, estilos via tokens `--v-*`, suporte a temas light/dark, acessibilidade, stories e testes.
+> Versão **1.1.1**: todos os 93 componentes exportados em `src/index.ts` possuem implementação Vue 3, estilos via tokens `--v-*`, suporte a temas light/dark, acessibilidade, stories e testes.
 
 ## Estrutura
 - `DESIGN.md` · `COMPONENTS.md` — visão de design e inventário de componentes.

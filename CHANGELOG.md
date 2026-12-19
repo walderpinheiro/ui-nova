@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.1
+
+Navegação da documentação com a árvore do `VSidebar` e tooltip do `VSlider` alinhado ao thumb.
+
+- Docs: seções expansíveis com ícone, linhas conectoras curvadas e categoria da rota atual aberta.
+- `VSlider`: o balão do valor acompanha o thumb em qualquer posição.
+
 ## 1.1.0
 
 Componentes com motion, tinta e correções de layout, mais a documentação alinhada ao código.

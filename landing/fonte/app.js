@@ -224,7 +224,7 @@ const Landing = {
   setup() {
     /* números medidos no pacote da lib (v11): componentes e composables exportados, exemplos em src/components
        e tokens --v-* definidos na folha de estilos */
-    const version = '1.1.0'
+    const version = '1.1.1'
     const componentTotal = 103
     const moduleTotal = 9
     const storyCount = 821

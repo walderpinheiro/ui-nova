@@ -1,4 +1,4 @@
-<!-- GERADO por scripts/gen-skill-refs.mjs a partir de catalog/ui-nova.catalog.schema.json — ui-nova 1.1.0. NÃO edite à mão. -->
+<!-- GERADO por scripts/gen-skill-refs.mjs a partir de catalog/ui-nova.catalog.schema.json — ui-nova 1.1.1. NÃO edite à mão. -->
 
 # Catálogo A2UI ui-nova — `https://ui-nova.example.com/a2ui/catalog/v1.json`
 

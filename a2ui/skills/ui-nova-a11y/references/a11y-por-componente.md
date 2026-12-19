@@ -1,4 +1,4 @@
-<!-- GERADO por scripts/gen-skill-refs.mjs a partir de components/*.json → docs.accessibility (DESIGN-SPEC.md / .mdx) — ui-nova 1.1.0. NÃO edite à mão. -->
+<!-- GERADO por scripts/gen-skill-refs.mjs a partir de components/*.json → docs.accessibility (DESIGN-SPEC.md / .mdx) — ui-nova 1.1.1. NÃO edite à mão. -->
 
 # Acessibilidade por componente
 

@@ -1,4 +1,4 @@
-<!-- GERADO por scripts/gen-skill-refs.mjs a partir de app/generated/components-index.json + components/*.json — ui-nova 1.1.0. NÃO edite à mão. -->
+<!-- GERADO por scripts/gen-skill-refs.mjs a partir de app/generated/components-index.json + components/*.json — ui-nova 1.1.1. NÃO edite à mão. -->
 
 # Inventário por categoria (para decidir REUSO antes de criar qualquer coisa)
 
