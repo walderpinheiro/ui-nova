@@ -25,7 +25,7 @@ function buildPrimaryVars(scale: Record<(typeof PRIMARY_SCALE)[number], string>)
   vars['--v-tree-item-active-bg'] = scale['50']
   vars['--v-tree-item-selected-bg'] = scale['50']
   vars['--v-tree-indicator-color'] = scale['600']
-  vars['--v-button-bg'] = scale['500']
+  vars['--v-button-bg'] = scale['600']
   vars['--v-segmented-indicator-bg'] = scale['500']
   return vars
 }

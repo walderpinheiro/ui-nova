@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import VButton from '../../form/VButton/VButton.vue'
 import VSpinner from '../../feedback/VSpinner/VSpinner.vue'
-import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useVTopBar } from './useVTopBar'
+import { useVTopBarOverflow } from './useVTopBarOverflow'
 import type { VTopBarEmits, VTopBarProps } from './VTopBar.types'
 import './VTopBar.scss'
 
@@ -18,84 +18,15 @@ const props = withDefaults(defineProps<VTopBarProps>(), {
 
 const emit = defineEmits<VTopBarEmits>()
 const vm = useVTopBar(props, emit)
-
-const navRef = ref<HTMLElement | null>(null)
-const overflowStart = ref(false)
-const overflowEnd = ref(false)
-let resizeObserver: ResizeObserver | null = null
-
-// A área central também rola: conteúdo de slot que não encolhe (um <nav> próprio, por exemplo)
-// passava por baixo das ações em tela estreita. Agora ele é cortado com fade e desliza.
-const contentRef = ref<HTMLElement | null>(null)
-const contentOverflowStart = ref(false)
-const contentOverflowEnd = ref(false)
-
-function readOverflow(el: HTMLElement) {
-  return {
-    start: el.scrollLeft > 1,
-    end: el.scrollLeft + el.clientWidth < el.scrollWidth - 1,
-  }
-}
-
-function updateOverflow() {
-  const nav = navRef.value
-  if (nav) {
-    const edge = readOverflow(nav)
-    overflowStart.value = edge.start
-    overflowEnd.value = edge.end
-  }
-  const content = contentRef.value
-  if (content) {
-    const edge = readOverflow(content)
-    contentOverflowStart.value = edge.start
-    contentOverflowEnd.value = edge.end
-  }
-}
-
-// Na montagem a pílula ativa já aparece no lugar; ao trocar de item o scroll desliza
-// até ela (sem suavizar em reduced-motion ou onde scrollBy não existe).
-function revealActive(smooth = false) {
-  const el = navRef.value
-  const active = el?.querySelector<HTMLElement>('[aria-current="page"]')
-  if (!el || !active) return
-  const box = el.getBoundingClientRect()
-  const pill = active.getBoundingClientRect()
-  const pad = 24
-  let delta = 0
-  if (pill.left < box.left + pad) delta = pill.left - box.left - pad
-  else if (pill.right > box.right - pad) delta = pill.right - box.right + pad
-  if (delta !== 0) {
-    const reduced =
-      typeof window !== 'undefined' &&
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (smooth && !reduced && typeof el.scrollBy === 'function') {
-      el.scrollBy({ left: delta, behavior: 'smooth' })
-    } else {
-      el.scrollLeft += delta
-    }
-  }
-  updateOverflow()
-}
-
-onMounted(() => {
-  revealActive()
-  updateOverflow()
-  if (typeof ResizeObserver !== 'undefined' && (navRef.value || contentRef.value)) {
-    let first = true
-    resizeObserver = new ResizeObserver(() => {
-      if (first) { first = false; revealActive() }
-      updateOverflow()
-    })
-    if (navRef.value) resizeObserver.observe(navRef.value)
-    if (contentRef.value) resizeObserver.observe(contentRef.value)
-  }
-})
-onBeforeUnmount(() => resizeObserver?.disconnect())
-watch(
-  () => vm.activeItem.value,
-  () => nextTick(() => revealActive(true)),
-)
+const {
+  navRef,
+  contentRef,
+  overflowStart,
+  overflowEnd,
+  contentOverflowStart,
+  contentOverflowEnd,
+  updateOverflow,
+} = useVTopBarOverflow(vm.activeItem)
 </script>
 
 <template>

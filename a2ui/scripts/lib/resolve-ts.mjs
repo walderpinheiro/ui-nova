@@ -21,7 +21,9 @@ export function loadTypeScript(candidates) {
   for (const c of candidates) {
     try {
       return createRequire(path.join(c, 'package.json'))('typescript')
-    } catch {}
+    } catch {
+      // tenta o próximo candidato
+    }
   }
   throw new Error('typescript não encontrado; defina TS_FROM=<dir com node_modules/typescript>')
 }

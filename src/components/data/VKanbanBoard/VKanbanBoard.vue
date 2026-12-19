@@ -15,6 +15,7 @@ import { VBadge } from '../../feedback/VBadge'
 import { VProgress } from '../../feedback/VProgress'
 import { VTag } from '../../primitives/VTag'
 import { useVKanbanBoard } from './useVKanbanBoard'
+import { pinLeaving } from '../../_shared/pinLeaving'
 import type { VKanbanBoardEmits, VKanbanBoardProps } from './VKanbanBoard.types'
 import './VKanbanBoard.scss'
 
@@ -27,16 +28,8 @@ const props = withDefaults(defineProps<VKanbanBoardProps>(), {
 
 const emit = defineEmits<VKanbanBoardEmits>()
 const vm = useVKanbanBoard(props, emit)
-
-// O item que sai vira `position: absolute`; num container flex ele pularia para o início.
-// Fixamos a caixa atual antes de sair para ele sumir no lugar enquanto os vizinhos deslizam (FLIP).
-function pinLeaving(el: Element) {
-  const node = el as HTMLElement
-  node.style.left = `${node.offsetLeft}px`
-  node.style.top = `${node.offsetTop}px`
-  node.style.width = `${node.offsetWidth}px`
-}
-const uid = `v-kanban-${++kanbanSeq}`
+kanbanSeq += 1
+const uid = `v-kanban-${kanbanSeq}`
 </script>
 
 <template>

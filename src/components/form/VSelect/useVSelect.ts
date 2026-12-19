@@ -1,4 +1,5 @@
 import { computed, nextTick, onBeforeUnmount, ref, useId, watch, type CSSProperties } from 'vue'
+import { revealNearestById } from '../../_shared/revealNearest'
 import { useAnchoredOverlay } from '../../_shared/useAnchoredOverlay'
 import { mountVSelect } from './mountVSelect'
 import type { VSelectOption, VSelectProps, VSelectState } from './VSelect.types'
@@ -105,14 +106,7 @@ export function useVSelect(props: VSelectProps, emit: VSelectEmit) {
   // Navegação por teclado: o destaque anda e a lista só rola quando ele chega na borda
   // (`block: 'nearest'`). O hover não chama isto, então passar o mouse não move a lista.
   const revealActive = () => {
-    void nextTick(() => {
-      const id = activeDescendant.value
-      if (!id) return
-      const option = document.getElementById(id)
-      if (option && panelRef.value?.contains(option) && typeof option.scrollIntoView === 'function') {
-        option.scrollIntoView({ block: 'nearest' })
-      }
-    })
+    revealNearestById(panelRef, activeDescendant.value)
   }
 
   const setOpen = (open: boolean) => {

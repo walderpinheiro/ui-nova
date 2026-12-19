@@ -4,7 +4,7 @@
 import { describe, expect, it } from 'vitest'
 import { mount } from '@vue/test-utils'
 import VTreeNavigation from '../VTreeNavigation.vue'
-import { HERO_TREE_ITEMS, VARIANT_TREE_ITEMS, flattenVisibleTree } from '../mountVTreeNavigation'
+import { VARIANT_TREE_ITEMS, flattenVisibleTree } from '../mountVTreeNavigation'
 
 describe('VTreeNavigation', () => {
   it('renders tree role and stable test id', () => {

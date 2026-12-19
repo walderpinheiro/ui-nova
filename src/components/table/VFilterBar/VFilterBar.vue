@@ -9,7 +9,8 @@ import { VSelect } from '../../form/VSelect'
 import { VIcon } from '../../primitives/VIcon'
 import { V_FILTER_BAR_ICONS } from './mountVFilterBar'
 import { useVFilterBar } from './useVFilterBar'
-import type { VFilterBarProps } from './VFilterBar.types'
+import { pinLeaving } from '../../_shared/pinLeaving'
+import type { VFilterBarEmits, VFilterBarProps } from './VFilterBar.types'
 import './VFilterBar.scss'
 
 const props = withDefaults(defineProps<VFilterBarProps>(), {
@@ -23,26 +24,9 @@ const props = withDefaults(defineProps<VFilterBarProps>(), {
   searchShortcut: true,
 })
 
-const emit = defineEmits<{
-  'update:search': [string]
-  'update:filters': [Record<string, string>]
-  'update:dateRange': [string]
-  'update:chips': [import('./VFilterBar.types').VFilterChip[]]
-  change: []
-  clear: []
-  'chip-remove': [string]
-}>()
+const emit = defineEmits<VFilterBarEmits>()
 
 const vm = useVFilterBar(props, emit)
-
-// O item que sai vira `position: absolute`; num container flex ele pularia para o início.
-// Fixamos a caixa atual antes de sair para ele sumir no lugar enquanto os vizinhos deslizam (FLIP).
-function pinLeaving(el: Element) {
-  const node = el as HTMLElement
-  node.style.left = `${node.offsetLeft}px`
-  node.style.top = `${node.offsetTop}px`
-  node.style.width = `${node.offsetWidth}px`
-}
 
 // VDateRangePicker trabalha com Date; o contrato do VFilterBar segue string ("<início> – <fim>").
 // O modelo do picker é derivado do estado do composable (`dateRangeValue`), que acompanha a prop

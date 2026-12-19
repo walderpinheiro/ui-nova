@@ -229,4 +229,9 @@ describe('design guards', () => {
     }
     expect(violations).toEqual([])
   })
+
+  it('(f) grades automáticas limitam o mínimo do item à largura do pai', () => {
+    const scss = readFileSync(join(COMPONENTS_DIR, 'grid/VAutoLayoutGrid/VAutoLayoutGrid.scss'), 'utf8')
+    expect(scss).toContain('minmax(min(var(--v-grid-min-item-width, 280px), 100%), 1fr)')
+  })
 })

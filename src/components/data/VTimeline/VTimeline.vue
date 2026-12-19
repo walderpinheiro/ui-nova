@@ -6,6 +6,7 @@ import { VIcon } from '../../primitives/VIcon'
 import { VAvatar } from '../../images/VAvatar'
 import { VSpinner } from '../../feedback/VSpinner'
 import { useVTimeline } from './useVTimeline'
+import { pinLeaving } from '../../_shared/pinLeaving'
 import type { VTimelineItemState, VTimelineProps } from './VTimeline.types'
 import './VTimeline.scss'
 
@@ -15,15 +16,6 @@ const props = withDefaults(defineProps<VTimelineProps>(), {
 })
 
 const vm = useVTimeline(props)
-
-// O item que sai vira `position: absolute`; num container flex ele pularia para o início.
-// Fixamos a caixa atual antes de sair para ele sumir no lugar enquanto os vizinhos deslizam (FLIP).
-function pinLeaving(el: Element) {
-  const node = el as HTMLElement
-  node.style.left = `${node.offsetLeft}px`
-  node.style.top = `${node.offsetTop}px`
-  node.style.width = `${node.offsetWidth}px`
-}
 
 const STATE_ICONS = { complete: checkIcon, current: clockIcon, error: xIcon, upcoming: undefined }
 const STATE_LABELS: Record<VTimelineItemState, string> = {

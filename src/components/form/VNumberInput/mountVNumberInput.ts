@@ -33,12 +33,15 @@ export function mountVNumberInput(props: VNumberInputProps) {
   const min = typeof props.min === 'number' ? props.min : undefined
   const max = typeof props.max === 'number' ? props.max : undefined
 
-  let variant: VNumberInputVariant = 'stepper'
-  if (hasError) variant = 'error'
-  else if (props.prefix) variant = 'currency'
-  else if (props.suffix) variant = 'percentage'
-  else if (typeof min === 'number' || typeof max === 'number') variant = 'min-max'
-  else variant = 'default'
+  const variant: VNumberInputVariant = hasError
+    ? 'error'
+    : props.prefix
+      ? 'currency'
+      : props.suffix
+        ? 'percentage'
+        : typeof min === 'number' || typeof max === 'number'
+          ? 'min-max'
+          : 'default'
 
   return {
     size,

@@ -13,9 +13,9 @@ export function hslToRgb({ h, s, l, a = 1 }: HslColor): RgbColor {
   const c = (1 - Math.abs(2 * light - 1)) * sat
   const x = c * (1 - Math.abs(((h / 60) % 2) - 1))
   const m = light - c / 2
-  let r = 0
-  let g = 0
-  let b = 0
+  let r: number
+  let g: number
+  let b: number
 
   if (h < 60) [r, g, b] = [c, x, 0]
   else if (h < 120) [r, g, b] = [x, c, 0]
@@ -77,9 +77,9 @@ export function hexToRgb(hex: string): RgbColor | null {
   const expand = (value: string) =>
     value.length === 1 ? value + value : value.length === 2 ? value : value
 
-  let r = 0
-  let g = 0
-  let b = 0
+  let r: number
+  let g: number
+  let b: number
   let a = 255
 
   if (normalized.length === 3 || normalized.length === 4) {

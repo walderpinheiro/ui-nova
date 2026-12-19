@@ -126,7 +126,7 @@
 }
 
 // Entra em ease-out descendo 4px; ao dispensar, some em ease-in e a altura recolhe
-// (hooks em collapseTransition.ts) para o conteúdo de baixo subir sem salto.
+// (hooks em _shared/collapseTransition.ts) para o conteúdo de baixo subir sem salto.
 .v-alert-enter-active {
   transition:
     opacity var(--v-motion-enter) var(--v-ease-out),

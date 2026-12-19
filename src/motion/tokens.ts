@@ -35,8 +35,8 @@ export const V_MOTION_EASING = {
 export const V_MOTION_DISTANCE = {
   /** Subida de overlays e conteúdo que aparece. */
   rise: 4,
-  /** Escala inicial de overlays (dialog, menu, popover). */
-  scaleFrom: 0.97,
+  /** Escala inicial de overlays (dialog, menu, popover). Espelha `$v-overlay-scale-from`. */
+  scaleFrom: 0.98,
   /** Escala do press. */
   pressScale: 0.98,
   /** Intervalo de cascata entre itens. */

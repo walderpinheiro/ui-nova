@@ -21,7 +21,7 @@ export const Default: Story = {
     docs: { description: { story: 'Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo. Slots usados: `#leading`, `#actions`.' } },
   },
   render: (args) => ({
-    components: { VTopBar },
+    components: { VTopBar, VButton },
     setup: () => ({ args }),
     template: `
       <VTopBar v-bind="args">
@@ -60,7 +60,7 @@ export const Subtle: Story = {
   },
   args: { variant: 'subtle', bordered: false },
   render: (args) => ({
-    components: { VTopBar },
+    components: { VTopBar, VButton },
     setup: () => ({ args }),
     template: `
       <VTopBar v-bind="args" title="Editor workspace">
@@ -87,7 +87,7 @@ export const App: Story = {
   },
   args: { variant: 'app', items: appItems, activeItem: 'traces', bordered: true },
   render: (args) => ({
-    components: { VTopBar },
+    components: { VTopBar, VButton },
     setup: () => ({ args }),
     template: `
       <VTopBar v-bind="args">
@@ -112,7 +112,7 @@ export const Primary: Story = {
   },
   args: { variant: 'primary' },
   render: (args) => ({
-    components: { VTopBar },
+    components: { VTopBar, VButton },
     setup: () => ({ args }),
     template: `
       <VTopBar v-bind="args" title="Marketing dashboard">
@@ -130,7 +130,7 @@ export const Sticky: Story = {
   },
   args: { sticky: true },
   render: (args) => ({
-    components: { VTopBar },
+    components: { VTopBar, VButton },
     setup: () => ({ args }),
     template: `
       <div style="height:240px;overflow:auto;border:1px solid var(--v-color-border);border-radius:8px;">
@@ -163,7 +163,7 @@ export const Sizes: Story = {
     docs: { description: { story: 'Variação **Tamanhos**.' } },
   },
   render: () => ({
-    components: { VTopBar },
+    components: { VTopBar, VButton },
     template: `
       <div style="display:flex;flex-direction:column;gap:12px;">
         <VTopBar size="sm" title="Small top bar" />
@@ -180,7 +180,7 @@ export const NarrowOverflow: Story = {
   },
   args: { variant: 'app', items: [...appItems, { value: 'alerts', label: 'Alerts' }, { value: 'settings', label: 'Settings' }], activeItem: 'settings', bordered: true },
   render: (args) => ({
-    components: { VTopBar },
+    components: { VTopBar, VButton },
     setup: () => ({ args }),
     template: '<div style="width:360px;max-width:100%;border:1px dashed var(--v-color-border)"><VTopBar v-bind="args"><template #leading><strong>Harborline</strong></template></VTopBar></div>',
   }),

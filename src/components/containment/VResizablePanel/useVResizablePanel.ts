@@ -207,7 +207,7 @@ export function useVResizablePanel(props: VResizablePanelProps, emit: VResizable
     // Na variante right a alça fica na borda esquerda: ArrowLeft deve aumentar a largura.
     const lateral = config.value.variant === 'right' ? -1 : 1
     const step = V_RESIZABLE_PANEL_KEYBOARD_STEP
-    let delta: number | null = null
+    let delta: number | undefined
     if (horizontal && event.key === 'ArrowLeft') delta = -lateral * step
     else if (horizontal && event.key === 'ArrowRight') delta = lateral * step
     else if (!horizontal && event.key === 'ArrowUp') delta = V_RESIZABLE_PANEL_KEYBOARD_STEP
@@ -227,9 +227,10 @@ export function useVResizablePanel(props: VResizablePanelProps, emit: VResizable
     } else {
       return
     }
+    if (delta === undefined) return
     event.preventDefault()
     collapsed.value = false
-    setLiveSize(liveSize.value + (delta ?? 0), 'commit')
+    setLiveSize(liveSize.value + delta, 'commit')
   }
 
   function toggleCollapse() {

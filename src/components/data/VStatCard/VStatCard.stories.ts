@@ -58,7 +58,7 @@ export const NegativeDelta: Story = {
 export const KpiRow: Story = {
   parameters: { docs: { description: { story: 'Variação **Linha de KPIs** (página Evidence): `variant="plain"` separados por divisores.' } } },
   render: () => ({
-    components: { VStatCard },
+    components: { VStatCard, VBadge },
     template: `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;max-width:860px;">
       <VStatCard variant="plain" label="Open" value="7" caption="$10,240 in claims" />
       <VStatCard variant="plain" label="Overdue" value="2" caption="$5,120 in claims">

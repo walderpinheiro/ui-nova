@@ -2,7 +2,7 @@
 import { VIcon } from '../../primitives/VIcon'
 import { VButton } from '../../form/VButton'
 import VSpinner from '../VSpinner/VSpinner.vue'
-import { onCollapseAfterLeave, onCollapseBeforeLeave, onCollapseLeave } from './collapseTransition'
+import { onCollapseAfterLeave, onCollapseBeforeLeave, onCollapseLeave } from '../../_shared/collapseTransition'
 import { useVAlert } from './useVAlert'
 import type { VAlertEmit, VAlertProps } from './VAlert.types'
 import './VAlert.scss'

@@ -6,6 +6,7 @@ import {
   mountVCommandPalette,
   resolveCommandIcon,
 } from './mountVCommandPalette'
+import { revealNearestSelected } from '../../_shared/revealNearest'
 
 type VCommandPaletteEmitFn = <K extends keyof VCommandPaletteEmits>(
   event: K,
@@ -109,10 +110,7 @@ export function useVCommandPalette(props: VCommandPaletteProps, emit: VCommandPa
 
   // Mantém o item destacado visível ao navegar por teclado (o hover não rola a lista).
   function revealSelected(): void {
-    void nextTick(() => {
-      const selected = panelRef.value?.querySelector<HTMLElement>('[aria-selected="true"]')
-      if (selected && typeof selected.scrollIntoView === 'function') selected.scrollIntoView({ block: 'nearest' })
-    })
+    revealNearestSelected(panelRef)
   }
 
   function onPanelKeydown(event: KeyboardEvent): void {

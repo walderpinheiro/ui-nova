@@ -13,8 +13,6 @@ const meta = {
 export default meta
 type Story = StoryObj<typeof meta>
 
-const RADIUS_PREFIX = ['--v-radius-', '--v-chip-radius', '--v-tag-radius', '--v-card-radius', '--v-tabs-pill']
-
 export const FunctionalClasses: Story = {
   parameters: {
     docs: { description: { story: 'Variação **Functional Classes**.' } },

@@ -73,8 +73,6 @@ const {
 
   toggle,
 
-  onTriggerKeydown,
-
   resolveDropdownIcon,
 
   menuPlacement,

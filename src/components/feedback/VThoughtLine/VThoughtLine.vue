@@ -10,7 +10,7 @@ import {
   onCollapseLeave,
   onExpandAfterEnter,
   onExpandEnter,
-} from '../VAlert/collapseTransition'
+} from '../../_shared/collapseTransition'
 import type { VThoughtLineProps } from './VThoughtLine.types'
 import './VThoughtLine.scss'
 

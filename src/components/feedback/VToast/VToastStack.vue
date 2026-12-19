@@ -4,7 +4,7 @@ import type { VToastPlacement } from './VToast.types'
 import { useVToastQueue } from './useVToast'
 import './VToast.scss'
 
-const props = withDefaults(
+withDefaults(
   defineProps<{
     placement?: VToastPlacement
     /** Profundidade de campo: o aviso mais novo fica nítido e os de trás recuam, menores e desfocados. */

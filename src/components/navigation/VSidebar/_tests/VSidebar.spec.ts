@@ -288,6 +288,13 @@ describe('VSidebar group extras', () => {
     expect(w.emitted('action')).toHaveLength(1)
   })
 
+  it('uses the default plus icon and accepts a custom actionIcon', () => {
+    const fallback = mount(VSidebar, { props: { actionLabel: 'Nova pesquisa' } })
+    expect(fallback.find('[data-test-id="v-sidebar-action-button"] [data-test-id="v-icon"]').exists()).toBe(true)
+    const custom = mount(VSidebar, { props: { actionLabel: 'Nova pesquisa', actionIcon: 'sparkles' } })
+    expect(custom.find('[data-test-id="v-sidebar-action-button"] [data-test-id="v-icon"]').exists()).toBe(true)
+  })
+
   it('keeps the primary action as an icon-only button in the collapsed rail', () => {
     const w = mount(VSidebar, { props: { actionLabel: 'Nova pesquisa', actionShortcut: '⌘ N', collapsed: true } })
     const button = w.get('[data-test-id="v-sidebar-action-button"]')

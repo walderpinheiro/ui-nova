@@ -122,7 +122,7 @@
   }
 }
 
-// A altura é medida e animada pelos hooks do <Transition> (collapseTransition.ts);
+// A altura é medida e animada pelos hooks do <Transition> (_shared/collapseTransition.ts);
 // max-height de 0 a "none" não interpola, o trace abria num salto.
 .v-thought-line-trace-enter-active {
   transition:

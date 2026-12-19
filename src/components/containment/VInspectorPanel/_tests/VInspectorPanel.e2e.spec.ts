@@ -53,7 +53,6 @@ if (isVitest) {
   test('VInspectorPanel tabs, sections, hover row and focus field work', async ({ page }) => {
     await page.goto('http://localhost:8321/VInspectorPanel.html')
     await page.waitForFunction(() => (window as unknown as { __ready?: boolean }).__ready === true)
-    const panel = page.locator('#st-interactive [data-test-id="v-inspector-panel"]')
     await page.locator('#st-interactive [data-test-id="v-inspector-panel-tab-styles"]').click()
     await pwExpect(page.locator('#st-interactive [data-test-id="v-inspector-panel-tab-styles"]')).toHaveAttribute('aria-selected', 'true')
     const layout = page.locator('#st-interactive [data-test-id="v-inspector-panel-section-layout"] button')
