@@ -189,11 +189,25 @@ export function useVSearchField(props: VSearchFieldProps, emit: VSearchFieldEmit
     if (event.key === 'ArrowDown') {
       event.preventDefault()
       selectedIndex.value = (selectedIndex.value + 1) % filteredSuggestions.value.length
+      revealSelected()
     } else if (event.key === 'ArrowUp') {
       event.preventDefault()
       selectedIndex.value =
         (selectedIndex.value - 1 + filteredSuggestions.value.length) % filteredSuggestions.value.length
+      revealSelected()
     }
+  }
+
+  // O destaque anda; a lista de sugestões só rola quando ele chega na borda.
+  const revealSelected = () => {
+    void nextTick(() => {
+      const id = activeDescendant.value
+      if (!id) return
+      const option = document.getElementById(id)
+      if (option && panelRef.value?.contains(option) && typeof option.scrollIntoView === 'function') {
+        option.scrollIntoView({ block: 'nearest' })
+      }
+    })
   }
 
   const onShortcutClick = () => {

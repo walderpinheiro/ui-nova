@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import './VPopover.scss'
 import VButton from '../../form/VButton/VButton.vue'
 import { useVPopover } from './useVPopover'
 import type { VPopoverEmits, VPopoverProps } from './VPopover.types'
+import './VPopover.scss'
 
 const props = withDefaults(defineProps<VPopoverProps>(), {
   size: 'md',

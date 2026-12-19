@@ -18,7 +18,10 @@
   border-radius: var(--v-radius-md);
   font-size: var(--v-font-size-text-medium);
   line-height: var(--v-line-height-text-medium);
-  transition: opacity var(--v-motion-normal) var(--v-ease-in), transform var(--v-motion-normal) var(--v-ease-in);
+  // Troca de variante (ex.: loading → success): fundo e borda em cross-fade.
+  transition:
+    background-color var(--v-motion-normal) var(--v-ease-out),
+    border-color var(--v-motion-normal) var(--v-ease-out);
 
   // Sizes change density and type, not only padding.
   &--sm {
@@ -77,6 +80,7 @@
     @apply inline-flex shrink-0 items-center justify-center;
     height: calc(1em * var(--v-line-height-text-medium));
     color: var(--v-alert-accent);
+    transition: color var(--v-motion-normal) var(--v-ease-out);
 
     .v-icon,
     svg {
@@ -121,15 +125,30 @@
   }
 }
 
-.v-alert-enter-active,
-.v-alert-leave-active {
-  transition: opacity var(--v-motion-normal) var(--v-ease-in), transform var(--v-motion-normal) var(--v-ease-in);
+// Entra em ease-out descendo 4px; ao dispensar, some em ease-in e a altura recolhe
+// (hooks em collapseTransition.ts) para o conteúdo de baixo subir sem salto.
+.v-alert-enter-active {
+  transition:
+    opacity var(--v-motion-enter) var(--v-ease-out),
+    transform var(--v-motion-enter) var(--v-ease-out);
 }
 
-.v-alert-enter-from,
+.v-alert-leave-active {
+  transition:
+    opacity var(--v-motion-exit) var(--v-ease-in),
+    height var(--v-motion-layout) var(--v-ease-in-out),
+    padding var(--v-motion-layout) var(--v-ease-in-out),
+    margin var(--v-motion-layout) var(--v-ease-in-out),
+    border-width var(--v-motion-layout) var(--v-ease-in-out);
+}
+
+.v-alert-enter-from {
+  opacity: 0;
+  transform: translateY(calc(var(--v-overlay-offset) * -1));
+}
+
 .v-alert-leave-to {
   opacity: 0;
-  transform: translateY(calc(var(--v-space-1) * -1));
 }
 
 @media (max-width: calc(var(--v-breakpoint-sm) - 1px)) {
@@ -143,6 +162,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .v-alert,
+  .v-alert__icon,
   .v-alert__close,
   .v-alert-enter-active,
   .v-alert-leave-active {
@@ -150,8 +170,7 @@
     animation: none;
   }
 
-  .v-alert-enter-from,
-  .v-alert-leave-to {
+  .v-alert-enter-from {
     transform: none;
   }
 }

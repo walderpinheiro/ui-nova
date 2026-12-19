@@ -175,16 +175,19 @@ export function flattenVisibleTree(
   expandedKeys: Set<string>,
   depth = 0,
   parentKey: string | null = null,
+  parentTrail: boolean[] = [],
 ): VTreeNavigationFlatNode[] {
   const nodes: VTreeNavigationFlatNode[] = []
-  for (const item of items) {
+  items.forEach((item, index) => {
     const hasChildren = Boolean(item.children?.length)
     const isExpanded = expandedKeys.has(item.key)
-    nodes.push({ item, depth, hasChildren, isExpanded, parentKey })
+    // Raiz não tem conector; a partir do nível 1, o último nível diz se este nó tem irmão depois.
+    const trail = depth === 0 ? [] : [...parentTrail, index < items.length - 1]
+    nodes.push({ item, depth, hasChildren, isExpanded, parentKey, trail })
     if (hasChildren && isExpanded) {
-      nodes.push(...flattenVisibleTree(item.children!, expandedKeys, depth + 1, item.key))
+      nodes.push(...flattenVisibleTree(item.children!, expandedKeys, depth + 1, item.key, trail))
     }
-  }
+  })
   return nodes
 }
 

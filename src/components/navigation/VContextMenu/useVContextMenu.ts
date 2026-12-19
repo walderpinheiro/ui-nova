@@ -23,6 +23,10 @@ export function useVContextMenu(props: VContextMenuProps, emit: VContextMenuEmit
   const menuRef = ref<HTMLDivElement | null>(null)
   const menuCoords = ref({ top: props.y ?? 0, left: props.x ?? 0 })
   const menuPositionReady = ref(false)
+  // Ponto do clique relativo ao menu já posicionado: é dali que a entrada cresce,
+  // mesmo quando o menu foi empurrado para caber na viewport.
+  const menuOrigin = ref({ x: 0, y: 0 })
+  let clickAnchor = { top: props.y ?? 0, left: props.x ?? 0 }
   const previousFocus = ref<HTMLElement | null>(null)
   let typeaheadBuffer = ''
   let typeaheadTimer: ReturnType<typeof setTimeout> | null = null
@@ -33,6 +37,7 @@ export function useVContextMenu(props: VContextMenuProps, emit: VContextMenuEmit
     left: `${menuCoords.value.left}px`,
     zIndex: 1000,
     margin: 0,
+    transformOrigin: `${menuOrigin.value.x}px ${menuOrigin.value.y}px`,
     visibility: menuPositionReady.value ? 'visible' : 'hidden',
   }))
 
@@ -67,7 +72,8 @@ export function useVContextMenu(props: VContextMenuProps, emit: VContextMenuEmit
     emit('open-change', open)
     if (!open) {
       activeSubmenu.value = null
-      menuPositionReady.value = false
+      // menuPositionReady fica como está: escondê-lo aqui cortava a animação de saída.
+      // schedulePositionUpdate() zera de novo na próxima abertura.
       clearTypeahead()
     }
   }
@@ -184,11 +190,16 @@ export function useVContextMenu(props: VContextMenuProps, emit: VContextMenuEmit
 
     const result = computeContextMenuPosition(anchorX, anchorY, menuRect)
     menuCoords.value = { top: result.top, left: result.left }
+    menuOrigin.value = {
+      x: Math.max(0, Math.round(clickAnchor.left - result.left)),
+      y: Math.max(0, Math.round(clickAnchor.top - result.top)),
+    }
     menuPositionReady.value = true
   }
 
   const schedulePositionUpdate = () => {
     menuPositionReady.value = false
+    clickAnchor = { ...menuCoords.value }
     void nextTick(() => {
       updatePosition()
       requestAnimationFrame(() => {
@@ -247,7 +258,6 @@ export function useVContextMenu(props: VContextMenuProps, emit: VContextMenuEmit
       bindPositionListeners()
     } else {
       unbindPositionListeners()
-      menuPositionReady.value = false
     }
   })
 

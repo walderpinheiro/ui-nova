@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import './VInspectorPanel.scss'
 import { provideDropdownGroup } from '../../navigation/VDropdownMenu/dropdownGroup'
 import { VIcon } from '../../primitives/VIcon'
 import { VButton } from '../../form/VButton'
@@ -8,6 +7,7 @@ import { VTabs } from '../../navigation/VTabs'
 import VDropdownMenu from '../../navigation/VDropdownMenu/VDropdownMenu.vue'
 import { useVInspectorPanel } from './useVInspectorPanel'
 import type { VInspectorPanelEmits, VInspectorPanelProps } from './VInspectorPanel.types'
+import './VInspectorPanel.scss'
 
 const props = withDefaults(defineProps<VInspectorPanelProps>(), {
   open: undefined,

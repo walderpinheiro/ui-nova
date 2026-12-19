@@ -27,7 +27,7 @@ describe('templateThemes', () => {
     expect(css).toContain('--v-color-focus: #14b8a6;')
   })
 
-  it('fallback para indigo quando id é inválido', () => {
+  it('fallback para o preset padrão quando id é inválido', () => {
     const vars = getTemplateThemeVars('desconhecido')
     expect(vars['--v-color-primary-600']).toBe(
       getTemplateThemeVars(DEFAULT_TEMPLATE_THEME_ID)['--v-color-primary-600'],

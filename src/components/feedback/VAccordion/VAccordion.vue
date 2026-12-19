@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import './VAccordion.scss'
 import { useVAccordion } from './useVAccordion'
 import type { VAccordionModelValue, VAccordionProps } from './VAccordion.types'
+import './VAccordion.scss'
 
 const props = withDefaults(defineProps<VAccordionProps>(), {
   multiple: false,

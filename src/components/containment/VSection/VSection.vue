@@ -1,12 +1,12 @@
 <script setup lang="ts">
 
-import './VSection.scss'
 
 import { VIcon } from '../../primitives/VIcon'
 
 import { useVSection } from './useVSection'
 
 import type { VSectionProps } from './VSection.types'
+import './VSection.scss'
 
 
 

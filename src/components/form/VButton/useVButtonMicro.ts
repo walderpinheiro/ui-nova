@@ -37,7 +37,8 @@ export function useVButtonMicro(props: VButtonProps, emit: ButtonEmit) {
   }))
 
   const holdStyle = computed(() => ({
-    '--v-button-hold-progress': `${holdProgress.value}%`,
+    // Fração 0–1: com `%` o calc() do CSS virava 0,37% e o preenchimento não aparecia.
+    '--v-button-hold-progress': `${holdProgress.value / 100}`,
   }))
 
   const clearFuse = () => {
@@ -77,8 +78,8 @@ export function useVButtonMicro(props: VButtonProps, emit: ButtonEmit) {
     emit('undo')
   }
 
-  const onHoldPointerDown = (event: PointerEvent) => {
-    if (!isHold.value || event.button !== 0) return
+  const startHold = () => {
+    if (holding.value) return
     holding.value = true
     holdStart = performance.now()
     const duration = props.holdDuration ?? 1500
@@ -96,9 +97,27 @@ export function useVButtonMicro(props: VButtonProps, emit: ButtonEmit) {
     holdFrame = requestAnimationFrame(tick)
   }
 
+  const onHoldPointerDown = (event: PointerEvent) => {
+    if (!isHold.value || event.button !== 0) return
+    startHold()
+  }
+
   const onHoldPointerUp = () => {
     if (!holding.value) return
     clearHold()
+  }
+
+  // Teclado: segurar Espaço ou Enter confirma, como o ponteiro.
+  const onHoldKeyDown = (event: KeyboardEvent) => {
+    if (!isHold.value || (event.key !== ' ' && event.key !== 'Enter')) return
+    event.preventDefault()
+    if (event.repeat) return
+    startHold()
+  }
+
+  const onHoldKeyUp = (event: KeyboardEvent) => {
+    if (event.key !== ' ' && event.key !== 'Enter') return
+    onHoldPointerUp()
   }
 
   const onFavoriteClick = (event: MouseEvent) => {
@@ -131,6 +150,8 @@ export function useVButtonMicro(props: VButtonProps, emit: ButtonEmit) {
     onFuseUndo,
     onHoldPointerDown,
     onHoldPointerUp,
+    onHoldKeyDown,
+    onHoldKeyUp,
     onFavoriteClick,
   }
 }

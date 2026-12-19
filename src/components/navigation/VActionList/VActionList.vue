@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import './VActionList.scss'
 import chevronDownIcon from '@iconify-icons/keyline-icons/chevron-down'
 import arrowUpRightIcon from '@iconify-icons/keyline-icons/arrow-up-right'
 import { VIcon } from '../../primitives/VIcon'
 import { VButton } from '../../form/VButton'
 import { mountVActionList } from './mountVActionList'
 import type { VActionListEmits, VActionListItem, VActionListProps, VActionListSection } from './VActionList.types'
+import './VActionList.scss'
 
 const props = withDefaults(defineProps<VActionListProps>(), {
   variant: 'card',

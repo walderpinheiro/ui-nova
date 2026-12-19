@@ -28,7 +28,7 @@ export const Default: Story = {
         <template #leading>
           <span style="display:inline-flex;align-items:center;gap:8px;font-weight:600;">
             <span style="width:24px;height:24px;border-radius:6px;background:var(--v-color-primary);display:inline-block;"></span>
-            Acme
+            Harborline
           </span>
         </template>
         <nav style="display:flex;gap:16px;color:var(--v-color-text-muted);font-size:14px;">
@@ -182,6 +182,6 @@ export const NarrowOverflow: Story = {
   render: (args) => ({
     components: { VTopBar },
     setup: () => ({ args }),
-    template: '<div style="width:360px;border:1px dashed var(--v-color-border)"><VTopBar v-bind="args"><template #leading><strong>Acme</strong></template></VTopBar></div>',
+    template: '<div style="width:360px;max-width:100%;border:1px dashed var(--v-color-border)"><VTopBar v-bind="args"><template #leading><strong>Harborline</strong></template></VTopBar></div>',
   }),
 }

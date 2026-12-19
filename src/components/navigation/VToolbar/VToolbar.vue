@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import './VToolbar.scss'
 import VSpinner from '../../feedback/VSpinner/VSpinner.vue'
 import { useVToolbar } from './useVToolbar'
 import type { VToolbarProps } from './VToolbar.types'
+import './VToolbar.scss'
 
 const props = withDefaults(defineProps<VToolbarProps>(), {
   size: 'md',

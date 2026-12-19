@@ -15,6 +15,10 @@ export interface VFunnelChartProps {
   height?: number
   /** Shows the stage-to-stage conversion chip between columns. */
   showConversion?: boolean
+  /** Sob cada etapa, a perda em relação à anterior (em vermelho) e a fatia que resta do início. */
+  showDropoff?: boolean
+  /** Texto depois da fatia do início (ex.: "do início"). Default `of entry`. */
+  shareLabel?: string
   tone?: VFunnelChartTone
   ariaLabel?: string
   dataTestId?: string

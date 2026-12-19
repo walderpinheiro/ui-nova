@@ -12,6 +12,10 @@ export interface VNavItemProps {
   badgeTone?: VNavItemBadgeTone
   /** Small muted pill after the label (e.g. "Soon"). */
   tag?: string
+  /** Texto curto e discreto no fim da linha (ex.: "12m", "18 pp"). */
+  meta?: string
+  /** Atalho de teclado no fim da linha (ex.: "⌘ N"). Só informa; quem escuta a tecla é a aplicação. */
+  shortcut?: string
   /** Renders the icon as a colored rounded square (any CSS color). */
   iconColor?: string
   /** Id of the submenu this item controls (`aria-controls`). */

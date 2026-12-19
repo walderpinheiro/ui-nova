@@ -82,6 +82,8 @@ export function useVPromptBar(props: VPromptBarProps, emit: VPromptBarEmit) {
 
   const onKeydown = (event: KeyboardEvent) => {
     if (event.key !== 'Enter' || event.shiftKey) return
+    // Enter que confirma uma composição de IME (japonês, chinês, acentos) não envia a mensagem.
+    if (event.isComposing || event.keyCode === 229) return
     event.preventDefault()
     if (config.value.busy) {
       onStop()

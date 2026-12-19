@@ -20,7 +20,10 @@ export function useVBarChart(props: VBarChartProps, emit: Emit) {
     role: 'img' as const,
     'aria-label': props.ariaLabel ?? config.value.bars.map((bar) => `${bar.label}: ${bar.text}`).join(', '),
     'data-test-id': props.dataTestId ?? 'v-bar-chart',
-    style: { '--v-bar-chart-height': `${config.value.height}px` },
+    style: {
+      '--v-bar-chart-height': `${config.value.height}px`,
+      ...(config.value.threshold === null ? {} : { '--v-bar-chart-threshold': String(config.value.threshold) }),
+    },
   }))
 
   function activate(index: number) {

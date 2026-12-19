@@ -10,13 +10,13 @@
   border-radius: var(--v-radius-md);
   font-family: var(--v-font-family-sans);
   cursor: pointer;
-  transition:
-    background var(--v-motion-press) var(--v-ease-out),
-    transform var(--v-motion-press) var(--v-ease-out),
-    opacity var(--v-motion-fast) var(--v-ease-out);
+  // Uma transição só de cor: cobre o hover e a passagem de não lida para lida.
+  transition: background-color var(--v-motion-hover) var(--v-ease-out);
 
-  &--unread {
-    background: var(--v-color-info-bg);
+  // Não lida: o ponto e o título em semibold dizem isso; o fundo fica igual ao das lidas.
+  // (O token --v-color-info-bg usado antes não existe; a regra não pintava nada.)
+  &--unread &__title {
+    font-weight: var(--v-font-weight-semibold);
   }
 
   &--sm {
@@ -48,11 +48,14 @@
   }
 
   &:hover:not(&--disabled) {
-    background: color-mix(in srgb, var(--v-color-primary) 6%, var(--v-color-surface));
+    background: var(--v-color-neutral-50);
   }
 
+  // Linha de lista não encolhe ao toque (os botões internos já têm o próprio
+  // press); o toque só aprofunda o fundo.
   &:active:not(&--disabled) {
-    transform: scale(0.99);
+    background: var(--v-color-neutral-100);
+    transition-duration: var(--v-motion-press);
   }
 
   &:focus-visible {
@@ -66,6 +69,24 @@
     height: var(--v-space-2);
     background: var(--v-color-primary);
     border-radius: var(--v-radius-circle);
+  }
+
+  &-dot-enter-active {
+    transition:
+      opacity var(--v-motion-enter) var(--v-ease-out),
+      transform var(--v-motion-enter) var(--v-ease-out);
+  }
+
+  &-dot-leave-active {
+    transition:
+      opacity var(--v-motion-exit) var(--v-ease-in),
+      transform var(--v-motion-exit) var(--v-ease-in);
+  }
+
+  &-dot-enter-from,
+  &-dot-leave-to {
+    opacity: 0;
+    transform: scale(0.5);
   }
 
   &__leading {
@@ -87,7 +108,7 @@
   }
 
   &__title {
-    @apply min-w-0 flex-1 font-semibold;
+    @apply min-w-0 flex-1 font-medium;
     margin: 0;
     color: var(--v-color-text);
     font-size: var(--v-font-size-text-medium);
@@ -130,11 +151,14 @@
 
 @media (prefers-reduced-motion: reduce) {
 
-  .v-notification-item {
+  .v-notification-item,
+  .v-notification-item-dot-enter-active,
+  .v-notification-item-dot-leave-active {
     transition: none;
   }
 
-  .v-notification-item:active {
+  .v-notification-item-dot-enter-from,
+  .v-notification-item-dot-leave-to {
     transform: none;
   }
 }

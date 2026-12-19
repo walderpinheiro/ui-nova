@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import './VTabs.scss'
 import { ref, watch } from 'vue'
 import { VIcon } from '../../primitives/VIcon'
 import { VButton } from '../../form/VButton'
@@ -7,6 +6,7 @@ import { VDropdownMenu } from '../VDropdownMenu'
 import { resolveDropdownIcon } from '../VDropdownMenu/mountVDropdownMenu'
 import { useVTabs } from './useVTabs'
 import type { VTabsProps } from './VTabs.types'
+import './VTabs.scss'
 
 const moreHorizontalIcon = resolveDropdownIcon('more-horizontal')
 

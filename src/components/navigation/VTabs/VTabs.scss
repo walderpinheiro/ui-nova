@@ -42,12 +42,13 @@
     width: var(--v-space-8);
     pointer-events: none;
     opacity: 0;
-    background: linear-gradient(to right, transparent, var(--v-color-surface));
     transition: opacity var(--v-tabs-motion-overflow) var(--v-ease-out);
   }
 
-  &--overflow &__fade {
-    opacity: 1;
+  // Overflow: a borda cortada esmaece por máscara, então funciona sobre qualquer fundo
+  // (o degradê para branco fixo sujava card, painel escuro e superfície tingida).
+  &--overflow &__scroller {
+    mask-image: linear-gradient(to right, #000 calc(100% - var(--v-space-8)), transparent);
   }
 
   &__list {
@@ -137,14 +138,15 @@
       border-radius: var(--v-radius-pill);
     }
 
+    // Aba ativa: texto forte; a cor da marca fica só no indicador de posição.
     &[aria-selected='true'] {
-      color: var(--v-color-primary-text);
+      color: var(--v-color-text);
     }
 
     // Aba ativa mantém o fundo do estado ativo no hover (transparent).
     &[aria-selected='true']:hover:not(:disabled):not([aria-disabled='true']) {
       background: transparent;
-      color: var(--v-color-primary-text);
+      color: var(--v-color-text);
     }
 
     &:disabled,
@@ -281,25 +283,30 @@
   min-width: 0;
 }
 
-.v-tabs-slide-enter-active,
-.v-tabs-slide-leave-active {
+// Troca de painel: o novo entra em ease-out vindo do lado da aba escolhida; o antigo
+// sai mais rápido, em ease-in e com deslocamento menor, para os dois textos não
+// ficarem sobrepostos em movimento por muito tempo.
+.v-tabs-slide-enter-active {
   transition:
     opacity var(--v-tabs-motion-panel) var(--v-ease-out),
-    transform var(--v-tabs-motion-indicator) var(--v-tabs-indicator-ease);
+    transform var(--v-tabs-motion-panel) var(--v-ease-out);
 }
 
 .v-tabs-slide-leave-active {
   pointer-events: none;
+  transition:
+    opacity var(--v-motion-exit) var(--v-ease-in),
+    transform var(--v-motion-exit) var(--v-ease-in);
 }
 
 .v-tabs__panels[data-direction='next'] {
-  .v-tabs-slide-enter-from { opacity: 0; transform: translateX(var(--v-space-6)); }
-  .v-tabs-slide-leave-to { opacity: 0; transform: translateX(calc(var(--v-space-6) * -1)); }
+  .v-tabs-slide-enter-from { opacity: 0; transform: translateX(var(--v-space-3)); }
+  .v-tabs-slide-leave-to { opacity: 0; transform: translateX(calc(var(--v-space-1) * -1)); }
 }
 
 .v-tabs__panels[data-direction='prev'] {
-  .v-tabs-slide-enter-from { opacity: 0; transform: translateX(calc(var(--v-space-6) * -1)); }
-  .v-tabs-slide-leave-to { opacity: 0; transform: translateX(var(--v-space-6)); }
+  .v-tabs-slide-enter-from { opacity: 0; transform: translateX(calc(var(--v-space-3) * -1)); }
+  .v-tabs-slide-leave-to { opacity: 0; transform: translateX(var(--v-space-1)); }
 }
 
 @media (prefers-reduced-motion: reduce) {

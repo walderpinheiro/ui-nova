@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { V_MOTION_DEFAULT } from '../../../motion/types'
-import './VAgentChip.scss'
 import { VIcon } from '../../primitives/VIcon'
 import { VButton } from '../../form/VButton'
 import { useVAgentChip } from './useVAgentChip'
 import type { VAgentChipProps } from './VAgentChip.types'
+import './VAgentChip.scss'
 
 const props = withDefaults(defineProps<VAgentChipProps>(), {
   label: 'Running tool',

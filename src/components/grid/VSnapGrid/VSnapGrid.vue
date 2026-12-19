@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import './VSnapGrid.scss'
 import { SNAP_HANDLES } from '../shared/snapUtils'
 import { useVSnapGrid } from './useVSnapGrid'
 import type { VSnapGridEmits, VSnapGridProps } from './VSnapGrid.types'
+import './VSnapGrid.scss'
 
 const props = withDefaults(defineProps<VSnapGridProps>(), {
   variant: 'visible',

@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import './VBreadcrumb.scss'
 import moreHorizontalIcon from '@iconify-icons/keyline-icons/more-horizontal'
 import { VIcon } from '../../primitives/VIcon'
 import { VButton } from '../../form/VButton'
 import { VDropdownMenu } from '../VDropdownMenu'
 import { useVBreadcrumb } from './useVBreadcrumb'
 import type { VBreadcrumbProps } from './VBreadcrumb.types'
+import './VBreadcrumb.scss'
 
 const props = withDefaults(defineProps<VBreadcrumbProps>(), {
   size: 'md',

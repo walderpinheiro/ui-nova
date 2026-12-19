@@ -23,6 +23,22 @@ describe('VSidebar', () => {
     expect(w.emitted('update:collapsed')?.[0]).toEqual([false])
   })
 
+  it('marks the bar as expanding only when it reopens, never on mount or when it collapses', async () => {
+    const w = mount(VSidebar, { props: { collapsed: false } })
+    const root = w.get('[data-test-id="v-sidebar"]')
+    expect(root.attributes('data-expanding')).toBeUndefined()
+    await w.setProps({ collapsed: true })
+    expect(root.attributes('data-expanding')).toBeUndefined()
+    await w.setProps({ collapsed: false })
+    expect(root.attributes('data-expanding')).toBe('true')
+    // jsdom has no AnimationEvent constructor everywhere: a plain Event with the name is enough.
+    const done = new Event('animationend', { bubbles: true })
+    Object.defineProperty(done, 'animationName', { value: 'v-sidebar-reveal' })
+    root.element.dispatchEvent(done)
+    await w.vm.$nextTick()
+    expect(root.attributes('data-expanding')).toBeUndefined()
+  })
+
   it('stays open when locked', async () => {
     const w = mount(VSidebar, { props: { locked: true, collapsed: true } })
     expect(w.get('[data-test-id="v-sidebar"]').attributes('data-collapsed')).toBe('false')
@@ -261,5 +277,38 @@ describe('VSidebar group extras', () => {
     expect(root(w2).attributes('style')).toContain('--v-sidebar-width: 15rem')
     const w3 = mount(VSidebar, { props: { items } })
     expect(root(w3).attributes('style') ?? '').not.toContain('--v-sidebar-width')
+  })
+
+  it('renders the primary action with its shortcut and emits action', async () => {
+    const w = mount(VSidebar, { props: { actionLabel: 'Nova pesquisa', actionShortcut: '⌘ N' } })
+    const button = w.get('[data-test-id="v-sidebar-action-button"]')
+    expect(button.text()).toContain('Nova pesquisa')
+    expect(button.text()).toContain('⌘ N')
+    await button.trigger('click')
+    expect(w.emitted('action')).toHaveLength(1)
+  })
+
+  it('keeps the primary action as an icon-only button in the collapsed rail', () => {
+    const w = mount(VSidebar, { props: { actionLabel: 'Nova pesquisa', actionShortcut: '⌘ N', collapsed: true } })
+    const button = w.get('[data-test-id="v-sidebar-action-button"]')
+    expect(button.text()).toBe('')
+    expect(button.attributes('aria-label')).toBe('Nova pesquisa')
+  })
+
+  it('has no primary action unless a label is given', () => {
+    expect(mount(VSidebar).find('[data-test-id="v-sidebar-action"]').exists()).toBe(false)
+  })
+
+  it('shows meta and shortcut at the end of an item, and hides them in the rail', async () => {
+    const items = [
+      { value: 'a', label: 'A', icon: 'home', meta: '12m' },
+      { value: 'b', label: 'B', icon: 'folder', shortcut: '⌘ J' },
+    ]
+    const w = mount(VSidebar, { props: { items } })
+    expect(w.get('[data-test-id="v-nav-item-meta"]').text()).toBe('12m')
+    expect(w.get('[data-test-id="v-nav-item-shortcut"]').text()).toBe('⌘ J')
+    await w.setProps({ collapsed: true })
+    expect(w.find('[data-test-id="v-nav-item-meta"]').exists()).toBe(false)
+    expect(w.find('[data-test-id="v-nav-item-shortcut"]').exists()).toBe(false)
   })
 })

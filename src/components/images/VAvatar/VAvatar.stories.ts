@@ -19,9 +19,9 @@ const sampleSrc = 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?
 
 export const Default: Story = {
   parameters: {
-    docs: { description: { story: 'Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo. Props: `alt="Jane Doe"`, `status="online"`.' } },
+    docs: { description: { story: 'Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo. Props: `alt="Marina Costa"`, `status="online"`.' } },
   },
-  args: { src: sampleSrc, alt: 'Jane Doe', status: 'online' },
+  args: { src: sampleSrc, alt: 'Marina Costa', status: 'online' },
 }
 
 export const Hero: Story = {
@@ -32,21 +32,21 @@ export const Hero: Story = {
     components: { VAvatar, VGroupAvatar },
     template: `
       <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
-        <VAvatar :src="src" alt="Jane Doe" status="online" />
+        <VAvatar :src="src" alt="Marina Costa" status="online" />
         <VGroupAvatar :members="group" :max="2" />
-        <VAvatar :src="src" alt="Busy user" status="busy" />
-        <VAvatar initials="JD" alt="Jane Doe" />
+        <VAvatar :src="src" alt="Rafael Souza" status="busy" />
+        <VAvatar initials="MC" alt="Marina Costa" />
       </div>
     `,
     setup() {
       return {
         src: sampleSrc,
         group: [
-          { src: sampleSrc, alt: 'A' },
-          { src: sampleSrc, alt: 'B' },
-          { src: sampleSrc, alt: 'C' },
-          { src: sampleSrc, alt: 'D' },
-          { src: sampleSrc, alt: 'E' },
+          { src: sampleSrc, alt: 'Rafael Souza' },
+          { src: sampleSrc, alt: 'Lívia Prado' },
+          { src: sampleSrc, alt: 'Tiago Nunes' },
+          { src: sampleSrc, alt: 'Bruna Alves' },
+          { src: sampleSrc, alt: 'Diego Lima' },
         ],
       }
     },
@@ -62,7 +62,7 @@ export const Variants: Story = {
     template: `
       <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
         <VAvatar :src="src" alt="Photo" />
-        <VAvatar initials="JD" alt="Jane Doe" />
+        <VAvatar initials="MC" alt="Marina Costa" />
         <VAvatar alt="Icon fallback" />
         <VGroupAvatar :members="group" :max="2" />
         <VGroupAvatar :members="team" :max="3" />
@@ -73,8 +73,8 @@ export const Variants: Story = {
     setup() {
       return {
         src: sampleSrc,
-        group: [{ src: sampleSrc }, { src: sampleSrc }, { initials: 'C' }, { initials: 'D' }, { initials: 'E' }],
-        team: [{ initials: 'A' }, { initials: 'B' }, { initials: 'C' }],
+        group: [{ src: sampleSrc }, { src: sampleSrc }, { initials: 'TN' }, { initials: 'BA' }, { initials: 'DL' }],
+        team: [{ initials: 'RS' }, { initials: 'LP' }, { initials: 'TN' }],
       }
     },
   }),
@@ -113,7 +113,7 @@ export const States: Story = {
         <VAvatar :src="src" alt="Online" status="online" />
         <VAvatar :src="src" alt="Busy" status="busy" />
         <VAvatar alt="Loading" loading />
-        <VAvatar initials="JD" alt="Fallback" />
+        <VAvatar initials="MC" alt="Fallback" />
       </div>
     `,
     setup: () => ({ src: sampleSrc }),
@@ -138,7 +138,7 @@ export const Overflow: Story = {
     `,
     setup: () => ({
       many: Array.from({ length: 130 }, (_, i) => ({ initials: String(i % 26) })),
-      few: [{ initials: 'A' }, { initials: 'B' }, { initials: 'C' }],
+      few: [{ initials: 'RS' }, { initials: 'LP' }, { initials: 'TN' }],
     }),
   }),
 }

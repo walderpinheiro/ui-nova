@@ -24,6 +24,10 @@ export function useVNumberInput(props: VNumberInputProps, emit: VNumberInputEmit
   const prefixId = computed(() => `${inputId.value}-prefix`)
   const suffixId = computed(() => `${inputId.value}-suffix`)
   let repeatTimer: ReturnType<typeof setInterval> | null = null
+  let repeatDelay: ReturnType<typeof setTimeout> | null = null
+  // Segurar o botão: espera um instante antes de repetir, para um clique normal dar um passo só.
+  const REPEAT_DELAY_MS = 400
+  const REPEAT_INTERVAL_MS = 80
 
   const syncDisplayFromModel = () => {
     if (props.modelValue === null || props.modelValue === undefined || Number.isNaN(props.modelValue)) {
@@ -179,6 +183,10 @@ export function useVNumberInput(props: VNumberInputProps, emit: VNumberInputEmit
 
   const stopRepeat = () => {
     pressedStepper.value = null
+    if (repeatDelay) {
+      clearTimeout(repeatDelay)
+      repeatDelay = null
+    }
     if (repeatTimer) {
       clearInterval(repeatTimer)
       repeatTimer = null
@@ -189,7 +197,10 @@ export function useVNumberInput(props: VNumberInputProps, emit: VNumberInputEmit
     stopRepeat()
     pressedStepper.value = direction === 1 ? 'increment' : 'decrement'
     stepBy(direction)
-    repeatTimer = setInterval(() => stepBy(direction), 120)
+    repeatDelay = setTimeout(() => {
+      repeatDelay = null
+      repeatTimer = setInterval(() => stepBy(direction), REPEAT_INTERVAL_MS)
+    }, REPEAT_DELAY_MS)
   }
 
   const onStepPointerDown = (direction: 1 | -1) => {
@@ -199,6 +210,13 @@ export function useVNumberInput(props: VNumberInputProps, emit: VNumberInputEmit
 
   const onStepPointerUp = () => {
     stopRepeat()
+  }
+
+  // Teclado (Enter/Espaço no botão focado) dispara click com detail 0; o ponteiro já foi tratado no pointerdown.
+  const onStepClick = (direction: 1 | -1, event: MouseEvent) => {
+    if (event.detail !== 0) return
+    if ((direction === 1 && !canIncrement.value) || (direction === -1 && !canDecrement.value)) return
+    stepBy(direction)
   }
 
   const onInputKeydown = (event: KeyboardEvent) => {
@@ -234,6 +252,7 @@ export function useVNumberInput(props: VNumberInputProps, emit: VNumberInputEmit
     onInputKeydown,
     onStepPointerDown,
     onStepPointerUp,
+    onStepClick,
     scrub,
   }
 }

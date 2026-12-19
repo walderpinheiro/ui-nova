@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import './VNotificationCenter.scss'
 import { VIcon } from '../../primitives/VIcon'
 import VEmptyState from '../VEmptyState/VEmptyState.vue'
 import { VButton } from '../../form/VButton'
@@ -12,6 +11,7 @@ import { provide } from 'vue'
 import { useVNotificationCenter } from './useVNotificationCenter'
 import type { VNotificationCenterEmit, VNotificationCenterProps } from './VNotificationCenter.types'
 import { V_MOTION_DEFAULT } from '../../../motion/types'
+import './VNotificationCenter.scss'
 
 // os itens ficam dentro do role=list da central
 provide(V_NOTIFICATION_IN_LIST, true)
@@ -211,7 +211,7 @@ const vm = useVNotificationCenter(props, emit)
               </section>
             </template>
 
-            <template v-else>
+            <TransitionGroup v-else name="v-notification-center-item">
               <VNotificationItem
                 v-for="item in vm.filteredNotifications.value"
                 :key="item.id"
@@ -227,7 +227,7 @@ const vm = useVNotificationCenter(props, emit)
                 :data-test-id="`v-notification-center-item-${item.id}`"
                 @click="vm.onItemClick(item.id)"
               />
-            </template>
+            </TransitionGroup>
           </div>
 
           <footer class="v-notification-center__footer">

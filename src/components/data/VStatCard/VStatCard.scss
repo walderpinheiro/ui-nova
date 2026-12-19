@@ -1,3 +1,5 @@
+@use '../../_shared/interactive' as *;
+
 .v-stat-card {
   --v-stat-card-pad: var(--v-space-4);
   --v-stat-card-value-size: 1.75rem;
@@ -35,7 +37,8 @@
 
   &--elevated {
     border: var(--v-border-width) solid var(--v-color-border);
-    box-shadow: var(--v-shadow-md);
+    // Em repouso a elevação é leve; sombra grande fica para o que flutua.
+    box-shadow: var(--v-shadow-sm);
   }
 
   &--tinted {
@@ -55,9 +58,8 @@
     justify-content: center;
     width: 1.5rem;
     height: 1.5rem;
-    border-radius: var(--v-radius-sm);
-    color: var(--v-color-primary);
-    background: var(--v-color-primary-50);
+    // Ícone solto, na cor do rótulo: sem quadradinho pastel atrás.
+    color: var(--v-color-text-muted);
   }
 
   &__label {
@@ -92,11 +94,18 @@
   }
 
   &__value {
+    position: relative;
+    display: inline-block;
     font-size: var(--v-stat-card-value-size);
     line-height: 1.1;
     font-weight: var(--v-font-weight-medium);
     letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
+  }
+
+  &__value-text {
+    display: inline-block;
+    white-space: nowrap;
   }
 
   &__skeleton {
@@ -116,6 +125,18 @@
 
   &__delta {
     font-variant-numeric: tabular-nums;
+  }
+
+  // A variação é texto colorido com seta, não uma pílula pastel: o número já carrega o sentido.
+  & &__delta {
+    padding: 0;
+    border-color: transparent;
+    background: transparent;
+    font-weight: var(--v-font-weight-medium);
+
+    &[data-trend='neutral'] {
+      color: var(--v-color-text-muted);
+    }
   }
 
   &__sr {
@@ -188,5 +209,46 @@
     display: flex;
     align-items: center;
     gap: var(--v-space-2);
+  }
+}
+
+// Aninhado em .v-stat-card para vencer as transições próprias do VBadge/VSkeleton sem depender da ordem do CSS.
+.v-stat-card {
+  // Valor que muda: o novo sobe de baixo (ease-out) e o antigo sai por cima, mais rápido (ease-in),
+  // fora do fluxo para a largura já ser a do valor novo.
+  .v-stat-card-roll-enter-active {
+    transition:
+      opacity var(--v-motion-enter) var(--v-ease-out),
+      transform var(--v-motion-enter) var(--v-ease-out);
+  }
+
+  .v-stat-card-roll-leave-active {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition:
+      opacity var(--v-motion-exit) var(--v-ease-in),
+      transform var(--v-motion-exit) var(--v-ease-in);
+  }
+
+  .v-stat-card-roll-enter-from {
+    opacity: 0;
+    transform: translateY(0.35em);
+  }
+
+  .v-stat-card-roll-leave-to {
+    opacity: 0;
+    transform: translateY(-0.35em);
+  }
+
+  @include v-fade('v-stat-card-swap');
+  @include v-enter-exit('v-stat-card-delta');
+}
+
+@media (prefers-reduced-motion: reduce) {
+  // Sem rolagem: só a troca de opacidade (as durações já zeram pelos tokens).
+  .v-stat-card .v-stat-card-roll-enter-from,
+  .v-stat-card .v-stat-card-roll-leave-to {
+    transform: none;
   }
 }

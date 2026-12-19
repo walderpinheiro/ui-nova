@@ -25,7 +25,7 @@ if (isVitest) {
     await pwExpect(panel).toHaveAttribute('role', 'dialog')
     await pwExpect(panel).toHaveAttribute('aria-modal', 'true')
     await pwExpect(panel).toHaveCSS('background-color', 'rgb(255, 255, 255)')
-    await pwExpect(panel).toHaveCSS('border-radius', '16px')
+    await pwExpect(panel).toHaveCSS('border-radius', '20px')
     await pwExpect(panel).toHaveCSS('max-width', '480px')
     await pwExpect(root).toHaveAttribute('data-state', 'open')
     await pwExpect(page.locator('#st-default-dialog [data-test-id="dialog-backdrop"]')).toBeVisible()

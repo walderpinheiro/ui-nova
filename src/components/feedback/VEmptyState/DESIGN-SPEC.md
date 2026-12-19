@@ -35,8 +35,8 @@ Elementos da seção "In context — An empty project list in a real application
 |---|---|---|
 | No results | Ícone lupa, "No results / We couldn't find anything matching your search." | Busca sem resultados; ação `Try a different search` |
 | No files | Ícone documento, "No files / You haven't uploaded any files yet." | Lista de ficheiros vazia; ação `Upload a file` |
-| No notifications | Ícone sino, "No notifications / You're all caught up! We'll notify you when something new happens." | Caixa vazia; ação `View settings` |
-| Create your first project | Ícone varinha/sparkles, "Create your first project / Get started by creating a project to organize your work." | Onboarding; ação `Create project` |
+| No notifications | Ícone sino, "No notifications / New mentions, replies and approvals will show up here." | Caixa vazia; ação `View settings` |
+| Create your first project | Ícone pasta com mais (folder-plus), "Create your first project / Get started by creating a project to organize your work." | Onboarding; ação `Create project` |
 
 ### Tamanhos ("Sizes — Adjust the visual weight for different contexts", 3 exemplares)
 

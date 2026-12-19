@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import './VTextarea.scss'
 import { VIcon } from '../../primitives/VIcon'
 import { useVTextarea } from './useVTextarea'
 import type { VTextareaProps } from './VTextarea.types'
+import './VTextarea.scss'
 
 const props = withDefaults(defineProps<VTextareaProps>(), {
   modelValue: '',

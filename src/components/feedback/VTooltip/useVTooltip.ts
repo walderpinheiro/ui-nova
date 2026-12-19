@@ -12,6 +12,11 @@ import { mountVTooltip } from './mountVTooltip'
 import { useWarmTooltipGroup } from '../../../composables/useWarmTooltipGroup'
 
 const LONG_PRESS_MS = 500
+const FOCUSABLE = 'button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+
+// Um tooltip por vez: ao abrir, o anterior (não controlado) fecha na hora em vez
+// de ficar pendurado pelo hideDelay ao lado do novo.
+let activeTooltip: { dismiss: (skipMotion: boolean) => void } | null = null
 const warmGroups = new Map<string, ReturnType<typeof useWarmTooltipGroup>>()
 
 function getWarmGroup(id?: string) {
@@ -35,6 +40,9 @@ export function useVTooltip(props: VTooltipProps) {
   const isControlled = () => props.open !== undefined
   const visible = computed(() => props.open ?? internalVisible.value)
   const positionStyle = ref<CSSProperties>({})
+  // Grupo aquecido: a troca entre tooltips vizinhos é seca, sem fade nem deslocamento.
+  const instant = ref(false)
+  let describedTarget: HTMLElement | null = null
   let hideTimer: ReturnType<typeof setTimeout> | null = null
   let longPressTimer: ReturnType<typeof setTimeout> | null = null
   let pointerActive = false
@@ -53,22 +61,62 @@ export function useVTooltip(props: VTooltipProps) {
     }
   }
 
-  const show = () => {
-    if (config.value.disabled || isControlled()) return
-    clearHideTimer()
-    internalVisible.value = true
-  }
-
-  const hide = () => {
+  const hide = (skipMotion = false) => {
     if (isControlled()) return
     clearHideTimer()
+    instant.value = skipMotion
     internalVisible.value = false
+    if (activeTooltip === self) activeTooltip = null
+  }
+
+  const self = { dismiss: (skipMotion: boolean) => hide(skipMotion) }
+
+  const show = (skipMotion = false) => {
+    if (config.value.disabled || isControlled()) return
+    clearHideTimer()
+    if (activeTooltip && activeTooltip !== self) activeTooltip.dismiss(skipMotion)
+    activeTooltip = self
+    instant.value = skipMotion
+    internalVisible.value = true
   }
 
   const scheduleHide = () => {
     if (isControlled()) return
     clearHideTimer()
-    hideTimer = setTimeout(hide, config.value.hideDelay)
+    hideTimer = setTimeout(() => hide(), config.value.hideDelay)
+  }
+
+  // O balão é alcançável com o ponteiro (WCAG 1.4.13): entrar nele cancela o
+  // fechamento agendado, sair agenda de novo.
+  const onPanelMouseEnter = () => {
+    if (config.value.disabled) return
+    clearHideTimer()
+  }
+
+  const onPanelMouseLeave = () => {
+    if (config.value.disabled) return
+    scheduleHide()
+  }
+
+  // aria-describedby precisa estar no elemento que recebe foco, não só no span
+  // que o envolve; o id entra e sai junto com o tooltip, sem apagar ids alheios.
+  const syncDescribedBy = (isVisible: boolean) => {
+    if (isVisible) {
+      const target = triggerRef.value?.querySelector<HTMLElement>(FOCUSABLE) ?? null
+      if (!target) return
+      const ids = (target.getAttribute('aria-describedby') ?? '').split(/\s+/).filter(Boolean)
+      if (ids.includes(tooltipId)) return
+      target.setAttribute('aria-describedby', [...ids, tooltipId].join(' '))
+      describedTarget = target
+      return
+    }
+    if (!describedTarget) return
+    const ids = (describedTarget.getAttribute('aria-describedby') ?? '')
+      .split(/\s+/)
+      .filter((id) => id && id !== tooltipId)
+    if (ids.length) describedTarget.setAttribute('aria-describedby', ids.join(' '))
+    else describedTarget.removeAttribute('aria-describedby')
+    describedTarget = null
   }
 
   const updatePosition = () => {
@@ -77,7 +125,9 @@ export function useVTooltip(props: VTooltipProps) {
     if (!trigger || !panel) return
 
     const triggerRect = trigger.getBoundingClientRect()
-    const panelRect = panel.getBoundingClientRect()
+    // Tamanho de layout, não o retângulo pintado: durante a entrada o balão está
+    // em escala reduzida, e medir o retângulo deslocaria a posição em 1 a 2px.
+    const panelRect = { width: panel.offsetWidth, height: panel.offsetHeight }
     const gapPx = config.value.showArrow ? 10 : 8
 
     let top = 0
@@ -146,7 +196,8 @@ export function useVTooltip(props: VTooltipProps) {
     clearShowDelay()
     const delay = warm.value?.getShowDelay() ?? 0
     if (delay <= 0) {
-      show()
+      // Sem espera só acontece com o grupo já aquecido: abre sem animação.
+      show(Boolean(warm.value))
       warm.value?.onGroupEnter()
       return
     }
@@ -239,6 +290,7 @@ export function useVTooltip(props: VTooltipProps) {
   }))
 
   watch(visible, async (openValue) => {
+    syncDescribedBy(openValue)
     if (openValue) {
       bindGlobalListeners()
       await nextTick()
@@ -253,11 +305,14 @@ export function useVTooltip(props: VTooltipProps) {
     clearShowDelay()
     clearLongPressTimer()
     unbindGlobalListeners()
+    syncDescribedBy(false)
+    if (activeTooltip === self) activeTooltip = null
   })
 
   return {
     config,
     visible,
+    instant,
     tooltipId,
     triggerRef,
     panelRef,
@@ -271,6 +326,8 @@ export function useVTooltip(props: VTooltipProps) {
     onTriggerPointerDown,
     onTriggerPointerUp,
     onTriggerPointerCancel,
+    onPanelMouseEnter,
+    onPanelMouseLeave,
     updatePosition,
   }
 }

@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import './VRadioGroup.scss'
 import { VIcon } from '../../primitives/VIcon'
 import { useVRadioGroup } from './useVRadioGroup'
 import type { VRadioGroupProps } from './VRadioGroup.types'
 import { V_MOTION_DEFAULT } from '../../../motion/types'
+import './VRadioGroup.scss'
 
 const props = withDefaults(defineProps<VRadioGroupProps>(), {
   modelValue: '',

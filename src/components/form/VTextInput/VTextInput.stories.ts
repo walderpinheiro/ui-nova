@@ -7,8 +7,8 @@ const meta = {
   component: VTextInput,
   args: {
     size: 'md',
-    placeholder: 'Enter text',
-    label: 'Label',
+    placeholder: 'e.g. Marina Costa',
+    label: 'Full name',
   },
   decorators: [
     () => ({
@@ -22,11 +22,11 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   parameters: {
-    docs: { description: { story: 'Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo. Props: `label="Label"`, `placeholder="Enter text"`.' } },
+    docs: { description: { story: 'Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo. Props: `label="Full name"`, `placeholder="e.g. Marina Costa"`.' } },
   },
   args: {
-    label: 'Label',
-    placeholder: 'Enter text',
+    label: 'Full name',
+    placeholder: 'e.g. Marina Costa',
   },
 }
 
@@ -70,11 +70,11 @@ export const Error: Story = {
 
 export const Disabled: Story = {
   parameters: {
-    docs: { description: { story: 'Variação **Desabilitado**. Props: `label="Disabled input"`, `modelValue="Cannot edit"`, `disabled=true`.' } },
+    docs: { description: { story: 'Variação **Desabilitado**. Props: `label="Billing plan"`, `modelValue="Team, billed yearly"`, `disabled=true`.' } },
   },
   args: {
-    label: 'Disabled input',
-    modelValue: 'Cannot edit',
+    label: 'Billing plan',
+    modelValue: 'Team, billed yearly',
     disabled: true,
   },
 }

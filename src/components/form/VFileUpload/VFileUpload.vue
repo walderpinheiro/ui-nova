@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import './VFileUpload.scss'
 import { VIcon } from '../../primitives/VIcon'
 import { VButton } from '../VButton'
 import { VProgress } from '../../feedback/VProgress'
 import { useVFileUpload } from './useVFileUpload'
 import type { VFileUploadProps } from './VFileUpload.types'
+import './VFileUpload.scss'
 
 const props = withDefaults(defineProps<VFileUploadProps>(), {
   modelValue: () => [],
@@ -141,8 +141,10 @@ const {
       </VButton>
     </div>
 
-    <ul
+    <TransitionGroup
       v-if="items.length && config.variant !== 'image'"
+      tag="ul"
+      name="v-file-upload__row"
       class="v-file-upload__list"
       :class="{ 'v-file-upload__list--compact': config.variant === 'compact' }"
       :data-test-id="config.variant === 'compact' ? 'file-upload-compact-list' : undefined"
@@ -189,6 +191,6 @@ const {
           <VIcon :icon="config.removeIcon" size="sm" />
         </VButton>
       </li>
-    </ul>
+    </TransitionGroup>
   </div>
 </template>

@@ -11,11 +11,8 @@
     display: inline-flex;
     align-items: center;
 
-    &:focus-within {
-      outline: var(--v-focus-ring-width) solid var(--v-color-focus);
-      outline-offset: var(--v-focus-ring-offset);
-      border-radius: var(--v-radius-sm);
-    }
+    // Sem anel próprio: o elemento focável dentro do gatilho já desenha o dele,
+    // e o anel no span duplicava o foco (e aparecia até em clique de mouse).
 
     &[aria-disabled='true'] {
       opacity: var(--v-state-disabled-opacity);
@@ -25,7 +22,12 @@
   }
 
   &__container {
-    @apply relative flex items-start;
+    @apply flex items-start;
+    // Fixo desde o primeiro quadro: antes de a posição ser calculada, o balão não
+    // entra no fluxo do body nem empurra a página.
+    position: fixed;
+    top: 0;
+    left: 0;
     box-sizing: border-box;
     width: max-content;
     max-width: var(--v-tooltip-max-width-md);
@@ -34,11 +36,17 @@
     background: var(--v-color-neutral-800);
     border: var(--v-border-width) solid color-mix(in srgb, var(--v-color-neutral-50) 14%, transparent);
     border-radius: var(--v-radius-sm);
-    box-shadow: var(--v-shadow-lg, 0 8px 24px rgb(0 0 0 / 0.15));
+    // Balão pequeno, sombra pequena: o contraste do fundo escuro já o separa da página.
+    box-shadow: var(--v-shadow-sm);
     font-size: var(--v-font-size-text-medium);
     line-height: var(--v-line-height-text-medium);
-    pointer-events: none;
     z-index: var(--v-tooltip-z-index, 1000);
+    // O balão cresce a partir do lado em que encosta no gatilho.
+    transform-origin: center bottom;
+
+    &--bottom { transform-origin: center top; }
+    &--left { transform-origin: right center; }
+    &--right { transform-origin: left center; }
 
     &--sm {
       max-width: var(--v-tooltip-max-width-sm);
@@ -152,11 +160,13 @@
 
 .v-tooltip-enter-active {
   transition:
-    opacity var(--v-motion-fast) var(--v-ease-out),
-    transform var(--v-motion-fast) var(--v-ease-out);
+    opacity var(--v-motion-hover) var(--v-ease-out),
+    transform var(--v-motion-hover) var(--v-ease-out);
 }
 
+// Saindo, o balão não segura o ponteiro nem cobre o que está embaixo.
 .v-tooltip-leave-active {
+  pointer-events: none;
   transition:
     opacity var(--v-motion-fast) var(--v-ease-in),
     transform var(--v-motion-fast) var(--v-ease-in);
@@ -169,23 +179,26 @@
 
 .v-tooltip__container--top.v-tooltip-enter-from,
 .v-tooltip__container--top.v-tooltip-leave-to {
-  transform: translateY(var(--v-space-1));
+  transform: translateY(var(--v-overlay-offset)) scale(var(--v-overlay-scale-from));
 }
 
 .v-tooltip__container--bottom.v-tooltip-enter-from,
 .v-tooltip__container--bottom.v-tooltip-leave-to {
-  transform: translateY(calc(var(--v-space-1) * -1));
+  transform: translateY(calc(var(--v-overlay-offset) * -1)) scale(var(--v-overlay-scale-from));
 }
 
 .v-tooltip__container--left.v-tooltip-enter-from,
 .v-tooltip__container--left.v-tooltip-leave-to {
-  transform: translateX(var(--v-space-1));
+  transform: translateX(var(--v-overlay-offset)) scale(var(--v-overlay-scale-from));
 }
 
 .v-tooltip__container--right.v-tooltip-enter-from,
 .v-tooltip__container--right.v-tooltip-leave-to {
-  transform: translateX(calc(var(--v-space-1) * -1));
+  transform: translateX(calc(var(--v-overlay-offset) * -1)) scale(var(--v-overlay-scale-from));
 }
+
+// "v-tooltip-instant" (grupo aquecido) não tem regras de propósito: sem transição
+// declarada, a troca entre tooltips vizinhos acontece no mesmo quadro.
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -194,8 +207,8 @@
     transition: none;
   }
 
-  .v-tooltip-enter-from,
-  .v-tooltip-leave-to {
+  .v-tooltip__container.v-tooltip-enter-from,
+  .v-tooltip__container.v-tooltip-leave-to {
     transform: none;
   }
 }

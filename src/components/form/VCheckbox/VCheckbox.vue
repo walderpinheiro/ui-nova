@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import './VCheckbox.scss'
 import { computed, onMounted, useAttrs } from 'vue'
 import { VIcon } from '../../primitives/VIcon'
 import { useVCheckbox } from './useVCheckbox'
 import { useVCheckboxSpring } from './useVCheckboxSpring'
 import type { VCheckboxProps } from './VCheckbox.types'
 import { V_MOTION_DEFAULT } from '../../../motion/types'
+import './VCheckbox.scss'
 
 defineOptions({ inheritAttrs: false })
 

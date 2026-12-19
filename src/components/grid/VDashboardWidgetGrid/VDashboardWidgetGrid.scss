@@ -53,15 +53,19 @@
   background: var(--v-widget-bg);
   border: var(--v-border-width) solid var(--v-widget-border);
   border-radius: var(--v-radius-lg, var(--v-radius-md));
-  box-shadow: var(--v-shadow-sm);
+  // Em repouso o widget é só borda; sombra aparece quando ele pode ser movido e ao arrastar.
+  box-shadow: none;
   overflow: hidden;
+  // transform = encaixe ao soltar / mover por teclado; sombra e opacidade são feedback.
   transition:
     transform var(--v-motion-normal) var(--v-ease-out),
-    box-shadow var(--v-motion-normal) var(--v-ease-out),
-    opacity var(--v-motion-fast) var(--v-ease-out);
+    box-shadow var(--v-motion-hover) var(--v-ease-out),
+    background-color var(--v-motion-hover) var(--v-ease-out),
+    opacity var(--v-motion-hover) var(--v-ease-out);
 
-  &:hover {
-    box-shadow: var(--v-shadow-md);
+  // Elevação no hover só quando o widget pode ser movido (modo edição).
+  &--editable:hover {
+    box-shadow: var(--v-shadow-sm);
   }
 
   &--focused {
@@ -90,7 +94,7 @@
   }
 
   &--editable {
-    outline: 1px dashed color-mix(in srgb, var(--v-color-primary) 55%, transparent);
+    outline: 1px dashed var(--v-color-border-strong);
     outline-offset: -1px;
   }
 
@@ -151,16 +155,24 @@
       bottom: var(--v-space-2);
       width: var(--v-space-3);
       height: var(--v-space-3);
-      border-right: 2px solid var(--v-color-primary);
-      border-bottom: 2px solid var(--v-color-primary);
+      border-right: 2px solid var(--v-color-text-muted);
+      border-bottom: 2px solid var(--v-color-text-muted);
       border-bottom-right-radius: var(--v-dashboard-widget-handle-radius);
+      opacity: 0.6;
+      transition: opacity var(--v-motion-hover) var(--v-ease-out);
+    }
+
+    &:hover::after,
+    &:active::after {
+      opacity: 1;
     }
   }
 
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .v-dashboard-widget {
+  .v-dashboard-widget,
+  .v-dashboard-widget__resize-handle::after {
     transition: none;
   }
 }

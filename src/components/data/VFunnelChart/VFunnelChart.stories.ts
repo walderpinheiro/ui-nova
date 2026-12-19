@@ -18,7 +18,7 @@ const meta = {
     stages: { description: 'Etapas `{ label, value, display?, caption? }` em ordem.', control: 'object' },
     height: { description: 'Altura das cápsulas em px.', control: 'number' },
     showConversion: { description: 'Chip de conversão entre etapas (ex.: `→ 53%`).', control: 'boolean' },
-    tone: { description: '`primary` ou `inverse` (para fundo com gradiente).', control: 'inline-radio', options: ['primary', 'inverse'] },
+    tone: { description: '`primary` ou `inverse` (para fundo colorido).', control: 'inline-radio', options: ['primary', 'inverse'] },
   },
   parameters: {
     docs: {
@@ -43,15 +43,34 @@ export const Default: Story = {
 }
 
 export const OnGradient: Story = {
-  parameters: { docs: { description: { story: 'Variação **Inverse** sobre gradiente (página Recovery).' } } },
+  parameters: { docs: { description: { story: 'Variação **Inverse** sobre um painel de cor chapada (página Recovery).' } } },
   args: { tone: 'inverse' },
   render: (args) => ({
     components: { VFunnelChart },
     setup: () => ({ args }),
-    template: `<div style="padding:24px 24px 28px;border-radius:20px;background:linear-gradient(120deg,#e0e7ff,#bfdbfe 50%,#93c5fd);">
+    template: `<div style="padding:24px 24px 28px;border-radius:20px;background:#c7d2fe;">
       <VFunnelChart v-bind="args" />
     </div>`,
   }),
+}
+
+export const Dropoff: Story = {
+  name: 'Perda por etapa',
+  parameters: {
+    docs: { description: { story: 'Sob cada etapa, a perda contra a anterior e a fatia que resta do início. Props: `showDropoff`, `shareLabel`.' } },
+  },
+  args: {
+    showDropoff: true,
+    showConversion: false,
+    shareLabel: 'do início',
+    stages: [
+      { label: 'Gatilho', value: 8211, display: '8.211' },
+      { label: 'E-mail 1', value: 7990, display: '7.990' },
+      { label: 'Canal', value: 7548, display: '7.548' },
+      { label: 'Oferta', value: 5297, display: '5.297' },
+      { label: 'Compra', value: 1406, display: '1.406' },
+    ],
+  },
 }
 
 export const ThreeStages: Story = {

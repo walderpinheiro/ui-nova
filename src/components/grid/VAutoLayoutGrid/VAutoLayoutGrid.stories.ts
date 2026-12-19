@@ -145,7 +145,7 @@ export const Dense: Story = {
       ],
     }),
     template: `
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:24px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:24px">
         <VAutoLayoutGrid v-for="b in ['auto-fit','dense']" :key="b" :behavior="b" :min-item-width="90" :gap="8" style="grid-template-columns:repeat(4,1fr);grid-auto-rows:72px">
           <VAutoLayoutGridItem v-for="t in tiles" :key="t.id" :col-span="t.c" :row-span="t.r" :interactive="false" style="min-height:0">
             <strong>{{ t.t }}</strong>

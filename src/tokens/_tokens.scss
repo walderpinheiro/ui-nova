@@ -12,37 +12,38 @@
 // usam var(--v-color-primary-*) no ponto de uso para cascata em subtree.
 //
 // ESCOLHA DE PALETA (documentada):
-// Base = Tailwind CSS v3. O indigo do Tailwind bate EXATO nas âncoras do
-// pôster (500 #6366F1, 600 #4F46E5 — seção 16 do DESIGN.md), por isso o
-// brand primary 50–900 usa o indigo Tailwind v3 sem adaptação. Neutros usam
+// Base = Tailwind CSS v3. O brand primary 50–900 é tinta escura (zinc Tailwind v3;
+// seção 3 do DESIGN.md), no lugar do indigo do pôster. Neutros usam
 // o slate Tailwind v3; semânticas usam emerald/blue/amber/red Tailwind v3;
 // tons especiais usam purple/pink/indigo/teal/orange/lime Tailwind v3.
 // Aliases legados (--v-color-primary, --v-color-border etc.) são mantidos
 // com os valores originais para não quebrar os 103 componentes.
 
-// ---------- Neutros 50–900 (slate Tailwind v3) ----------
-$v-color-neutral-50: #f8fafc;
-$v-color-neutral-100: #f1f5f9;
-$v-color-neutral-200: #e2e8f0;
-$v-color-neutral-300: #cbd5e1;
-$v-color-neutral-400: #94a3b8;
-$v-color-neutral-500: #64748b;
-$v-color-neutral-600: #475569;
-$v-color-neutral-700: #334155;
-$v-color-neutral-800: #1e293b;
-$v-color-neutral-900: #0f172a;
+// ---------- Neutros 50–900 (zinc: cinza puro, o mesmo do tema escuro) ----------
+$v-color-neutral-50: #fafafa;
+$v-color-neutral-100: #f4f4f5;
+$v-color-neutral-200: #e4e4e7;
+$v-color-neutral-300: #d4d4d8;
+$v-color-neutral-400: #a1a1aa;
+$v-color-neutral-500: #71717a;
+$v-color-neutral-600: #52525b;
+$v-color-neutral-700: #3f3f46;
+$v-color-neutral-800: #27272a;
+$v-color-neutral-900: #18181b;
 
-// ---------- Brand primary 50–900 (indigo Tailwind v3; âncoras exatas do pôster) ----------
-$v-color-primary-50: #eef2ff;
-$v-color-primary-100: #e0e7ff;
-$v-color-primary-200: #c7d2fe;
-$v-color-primary-300: #a5b4fc;
-$v-color-primary-400: #818cf8;
-$v-color-primary-500: #6366f1;
-$v-color-primary-600: #4f46e5;
-$v-color-primary-700: #4338ca;
-$v-color-primary-800: #3730a3;
-$v-color-primary-900: #312e81;
+// ---------- Brand primary 50–900 ----------
+// Cor de destaque: tinta escura (escala zinc), não mais indigo. A marca é o próprio preto do texto;
+// cor fica para status. No tema escuro a escala inverte (ver v-tokens-dark): tinta clara com texto escuro por cima.
+$v-color-primary-50: #f4f4f5;
+$v-color-primary-100: #e4e4e7;
+$v-color-primary-200: #d4d4d8;
+$v-color-primary-300: #a1a1aa;
+$v-color-primary-400: #71717a;
+$v-color-primary-500: #3f3f46;
+$v-color-primary-600: #27272a;
+$v-color-primary-700: #18181b;
+$v-color-primary-800: #18181b;
+$v-color-primary-900: #09090b;
 
 // ---------- Semânticas (soft/base/strong/contrast) ----------
 $v-color-success-soft: #d1fae5;
@@ -56,7 +57,7 @@ $v-color-info-contrast: #ffffff;
 $v-color-warning-soft: #fef3c7;
 $v-color-warning-base: #f59e0b;
 $v-color-warning-strong: #b45309;
-$v-color-warning-contrast: #111827;
+$v-color-warning-contrast: #18181b;
 $v-color-error-soft: #fee2e2;
 $v-color-error-base: #ef4444;
 $v-color-error-strong: #b91c1c;
@@ -83,21 +84,21 @@ $v-color-lime-base: #84cc16;
 $v-color-lime-dark: #4d7c0f;
 
 // ---------- Aliases legados (não quebram os 103 componentes) ----------
-$v-color-bg: #f8faff;
+$v-color-bg: #f6f6f7;
 $v-color-surface: #ffffff;
-$v-color-text: #111827;
-$v-color-text-muted: #64748b;
+$v-color-text: #18181b;
+$v-color-text-muted: #71717a;
 $v-color-primary: $v-color-primary-600;
 $v-color-primary-hover: $v-color-primary-700;
-$v-color-border: #d5dde9;
+$v-color-border: #dfdfe3;
 $v-color-border-strong: $v-color-neutral-400;
 $v-color-focus: $v-color-primary-500;
 $v-color-on-primary: #ffffff;
 $v-color-surface-muted: $v-color-neutral-50;
 
 // ---------- Superfícies ----------
-$v-color-elevated: #f8fafc;
-$v-color-overlay: rgba(15, 23, 42, 0.45);
+$v-color-elevated: #fafafa;
+$v-color-overlay: rgba(24, 24, 27, 0.4);
 
 // ---------- Tipografia fluida (Inter + clamp; textos fixos) ----------
 $v-font-family-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -198,7 +199,7 @@ $v-chip-remove-size: 16px;
 $v-chip-soft-bg-mix: 12%;
 $v-chip-soft-hover-mix: 18%;
 $v-chip-leaving-scale: 0.9;
-$v-chip-leaving-duration: 120ms;
+$v-chip-leaving-duration: 150ms;
 $v-state-press-scale: 0.98;
 $v-state-press-scale-spring: 0.96;
 $v-pressed-scale: $v-state-press-scale;
@@ -227,40 +228,53 @@ $v-tag-press-scale: $v-state-press-scale;
 $v-tag-focus-offset: $v-chip-focus-offset;
 
 // ---------- Sombras sutis ----------
-$v-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+$v-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
 $v-shadow-md: 0 4px 8px -2px rgba(16, 24, 40, 0.1), 0 2px 4px -2px rgba(16, 24, 40, 0.06);
-$v-shadow-lg: 0 12px 24px -4px rgba(16, 24, 40, 0.12);
-$v-shadow-xl: 0 24px 48px -8px rgba(16, 24, 40, 0.16);
+$v-shadow-lg: 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 24px -6px rgba(16, 24, 40, 0.12);
+$v-shadow-xl: 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 24px -6px rgba(16, 24, 40, 0.12), 0 20px 48px -12px rgba(16, 24, 40, 0.14);
 
 // ---------- Bordas ----------
 $v-border-width: 1px;
 $v-border-width-focus: 2px;
-$v-color-border-disabled: #e2e8f0;
+$v-color-border-disabled: #e4e4e7;
 $v-focus-ring-width: 2px;
 $v-focus-ring-offset: 2px;
 
 // ---------- Motion + easings ----------
+// Sistema de movimento refinado (dez/2026). Regras:
+//   - Entrar e responder: ease-out vivo (.23,1,.32,1).
+//   - Mover o que já está na tela (indicador, altura, layout): ease-in-out (.65,0,.35,1).
+//   - Sair: ease-in, sempre mais rápido que a entrada.
+//   - Sem quique visível; tudo entre 100 e 300ms; reduced-motion zera as durações.
+// Durações semânticas: press 100 · hover 150 · ui 200 · enter 220 · exit 150 · layout 250.
+// A landing (landing.html) pode reusar os mesmos valores via --v-motion-* / --v-ease-*
+// ou pelo export JS em src/motion/tokens.ts.
 $v-tag-height-sm: 20px;
 $v-tag-height-md: 24px;
 $v-tag-height-lg: 28px;
-$v-color-static-ink: #0f172a;
-$v-color-static-ink-muted: #334155;
-$v-color-static-chip: #f1f5f9;
+$v-color-static-ink: #18181b;
+$v-color-static-ink-muted: #3f3f46;
+$v-color-static-chip: #f4f4f5;
 $v-motion-fast: 100ms;
 $v-motion-card-hover: 150ms;
-$v-motion-normal: 160ms;
-$v-motion-press: 80ms;
+$v-motion-normal: 200ms;
+$v-motion-press: 100ms;
 $v-motion-slow: 300ms;
 $v-motion-spin-duration: 0.7s;
-$v-ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
-$v-ease-out: cubic-bezier(0, 0, 0.2, 1);
+$v-ease-standard: cubic-bezier(0.23, 1, 0.32, 1);
+$v-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 $v-ease-in: cubic-bezier(0.4, 0, 1, 1);
-$v-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
-$v-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-$v-motion-spring-duration: 200ms;
-$v-motion-spring-bounce: 0.2;
-$v-motion-feedback: 160ms;
-$v-motion-emphasis: 420ms;
+$v-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+// Mola suave: passa do alvo menos de 1%, sem quique visível.
+$v-ease-spring: cubic-bezier(0.32, 1.06, 0.48, 1);
+$v-motion-spring-duration: 240ms;
+$v-motion-spring-bounce: 0.1;
+$v-motion-feedback: 200ms;
+$v-motion-emphasis: 300ms;
+$v-motion-hover: 150ms;
+$v-motion-enter: 220ms;
+$v-motion-exit: 150ms;
+$v-motion-layout: 250ms;
 $v-motion-ambient: 1600ms;
 $v-motion-stagger-tight: 40ms;
 $v-motion-stagger-normal: 60ms;
@@ -270,7 +284,7 @@ $v-tooltip-warm-delay: 400ms;
 $v-tooltip-warm-cooldown: 300ms;
 
 // ---------- Split (poster SplitView doc/Ui/VSplitView.png: --split-transition-duration 120ms) ----------
-$v-split-transition-duration: 120ms;
+$v-split-transition-duration: 150ms;
 
 // ---------- Estados ----------
 $v-state-disabled-opacity: 0.5;
@@ -283,7 +297,8 @@ $v-loader-border-width: 2px;
 // ---------- Skeleton ----------
 $v-skeleton-bg: $v-color-neutral-100;
 $v-skeleton-highlight: $v-color-surface;
-$v-skeleton-duration: 800ms;
+// Passada lenta e discreta (era 800ms linear, cansava a vista).
+$v-skeleton-duration: 1600ms;
 
 // ---------- Targets (WCAG hit area — consumido por field, checkbox, button) ----------
 $v-button-min-target: 44px;
@@ -298,13 +313,15 @@ $v-checkbox-border-width: 1.5px;
 $v-checkbox-align-offset: 1px;
 $v-checkbox-strike-height: 1.5px;
 $v-checkbox-link-underline-offset: 2px;
-$v-checkbox-link-focus-radius: 2px;
+$v-checkbox-link-focus-radius: 4px;
 
 // ---------- Form field (shared heights / focus) ----------
 $v-field-height-sm: 32px;
 $v-field-height-md: 40px;
 $v-field-height-lg: 48px;
 $v-field-focus-spread: 3px;
+// Halo de foco dos campos: uma intensidade só para todos (antes variava de 16% a 30%).
+$v-field-focus-halo-mix: 24%;
 $v-field-focus-outline-width: 2px;
 $v-field-focus-outline-offset: 2px;
 $v-field-min-target: $v-button-min-target;
@@ -495,13 +512,15 @@ $v-color-picker-black: #000000;
 $v-color-picker-hue-spectrum: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
 
 // ---------- Button (poster doc/Ui/VButton.png: --button-* transcritos) ----------
-$v-button-bg: $v-color-primary-500;
+$v-button-bg: $v-color-primary-600;
 $v-button-text: $v-color-on-primary;
 $v-button-radius: $v-radius-12;
 $v-button-padding-x: $v-space-4;
 $v-button-padding-y: $v-space-2;
-$v-button-shadow: 0 var(--v-space-1) var(--v-space-2) color-mix(in srgb, var(--v-color-primary-500) 25%, transparent);
-$v-button-focus-ring: 0 0 0 var(--v-space-1) color-mix(in srgb, var(--v-color-primary-500) 30%, transparent);
+// Sem brilho colorido: o primário se destaca pela cor, não pela sombra.
+$v-button-shadow: 0 1px 2px rgba(16, 24, 40, 0.08);
+// Foco é um anel único (outline 2px + offset 2px, mixin v-focus-ring); o halo extra saiu.
+$v-button-focus-ring: 0 0 0 0 transparent;
 $v-button-disabled-opacity: 0.5;
 $v-button-loader-duration: 200ms;
 $v-button-fuse-height: calc(#{$v-space-1} / 2);
@@ -510,8 +529,8 @@ $v-button-fuse-height: calc(#{$v-space-1} / 2);
 $v-card-bg: $v-color-surface;
 $v-card-border: $v-color-border;
 $v-card-radius: $v-radius-16;
-$v-card-shadow: 0 var(--v-space-1) var(--v-space-6) rgba(16, 24, 40, 0.08);
-$v-card-shadow-hover: 0 var(--v-space-2) var(--v-space-8) rgba(16, 24, 40, 0.12);
+$v-card-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+$v-card-shadow-hover: 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 24px -6px rgba(16, 24, 40, 0.12);
 $v-card-padding: $v-space-6;
 $v-card-gap: $v-space-3;
 
@@ -519,7 +538,7 @@ $v-card-gap: $v-space-3;
 $v-panel-bg: #ffffff;
 $v-panel-surface: #ffffff;
 $v-panel-border: $v-color-border;
-$v-panel-radius: 12px;
+$v-panel-radius: 16px;
 $v-panel-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
 $v-panel-padding-sm: 8px;
 $v-panel-padding-md: 16px;
@@ -527,25 +546,25 @@ $v-panel-padding-lg: 24px;
 $v-panel-title-color: $v-color-text;
 $v-panel-text-color: $v-color-text-muted;
 $v-panel-footer-bg: transparent;
-$v-panel-divider: #e5e7f0;
+$v-panel-divider: #e9e9ec;
 $v-panel-header-gap: 12px;
-$v-panel-hover-bg: #f8fafc;
+$v-panel-hover-bg: #fafafa;
 $v-panel-filled-bg: $v-color-elevated;
-$v-panel-motion-enter: $v-motion-normal;
-$v-panel-motion-exit: $v-motion-fast;
+$v-panel-motion-enter: $v-motion-enter;
+$v-panel-motion-exit: $v-motion-exit;
 
 // ---------- Segmented control (doc/ui/VSegmentedControl.png) ----------
-$v-segmented-bg: #f8fafc;
+$v-segmented-bg: #fafafa;
 $v-segmented-border: $v-color-border;
 $v-segmented-indicator-bg: $v-color-primary-500;
 $v-segmented-indicator-border: transparent;
-$v-segmented-text: #64748b;
+$v-segmented-text: #71717a;
 $v-segmented-text-active: #ffffff;
-$v-segmented-text-hover: #334155;
-$v-segmented-text-disabled: #94a3b8;
-$v-segmented-hover-bg: $v-color-primary-50;
-$v-segmented-pressed-bg: $v-color-primary-100;
-$v-segmented-divider: #e2e8f0;
+$v-segmented-text-hover: #3f3f46;
+$v-segmented-text-disabled: #a1a1aa;
+$v-segmented-hover-bg: $v-color-neutral-100;
+$v-segmented-pressed-bg: $v-color-neutral-200;
+$v-segmented-divider: #e4e4e7;
 $v-segmented-radius: 12px;
 $v-segmented-gap: 0;
 $v-segmented-padding-x: 4px;
@@ -553,27 +572,27 @@ $v-segmented-padding-y: 4px;
 $v-segmented-height-sm: 28px;
 $v-segmented-height-md: 36px;
 $v-segmented-height-lg: 44px;
-$v-segmented-motion: 200ms;
+$v-segmented-motion: $v-motion-layout;
 
 // ---------- Section (doc/Ui/VSection.png: tokens da pagina) ----------
 $v-section-bg: #ffffff;
 $v-section-bg-tinted: $v-color-primary-50;
-$v-section-border: #e5e7f0;
-$v-section-shadow: 0 4px 16px rgba(16, 24, 40, 0.08);
+$v-section-border: #e9e9ec;
+$v-section-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
 $v-section-radius: 16px;
 $v-section-header-gap: 16px;
 $v-section-padding: 24px;
 $v-section-padding-sm: 12px;
 $v-section-padding-lg: 32px;
-$v-section-footer-border: #e5e7f0;
-$v-section-hover-bg: #f8fafc;
-$v-section-transition: 150ms;
+$v-section-footer-border: #e9e9ec;
+$v-section-hover-bg: #fafafa;
+$v-section-transition: $v-motion-hover;
 
 // ---------- Toolbar (doc/ui/VToolbar.png: tokens da pagina) ----------
 $v-toolbar-bg: #ffffff;
 $v-toolbar-border: $v-color-border;
-$v-toolbar-divider: #e5e7f0;
-$v-toolbar-radius: 8px;
+$v-toolbar-divider: #e9e9ec;
+$v-toolbar-radius: 12px;
 $v-toolbar-shadow: 0 4px 16px rgba(16, 24, 40, 0.1);
 $v-toolbar-gap: 4px;
 $v-toolbar-gap-compact: 2px;
@@ -582,17 +601,17 @@ $v-toolbar-padding-x-compact: 4px;
 $v-toolbar-height-sm: 32px;
 $v-toolbar-height-md: 40px;
 $v-toolbar-height-lg: 48px;
-$v-toolbar-icon: #64748b;
-$v-toolbar-icon-hover-bg: $v-color-primary-50;
-$v-toolbar-icon-active-bg: $v-color-primary-500;
+$v-toolbar-icon: #71717a;
+$v-toolbar-icon-hover-bg: $v-color-neutral-100;
+$v-toolbar-icon-active-bg: $v-color-primary-600;
 $v-toolbar-icon-active-color: $v-color-on-primary;
-$v-toolbar-icon-disabled: #94a3b8;
-$v-toolbar-primary-bg: $v-color-primary-500;
-$v-toolbar-primary-hover: $v-color-primary-600;
+$v-toolbar-icon-disabled: #a1a1aa;
+$v-toolbar-primary-bg: $v-color-primary-600;
+$v-toolbar-primary-hover: $v-color-primary-700;
 $v-toolbar-primary-text: $v-color-on-primary;
 $v-toolbar-button-radius: 8px;
-$v-toolbar-motion-hover: 120ms;
-$v-toolbar-motion-press: 100ms;
+$v-toolbar-motion-hover: $v-motion-hover;
+$v-toolbar-motion-press: $v-motion-press;
 
 // ---------- Breadcrumb (poster doc/ui/VBreadcrumb.png) ----------
 $v-breadcrumb-gap: 8px;
@@ -602,7 +621,7 @@ $v-breadcrumb-separator-color: $v-color-text-muted;
 $v-breadcrumb-item-color: $v-color-text-muted;
 $v-breadcrumb-item-hover-color: $v-color-text;
 $v-breadcrumb-item-active-color: $v-color-primary;
-$v-breadcrumb-current-color: $v-color-primary;
+$v-breadcrumb-current-color: $v-color-text;
 $v-breadcrumb-icon-size: 1em;
 $v-breadcrumb-font-size-sm: $v-font-size-text-small;
 $v-breadcrumb-font-size-md: $v-font-size-text-medium;
@@ -639,7 +658,8 @@ $v-dropdown-height-sm: 32px;
 $v-dropdown-height-md: 40px;
 $v-dropdown-height-lg: 48px;
 $v-dropdown-menu-min-width: 200px;
-$v-dropdown-menu-radius: 12px;
+// Raio concêntrico: menu 14 = item 8 + respiro 6.
+$v-dropdown-menu-radius: 14px;
 $v-dropdown-menu-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 $v-dropdown-item-height: 36px;
 $v-dropdown-item-padding-x: 16px;
@@ -647,13 +667,14 @@ $v-dropdown-item-icon-size: 16px;
 $v-dropdown-item-gap: 12px;
 $v-dropdown-divider-width: 1px;
 $v-dropdown-hover-bg: $v-color-neutral-100;
-$v-dropdown-item-selected-bg: $v-color-primary-50;
+$v-dropdown-item-selected-bg: $v-color-neutral-100;
 $v-dropdown-destructive-bg: #fee2e2;
 $v-dropdown-destructive-text: #b91c1c;
-$v-dropdown-motion-hover: 120ms;
-$v-dropdown-motion-open: 120ms;
-$v-dropdown-motion-close: 100ms;
-$v-dropdown-motion-press: 70ms;
+$v-dropdown-motion-hover: $v-motion-hover;
+// Menus são pequenos e ancorados: entram um pouco mais rápido que dialog/sheet.
+$v-dropdown-motion-open: 180ms;
+$v-dropdown-motion-close: 120ms;
+$v-dropdown-motion-press: $v-motion-press;
 
 // Overlay compartilhado (T0.4/T0.5): herda os tempos de dropdown.
 $v-overlay-motion-open: $v-dropdown-motion-open;
@@ -665,7 +686,7 @@ $v-overlay-scale-from: 0.98;
 $v-popover-bg: #ffffff;
 $v-popover-border: $v-color-border;
 $v-popover-shadow: 0 8px 24px rgba(16, 24, 40, 0.12);
-$v-popover-radius: 12px;
+$v-popover-radius: 14px;
 $v-popover-arrow-size: 8px;
 $v-popover-z-index: $v-z-index-popover;
 $v-popover-padding-sm: 12px;
@@ -675,7 +696,7 @@ $v-popover-max-width-sm: 200px;
 $v-popover-max-width-md: 280px;
 $v-popover-max-width-lg: 360px;
 $v-popover-gap: 8px;
-$v-popover-transition: $v-motion-normal;
+$v-popover-transition: $v-motion-enter;
 
 // ---------- Tabs (poster doc/ui/VTabs.png: tokens da pagina) ----------
 $v-tabs-height-sm: 32px;
@@ -691,17 +712,18 @@ $v-tabs-item-gap: 8px;
 $v-tabs-hit-min-width: 44px;
 $v-tabs-hit-min-height: 32px;
 $v-tabs-pill-radius: $v-radius-pill;
-$v-tabs-hover-bg: $v-color-primary-50;
-$v-tabs-motion-hover: 100ms;
-$v-tabs-motion-focus: 120ms;
-$v-tabs-motion-indicator: 180ms;
-$v-tabs-motion-panel: 120ms;
-$v-tabs-motion-overflow: 140ms;
+$v-tabs-hover-bg: $v-color-neutral-100;
+$v-tabs-motion-hover: $v-motion-hover;
+$v-tabs-motion-focus: $v-motion-hover;
+$v-tabs-motion-indicator: $v-motion-layout;
+$v-tabs-motion-panel: $v-motion-normal;
+$v-tabs-motion-overflow: $v-motion-hover;
 $v-tabs-motion-item: $v-motion-fast;
-$v-tabs-indicator-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+$v-tabs-indicator-ease: $v-ease-in-out;
 
 // ---------- Sidebar (poster doc/ui/VSidebar.png) ----------
-$v-sidebar-width-rail: 64px;
+// 2x o eixo dos ícones (padding-x 12 + item-padding-x 8 + meio ícone 8): o ícone não anda ao recolher.
+$v-sidebar-width-rail: 56px;
 $v-sidebar-width-md: 240px;
 $v-sidebar-width-lg: 320px;
 $v-sidebar-bg: #ffffff;
@@ -715,9 +737,9 @@ $v-sidebar-item-gap: 2px;
 $v-sidebar-item-padding-x: 8px;
 $v-sidebar-item-icon-gap: 10px;
 $v-sidebar-label-line-height: 20px;
-$v-sidebar-caption-size: 10px;
-$v-sidebar-caption-weight: 600;
-$v-sidebar-caption-tracking: 0.06em;
+$v-sidebar-caption-size: 12px;
+$v-sidebar-caption-weight: 500;
+$v-sidebar-caption-tracking: 0;
 $v-sidebar-caption-line-height: 16px;
 $v-sidebar-caption-gap-above: 20px;
 $v-sidebar-count-size: 12px;
@@ -728,8 +750,8 @@ $v-sidebar-avatar-size: 24px;
 $v-sidebar-kbd-size: 10px;
 $v-sidebar-item-radius: 8px;
 $v-sidebar-item-hover-bg: $v-color-neutral-100;
-$v-sidebar-item-active-bg: $v-color-primary-50;
-$v-sidebar-item-active-color: $v-color-primary-600;
+$v-sidebar-item-active-bg: $v-color-neutral-200;
+$v-sidebar-item-active-color: $v-color-text;
 $v-sidebar-item-nested-indent: 28px;
 $v-sidebar-search-height: 30px;
 $v-sidebar-user-border: #e4e4e7;
@@ -737,23 +759,23 @@ $v-sidebar-icon-size: 16px;
 $v-sidebar-label-size: 13px;
 $v-sidebar-fade-size: 20px;
 $v-sidebar-label-weight: 500;
-$v-sidebar-motion-collapse: 200ms;
+$v-sidebar-motion-collapse: $v-motion-layout;
 $v-sidebar-disabled-opacity: 0.4;
 $v-sidebar-group-divider-gap: 12px;
 
 // ---------- Tree navigation (doc/ui/VTreeNavigation.png) ----------
 $v-tree-bg: #ffffff;
 $v-tree-text-color: $v-color-text;
-$v-tree-item-hover-bg: #f8fafc;
-$v-tree-item-active-bg: $v-color-primary-50;
-$v-tree-item-selected-bg: $v-color-primary-50;
-$v-tree-icon-color: #64748b;
+$v-tree-item-hover-bg: #fafafa;
+$v-tree-item-active-bg: $v-color-neutral-100;
+$v-tree-item-selected-bg: $v-color-neutral-100;
+$v-tree-icon-color: #71717a;
 $v-tree-icon-folder-color: $v-color-neutral-500;
-$v-tree-icon-doc-color: #94a3b8;
+$v-tree-icon-doc-color: #a1a1aa;
 $v-tree-indicator-color: $v-color-primary-600;
 $v-tree-indicator-width: 3px;
 $v-tree-indent-size: 16px;
-$v-tree-transition: 200ms;
+$v-tree-transition: $v-motion-normal;
 $v-tree-focus-ring-width: 2px;
 $v-tree-focus-ring-color: $v-color-primary-500;
 $v-tree-focus-ring-offset: 0px;
@@ -766,11 +788,12 @@ $v-tree-node-padding-x: 8px;
 $v-tree-toggle-size: 20px;
 $v-tree-chevron-size: 6px;
 $v-tree-icon-size: 18px;
-$v-tree-count-bg: #f1f5f9;
-$v-tree-count-color: #64748b;
-$v-tree-count-min-width: 24px;
-$v-tree-count-padding-x: 8px;
-$v-tree-count-padding-y: 2px;
+// Contagem discreta: número alinhado à direita, sem pílula (igual à do VSidebar).
+$v-tree-count-bg: transparent;
+$v-tree-count-color: #71717a;
+$v-tree-count-min-width: 0px;
+$v-tree-count-padding-x: 0px;
+$v-tree-count-padding-y: 0px;
 
 // ---------- Inspector panel (poster doc/Ui/VInspectorPanel.png) ----------
 $v-inspector-width-compact: 320px;
@@ -779,13 +802,13 @@ $v-inspector-width-wide: 440px;
 $v-inspector-header-height: 56px;
 $v-inspector-tab-height: 40px;
 $v-inspector-bg: #ffffff;
-$v-inspector-border: #e5e7eb;
-$v-inspector-divider: #eef2f7;
+$v-inspector-border: #e4e4e7;
+$v-inspector-divider: #f0f0f2;
 $v-inspector-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
-$v-inspector-text: #0f172a;
-$v-inspector-muted: #64748b;
+$v-inspector-text: #18181b;
+$v-inspector-muted: #71717a;
 $v-inspector-accent: $v-color-primary-500;
-$v-color-divider: #eef2f7;
+$v-color-divider: #f0f0f2;
 
 // ---------- Avatar (poster doc/Ui/documentação_vueui_nova_componente_avatar.png) ----------
 $v-avatar-size-xs: 24px;
@@ -805,17 +828,17 @@ $v-avatar-fallback-bg: $v-color-neutral-200;
 
 // ---------- Image gallery (poster doc/Ui/VImageGallery.png) ----------
 $v-gallery-gap: $v-space-2;
-$v-gallery-radius: $v-radius-8;
+$v-gallery-radius: $v-radius-12;
 $v-gallery-overlay-bg: rgba(17, 24, 39, 0.55);
 $v-gallery-overlay-color: #ffffff;
 $v-gallery-focus-ring: $v-color-focus;
 $v-gallery-selected-border: $v-color-primary-600;
-$v-gallery-selected-bg: $v-color-primary-50;
+$v-gallery-selected-bg: $v-color-neutral-100;
 $v-gallery-transition: opacity $v-motion-normal $v-ease-out, transform $v-motion-normal $v-ease-out;
 $v-gallery-thumb-sm: 80px;
 $v-gallery-thumb-md: 120px;
 $v-gallery-thumb-lg: 160px;
-$v-gallery-lightbox-bg: rgba(15, 23, 42, 0.92);
+$v-gallery-lightbox-bg: rgba(24, 24, 27, 0.92);
 
 // ---------- Table (poster doc/Ui/documentação_do_componente_tabela.png) ----------
 $v-table-header-height-sm: 32px;
@@ -827,14 +850,14 @@ $v-table-row-height-lg: 48px;
 $v-table-cell-padding-x: $v-space-4;
 $v-table-cell-padding-y: $v-space-3;
 $v-table-sort-hover-bg: $v-color-neutral-50;
-$v-table-sort-active-color: $v-color-primary;
+$v-table-sort-active-color: $v-color-text;
 $v-table-sort-focus-ring: $v-color-focus;
 $v-table-sort-disabled-color: $v-color-neutral-400;
 $v-table-row-hover-bg: $v-color-neutral-50;
-$v-table-row-selected-bg: $v-color-primary-50;
+$v-table-row-selected-bg: $v-color-neutral-100;
 $v-table-border: $v-color-border;
-$v-table-radius: $v-radius-8;
-$v-table-sorted-column-bg: $v-color-primary-50;
+$v-table-radius: $v-radius-12;
+$v-table-sorted-column-bg: $v-color-neutral-50;
 
 // ---------- Filter bar (poster doc/Ui/guia_de_design_do_filter_bar.png) ----------
 $vf-bg: $v-color-surface;
@@ -843,8 +866,8 @@ $vf-border: $v-color-border;
 $vf-input-bg: $v-color-surface;
 $vf-primary: $v-color-primary;
 $vf-primary-hover: $v-color-primary-hover;
-$vf-chip-bg: $v-color-primary-50;
-$vf-chip-text: $v-color-primary-600;
+$vf-chip-bg: $v-color-neutral-100;
+$vf-chip-text: $v-color-text;
 $vf-text: $v-color-text;
 $vf-text-primary: $v-color-text;
 $vf-text-muted: $v-color-text-muted;
@@ -932,9 +955,11 @@ $v-grid-max-width: 1440px;
   --v-color-border-strong: #{$v-color-border-strong};
   --v-color-focus: var(--v-color-primary-500);
   --v-color-on-primary: #{$v-color-on-primary};
+  // Branco nos dois temas: para o que fica sobre uma cor que não muda com o tema (swatch do usuário, trilho do switch).
+  --v-color-white: #ffffff;
   --v-color-surface-muted: #{$v-color-surface-muted};
   --v-color-elevated: #{$v-color-elevated};
-  --v-color-overlay: rgba(15, 23, 42, 0.45);
+  --v-color-overlay: rgba(24, 24, 27, 0.4);
   --v-font-family-sans: #{$v-font-family-sans};
   --v-font-family-mono: #{$v-font-family-mono};
   --v-font-size-display-1: #{$v-font-size-display-1};
@@ -1073,6 +1098,10 @@ $v-grid-max-width: 1440px;
   --v-motion-spring-bounce: #{$v-motion-spring-bounce};
   --v-motion-feedback: #{$v-motion-feedback};
   --v-motion-emphasis: #{$v-motion-emphasis};
+  --v-motion-hover: #{$v-motion-hover};
+  --v-motion-enter: #{$v-motion-enter};
+  --v-motion-exit: #{$v-motion-exit};
+  --v-motion-layout: #{$v-motion-layout};
   --v-motion-ambient: #{$v-motion-ambient};
   --v-motion-stagger-tight: #{$v-motion-stagger-tight};
   --v-motion-stagger-normal: #{$v-motion-stagger-normal};
@@ -1106,6 +1135,7 @@ $v-grid-max-width: 1440px;
   --v-field-height-md: #{$v-field-height-md};
   --v-field-height-lg: #{$v-field-height-lg};
   --v-field-focus-spread: #{$v-field-focus-spread};
+  --v-field-focus-halo-mix: #{$v-field-focus-halo-mix};
   --v-field-focus-outline-width: #{$v-field-focus-outline-width};
   --v-field-focus-outline-offset: #{$v-field-focus-outline-offset};
   --v-field-min-target: #{$v-field-min-target};
@@ -1260,13 +1290,14 @@ $v-grid-max-width: 1440px;
   --v-split-transition-duration: #{$v-split-transition-duration};
   --v-loader-size: #{$v-loader-size};
   --v-loader-border-width: #{$v-loader-border-width};
-  --v-button-bg: var(--v-color-primary-500);
-  --v-button-text: #{$v-button-text};
+  --v-button-bg: var(--v-color-primary-600);
+  --v-button-text: var(--v-color-on-primary);
   --v-button-radius: #{$v-button-radius};
   --v-button-padding-x: #{$v-button-padding-x};
   --v-button-padding-y: #{$v-button-padding-y};
-  --v-button-shadow: 0 var(--v-space-1) var(--v-space-2) color-mix(in srgb, var(--v-color-primary-500) 25%, transparent);
-  --v-button-focus-ring: 0 0 0 var(--v-space-1) color-mix(in srgb, var(--v-color-primary-500) 30%, transparent);
+  --v-button-shadow: var(--v-shadow-sm);
+  // Anel único: o halo de 4px saiu; mantido como token para compatibilidade.
+  --v-button-focus-ring: 0 0 0 0 color-mix(in srgb, var(--v-color-primary-500) 0%, transparent);
   --v-button-disabled-opacity: #{$v-button-disabled-opacity};
   --v-button-loader-duration: #{$v-button-loader-duration};
   --v-button-min-target: #{$v-button-min-target};
@@ -1301,11 +1332,11 @@ $v-grid-max-width: 1440px;
   --v-segmented-indicator-bg: var(--v-color-primary-500);
   --v-segmented-indicator-border: #{$v-segmented-indicator-border};
   --v-segmented-text: #{$v-segmented-text};
-  --v-segmented-text-active: #{$v-segmented-text-active};
+  --v-segmented-text-active: var(--v-color-on-primary);
   --v-segmented-text-hover: #{$v-segmented-text-hover};
   --v-segmented-text-disabled: #{$v-segmented-text-disabled};
-  --v-segmented-hover-bg: var(--v-color-primary-50);
-  --v-segmented-pressed-bg: var(--v-color-primary-100);
+  --v-segmented-hover-bg: var(--v-color-neutral-100);
+  --v-segmented-pressed-bg: var(--v-color-neutral-200);
   --v-segmented-divider: #{$v-segmented-divider};
   --v-segmented-radius: #{$v-segmented-radius};
   --v-segmented-gap: #{$v-segmented-gap};
@@ -1340,12 +1371,12 @@ $v-grid-max-width: 1440px;
   --v-toolbar-height-md: #{$v-toolbar-height-md};
   --v-toolbar-height-lg: #{$v-toolbar-height-lg};
   --v-toolbar-icon: #{$v-toolbar-icon};
-  --v-toolbar-icon-hover-bg: var(--v-color-primary-50);
-  --v-toolbar-icon-active-bg: var(--v-color-primary-500);
+  --v-toolbar-icon-hover-bg: var(--v-color-neutral-100);
+  --v-toolbar-icon-active-bg: var(--v-color-primary-600);
   --v-toolbar-icon-active-color: var(--v-color-on-primary);
   --v-toolbar-icon-disabled: #{$v-toolbar-icon-disabled};
-  --v-toolbar-primary-bg: var(--v-color-primary-500);
-  --v-toolbar-primary-hover: var(--v-color-primary-600);
+  --v-toolbar-primary-bg: var(--v-color-primary-600);
+  --v-toolbar-primary-hover: var(--v-color-primary-700);
   --v-toolbar-primary-text: var(--v-color-on-primary);
   --v-toolbar-button-radius: #{$v-toolbar-button-radius};
   --v-toolbar-motion-hover: #{$v-toolbar-motion-hover};
@@ -1357,7 +1388,7 @@ $v-grid-max-width: 1440px;
   --v-breadcrumb-item-color: #{$v-breadcrumb-item-color};
   --v-breadcrumb-item-hover-color: #{$v-breadcrumb-item-hover-color};
   --v-breadcrumb-item-active-color: var(--v-color-primary-text);
-  --v-breadcrumb-current-color: var(--v-color-primary-text);
+  --v-breadcrumb-current-color: var(--v-color-text);
   --v-breadcrumb-icon-size: #{$v-breadcrumb-icon-size};
   --v-breadcrumb-font-size-sm: #{$v-breadcrumb-font-size-sm};
   --v-breadcrumb-font-size-md: #{$v-breadcrumb-font-size-md};
@@ -1389,7 +1420,7 @@ $v-grid-max-width: 1440px;
   --v-tabs-hit-min-width: #{$v-tabs-hit-min-width};
   --v-tabs-hit-min-height: #{$v-tabs-hit-min-height};
   --v-tabs-pill-radius: #{$v-tabs-pill-radius};
-  --v-tabs-hover-bg: var(--v-color-primary-50);
+  --v-tabs-hover-bg: var(--v-color-neutral-100);
   --v-tabs-motion-hover: #{$v-tabs-motion-hover};
   --v-tabs-motion-focus: #{$v-tabs-motion-focus};
   --v-tabs-motion-indicator: #{$v-tabs-motion-indicator};
@@ -1411,7 +1442,7 @@ $v-grid-max-width: 1440px;
   --v-dropdown-item-gap: #{$v-dropdown-item-gap};
   --v-dropdown-divider-width: #{$v-dropdown-divider-width};
   --v-dropdown-hover-bg: var(--v-color-neutral-100);
-  --v-dropdown-item-selected-bg: var(--v-color-primary-50);
+  --v-dropdown-item-selected-bg: var(--v-color-neutral-100);
   --v-dropdown-destructive-bg: #{$v-dropdown-destructive-bg};
   --v-dropdown-destructive-text: #{$v-dropdown-destructive-text};
   --v-dropdown-motion-hover: #{$v-dropdown-motion-hover};
@@ -1423,13 +1454,15 @@ $v-grid-max-width: 1440px;
   --v-overlay-offset: #{$v-overlay-offset};
   --v-overlay-scale-from: #{$v-overlay-scale-from};
   --v-overlay-z-index: var(--v-z-index-dropdown);
-  --v-overlay-radius: var(--v-radius-md);
+  --v-overlay-radius: var(--v-dropdown-menu-radius);
+  --v-overlay-item-radius: var(--v-radius-sm);
+  --v-overlay-inset: 6px;
   --v-overlay-shadow: var(--v-dropdown-menu-shadow);
   --v-tree-bg: #{$v-tree-bg};
   --v-tree-text-color: #{$v-tree-text-color};
   --v-tree-item-hover-bg: #{$v-tree-item-hover-bg};
-  --v-tree-item-active-bg: var(--v-color-primary-50);
-  --v-tree-item-selected-bg: var(--v-color-primary-50);
+  --v-tree-item-active-bg: var(--v-color-neutral-100);
+  --v-tree-item-selected-bg: var(--v-color-neutral-100);
   --v-tree-icon-color: #{$v-tree-icon-color};
   --v-tree-icon-folder-color: var(--v-color-neutral-500);
   --v-tree-icon-doc-color: #{$v-tree-icon-doc-color};
@@ -1449,6 +1482,7 @@ $v-grid-max-width: 1440px;
   --v-tree-toggle-size: #{$v-tree-toggle-size};
   --v-tree-chevron-size: #{$v-tree-chevron-size};
   --v-tree-icon-size: #{$v-tree-icon-size};
+  --v-tree-guide: var(--v-color-border);
   --v-tree-count-bg: #{$v-tree-count-bg};
   --v-tree-count-color: #{$v-tree-count-color};
   --v-tree-count-min-width: #{$v-tree-count-min-width};
@@ -1511,8 +1545,8 @@ $v-grid-max-width: 1440px;
   --v-sidebar-kbd-size: #{$v-sidebar-kbd-size};
   --v-sidebar-item-radius: #{$v-sidebar-item-radius};
   --v-sidebar-item-hover-bg: var(--v-sidebar-neutral-100, #f4f4f5);
-  --v-sidebar-item-active-bg: var(--v-color-primary-50);
-  --v-sidebar-item-active-color: var(--v-color-primary-600);
+  --v-sidebar-item-active-bg: var(--v-color-neutral-200);
+  --v-sidebar-item-active-color: var(--v-color-text);
   --v-sidebar-accent: var(--v-color-primary-600);
   --v-sidebar-guide: var(--v-color-border);
   // Pure-grey (zinc) in light so the panel reads neutral, not slate-tinted (Locally ref).
@@ -1566,7 +1600,7 @@ $v-grid-max-width: 1440px;
   --v-gallery-overlay-color: #{$v-gallery-overlay-color};
   --v-gallery-focus-ring: #{$v-gallery-focus-ring};
   --v-gallery-selected-border: var(--v-color-primary-600);
-  --v-gallery-selected-bg: var(--v-color-primary-50);
+  --v-gallery-selected-bg: var(--v-color-neutral-100);
   --v-gallery-transition: #{$v-gallery-transition};
   --v-gallery-thumb-sm: #{$v-gallery-thumb-sm};
   --v-gallery-thumb-md: #{$v-gallery-thumb-md};
@@ -1581,22 +1615,22 @@ $v-grid-max-width: 1440px;
   --v-table-cell-padding-x: #{$v-table-cell-padding-x};
   --v-table-cell-padding-y: #{$v-table-cell-padding-y};
   --v-table-sort-hover-bg: #{$v-table-sort-hover-bg};
-  --v-table-sort-active-color: var(--v-color-primary-text);
+  --v-table-sort-active-color: var(--v-color-text);
   --v-table-sort-focus-ring: var(--v-color-focus);
   --v-table-sort-disabled-color: #{$v-table-sort-disabled-color};
   --v-table-row-hover-bg: #{$v-table-row-hover-bg};
-  --v-table-row-selected-bg: var(--v-color-primary-50);
+  --v-table-row-selected-bg: var(--v-color-neutral-100);
   --v-table-border: #{$v-table-border};
   --v-table-radius: #{$v-table-radius};
-  --v-table-sorted-column-bg: var(--v-color-primary-50);
+  --v-table-sorted-column-bg: var(--v-color-neutral-50);
   --vf-bg: #{$vf-bg};
   --vf-surface: #{$vf-surface};
   --vf-border: #{$vf-border};
   --vf-input-bg: #{$vf-input-bg};
   --vf-primary: var(--v-color-primary);
   --vf-primary-hover: var(--v-color-primary-hover);
-  --vf-chip-bg: var(--v-color-primary-50);
-  --vf-chip-text: var(--v-color-primary-text);
+  --vf-chip-bg: var(--v-color-neutral-100);
+  --vf-chip-text: var(--v-color-text);
   --vf-text: #{$vf-text};
   --vf-text-primary: #{$vf-text-primary};
   --vf-text-muted: #{$vf-text-muted};
@@ -1635,8 +1669,15 @@ $v-dark-divider: #1f1f23;
   --v-color-primary-50: color-mix(in srgb, var(--v-color-primary-500) 16%, #{$v-dark-surface});
   --v-color-primary-100: color-mix(in srgb, var(--v-color-primary-500) 26%, #{$v-dark-surface});
   --v-color-primary-200: color-mix(in srgb, var(--v-color-primary-500) 38%, #{$v-dark-surface});
-  --v-color-primary-800: #{$v-color-primary-200};
-  --v-color-primary-900: #{$v-color-primary-100};
+  // Tinta no escuro: os tons que pintam (300 a 700) ficam claros e o texto por cima fica escuro.
+  --v-color-primary-300: #a1a1aa;
+  --v-color-primary-400: #d4d4d8;
+  --v-color-primary-500: #e4e4e7;
+  --v-color-primary-600: #f4f4f5;
+  --v-color-primary-700: #ffffff;
+  --v-color-primary-800: #e4e4e7;
+  --v-color-primary-900: #f4f4f5;
+  --v-color-on-primary: #18181b;
 
   --v-color-success-soft: color-mix(in srgb, var(--v-color-success-base) 16%, #{$v-dark-surface});
   --v-color-success-strong: #34d399;
@@ -1666,7 +1707,7 @@ $v-dark-divider: #1f1f23;
   --v-color-elevated: #{$v-dark-surface-muted};
   --v-color-text: #fafafa;
   --v-color-text-muted: #a1a1aa;
-  --v-color-primary-text: #{$v-color-primary-300};
+  --v-color-primary-text: #f4f4f5;
   --v-color-border: #2f2f35;
   --v-color-border-strong: #52525b;
   --v-color-border-disabled: #{$v-dark-divider};
@@ -1675,8 +1716,8 @@ $v-dark-divider: #1f1f23;
 
   --v-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
   --v-shadow-md: 0 4px 12px -2px rgba(0, 0, 0, 0.55), 0 2px 4px -2px rgba(0, 0, 0, 0.4);
-  --v-shadow-lg: 0 12px 28px -4px rgba(0, 0, 0, 0.6);
-  --v-shadow-xl: 0 24px 56px -8px rgba(0, 0, 0, 0.7);
+  --v-shadow-lg: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -6px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --v-shadow-xl: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -6px rgba(0, 0, 0, 0.5), 0 20px 48px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.04);
 
   --v-skeleton-bg: #27272a;
   --v-skeleton-highlight: #323238;
@@ -1685,8 +1726,8 @@ $v-dark-divider: #1f1f23;
 
   --v-card-bg: var(--v-color-surface);
   --v-card-border: var(--v-color-border);
-  --v-card-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 8px 24px -8px rgba(0, 0, 0, 0.6);
-  --v-card-shadow-hover: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 32px -8px rgba(0, 0, 0, 0.7);
+  --v-card-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 1px 2px rgba(0, 0, 0, 0.3);
+  --v-card-shadow-hover: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 8px 24px -6px rgba(0, 0, 0, 0.5);
   --v-panel-bg: var(--v-color-surface);
   --v-panel-surface: var(--v-color-surface);
   --v-panel-border: var(--v-color-border);
@@ -1706,7 +1747,7 @@ $v-dark-divider: #1f1f23;
   --v-section-border: var(--v-color-border);
   --v-section-footer-border: var(--v-color-divider);
   --v-section-hover-bg: var(--v-color-neutral-50);
-  --v-section-shadow: var(--v-shadow-md);
+  --v-section-shadow: var(--v-shadow-sm);
   --v-toolbar-bg: var(--v-color-surface);
   --v-toolbar-border: var(--v-color-border);
   --v-toolbar-divider: var(--v-color-divider);
@@ -1719,7 +1760,7 @@ $v-dark-divider: #1f1f23;
   --v-breadcrumb-item-hover-bg: var(--v-color-neutral-100);
   --v-breadcrumb-item-pressed-bg: var(--v-color-neutral-200);
   --v-breadcrumb-item-active-color: var(--v-color-primary-text);
-  --v-breadcrumb-current-color: var(--v-color-primary-text);
+  --v-breadcrumb-current-color: var(--v-color-text);
   --v-breadcrumb-overflow-bg: var(--v-color-surface);
   --v-breadcrumb-overflow-border: var(--v-color-border);
   --v-dropdown-destructive-bg: var(--v-color-error-soft);
@@ -1731,7 +1772,8 @@ $v-dark-divider: #1f1f23;
   --v-tree-icon-color: var(--v-color-text-muted);
   --v-tree-icon-doc-color: var(--v-color-neutral-500);
   --v-tree-indicator-color: var(--v-color-primary-400);
-  --v-tree-count-bg: var(--v-color-neutral-100);
+  --v-tree-guide: var(--v-color-divider);
+  --v-tree-count-bg: transparent;
   --v-tree-count-color: var(--v-color-text-muted);
   --v-popover-bg: var(--v-color-elevated);
   --v-popover-border: var(--v-color-border);
@@ -1775,7 +1817,7 @@ $v-dark-divider: #1f1f23;
   --vf-text-primary: var(--v-color-text);
   --vf-text-muted: var(--v-color-text-muted);
   --vf-disabled-bg: var(--v-color-neutral-100);
-  --vf-chip-text: var(--v-color-primary-text);
+  --vf-chip-text: var(--v-color-text);
 }
 
 :root {
@@ -1827,6 +1869,10 @@ $v-dark-divider: #1f1f23;
     --v-motion-spring-duration: 0ms;
     --v-motion-feedback: 0ms;
     --v-motion-emphasis: 0ms;
+    --v-motion-hover: 0ms;
+    --v-motion-enter: 0ms;
+    --v-motion-exit: 0ms;
+    --v-motion-layout: 0ms;
     --v-motion-ambient: 0ms;
     --v-motion-stagger-tight: 0ms;
     --v-motion-stagger-normal: 0ms;

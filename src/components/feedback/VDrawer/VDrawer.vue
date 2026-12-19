@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import './VDrawer.scss'
 import { computed } from 'vue'
 import { VIcon } from '../../primitives/VIcon'
 import xIcon from '@iconify-icons/keyline-icons/x'
 import VSheet from '../../containment/VSheet/VSheet.vue'
 import type { VSheetSide } from '../../containment/VSheet/VSheet.types'
 import type { VDrawerEmits, VDrawerProps } from './VDrawer.types'
+import './VDrawer.scss'
 
 const props = withDefaults(defineProps<VDrawerProps>(), {
   modelValue: undefined,

@@ -20,6 +20,17 @@ export function useVDialog(props: VDialogProps, emit: VDialogEmitFn) {
   const titleId = `v-dialog-title-${useId()}`
   const descriptionId = `v-dialog-description-${useId()}`
   let lastFocused: Element | null = null
+  // Diálogo persistente: clique fora ou Esc não fecham, mas o painel dá um pulso leve de "estou aqui".
+  const nudging = ref(false)
+
+  function nudge(): void {
+    if (config.value.disabled || config.value.loading) return
+    nudging.value = true
+  }
+
+  function onNudgeEnd(event: AnimationEvent): void {
+    if (event.target === panelRef.value) nudging.value = false
+  }
 
   function setPanelRef(element: unknown): void {
     panelRef.value = (element as HTMLElement | null) ?? null
@@ -88,6 +99,7 @@ export function useVDialog(props: VDialogProps, emit: VDialogEmitFn) {
 
   function onBackdropClick(): void {
     if (config.value.dismissible) requestClose('dismiss')
+    else nudge()
   }
 
   function onCloseClick(): void {
@@ -100,6 +112,7 @@ export function useVDialog(props: VDialogProps, emit: VDialogEmitFn) {
       requestClose('dismiss')
       return
     }
+    if (event.key === 'Escape') nudge()
     if (event.key === 'Tab') trapTabKey(event)
   }
 
@@ -152,7 +165,7 @@ export function useVDialog(props: VDialogProps, emit: VDialogEmitFn) {
   }))
 
   const panelAttrs = computed<VDialogAttrs>(() => ({
-    class: ['v-dialog__panel'],
+    class: ['v-dialog__panel', { 'v-dialog__panel--nudge': nudging.value }],
     role: config.value.variant === 'confirmation' && config.value.intent === 'destructive' ? 'alertdialog' : 'dialog',
     'aria-modal': 'true',
     'aria-label': props.ariaLabel || (!props.title ? 'Dialog' : undefined),
@@ -179,6 +192,7 @@ export function useVDialog(props: VDialogProps, emit: VDialogEmitFn) {
     onCancelClick,
     onConfirmClick,
     onPanelKeydown,
+    onNudgeEnd,
     focusInitial,
   }
 }

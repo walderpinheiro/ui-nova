@@ -1,19 +1,20 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import arrowLeftIcon from '@iconify-icons/keyline-icons/arrow-left'
 import arrowRightIcon from '@iconify-icons/keyline-icons/arrow-right'
+import settingsIcon from '@iconify-icons/keyline-icons/settings'
 import VButton from './VButton.vue'
 import { VIcon } from '../../primitives/VIcon'
 import type { VButtonVariant } from './VButton.types'
 
 const VARIANT_LABELS: Record<VButtonVariant, string> = {
-  primary: 'Primary',
-  secondary: 'Secondary',
-  ghost: 'Ghost',
-  outline: 'Outline',
-  destructive: 'Destructive',
-  inverse: 'Ask AI',
-  icon: 'Icon',
-  loading: 'Loading',
+  primary: 'Save changes',
+  secondary: 'Cancel',
+  ghost: 'Skip for now',
+  outline: 'Export CSV',
+  destructive: 'Delete project',
+  inverse: 'View report',
+  icon: 'Settings',
+  loading: 'Saving',
 }
 
 const meta = {
@@ -76,13 +77,13 @@ export const Destructive: Story = { parameters: { docs: { description: { story: 
 
 export const Icon: Story = {
   parameters: {
-    docs: { description: { story: 'Variação **Ícone**. Props: `variant="icon"`, `ariaLabel="Favorite"`. Slots usados: `#icon`.' } },
+    docs: { description: { story: 'Variação **Ícone**. Props: `variant="icon"`, `ariaLabel="Settings"`. Slots usados: `#icon`.' } },
   },
-  args: { variant: 'icon', ariaLabel: 'Favorite' },
+  args: { variant: 'icon', ariaLabel: 'Settings' },
   render: (args) => ({
-    components: { VButton },
-    setup: () => ({ args }),
-    template: '<VButton v-bind="args"><template #icon>♥</template></VButton>',
+    components: { VButton, VIcon },
+    setup: () => ({ args, settingsIcon }),
+    template: '<VButton v-bind="args"><template #icon><VIcon :icon="settingsIcon" size="sm" /></template></VButton>',
   }),
 }
 
@@ -94,7 +95,7 @@ export const LoadingVariant: Story = {
   render: (args) => ({
     components: { VButton },
     setup: () => ({ args }),
-    template: '<VButton v-bind="args">Loading</VButton>',
+    template: '<VButton v-bind="args">Saving</VButton>',
   }),
 }
 
@@ -113,8 +114,9 @@ export const IconSizes: Story = {
     docs: { description: { story: 'Ícone quadrado por tamanho: `variant="icon"` usa a altura do tamanho (sm 32 / md 40 / lg 48).' } },
   },
   render: () => ({
-    components: { VButton },
-    template: `<div style="display:flex;gap:12px;align-items:center"><VButton variant="icon" size="sm" aria-label="Favorite">♥</VButton><VButton variant="icon" size="md" aria-label="Favorite">♥</VButton><VButton variant="icon" size="lg" aria-label="Favorite">♥</VButton></div>`,
+    components: { VButton, VIcon },
+    setup: () => ({ settingsIcon }),
+    template: `<div style="display:flex;gap:12px;align-items:center"><VButton variant="icon" size="sm" aria-label="Settings"><VIcon :icon="settingsIcon" size="sm" /></VButton><VButton variant="icon" size="md" aria-label="Settings"><VIcon :icon="settingsIcon" size="sm" /></VButton><VButton variant="icon" size="lg" aria-label="Settings"><VIcon :icon="settingsIcon" size="md" /></VButton></div>`,
   }),
 }
 
@@ -138,7 +140,7 @@ export const Loading: Story = {
   render: (args) => ({
     components: { VButton },
     setup: () => ({ args }),
-    template: '<VButton v-bind="args">Loading</VButton>',
+    template: '<VButton v-bind="args">Saving</VButton>',
   }),
 }
 
@@ -151,7 +153,7 @@ export const InverseWithIcon: Story = {
   render: () => ({
     components: { VButton, VIcon },
     setup: () => ({ arrowRightIcon }),
-    template: '<VButton variant="inverse" shape="pill"><VIcon :icon="arrowRightIcon" size="sm" />Ask AI</VButton>',
+    template: '<VButton variant="inverse" shape="pill">View report<VIcon :icon="arrowRightIcon" size="sm" /></VButton>',
   }),
 }
 

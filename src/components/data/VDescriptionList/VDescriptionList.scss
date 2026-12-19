@@ -106,4 +106,31 @@
       font-weight: var(--v-font-weight-semibold);
     }
   }
+
+  &__total-value {
+    display: inline-block;
+  }
+
+  // As linhas são leitura estática; só o total reage quando o valor muda.
+  .v-description-list-roll-enter-active {
+    transition:
+      opacity var(--v-motion-enter) var(--v-ease-out),
+      transform var(--v-motion-enter) var(--v-ease-out);
+  }
+
+  .v-description-list-roll-leave-active {
+    transition:
+      opacity var(--v-motion-exit) var(--v-ease-in),
+      transform var(--v-motion-exit) var(--v-ease-in);
+  }
+
+  .v-description-list-roll-enter-from {
+    opacity: 0;
+    transform: translateY(var(--v-overlay-offset));
+  }
+
+  .v-description-list-roll-leave-to {
+    opacity: 0;
+    transform: translateY(calc(var(--v-overlay-offset) * -1));
+  }
 }

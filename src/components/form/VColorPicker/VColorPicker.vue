@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import './VColorPicker.scss'
 import { computed } from 'vue'
 import { VIcon } from '../../primitives/VIcon'
 import { VButton } from '../VButton'
@@ -9,6 +8,7 @@ import { VTextInput } from '../VTextInput'
 import { parseColor } from '../_shared/colorUtils'
 import { useVColorPicker } from './useVColorPicker'
 import type { VColorPickerProps } from './VColorPicker.types'
+import './VColorPicker.scss'
 
 const props = withDefaults(defineProps<VColorPickerProps>(), {
   modelValue: '#6366F1',

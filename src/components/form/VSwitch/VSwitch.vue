@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import './VSwitch.scss'
 import { VIcon } from '../../primitives/VIcon'
 import { useVSwitch } from './useVSwitch'
 import { useVSwitchMicro } from './useVSwitchMicro'
 import type { VSwitchProps } from './VSwitch.types'
 import { V_MOTION_DEFAULT } from '../../../motion/types'
+import './VSwitch.scss'
 
 const props = withDefaults(defineProps<VSwitchProps>(), {
   modelValue: false,

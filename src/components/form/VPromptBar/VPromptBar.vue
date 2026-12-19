@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import './VPromptBar.scss'
 import { VIcon } from '../../primitives/VIcon'
 import VButton from '../VButton/VButton.vue'
 import { useVPromptBar } from './useVPromptBar'
 import type { VPromptBarProps } from './VPromptBar.types'
 import { V_MOTION_DEFAULT } from '../../../motion/types'
+import './VPromptBar.scss'
 
 const props = withDefaults(defineProps<VPromptBarProps>(), {
   modelValue: '',

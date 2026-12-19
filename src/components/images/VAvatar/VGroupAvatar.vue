@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import './VAvatar.scss'
 import VAvatar from './VAvatar.vue'
 import type { VGroupAvatarProps } from './VAvatar.types'
+import './VAvatar.scss'
 
 const props = withDefaults(defineProps<VGroupAvatarProps>(), {
   max: 3,

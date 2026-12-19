@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import './VCardGrid.scss'
 import { Comment, Fragment, h, Text, useSlots, type VNode } from 'vue'
 import { useVCardGrid } from './useVCardGrid'
 import type { VCardGridProps } from './VCardGrid.types'
+import './VCardGrid.scss'
 
 const props = withDefaults(defineProps<VCardGridProps>(), {
   cols: 3,

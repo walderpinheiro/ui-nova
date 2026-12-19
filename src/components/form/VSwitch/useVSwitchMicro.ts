@@ -34,7 +34,7 @@ export function useVSwitchMicro(
   const drag = usePointerDrag(thumbRef, {
     axis: 'x',
     onUpdate: (_offset, velocity) => {
-      stretch.value = 1 + Math.min(Math.abs(velocity) * 0.015, 0.4)
+      stretch.value = 1 + Math.min(Math.abs(velocity) * 0.015, 0.12)
     },
     onCommit: (offset, velocity) => {
       dragMoved.value = offset !== 0
@@ -58,7 +58,8 @@ export function useVSwitchMicro(
     if (!isExpressive.value || !drag.dragging.value) return undefined
     const travel = maxTravel()
     const base = config.value.checked ? travel : 0
-    const x = base + drag.offset.value
+    // Limita ao trilho: sem isso o thumb saía da pista ao arrastar além da borda.
+    const x = Math.min(travel, Math.max(0, base + drag.offset.value))
     return {
       transform: `translateX(${x}px) scaleX(${stretch.value})`,
       transition: 'none',

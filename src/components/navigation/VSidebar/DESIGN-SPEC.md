@@ -36,7 +36,7 @@ Tamanhos (3 presets por largura):
 
 | Tamanho | Largura | Uso |
 |---|---|---|
-| Rail | 64px | Só ícones |
+| Rail | 56px | Só ícones (2x o eixo dos ícones: o ícone não anda ao recolher) |
 | Standard (default) | 240px (default) | Uso cotidiano |
 | Wide | 320px | Layouts espaçosos |
 

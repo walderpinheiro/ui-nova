@@ -15,6 +15,7 @@ export function useVStepper(props: VStepperProps, emit: EmitFn) {
       {
         'v-stepper--disabled': config.value.disabled,
         'v-stepper--loading': config.value.loading,
+        'v-stepper--running': config.value.running,
       },
     ],
     role: 'navigation',
@@ -67,8 +68,13 @@ export function useVStepper(props: VStepperProps, emit: EmitFn) {
         'v-stepper__connector',
         {
           'v-stepper__connector--completed': step.state === 'completed',
+          'v-stepper__connector--progress': step.state === 'current' && config.value.progress !== null,
         },
       ],
+      style:
+        step.state === 'current' && config.value.progress !== null
+          ? { '--v-stepper-progress': String(config.value.progress) }
+          : undefined,
       'aria-hidden': true as const,
       'data-test-id': `v-stepper-connector-${step.value}`,
     }

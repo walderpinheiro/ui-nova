@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import './VNotificationItem.scss'
 import { VIcon } from '../../primitives/VIcon'
 import VAvatar from '../../images/VAvatar/VAvatar.vue'
 import VButton from '../../form/VButton/VButton.vue'
 import VSpinner from '../VSpinner/VSpinner.vue'
 import { useVNotificationItem } from './useVNotificationItem'
 import type { VNotificationItemEmit, VNotificationItemProps } from './VNotificationItem.types'
+import './VNotificationItem.scss'
 
 const props = withDefaults(defineProps<VNotificationItemProps>(), {
   size: 'md',
@@ -55,12 +55,14 @@ const vm = useVNotificationItem(props, emit)
           >
             <slot name="time">{{ time }}</slot>
           </time>
-          <span
-            v-if="vm.config.value.unread"
-            class="v-notification-item__unread-dot"
-            data-test-id="v-notification-unread-dot"
-            aria-hidden="true"
-          />
+          <Transition name="v-notification-item-dot">
+            <span
+              v-if="vm.config.value.unread"
+              class="v-notification-item__unread-dot"
+              data-test-id="v-notification-unread-dot"
+              aria-hidden="true"
+            />
+          </Transition>
         </div>
       </div>
 

@@ -28,5 +28,10 @@ export function mountVBarChart(props: VBarChartProps) {
     }
   })
 
-  return { variant, tone, showValue, max, active, height, bars } as const
+  const threshold =
+    typeof props.threshold === 'number' && Number.isFinite(props.threshold) && props.threshold > 0 && props.threshold <= max
+      ? props.threshold / max
+      : null
+
+  return { variant, tone, showValue, max, active, height, bars, threshold } as const
 }

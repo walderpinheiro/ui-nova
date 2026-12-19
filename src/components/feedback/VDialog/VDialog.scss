@@ -20,9 +20,8 @@
 
   &__backdrop {
     @apply absolute inset-0;
+    // Scrim chapado: sem blur, a página atrás só escurece.
     background: var(--v-color-overlay);
-    backdrop-filter: blur(var(--v-space-2));
-    -webkit-backdrop-filter: blur(var(--v-space-2));
     opacity: 1;
     pointer-events: auto;
     transition-property: opacity;
@@ -50,7 +49,8 @@
     background: var(--v-color-surface);
     color: var(--v-color-text);
     border: var(--v-border-width) solid var(--v-color-border);
-    border-radius: var(--v-radius-lg);
+    // Diálogo é a superfície flutuante mais alta: raio 20.
+    border-radius: var(--v-radius-xl);
     box-shadow: var(--v-shadow-xl);
     pointer-events: auto;
     transition-property: transform, opacity;
@@ -60,6 +60,11 @@
     &:focus-visible {
       outline: var(--v-focus-ring-width) solid var(--v-color-focus);
       outline-offset: var(--v-focus-ring-offset);
+    }
+
+    // Persistente: clique fora/Esc não fecham; o painel responde com um pulso curto.
+    &--nudge {
+      animation: v-dialog-nudge var(--v-motion-normal) var(--v-ease-in-out);
     }
   }
 
@@ -108,36 +113,33 @@
     margin-left: 0;
   }
 
+  // Ícone solto, sem tile: neutro por padrão, e a cor só aparece quando carrega o tom.
   &__icon {
-    @apply inline-flex items-center justify-center rounded-12;
+    @apply inline-flex items-center justify-center;
     flex: none;
-    width: var(--v-space-12);
-    height: var(--v-space-12);
-    color: var(--v-color-primary-text);
-    background: var(--v-color-primary-50);
+    width: var(--v-space-8);
+    height: var(--v-space-8);
+    color: var(--v-color-text-muted);
 
     .v-icon,
     svg {
-      width: var(--v-space-6);
-      height: var(--v-space-6);
+      width: 100%;
+      height: 100%;
     }
   }
 
   &--alert[data-intent='neutral'] &__icon {
     color: var(--v-color-warning-strong);
-    background: var(--v-color-warning-soft);
   }
 
   &--confirmation[data-intent='destructive'] &__icon,
   &--alert[data-intent='destructive'] &__icon {
-    color: var(--v-color-error-base);
-    background: var(--v-color-error-soft);
+    color: var(--v-color-error-strong);
   }
 
   &--confirmation[data-intent='success'] &__icon,
   &--alert[data-intent='success'] &__icon {
-    color: var(--v-color-success-base);
-    background: var(--v-color-success-soft);
+    color: var(--v-color-success-strong);
   }
 
   &__titles {
@@ -215,15 +217,51 @@
   }
 }
 
-.v-dialog-surface-enter-active,
-.v-dialog-surface-leave-active {
-  transition: opacity var(--v-motion-normal) var(--v-ease-out), transform var(--v-motion-normal) var(--v-ease-out);
+// Entrada em 220ms ease-out; saída em 150ms ease-in (sai mais rápido do que entra).
+// A raiz não muda de opacidade (isso quebraria o blur do fundo); ela só carrega a duração
+// para o Transition saber quando remover o nó.
+.v-dialog-enter-active {
+  transition: visibility var(--v-motion-enter) linear;
 }
 
-.v-dialog-surface-enter-from,
-.v-dialog-surface-leave-to {
+.v-dialog-leave-active {
+  transition: visibility var(--v-motion-exit) linear;
+}
+
+.v-dialog-enter-active .v-dialog__backdrop,
+.v-dialog-enter-active .v-dialog__panel {
+  transition-property: opacity, transform;
+  transition-duration: var(--v-motion-enter);
+  transition-timing-function: var(--v-ease-out);
+}
+
+.v-dialog-leave-active .v-dialog__backdrop,
+.v-dialog-leave-active .v-dialog__panel {
+  transition-property: opacity, transform;
+  transition-duration: var(--v-motion-exit);
+  transition-timing-function: var(--v-ease-in);
+}
+
+.v-dialog-enter-from .v-dialog__backdrop,
+.v-dialog-leave-to .v-dialog__backdrop {
   opacity: 0;
-  transform: translate(-50%, calc(-50% + var(--v-space-1))) scale(var(--v-state-press-scale));
+}
+
+.v-dialog-enter-from .v-dialog__panel,
+.v-dialog-leave-to .v-dialog__panel {
+  opacity: 0;
+  transform: translate(-50%, calc(-50% + var(--v-overlay-offset, 4px))) scale(var(--v-overlay-scale-from, 0.98));
+}
+
+@keyframes v-dialog-nudge {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  50% {
+    transform: translate(-50%, -50%) scale(1.012);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -232,14 +270,18 @@
   .v-dialog__backdrop,
   .v-dialog__panel,
   .v-dialog__close,
-  .v-dialog-surface-enter-active,
-  .v-dialog-surface-leave-active {
+  .v-dialog-enter-active,
+  .v-dialog-leave-active,
+  .v-dialog-enter-active .v-dialog__panel,
+  .v-dialog-leave-active .v-dialog__panel,
+  .v-dialog-enter-active .v-dialog__backdrop,
+  .v-dialog-leave-active .v-dialog__backdrop {
     transition: none;
     animation: none;
   }
 
-  .v-dialog-surface-enter-from,
-  .v-dialog-surface-leave-to {
+  .v-dialog-enter-from .v-dialog__panel,
+  .v-dialog-leave-to .v-dialog__panel {
     transform: translate(-50%, -50%);
   }
 }

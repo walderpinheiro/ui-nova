@@ -18,6 +18,10 @@ export interface VSidebarItem {
   defaultOpen?: boolean
   /** Small muted pill (e.g. "Soon"). */
   tag?: string
+  /** Texto curto e discreto no fim da linha (ex.: "12m", "18 pp"). */
+  meta?: string
+  /** Atalho de teclado mostrado no fim da linha (ex.: "⌘ J"). */
+  shortcut?: string
   /** Colored rounded-square icon (project-like items). Any CSS color. */
   iconColor?: string
   /** `primary` renders the badge as a filled primary pill. */
@@ -48,6 +52,12 @@ export interface VSidebarProps {
   searchPlaceholder?: string
   showSearch?: boolean
   searchShortcut?: string
+  /** Ação principal no topo (ex.: "Nova pesquisa"). Sem rótulo, o botão não aparece. Emite `action`. */
+  actionLabel?: string
+  /** Ícone da ação principal. Default `plus`. */
+  actionIcon?: string
+  /** Atalho mostrado no fim do botão da ação principal (ex.: "⌘ N"). */
+  actionShortcut?: string
   userName?: string
   userEmail?: string
   userAvatar?: string
@@ -88,6 +98,8 @@ export interface ResolvedVSidebarItem {
   badge?: string | number
   badgeTone: VSidebarBadgeTone
   tag?: string
+  meta?: string
+  shortcut?: string
   iconColor?: string
   collapsible: boolean
   defaultOpen?: boolean
@@ -109,4 +121,5 @@ export type VSidebarEmits = {
   select: [value: string]
   'section-toggle': [value: string, expanded: boolean]
   search: [query: string]
+  action: []
 }

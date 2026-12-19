@@ -47,16 +47,18 @@ export function useVDropdownMenu(props: VDropdownMenuProps, emit: VDropdownMenuE
     const pad = 8
     const gap = 4
     const wrapRect = wrap.getBoundingClientRect()
-    const subRect = submenu.getBoundingClientRect()
+    // offsetWidth/offsetHeight: a transição de entrada escala o submenu e distorceria o rect.
+    const subWidth = submenu.offsetWidth || submenu.getBoundingClientRect().width
+    const subHeight = submenu.offsetHeight || submenu.getBoundingClientRect().height
     const vw = window.innerWidth
     const vh = window.innerHeight
     // Measure from the default (right, top-aligned) position.
     const naturalLeft = wrapRect.right + gap
     const naturalTop = wrapRect.top
-    const overflowsRight = naturalLeft + subRect.width > vw - pad
-    const fitsLeft = wrapRect.left - gap - subRect.width >= pad
+    const overflowsRight = naturalLeft + subWidth > vw - pad
+    const fitsLeft = wrapRect.left - gap - subWidth >= pad
     submenuSide.value = overflowsRight && fitsLeft ? 'left' : 'right'
-    const bottomOverflow = naturalTop + subRect.height - (vh - pad)
+    const bottomOverflow = naturalTop + subHeight - (vh - pad)
     let dy = bottomOverflow > 0 ? -bottomOverflow : 0
     if (naturalTop + dy < pad) dy = pad - naturalTop
     submenuOffsetY.value = Math.round(dy)

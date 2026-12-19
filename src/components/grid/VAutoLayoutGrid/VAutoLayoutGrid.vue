@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import './VAutoLayoutGrid.scss'
 import { useVAutoLayoutGrid } from './useVAutoLayoutGrid'
 import type { VAutoLayoutGridProps } from './VAutoLayoutGrid.types'
+import './VAutoLayoutGrid.scss'
 
 const props = withDefaults(defineProps<VAutoLayoutGridProps>(), {
   minItemWidth: 280,

@@ -7,10 +7,11 @@
   color: var(--v-inspector-text);
   border: var(--v-border-width) solid var(--v-inspector-border);
   border-radius: var(--v-radius-lg);
-  box-shadow: var(--v-inspector-shadow);
-  transition:
-    transform var(--v-motion-slow) var(--v-ease-out),
-    opacity var(--v-motion-fast) var(--v-ease-out);
+  // Encaixado ao lado do conteúdo, o painel se separa pela borda; sombra só na variante flutuante.
+  box-shadow: none;
+  // O deslize de abrir/fechar vem das classes do <Transition> (fim do arquivo);
+  // aqui fica só a opacidade de disabled/loading.
+  transition: opacity var(--v-motion-hover) var(--v-ease-out);
 
   &--size-compact,
   &[data-size='compact'] {
@@ -98,16 +99,19 @@
     color: var(--v-inspector-muted);
     cursor: pointer;
     transition:
-      background-color var(--v-motion-fast) var(--v-ease-standard),
-      color var(--v-motion-fast) var(--v-ease-standard);
+      background-color var(--v-motion-hover) var(--v-ease-out),
+      color var(--v-motion-hover) var(--v-ease-out),
+      transform var(--v-motion-hover) var(--v-ease-out);
 
     &:hover {
-      background: color-mix(in srgb, var(--v-inspector-accent) var(--v-state-hover-mix), var(--v-inspector-bg));
+      background: color-mix(in srgb, var(--v-inspector-text) var(--v-state-hover-mix), var(--v-inspector-bg));
       color: var(--v-inspector-text);
     }
 
     &:active {
-      background: color-mix(in srgb, var(--v-inspector-accent) var(--v-state-pressed-mix), var(--v-inspector-bg));
+      background: color-mix(in srgb, var(--v-inspector-text) var(--v-state-pressed-mix), var(--v-inspector-bg));
+      transform: scale(var(--v-state-press-scale));
+      transition-duration: var(--v-motion-press);
     }
 
     &:focus-visible {
@@ -149,13 +153,15 @@
 
   &__body {
     flex: 1 1 auto;
+    min-width: 0;
     min-height: 0;
-    overflow-y: auto;
+    overflow: hidden auto;
   }
 
   &__content {
     display: flex;
     flex-direction: column;
+    min-width: 0;
 
     &:not(:has(> .v-inspector-panel__section)):not(:has(> .v-inspector-panel__field)) {
       padding: var(--v-space-4);
@@ -189,14 +195,15 @@
     font-weight: var(--v-font-weight-semibold);
     text-align: left;
     cursor: pointer;
-    transition: background-color var(--v-motion-fast) var(--v-ease-standard);
+    transition: background-color var(--v-motion-hover) var(--v-ease-out);
 
     &:hover {
-      background: color-mix(in srgb, var(--v-inspector-accent) var(--v-state-hover-mix), var(--v-inspector-bg));
+      background: color-mix(in srgb, var(--v-inspector-text) var(--v-state-hover-mix), var(--v-inspector-bg));
     }
 
     &:active {
-      background: color-mix(in srgb, var(--v-inspector-accent) var(--v-state-pressed-mix), var(--v-inspector-bg));
+      background: color-mix(in srgb, var(--v-inspector-text) var(--v-state-pressed-mix), var(--v-inspector-bg));
+      transition-duration: var(--v-motion-press);
     }
 
     &:focus-visible {
@@ -233,10 +240,17 @@
   &__section-collapse {
     display: grid;
     grid-template-rows: 0fr;
-    transition: grid-template-rows var(--v-motion-normal) var(--v-ease-out);
+    // Coluna única que nunca passa da largura do painel (o conteúdo encolhe, não empurra).
+    grid-template-columns: minmax(0, 1fr);
+    // Altura é layout: --v-motion-layout + ease-in-out. O conteúdo acompanha com um fade.
+    transition: grid-template-rows var(--v-motion-layout) var(--v-ease-in-out);
 
     &--expanded {
       grid-template-rows: 1fr;
+
+      > .v-inspector-panel__section-body {
+        opacity: 1;
+      }
 
       &:has(> .v-inspector-panel__section-body:empty) {
         grid-template-rows: 0fr;
@@ -250,6 +264,11 @@
 
     >.v-inspector-panel__section-body {
       min-height: 0;
+      transition: opacity var(--v-motion-normal) var(--v-ease-out);
+    }
+
+    &:not(.v-inspector-panel__section-collapse--expanded) > .v-inspector-panel__section-body {
+      opacity: 0;
     }
   }
 
@@ -261,10 +280,10 @@
     gap: var(--v-space-3);
     padding: var(--v-space-2) var(--v-space-4);
     margin: 0;
-    transition: background-color var(--v-motion-fast) var(--v-ease-standard);
+    transition: background-color var(--v-motion-hover) var(--v-ease-out);
 
     &:hover {
-      background: color-mix(in srgb, var(--v-inspector-accent) var(--v-state-hover-mix), var(--v-inspector-bg));
+      background: color-mix(in srgb, var(--v-inspector-text) var(--v-state-hover-mix), var(--v-inspector-bg));
     }
   }
 
@@ -303,11 +322,17 @@
 
 }
 
-.v-inspector-panel-slide-enter-active,
+// Abrir: desliza da borda direita em ease-out. Fechar: volta em ease-in, mais curto.
+.v-inspector-panel-slide-enter-active {
+  transition:
+    transform var(--v-motion-layout) var(--v-ease-out),
+    opacity var(--v-motion-hover) var(--v-ease-out);
+}
+
 .v-inspector-panel-slide-leave-active {
   transition:
-    transform var(--v-motion-normal) var(--v-ease-out),
-    opacity var(--v-motion-fast) var(--v-ease-out);
+    transform var(--v-motion-normal) var(--v-ease-in),
+    opacity var(--v-motion-normal) var(--v-ease-in);
 }
 
 .v-inspector-panel-slide-enter-from,
@@ -316,9 +341,13 @@
   opacity: 0;
 }
 
-.v-inspector-panel-tab-enter-active,
+// Troca de aba (mode="out-in"): o conteúdo antigo sai rápido e o novo entra no mesmo lugar.
+.v-inspector-panel-tab-enter-active {
+  transition: opacity var(--v-motion-hover) var(--v-ease-out);
+}
+
 .v-inspector-panel-tab-leave-active {
-  transition: opacity var(--v-motion-fast) var(--v-ease-out);
+  transition: opacity var(--v-motion-fast) var(--v-ease-in);
 }
 
 .v-inspector-panel-tab-enter-from,
@@ -329,7 +358,10 @@
 @media (prefers-reduced-motion: reduce) {
 
   .v-inspector-panel,
+  .v-inspector-panel__action,
+  .v-inspector-panel__close,
   .v-inspector-panel__section-collapse,
+  .v-inspector-panel__section-collapse > .v-inspector-panel__section-body,
   .v-inspector-panel-slide-enter-active,
   .v-inspector-panel-slide-leave-active,
   .v-inspector-panel-tab-enter-active,

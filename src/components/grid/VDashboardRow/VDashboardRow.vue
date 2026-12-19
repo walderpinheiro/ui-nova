@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import './VDashboardRow.scss'
 import { computed, useSlots } from 'vue'
 import { useVDashboardRow } from './useVDashboardRow'
 import type { VDashboardRowEmits, VDashboardRowProps } from './VDashboardRow.types'
+import './VDashboardRow.scss'
 
 const props = withDefaults(defineProps<VDashboardRowProps>(), {
   variant: 'standard',

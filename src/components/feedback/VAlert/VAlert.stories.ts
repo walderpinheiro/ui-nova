@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import { ref } from 'vue'
-import sparklesIcon from '@iconify-icons/keyline-icons/sparkles'
+import megaphoneIcon from '@iconify-icons/keyline-icons/megaphone'
 import VButton from '../../form/VButton/VButton.vue'
 import { VIcon } from '../../primitives/VIcon'
 import VAlert from './VAlert.vue'
@@ -89,10 +89,10 @@ export const CustomIcon: Story = {
   parameters: { docs: { description: { story: 'Slot `#icon` para trocar o ícone padrão da variante.' } } },
   render: (args) => ({
     components: { VAlert, VIcon },
-    setup: () => ({ args, sparklesIcon }),
+    setup: () => ({ args, megaphoneIcon }),
     template: `
-      <VAlert v-bind="args" title="AI summaries are on" description="New threads get a summary automatically.">
-        <template #icon><VIcon :icon="sparklesIcon" size="sm" /></template>
+      <VAlert v-bind="args" title="Exports now include archived projects" description="You can turn this off in Settings, under Data.">
+        <template #icon><VIcon :icon="megaphoneIcon" size="sm" /></template>
       </VAlert>
     `,
   }),

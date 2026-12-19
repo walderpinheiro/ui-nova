@@ -42,8 +42,8 @@ export const WithIconAndActions: Story = {
     template: `
       <VSection v-bind="args">
         <template #actions><VButton variant="ghost" size="sm">Edit</VButton></template>
-        <div>Profile fields go here.</div>
-        <template #footer>ⓘ Your profile information is visible to your team members.</template>
+        <div>Marta Reyes · Leeds, UK · Operations lead</div>
+        <template #footer>Your team can see this profile.</template>
       </VSection>
     `,
   }),
@@ -58,10 +58,10 @@ export const Variants: Story = {
     template: `
       <div style="display:grid;gap:16px;">
         <VSection data-test-id="docs-section-variant-default" title="Team" description="Manage team members and permissions." variant="default">Default</VSection>
-        <VSection data-test-id="docs-section-variant-elevated" title="Settings" description="Adds subtle shadow." variant="elevated">Elevated</VSection>
+        <VSection data-test-id="docs-section-variant-elevated" title="Settings" description="Border plus a resting shadow." variant="elevated">Elevated</VSection>
         <VSection data-test-id="docs-section-variant-bordered" title="Documentation" description="Uses a clear border." variant="bordered">Bordered</VSection>
-        <VSection data-test-id="docs-section-variant-borderless" title="Integrations" description="No border for a cleaner look." variant="borderless">Borderless</VSection>
-        <VSection data-test-id="docs-section-variant-tinted" title="Upgrade" description="Subtle background tint." variant="tinted">Tinted</VSection>
+        <VSection data-test-id="docs-section-variant-borderless" title="Integrations" description="No border, for use inside a card." variant="borderless">Borderless</VSection>
+        <VSection data-test-id="docs-section-variant-tinted" title="Usage" description="Tinted background, to set one block apart." variant="tinted">Tinted</VSection>
       </div>
     `,
   }),

@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import './VSpinner.scss'
 import { useVSpinner } from './useVSpinner'
 import type { VSpinnerProps } from './VSpinner.types'
+import './VSpinner.scss'
 
 const props = withDefaults(defineProps<VSpinnerProps>(), {
   variant: 'circular',
@@ -36,7 +36,7 @@ const vm = useVSpinner(props)
         v-for="cell in vm.config.value.latticeCells"
         :key="cell"
         class="v-spinner__lattice-cell"
-        :style="{ animationDelay: `${(cell % vm.config.value.latticeSize) * 80}ms` }"
+        :style="{ '--v-spinner-cell-col': cell % vm.config.value.latticeSize }"
       />
       <span
         v-if="vm.config.value.resolved === 'success'"

@@ -84,4 +84,41 @@ export const Stack: Story = {
   }),
 }
 
+export const StackDepth: Story = {
+  name: 'Pilha com profundidade',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Com `depth`, o aviso mais novo fica nítido e os anteriores recuam: um pouco menores, desfocados e mais apagados. Passar o ponteiro, tocar ou focar a pilha traz todos de volta ao foco.',
+      },
+    },
+  },
+  render: () => ({
+    components: { VToastStack, VButton },
+    setup() {
+      const stack = ref<InstanceType<typeof VToastStack> | null>(null)
+      const messages = ['Arquivo enviado.', 'Relatório pronto para baixar.', 'Conexão instável.', 'Alterações salvas.'] as const
+      const variants = ['success', 'info', 'warning', 'success'] as const
+      let n = 0
+      const push = () => {
+        const i = n++ % messages.length
+        stack.value?.push({ message: messages[i], variant: variants[i], duration: 8000 })
+      }
+      const pushThree = () => {
+        push()
+        setTimeout(push, 250)
+        setTimeout(push, 500)
+      }
+      return { stack, push, pushThree, clear: () => stack.value?.clear() }
+    },
+    template: `<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <VToastStack ref="stack" placement="bottom-right" depth />
+      <VButton variant="primary" @click="pushThree">Disparar três avisos</VButton>
+      <VButton variant="outline" @click="push">Mais um</VButton>
+      <VButton variant="ghost" @click="clear">Limpar</VButton>
+    </div>`,
+  }),
+}
+
 export const Disabled: Story = { parameters: { docs: { description: { story: 'Variação **Desabilitado**. Props: `disabled=true`, `duration=0`.' } } }, args: { disabled: true, duration: 0 } }

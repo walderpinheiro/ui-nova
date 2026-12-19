@@ -13,8 +13,8 @@
   --v-number-input-stepper-size: var(--v-number-input-stepper-size-md);
   --v-number-input-focus-spread: var(--v-field-focus-spread);
   --v-number-input-focus-shell-padding: calc(var(--v-number-input-focus-spread) + var(--v-space-1));
-  --v-number-input-focus-ring: 0 0 0 var(--v-number-input-focus-spread) color-mix(in srgb, var(--v-color-primary) 30%, transparent);
-  --v-number-input-focus-ring-error: 0 0 0 var(--v-number-input-focus-spread) color-mix(in srgb, var(--v-color-error-base) 25%, transparent);
+  --v-number-input-focus-ring: 0 0 0 var(--v-number-input-focus-spread) color-mix(in srgb, var(--v-color-primary) var(--v-field-focus-halo-mix, 24%), transparent);
+  --v-number-input-focus-ring-error: 0 0 0 var(--v-number-input-focus-spread) color-mix(in srgb, var(--v-color-error-base) var(--v-field-focus-halo-mix, 24%), transparent);
 
   &--sm {
     --v-number-input-height: var(--v-number-input-height-sm);
@@ -62,8 +62,8 @@
 
   &--scrubbing &__control {
     border-color: var(--v-color-primary);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--v-color-primary) 16%, transparent);
-    background: color-mix(in srgb, var(--v-color-primary) 4%, var(--v-color-surface));
+    // Mesmo halo do foco dos outros campos, sem tingir o fundo.
+    box-shadow: 0 0 0 var(--v-field-focus-spread, 3px) color-mix(in srgb, var(--v-color-primary) var(--v-field-focus-halo-mix, 24%), transparent);
   }
 
   &__control-shell {
@@ -90,10 +90,7 @@
     border: var(--v-border-width) solid var(--v-color-border);
     border-radius: var(--v-radius-md);
     box-shadow: var(--v-shadow-sm);
-    transition:
-      border-color var(--v-motion-fast) var(--v-ease-out),
-      box-shadow var(--v-motion-fast) var(--v-ease-out),
-      background var(--v-motion-fast) var(--v-ease-out);
+    @include field-shell-transition;
 
     &:hover {
       border-color: var(--v-color-neutral-300);
@@ -155,7 +152,10 @@
     font-size: var(--v-font-size-text-medium);
     line-height: var(--v-line-height-text-medium);
     font-family: var(--v-font-family-sans);
+    // Dígitos de largura fixa: o valor não dança a cada passo do stepper ou do scrub.
+    font-variant-numeric: tabular-nums;
     cursor: text;
+    transition: color var(--v-motion-hover) var(--v-ease-out);
 
     &::placeholder {
       color: var(--v-color-text-muted);
@@ -166,6 +166,7 @@
       cursor: not-allowed;
     }
   }
+
 
   &__stepper {
     display: grid;
@@ -216,6 +217,7 @@
     align-items: center;
     gap: var(--v-space-1);
     color: var(--v-color-error-strong);
+    @include field-message-enter;
   }
 
   &__error-icon {
@@ -229,9 +231,16 @@
   }
 }
 
+@include field-message-keyframes;
+
 @media (prefers-reduced-motion: reduce) {
 
-  .v-number-input__control {
+  .v-number-input__control,
+  .v-number-input__input {
     transition: none;
+  }
+
+  .v-number-input__error {
+    animation: none;
   }
 }

@@ -24,8 +24,8 @@
     // (avoids anti-aliased colour fringes on the rounded corners).
     visibility: hidden;
     // Visibilidade fica "visible" durante toda a transição: ao fechar, some ao fim
-    // de --v-motion-normal; ao abrir, aparece já (visible é o ponto de partida/chegada).
-    transition: visibility var(--v-motion-normal) linear;
+    // de --v-motion-layout (mesma duração do deslize do conteúdo); ao abrir, aparece já.
+    transition: visibility var(--v-motion-layout) linear;
   }
 
   &--open &__actions,
@@ -56,7 +56,8 @@
     min-width: 0;
     border-radius: inherit;
     background: var(--v-color-surface);
-    transition: transform var(--v-motion-normal) var(--v-ease-standard);
+    // Abrir/fechar pelo teclado ou por clique fora: deslize de layout em ease-out.
+    transition: transform var(--v-motion-layout) var(--v-ease-out);
     touch-action: pan-y;
     will-change: transform;
     outline: none;
@@ -67,9 +68,12 @@
     }
   }
 
+  // Com gesto (expressive), soltar o arrasto assenta com a curva de mola: é o único
+  // caso em que o leve passo além do alvo faz sentido (continua o movimento do dedo).
   &--expressive &__content {
     cursor: grab;
     user-select: none;
+    transition-timing-function: var(--v-ease-spring);
   }
 
   &--dragging &__content {

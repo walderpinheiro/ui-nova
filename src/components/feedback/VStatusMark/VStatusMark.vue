@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { V_MOTION_DEFAULT } from '../../../motion/types'
-import './VStatusMark.scss'
 import { VIcon } from '../../primitives/VIcon'
 import { VSpinner } from '../VSpinner'
 import { useVStatusMark } from './useVStatusMark'
 import type { VStatusMarkProps } from './VStatusMark.types'
+import './VStatusMark.scss'
 
 const props = withDefaults(defineProps<VStatusMarkProps>(), {
   state: 'idle',

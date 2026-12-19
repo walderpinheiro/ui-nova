@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import './VEmptyState.scss'
 import { VIcon } from '../../primitives/VIcon'
 import { VButton } from '../../form/VButton'
 import VSpinner from '../VSpinner/VSpinner.vue'
 import { useVEmptyState } from './useVEmptyState'
 import type { VEmptyStateEmit, VEmptyStateProps } from './VEmptyState.types'
+import './VEmptyState.scss'
 
 const props = withDefaults(defineProps<VEmptyStateProps>(), {
   size: 'md',

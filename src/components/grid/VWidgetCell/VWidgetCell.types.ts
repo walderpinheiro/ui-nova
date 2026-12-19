@@ -51,7 +51,7 @@ export interface VWidgetCellProps {
   selectable?: boolean
   /** Estado selecionado (`v-model:selected`). */
   selected?: boolean
-  /** Carregando novos dados: spinner, shimmer e `aria-busy`. */
+  /** Carregando novos dados: spinner sobre um véu e `aria-busy`. */
   loading?: boolean
   /** Desativa a célula. */
   disabled?: boolean

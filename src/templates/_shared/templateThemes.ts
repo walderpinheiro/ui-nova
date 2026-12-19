@@ -15,6 +15,8 @@ function buildPrimaryVars(scale: Record<(typeof PRIMARY_SCALE)[number], string>)
   vars['--v-color-primary'] = scale['600']
   vars['--v-color-primary-hover'] = scale['700']
   vars['--v-color-focus'] = scale['500']
+  // Texto sobre a cor primária: fixo em branco, porque estes presets são escalas de tema claro.
+  vars['--v-color-on-primary'] = '#ffffff'
   // Aliases de componente no subtree — só necessários se algum consumidor
   // ainda ler --v-button-bg etc.; estilos usam var(--v-color-primary-*) directo.
   vars['--v-sidebar-item-active-bg'] = scale['50']
@@ -29,6 +31,24 @@ function buildPrimaryVars(scale: Record<(typeof PRIMARY_SCALE)[number], string>)
 }
 
 export const TEMPLATE_THEME_PRESETS: TemplateThemePreset[] = [
+  {
+    // Padrão da lib: tinta escura (mesma escala de src/tokens/_tokens.scss).
+    id: 'ink',
+    label: 'Tinta',
+    swatch: '#27272a',
+    vars: buildPrimaryVars({
+      '50': '#f4f4f5',
+      '100': '#e4e4e7',
+      '200': '#d4d4d8',
+      '300': '#a1a1aa',
+      '400': '#71717a',
+      '500': '#3f3f46',
+      '600': '#27272a',
+      '700': '#18181b',
+      '800': '#18181b',
+      '900': '#09090b',
+    }),
+  },
   {
     id: 'indigo',
     label: 'Indigo',

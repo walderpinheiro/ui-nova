@@ -71,6 +71,7 @@
 
   &__image {
     @apply block h-full w-full object-cover;
+    // Sem zoom no hover: o véu com a ação já responde ao cursor; a foto fica parada.
     transition: opacity var(--v-motion-normal) var(--v-ease-out);
   }
 
@@ -79,7 +80,7 @@
     background: var(--v-gallery-overlay-bg);
     color: var(--v-gallery-overlay-color);
     opacity: 0;
-    transition: opacity var(--v-motion-fast) var(--v-ease-out);
+    transition: opacity var(--v-motion-hover) var(--v-ease-out);
     pointer-events: none;
   }
 
@@ -87,6 +88,8 @@
     @apply absolute right-2 top-2 inline-flex items-center justify-center rounded-full bg-primary text-on-primary;
     width: var(--v-gallery-nav-size);
     height: var(--v-gallery-nav-size);
+    // O visto confirma a seleção com um pop curto (sem bounce).
+    animation: v-image-gallery-selection-in var(--v-motion-normal) var(--v-ease-out) both;
   }
 
   &__loading {
@@ -119,8 +122,9 @@
   }
 
   &__image {
-    @apply block max-h-[60vh] max-w-full rounded-lg object-contain;
-    animation: v-image-gallery-image-in var(--v-motion-normal) var(--v-ease-out) both;
+    @apply block max-h-[60vh] max-w-full object-contain;
+    border-radius: var(--v-gallery-radius);
+    animation: v-image-gallery-image-in var(--v-motion-enter) var(--v-ease-out) both;
   }
 
   &__filmstrip {
@@ -129,21 +133,34 @@
   }
 
   &__filmstrip-thumb {
-    @apply shrink-0 overflow-hidden rounded-md border-transparent p-0;
+    @apply shrink-0 overflow-hidden border-transparent p-0;
     @include v-interactive-transition;
     border-width: var(--v-gallery-border-width);
     border-style: solid;
+    border-radius: var(--v-radius-sm);
     width: var(--v-gallery-filmstrip-width);
     height: var(--v-gallery-filmstrip-height);
     cursor: pointer;
     background: transparent;
+    // As miniaturas fora de foco recuam; a atual (e a que está sob o cursor) fica plena.
+    opacity: 0.6;
 
     img {
       @apply block h-full w-full object-cover;
     }
 
+    &:hover,
+    &:focus-visible,
+    &--active {
+      opacity: 1;
+    }
+
     &--active {
       border-color: var(--v-gallery-selected-border);
+    }
+
+    &:active {
+      transform: scale(var(--v-state-press-scale));
     }
 
     @include v-focus-ring;
@@ -153,10 +170,44 @@
 @keyframes v-image-gallery-image-in {
   from {
     opacity: 0;
+    transform: scale(var(--v-overlay-scale-from));
   }
 
   to {
     opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes v-image-gallery-selection-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v-image-gallery__thumb,
+  .v-image-gallery__image,
+  .v-image-gallery__overlay,
+  .v-image-gallery-lightbox__filmstrip-thumb {
+    transition: none;
+  }
+
+  .v-image-gallery__selection,
+  .v-image-gallery-lightbox__image {
+    animation: none;
+  }
+
+  .v-image-gallery__thumb:hover .v-image-gallery__image,
+  .v-image-gallery__thumb:focus-visible .v-image-gallery__image,
+  .v-image-gallery-lightbox__filmstrip-thumb:active {
+    transform: none;
   }
 }
 

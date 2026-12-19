@@ -60,6 +60,8 @@ export function useVCard(
 
   const onKeydown = (event: KeyboardEvent) => {
     if (!config.value.actionable && !isFlippable.value) return
+    // Enter/Espaço vindos de um botão ou link dentro do card (slot actions) são deles, não do card.
+    if (event.target !== event.currentTarget) return
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault()
       onActivate(event)

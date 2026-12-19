@@ -13,8 +13,8 @@
   --v-textarea-padding-y: var(--v-space-2);
   --v-textarea-focus-spread: var(--v-field-focus-spread);
   --v-textarea-focus-shell-padding: calc(var(--v-textarea-focus-spread) + var(--v-space-1));
-  --v-textarea-focus-ring: 0 0 0 var(--v-textarea-focus-spread) color-mix(in srgb, var(--v-color-primary) 30%, transparent);
-  --v-textarea-focus-ring-error: 0 0 0 var(--v-textarea-focus-spread) color-mix(in srgb, var(--v-color-error-base) 25%, transparent);
+  --v-textarea-focus-ring: 0 0 0 var(--v-textarea-focus-spread) color-mix(in srgb, var(--v-color-primary) var(--v-field-focus-halo-mix, 24%), transparent);
+  --v-textarea-focus-ring-error: 0 0 0 var(--v-textarea-focus-spread) color-mix(in srgb, var(--v-color-error-base) var(--v-field-focus-halo-mix, 24%), transparent);
 
   &--sm {
     --v-textarea-min-height: var(--v-textarea-min-height-sm);
@@ -56,12 +56,7 @@
     border: var(--v-border-width) solid var(--v-color-border);
     border-radius: var(--v-radius-md);
     box-shadow: var(--v-shadow-sm);
-    transform-origin: center center;
-    transition:
-      border-color var(--v-motion-fast) var(--v-ease-out),
-      box-shadow var(--v-motion-fast) var(--v-ease-out),
-      transform var(--v-motion-fast) var(--v-ease-out),
-      background var(--v-motion-fast) var(--v-ease-out);
+    @include field-shell-transition;
 
     &:hover {
       border-color: var(--v-color-neutral-300);
@@ -71,7 +66,6 @@
     &:focus-within {
       border-color: var(--v-color-primary);
       box-shadow: var(--v-textarea-focus-ring);
-      transform: scale(1.005);
     }
   }
 
@@ -111,7 +105,8 @@
     line-height: var(--v-line-height-text-medium);
     font-family: var(--v-font-family-sans);
     cursor: text;
-    transition: height var(--v-motion-normal) var(--v-ease-standard);
+    // Auto-resize: a altura já está na tela e muda de tamanho → curva de layout.
+    transition: height var(--v-motion-normal) var(--v-ease-in-out);
 
     &::placeholder {
       color: var(--v-color-text-muted);
@@ -154,6 +149,7 @@
     align-items: center;
     gap: var(--v-space-1);
     color: var(--v-color-error-strong);
+    @include field-message-enter;
   }
 
   &__error-icon {
@@ -175,6 +171,8 @@
     line-height: var(--v-line-height-text-small);
     color: var(--v-color-text-muted);
     text-align: right;
+    font-variant-numeric: tabular-nums;
+    transition: color var(--v-motion-hover) var(--v-ease-out);
 
     &--over {
       color: var(--v-color-error-strong);
@@ -182,15 +180,18 @@
   }
 }
 
+@include field-message-keyframes;
+
 @media (prefers-reduced-motion: reduce) {
 
   .v-textarea__control,
+  .v-textarea__counter,
   .v-textarea__input,
   .v-textarea__input::placeholder {
     transition: none;
   }
 
-  .v-textarea__control:focus-within {
-    transform: none;
+  .v-textarea__error {
+    animation: none;
   }
 }

@@ -33,6 +33,8 @@ export function useVProgress(props: VProgressProps) {
   }))
 
   const circularValueStyle = computed<CSSProperties>(() => {
+    // Indeterminado: o traço vem da classe; um estilo inline aqui esconderia o arco.
+    if (config.value.state === 'indeterminate') return {}
     const offset = config.value.circularCircumference * (1 - config.value.valueRatio)
     return {
       strokeDasharray: `${config.value.circularCircumference}`,
@@ -54,5 +56,13 @@ export function useVProgress(props: VProgressProps) {
     minHeight: `${config.value.circularSize}px`,
   }))
 
-  return { config, rootAttrs, progressAttrs, linearValueStyle, circularValueStyle, circularWrapStyle, circularSvgStyle }
+  // Blocos: só na barra linear com valor conhecido; indeterminado continua como barra contínua.
+  const segments = computed(() => {
+    const total = Math.round(Number(props.segments))
+    if (!Number.isFinite(total) || total < 2 || config.value.variant !== 'linear' || !config.value.isDeterminate) return null
+    const capped = Math.min(total, 24)
+    return { total: capped, on: Math.round(config.value.valueRatio * capped) }
+  })
+
+  return { config, segments, rootAttrs, progressAttrs, linearValueStyle, circularValueStyle, circularWrapStyle, circularSvgStyle }
 }

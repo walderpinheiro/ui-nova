@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import './VBanner.scss'
 import { VIcon } from '../../primitives/VIcon'
 import { VButton } from '../../form/VButton'
 import VSpinner from '../VSpinner/VSpinner.vue'
 import { useVBanner } from './useVBanner'
 import type { VBannerProps } from './VBanner.types'
+import './VBanner.scss'
 const props = withDefaults(defineProps<VBannerProps>(), {
   // Vue casts absent Boolean props to false; null preserves the uncontrolled default.
   modelValue: null as unknown as boolean,

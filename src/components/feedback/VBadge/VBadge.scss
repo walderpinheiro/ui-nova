@@ -4,7 +4,8 @@
   @apply inline-flex items-center justify-center gap-1 whitespace-nowrap border font-sans text-text-medium font-semibold select-none align-middle;
   box-sizing: border-box;
   border-radius: var(--v-radius-md);
-  background: var(--v-color-primary-50);
+  // Rótulo sem tom é cinza: o indigo fica para a variante `primary`.
+  background: var(--v-color-neutral-100);
   border-color: transparent;
   color: var(--v-color-neutral-700);
   padding: var(--v-space-1) var(--v-space-3);
@@ -62,7 +63,7 @@
   }
 
   &--count {
-    @apply bg-primary-50 text-neutral-700;
+    @apply bg-neutral-100 text-neutral-700;
   }
 
   &--dot {
@@ -70,16 +71,16 @@
   }
 
   &--outlined {
-    @apply bg-transparent text-primary;
-    color: var(--v-color-primary-text);
-    border-color: var(--v-color-primary-400);
+    @apply bg-transparent;
+    color: var(--v-color-text);
+    border-color: var(--v-color-neutral-300);
   }
 
   &--interactive {
     @apply cursor-pointer;
 
     &:hover {
-      background: color-mix(in srgb, var(--v-color-primary) var(--v-state-hover-mix), var(--v-color-primary-50));
+      background: var(--v-color-neutral-200);
     }
 
     @include v-focus-ring;
@@ -107,7 +108,7 @@
   }
 
   &--interactive.v-badge--outlined:hover {
-    background: color-mix(in srgb, var(--v-color-primary) var(--v-state-hover-mix), transparent);
+    background: var(--v-color-neutral-100);
   }
 
   &--removable {
@@ -120,7 +121,7 @@
     padding-inline: var(--v-chip-padding-inline-md) var(--v-chip-padding-inline-end-removable);
 
     &.v-badge--neutral {
-      background: var(--v-color-primary-50);
+      background: var(--v-color-neutral-100);
       color: var(--v-color-neutral-800);
     }
 
@@ -165,9 +166,10 @@
   &--leaving {
     opacity: 0;
     transform: scale(var(--v-chip-leaving-scale));
+    // Saída: ease-in, mais curta que a entrada.
     transition:
-      opacity var(--v-chip-leaving-duration) var(--v-ease-out),
-      transform var(--v-chip-leaving-duration) var(--v-ease-out);
+      opacity var(--v-chip-leaving-duration) var(--v-ease-in),
+      transform var(--v-chip-leaving-duration) var(--v-ease-in);
   }
 
   &--selected {
@@ -219,11 +221,16 @@
     height: var(--v-space-2);
   }
 
+  // Live (prop explícita): o dot respira devagar; em reduced-motion fica parado.
+  &--live &__dot {
+    animation: v-badge-dot-pulse var(--v-motion-ambient) var(--v-ease-in-out) infinite;
+  }
+
   // Dot follows the badge tone (variant `dot`/`success` keep the success green).
   &--danger &__dot { background: var(--v-color-error-base); }
   &--warning &__dot { background: var(--v-color-warning-base); }
-  &--primary &__dot,
-  &--outlined &__dot { background: var(--v-color-primary-500); }
+  &--primary &__dot { background: var(--v-color-primary-500); }
+  &--outlined &__dot { background: var(--v-color-neutral-500); }
   &--purple &__dot { background: var(--v-color-purple-base); }
   &--neutral &__dot { background: var(--v-color-neutral-500); }
 
@@ -235,6 +242,17 @@
     min-height: var(--v-space-6);
     padding: 0 var(--v-space-1);
     line-height: var(--v-line-height-caption);
+    font-variant-numeric: tabular-nums;
+    overflow: hidden;
+  }
+
+  // Contador mudou: o número novo sobe para o lugar (só após a 1ª mudança, nunca no mount).
+  &__count-value {
+    display: inline-block;
+  }
+
+  &__count-value--tick {
+    animation: v-badge-count-tick var(--v-motion-normal) var(--v-ease-out) both;
   }
 
   // Posicionamento do botão de remover; hover/focus/active/disabled vêm do VButton (ghost).
@@ -269,12 +287,40 @@
   }
 }
 
+@keyframes v-badge-count-tick {
+  from {
+    opacity: 0;
+    transform: translateY(var(--v-overlay-offset));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes v-badge-dot-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.45;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
 
   .v-badge,
   .v-badge--enter,
   .v-badge--leaving {
     transition: none;
+    animation: none;
+  }
+
+  .v-badge__count-value--tick,
+  .v-badge--live .v-badge__dot {
     animation: none;
   }
 }

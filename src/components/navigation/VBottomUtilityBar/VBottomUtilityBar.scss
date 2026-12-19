@@ -13,9 +13,9 @@
   font-size: var(--v-font-size-text-medium);
   line-height: var(--v-line-height-text-medium);
   transition:
-    background var(--v-motion-fast) var(--v-ease-out),
-    box-shadow var(--v-motion-fast) var(--v-ease-out),
-    opacity var(--v-motion-fast) var(--v-ease-out);
+    background var(--v-motion-hover) var(--v-ease-out),
+    box-shadow var(--v-motion-hover) var(--v-ease-out),
+    opacity var(--v-motion-hover) var(--v-ease-out);
 
   &--fixed {
     position: fixed;
@@ -30,8 +30,8 @@
   }
 
   &--bordered {
+    // Barra encaixada: a borda já separa do conteúdo; sombra fica só para o que flutua.
     border-top: var(--v-border-width) solid var(--v-color-border);
-    box-shadow: var(--v-shadow-sm);
   }
 
   &--sm {

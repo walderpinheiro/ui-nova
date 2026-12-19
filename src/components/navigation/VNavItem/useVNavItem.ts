@@ -33,7 +33,10 @@ export function useVNavItem(props: VNavItemProps, emit: EmitFn) {
     'aria-controls': props.expandable ? props.ariaControls : undefined,
     'aria-disabled': config.value.disabled || undefined,
     'aria-busy': config.value.loading || undefined,
-    'aria-label': props.ariaLabel ?? (config.value.label || undefined),
+    // Com o rótulo visível o nome acessível vem do conteúdo (rótulo + badge + tag);
+    // forçar aria-label = label escondia a contagem do leitor de tela. Só recolhido,
+    // sem texto na tela, o label vira aria-label.
+    'aria-label': props.ariaLabel ?? (config.value.collapsed ? config.value.label || undefined : undefined),
     disabled: !config.value.isLink && config.value.disabled ? true : undefined,
     tabindex: config.value.disabled ? -1 : undefined,
     'data-test-id': config.value.testId,

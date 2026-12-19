@@ -196,3 +196,22 @@ describe('VBadge count and motion (T1.2)', () => {
     expect(animated.classes()).toContain('v-badge--enter')
   })
 })
+
+describe('VBadge sem texto de reserva', () => {
+  it('só contador: mostra o número, sem a palavra de reserva', () => {
+    const wrapper = mount(VBadge, { props: { variant: 'neutral', count: 2 } })
+    expect(wrapper.find('[data-test-id="badge-label"]').exists()).toBe(false)
+    expect(wrapper.text()).toBe('2')
+  })
+
+  it('só ícone: mostra o ícone, sem a palavra de reserva', () => {
+    const wrapper = mount(VBadge, { props: { variant: 'primary' }, slots: { icon: '<i data-test-id="ico" />' } })
+    expect(wrapper.find('[data-test-id="badge-label"]').exists()).toBe(false)
+    expect(wrapper.text()).toBe('')
+  })
+
+  it('com texto no slot, o rótulo continua', () => {
+    const wrapper = mount(VBadge, { props: { count: 3 }, slots: { default: 'Novas' } })
+    expect(wrapper.get('[data-test-id="badge-label"]').text()).toBe('Novas')
+  })
+})

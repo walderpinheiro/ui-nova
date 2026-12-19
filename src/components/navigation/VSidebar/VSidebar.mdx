@@ -22,6 +22,9 @@ Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variaç�
 
 ## Variations
 <Stories />
+## Eixo dos ícones e conectores
+Marca, ícones dos itens e avatar ficam centrados na mesma vertical, e o trilho recolhido mede 2x esse eixo (`--v-sidebar-width-rail`, 56px no `md`; `sm` e `lg` calculam pelo próprio tamanho). Por isso o ícone não anda ao recolher ou expandir. A largura anima em `--v-sidebar-motion-collapse` com `--v-ease-out`, e ao expandir os textos entram por opacidade. No trilho, um item com `badge` mostra um ponto no canto do ícone. Itens com `children` ganham um conector fino com canto arredondado; a cor vem de `--v-sidebar-guide` (use `transparent` para esconder a linha). No primeiro nível o ícone pode ser deduzido do `value` do item; filho de submenu só mostra ícone quando declara `icon`. Numa lista em que só alguns irmãos têm ícone, os que não têm reservam a coluna do ícone e os rótulos ficam alinhados.
+
 ## Icons rail
 Na variante `icons` o rail é plano: itens 40×40 com raio 12, sem borda nem fundo, e o ativo em tom suave do primário. Tokens: `--v-sidebar-icons-item-size`, `--v-sidebar-icons-item-radius`, `--v-sidebar-icons-gap`, `--v-sidebar-icons-active-bg`, `--v-sidebar-icons-active-fg`. Cada item expõe `title` e `aria-label` com seu label (tooltip). A animação de entrada da "ilha" só roda ao reexpandir a partir de colapsado (nunca na montagem) e é desligada com `prefers-reduced-motion`. Use `:show-collapse-toggle="false"` (padrão `true`) para esconder o botão de colapso.
 <Canvas of={VSidebarStories.IconsNoToggle} />

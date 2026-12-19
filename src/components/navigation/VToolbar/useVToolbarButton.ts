@@ -1,4 +1,4 @@
-import { computed, ref } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import type { VToolbarButtonProps, VToolbarMenuItem } from './VToolbar.types'
 import { mountVToolbarButton } from './mountVToolbarButton'
 
@@ -12,6 +12,11 @@ export function useVToolbarButton(
 ) {
   const config = computed(() => mountVToolbarButton(props))
   const menuOpen = ref(false)
+  const wrapRef = ref<HTMLElement | null>(null)
+
+  const bindWrapRef = (el: unknown) => {
+    wrapRef.value = el as HTMLElement | null
+  }
 
   const testId = computed(() =>
     config.value.variant === 'primary'
@@ -82,5 +87,42 @@ export function useVToolbarButton(
     }
   }
 
-  return { config, rootAttrs, menuOpen, onClick, onMenuSelect, onKeydown, closeMenu }
+  // Escape com o foco dentro do menu: fecha e devolve o foco ao gatilho
+  // (antes só o Escape no próprio gatilho fechava).
+  const onMenuKeydown = (event: KeyboardEvent) => {
+    if (event.key !== 'Escape' || !menuOpen.value) return
+    event.preventDefault()
+    event.stopPropagation()
+    closeMenu()
+    wrapRef.value?.querySelector<HTMLElement>('.v-toolbar__button')?.focus()
+  }
+
+  // Clique fora fecha o menu (antes ele ficava aberto até clicar de novo no gatilho).
+  const onDocumentPointerDown = (event: Event) => {
+    if (wrapRef.value?.contains(event.target as Node)) return
+    closeMenu()
+  }
+
+  watch(menuOpen, (open) => {
+    if (typeof document === 'undefined') return
+    if (open) document.addEventListener('pointerdown', onDocumentPointerDown, true)
+    else document.removeEventListener('pointerdown', onDocumentPointerDown, true)
+  })
+
+  onBeforeUnmount(() => {
+    if (typeof document === 'undefined') return
+    document.removeEventListener('pointerdown', onDocumentPointerDown, true)
+  })
+
+  return {
+    config,
+    rootAttrs,
+    menuOpen,
+    bindWrapRef,
+    onClick,
+    onMenuSelect,
+    onKeydown,
+    onMenuKeydown,
+    closeMenu,
+  }
 }

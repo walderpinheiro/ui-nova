@@ -99,7 +99,7 @@
   &__chevron {
     margin-left: auto;
     color: var(--v-color-text-muted);
-    transition: transform var(--v-motion-fast) var(--v-ease-out);
+    transition: transform var(--v-motion-normal) var(--v-ease-out);
   }
 
   &__group--collapsed &__chevron {
@@ -108,6 +108,11 @@
 
   &__row {
     height: var(--v-grouped-row-height);
+
+    // Realce de linha: resposta quase imediata, sem rastro ao varrer a lista com o mouse.
+    > td {
+      transition: background-color var(--v-motion-fast) var(--v-ease-out);
+    }
 
     &:hover > td {
       background: var(--v-color-surface-muted);
@@ -122,7 +127,6 @@
   &__cell {
     padding: 0 var(--v-grouped-pad-x);
     white-space: nowrap;
-    animation: v-grouped-table-cell-in var(--v-motion-normal) var(--v-ease-out);
 
     &:first-child {
       border-radius: var(--v-radius-sm) 0 0 var(--v-radius-sm);
@@ -131,6 +135,12 @@
     &:last-child {
       border-radius: 0 var(--v-radius-sm) var(--v-radius-sm) 0;
     }
+  }
+
+  // Abrir um grupo: as linhas descem juntas do cabeçalho. Só para grupo aberto por ação;
+  // no primeiro paint a tabela aparece parada.
+  &__row--enter &__cell {
+    animation: v-grouped-table-row-in var(--v-motion-enter) var(--v-ease-out) backwards;
   }
 
   &__cell--end {
@@ -169,10 +179,18 @@
   }
 }
 
+@keyframes v-grouped-table-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(calc(var(--v-overlay-offset) * -1));
+  }
+}
+
+// Coluna que volta a caber (ou vira valor inline): entra pela lateral.
 @keyframes v-grouped-table-cell-in {
   from {
     opacity: 0;
-    transform: translateX(-4px);
+    transform: translateX(calc(var(--v-overlay-offset) * -1));
   }
 
   to {
@@ -183,6 +201,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .v-grouped-table__cell,
+  .v-grouped-table__row > td,
   .v-grouped-table__inline,
   .v-grouped-table__chevron {
     animation: none;

@@ -40,4 +40,18 @@ describe('VBarChart', () => {
     expect(wrapper.find('button').exists()).toBe(false)
     expect(wrapper.get('[data-test-id="v-bar-chart"]').attributes('aria-label')).toContain('Sep: $84.6K')
   })
+
+  it('draws the threshold line and marks only the flagged bar', () => {
+    const wrapper = mount(VBarChart, {
+      props: { data: [...data, { label: 'Oct', value: 100, tone: 'danger' as const }], threshold: 50, thresholdLabel: 'Meta 50' },
+    })
+    expect(wrapper.get('[data-test-id="v-bar-chart-threshold"]').text()).toBe('Meta 50')
+    expect(wrapper.attributes('style')).toContain('--v-bar-chart-threshold: 0.5')
+    expect(wrapper.findAll('.v-bar-chart__column--danger')).toHaveLength(1)
+  })
+
+  it('omits the threshold line when the value is outside the scale', () => {
+    expect(mountVBarChart({ data, threshold: 500 }).threshold).toBeNull()
+    expect(mount(VBarChart, { props: { data } }).find('[data-test-id="v-bar-chart-threshold"]').exists()).toBe(false)
+  })
 })

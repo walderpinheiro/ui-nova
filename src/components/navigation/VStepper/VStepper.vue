@@ -1,17 +1,19 @@
 <script setup lang="ts">
-import './VStepper.scss'
 import { VButton } from '../../form/VButton'
 import { VIcon } from '../../primitives/VIcon'
 import { VSpinner } from '../../feedback/VSpinner'
 import { STEPPER_CHECK_ICON } from './mountVStepper'
 import { useVStepper } from './useVStepper'
 import type { VStepperEmits, VStepperProps } from './VStepper.types'
+import './VStepper.scss'
 
 const props = withDefaults(defineProps<VStepperProps>(), {
   size: 'md',
   variant: 'default',
   disabled: false,
   loading: false,
+  running: false,
+  progress: undefined,
 })
 
 const emit = defineEmits<VStepperEmits>()
@@ -54,6 +56,15 @@ const vm = useVStepper(props, emit)
               :icon="STEPPER_CHECK_ICON"
               size="sm"
             />
+            <VSpinner
+              v-else-if="step.state === 'current' && vm.config.value.running"
+              class="v-stepper__running"
+              data-test-id="v-stepper-running"
+              size="xs"
+              variant="circular"
+              inherit-color
+              label=""
+            />
             <span v-else class="v-stepper__index">{{ index + 1 }}</span>
           </VButton>
 
@@ -66,6 +77,7 @@ const vm = useVStepper(props, emit)
             >
               {{ step.description }}
             </span>
+            <span v-if="step.meta" class="v-stepper__meta" data-test-id="v-stepper-meta">{{ step.meta }}</span>
           </div>
         </div>
 

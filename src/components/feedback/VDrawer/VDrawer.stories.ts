@@ -33,7 +33,7 @@ const drawerStory = (args: Partial<Story['args']> = {}): Story => ({
     template: `
       <VButton data-test-id="drawer-trigger-open" @click="isOpen = true">Open drawer</VButton>
       <VDrawer v-bind="args" v-model="isOpen">
-        <p>A modern marketing website for Acme Inc.</p>
+        <p>Marketing site for the spring launch. Last deployed on March 4.</p>
         <template #footer>
           <VButton variant="ghost" data-test-id="drawer-action-cancel" @click="isOpen = false">Cancel</VButton>
           <VButton data-test-id="drawer-action-save" @click="isOpen = false">Save</VButton>

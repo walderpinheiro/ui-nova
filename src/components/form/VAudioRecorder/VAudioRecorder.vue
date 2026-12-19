@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import './VAudioRecorder.scss'
 import binIcon from '@iconify-icons/keyline-icons/bin'
 import playIcon from '@iconify-icons/keyline-icons/play-fill'
 import pauseIcon from '@iconify-icons/keyline-icons/pause'
@@ -11,6 +10,7 @@ import { VIcon } from '../../primitives/VIcon'
 import VButton from '../VButton/VButton.vue'
 import { mountVAudioRecorder } from './mountVAudioRecorder'
 import type { VAudioRecorderEmits, VAudioRecorderProps } from './VAudioRecorder.types'
+import './VAudioRecorder.scss'
 
 const props = withDefaults(defineProps<VAudioRecorderProps>(), {
   state: 'ready',

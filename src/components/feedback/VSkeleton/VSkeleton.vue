@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import './VSkeleton.scss'
 import { useVSkeleton } from './useVSkeleton'
 import type { VSkeletonProps } from './VSkeleton.types'
+import './VSkeleton.scss'
 
 const props = withDefaults(defineProps<VSkeletonProps>(), {
   variant: 'text',

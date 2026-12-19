@@ -21,9 +21,9 @@ const planOptions = [
 ]
 
 const cardOptions = [
-  { value: 'free', label: 'Free', description: 'For getting started' },
-  { value: 'pro', label: 'Pro', description: 'More features' },
-  { value: 'business', label: 'Business', description: 'Advanced controls' },
+  { value: 'free', label: 'Free', description: '3 projects, 1 seat' },
+  { value: 'pro', label: 'Pro', description: 'Unlimited projects, 5 seats' },
+  { value: 'business', label: 'Business', description: 'SSO and audit log' },
 ]
 
 const meta = {

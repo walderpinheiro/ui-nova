@@ -38,6 +38,8 @@ export function mountVBadge(props: VBadgeProps) {
     showDot: Boolean(props.dot || variant === 'dot'),
     iconData,
     fallbackLabel: variant === 'count' ? 'Count' : variant === 'dot' || props.dot ? 'Online' : 'Badge',
+    /** Reserva genérica ("Badge"): só é desenhada quando o badge não tem ícone nem contador. */
+    genericFallback: !(variant === 'count' || variant === 'dot' || props.dot),
     live: Boolean(props.live || props.count !== undefined || props.dot || variant === 'count' || variant === 'dot'),
     testId: props.dataTestId ?? 'badge',
   } as const

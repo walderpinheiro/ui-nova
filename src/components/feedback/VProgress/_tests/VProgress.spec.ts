@@ -88,4 +88,17 @@ describe('VProgress', () => {
     const wrapper = mount(VProgress, { props: { dataTestId: 'progress-upload' } })
     expect(wrapper.find('[data-test-id="progress-upload"]').exists()).toBe(true)
   })
+
+  it('renders blocks and lights the ones the value reaches', () => {
+    const wrapper = mount(VProgress, { props: { segments: 7, value: (5 / 7) * 100 } })
+    expect(wrapper.findAll('[data-test-id="progress-segment"]')).toHaveLength(7)
+    expect(wrapper.findAll('.v-progress__segment.is-on')).toHaveLength(5)
+    expect(wrapper.get('[data-test-id="progress-track"]').attributes('role')).toBe('progressbar')
+  })
+
+  it('keeps the continuous bar without segments or while indeterminate', () => {
+    expect(mount(VProgress, { props: { value: 40 } }).find('[data-test-id="progress-segment"]').exists()).toBe(false)
+    const busy = mount(VProgress, { props: { segments: 5, state: 'indeterminate' } })
+    expect(busy.find('[data-test-id="progress-segment"]').exists()).toBe(false)
+  })
 })

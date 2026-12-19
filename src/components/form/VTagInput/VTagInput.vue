@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import './VTagInput.scss'
 import { VIcon } from '../../primitives/VIcon'
 import { VTag } from '../../primitives/VTag'
 import { VButton } from '../VButton'
 import { useVTagInput } from './useVTagInput'
 import type { VTagInputProps } from './VTagInput.types'
+import './VTagInput.scss'
 
 const props = withDefaults(defineProps<VTagInputProps>(), {
   modelValue: () => [],
@@ -41,7 +41,8 @@ const {
   tags,
   open,
   highlightedIndex,
-  leavingTags,
+  leavingIndexes,
+  tagEntries,
   liveMessage,
   liveId,
   listboxId,
@@ -74,33 +75,37 @@ const {
       :ref="(el) => { anchorRef = el as HTMLElement | null }"
       class="v-tag-input__inner"
     >
-      <VTag
-        v-for="tag in tags"
-        :key="tag"
-        variant="soft"
-        :removable="config.closable && !config.readonly"
-        :size="config.tagSize"
-        :disabled="config.disabled"
-        :leaving="leavingTags.includes(tag)"
-        dataTestId="v-tag"
-        removeTestId="v-tag-remove"
-        :removeLabel="`Remove ${tag}`"
-        :data-test-tag="tagTestId(tag)"
-        @remove="removeTag(tag)"
-      >
-        {{ tag }}
-      </VTag>
+      <!-- Sem wrapper (fragment): tag nova entra, e as vizinhas e o campo deslizam para o novo lugar (-move). -->
+      <TransitionGroup name="v-tag-input__tag">
+        <VTag
+          v-for="entry in tagEntries"
+          :key="entry.key"
+          variant="soft"
+          :removable="config.closable && !config.readonly"
+          :size="config.tagSize"
+          :disabled="config.disabled"
+          :leaving="leavingIndexes.includes(entry.index)"
+          dataTestId="v-tag"
+          removeTestId="v-tag-remove"
+          :removeLabel="`Remove ${entry.tag}`"
+          :data-test-tag="tagTestId(entry.tag)"
+          @remove="removeTag(entry.tag, entry.index)"
+        >
+          {{ entry.tag }}
+        </VTag>
 
-      <input
-        v-if="!config.readonly"
-        :ref="(el) => { inputRef = el as HTMLInputElement | null }"
-        v-bind="inputAttrs"
-        @input="onInput"
-        @focus="onFocus"
-        @blur="onBlur"
-        @keydown="onKeydown"
-        @paste="onPaste"
-      />
+        <input
+          v-if="!config.readonly"
+          key="__field"
+          :ref="(el) => { inputRef = el as HTMLInputElement | null }"
+          v-bind="inputAttrs"
+          @input="onInput"
+          @focus="onFocus"
+          @blur="onBlur"
+          @keydown="onKeydown"
+          @paste="onPaste"
+        />
+      </TransitionGroup>
     </div>
 
     <!-- Painel teleportado para o body e ancorado ao campo (useAnchoredOverlay), como o VSelect. -->

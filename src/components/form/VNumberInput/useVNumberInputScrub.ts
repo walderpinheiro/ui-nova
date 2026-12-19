@@ -19,6 +19,8 @@ export function useVNumberInputScrub(
 
   const onScrubPointerDown = (event: PointerEvent) => {
     if (!isScrub.value || event.button !== 0) return
+    // O stepper tem gesto próprio (segurar para repetir): capturar o ponteiro aqui engoliria o pointerup dele.
+    if ((event.target as HTMLElement | null)?.closest?.('.v-number-input__stepper')) return
     const target = (event.currentTarget as HTMLElement).closest('.v-number-input__control') as HTMLElement
     if (!target) return
     startX = event.clientX

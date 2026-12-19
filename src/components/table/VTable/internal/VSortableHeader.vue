@@ -30,7 +30,9 @@ const vm = useVSortableHeader(props, emit)
     </span>
     <span class="v-table__sortable-header-label" data-test-id="table-header-sort-label">{{ label }}</span>
     <span class="v-table__sortable-header-indicator" data-test-id="table-header-sort-indicator" aria-hidden="true">
-      <VIcon :icon="vm.config.value.indicatorIcon" size="sm" />
+      <Transition name="v-table-sort-indicator">
+        <VIcon :key="vm.config.value.direction ?? 'none'" :icon="vm.config.value.indicatorIcon" size="sm" />
+      </Transition>
     </span>
     <span
       v-if="vm.config.value.showPriority"

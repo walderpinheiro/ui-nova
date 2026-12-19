@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import './VKbd.scss'
 import { computed } from 'vue'
 import { mountVKbd } from './mountVKbd'
 import type { VKbdProps } from './VKbd.types'
+import './VKbd.scss'
 
 const props = withDefaults(defineProps<VKbdProps>(), {
   keys: undefined,

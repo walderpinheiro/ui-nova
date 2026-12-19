@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
+import { computed, onBeforeUnmount, ref } from 'vue'
 import receiptIcon from '@iconify-icons/keyline-icons/receipt'
 import VTimeline from './VTimeline.vue'
 import VButton from '../../form/VButton/VButton.vue'
@@ -83,4 +84,72 @@ export const WithExtraSlot: Story = {
 export const Small: Story = {
   parameters: { docs: { description: { story: 'Variação **Compacta**. Props: `size="sm"`.' } } },
   args: { size: 'sm' },
+}
+
+const DEPLOY = [
+  { id: 'build', title: 'Build', log: 'compilando 214 módulos', seconds: 2.4 },
+  { id: 'test', title: 'Testes', log: '1151 testes passando', seconds: 1.8 },
+  { id: 'upload', title: 'Upload', log: 'copiando para a borda', seconds: 1.1 },
+  { id: 'live', title: 'Publicar', log: 'trocando o tráfego', seconds: 0.9 },
+]
+
+export const Deploy: Story = {
+  name: 'Deploy em andamento',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Processo em execução: indicador girando no passo atual, linha que enche até o próximo passo e registro em mono. Props: `running`, `progress`, `mono`.',
+      },
+    },
+  },
+  render: () => ({
+    components: { VTimeline, VButton },
+    setup() {
+      // `elapsed` conta em passos: a parte inteira é o passo atual, a fração é o avanço dele.
+      const elapsed = ref(0)
+      const active = ref(false)
+      let timer: ReturnType<typeof setInterval> | undefined
+      const stop = () => {
+        if (timer) clearInterval(timer)
+        timer = undefined
+        active.value = false
+      }
+      const start = () => {
+        stop()
+        elapsed.value = 0
+        active.value = true
+        timer = setInterval(() => {
+          elapsed.value = Math.min(DEPLOY.length, elapsed.value + 0.125)
+          if (elapsed.value >= DEPLOY.length) stop()
+        }, 300)
+      }
+      onBeforeUnmount(stop)
+      const done = computed(() => elapsed.value >= DEPLOY.length)
+      const index = computed(() => Math.min(DEPLOY.length - 1, Math.floor(elapsed.value)))
+      const items = computed(() =>
+        DEPLOY.map((step, i) => {
+          const finished = done.value || i < index.value
+          const current = !finished && i === index.value && (active.value || elapsed.value > 0)
+          return {
+            id: step.id,
+            title: step.title,
+            description: finished || current ? step.log : undefined,
+            time: finished ? `${step.seconds.toFixed(1)}s` : undefined,
+            state: finished ? ('complete' as const) : current ? ('current' as const) : ('upcoming' as const),
+          }
+        }),
+      )
+      const status = computed(() => (done.value ? 'No ar' : active.value ? 'Publicando' : elapsed.value > 0 ? 'Cancelado' : 'Pronto para publicar'))
+      return { items, active, done, start, stop, status, progress: computed(() => elapsed.value - index.value) }
+    },
+    template: `<div style="display:grid;gap:var(--v-space-4);padding:var(--v-space-4);border:1px solid var(--v-color-border);border-radius:var(--v-radius-lg);background:var(--v-color-surface);">
+      <VTimeline :items="items" :running="active" :progress="active ? progress : undefined" mono aria-label="Etapas do deploy" />
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:var(--v-space-3);">
+        <p style="margin:0;font:var(--v-font-size-text-small)/1.4 var(--v-font-family-sans);color:var(--v-color-text-muted);" role="status">{{ status }}</p>
+        <VButton v-if="active" variant="outline" size="sm" @click="stop">Cancelar</VButton>
+        <VButton v-else size="sm" @click="start">{{ done ? 'Publicar de novo' : 'Publicar' }}</VButton>
+      </div>
+    </div>`,
+  }),
 }

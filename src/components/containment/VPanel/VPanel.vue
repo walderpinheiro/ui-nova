@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import './VPanel.scss'
 import { VIcon } from '../../primitives/VIcon'
 import { useVPanel } from './useVPanel'
 import type { VPanelProps } from './VPanel.types'
+import './VPanel.scss'
 
 const props = withDefaults(defineProps<VPanelProps>(), {
   open: undefined,

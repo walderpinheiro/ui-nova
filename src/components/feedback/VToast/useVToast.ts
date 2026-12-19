@@ -118,8 +118,9 @@ export function useVToast(props: VToastProps, emit: VToastEmitFn) {
         'v-toast--expressive': props.motion === 'expressive',
       },
     ],
-    role: 'status',
-    'aria-live': 'polite',
+    // Erro interrompe (alert/assertive); os demais avisos esperam a vez (status/polite).
+    role: config.value.variant === 'error' ? 'alert' : 'status',
+    'aria-live': config.value.variant === 'error' ? 'assertive' : 'polite',
     'aria-atomic': true,
     'aria-busy': config.value.loading ? true : undefined,
     'aria-disabled': config.value.disabled ? true : undefined,

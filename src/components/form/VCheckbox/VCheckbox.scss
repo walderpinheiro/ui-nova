@@ -8,8 +8,6 @@
 
 .v-checkbox {
   --v-checkbox-size: var(--v-checkbox-size-md);
-  --v-checkbox-focus-ring: 0 0 0 3px color-mix(in srgb, var(--v-color-primary) 25%, transparent);
-
   display: inline-flex;
   align-items: flex-start;
   gap: var(--v-checkbox-gap);
@@ -60,25 +58,34 @@
     height: var(--v-checkbox-size);
     margin-top: var(--v-checkbox-align-offset);
     border: var(--v-checkbox-border-width) solid var(--v-color-border-strong);
-    border-radius: var(--v-radius-sm, 4px);
+    // Raio proporcional ao tamanho: com 8px fixos a caixa sm (16px) virava um círculo e se confundia com radio.
+    border-radius: calc(var(--v-checkbox-size) * 0.35);
     background: var(--v-color-surface);
     color: var(--v-color-on-primary);
     transition:
-      background var(--v-motion-fast) var(--v-ease-out),
-      border-color var(--v-motion-fast) var(--v-ease-out),
-      box-shadow var(--v-motion-fast) var(--v-ease-out);
+      background-color var(--v-motion-hover) var(--v-ease-out),
+      border-color var(--v-motion-hover) var(--v-ease-out),
+      scale var(--v-motion-hover) var(--v-ease-out);
   }
 
+  // Hover neutro: a cor da marca fica só no estado marcado.
   &:hover:not(&--disabled) &__box {
-    background: color-mix(in srgb, var(--v-color-primary) 8%, var(--v-color-surface));
+    border-color: var(--v-color-neutral-500);
+    background: var(--v-color-neutral-100);
   }
 
+  // Press: a caixa afunda um pouco e responde mais rápido que o hover.
   &:active:not(&--disabled) &__box {
-    background: color-mix(in srgb, var(--v-color-primary) 16%, var(--v-color-surface));
+    background: var(--v-color-neutral-200);
+    // `scale` (propriedade própria) soma com o transform inline da mola no modo expressivo.
+    scale: var(--v-state-press-scale-spring);
+    transition-duration: var(--v-motion-press);
   }
 
+  // Foco: anel único (outline), visível também em forced-colors; segue o raio da caixa.
   &__input:focus-visible+&__box {
-    box-shadow: var(--v-checkbox-focus-ring);
+    outline: var(--v-focus-ring-width, 2px) solid var(--v-color-focus);
+    outline-offset: var(--v-focus-ring-offset, 2px);
   }
 
   &--checked &__box,
@@ -87,12 +94,24 @@
     border-color: transparent;
   }
 
+  // O hover genérico acima é mais específico: sem esta regra a caixa marcada clareava e o check branco sumia.
+  &--checked:hover:not(&--disabled):not(&--expressive) &__box,
+  &--indeterminate:hover:not(&--disabled):not(&--expressive) &__box,
+  &--checked:active:not(&--disabled):not(&--expressive) &__box,
+  &--indeterminate:active:not(&--disabled):not(&--expressive) &__box {
+    background: var(--v-color-primary-hover);
+    border-color: transparent;
+  }
+
   &--error &__box {
     border-color: var(--v-color-error-base);
   }
 
-  &--error &--checked &__box,
-  &--error &--indeterminate &__box {
+  // As classes de estado ficam no mesmo <label>: o seletor é composto, não descendente.
+  &--error#{&}--checked &__box,
+  &--error#{&}--indeterminate &__box,
+  &--error#{&}--checked:hover:not(&--disabled) &__box,
+  &--error#{&}--indeterminate:hover:not(&--disabled) &__box {
     background: var(--v-color-error-base);
     border-color: transparent;
   }
@@ -101,18 +120,10 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    opacity: 0;
-    transform: scale(0.5);
-    transition:
-      opacity var(--v-motion-fast) var(--v-ease-out),
-      transform var(--v-motion-fast) var(--v-ease-out);
     line-height: 0;
-  }
-
-  &--checked &__icon,
-  &--indeterminate &__icon {
-    opacity: 1;
-    transform: scale(1);
+    // O ícone só é montado quando marcado (v-if), então a entrada é um keyframe:
+    // uma transição de opacity 0→1 nunca rodaria. Nada nasce do zero: entra de 0.85.
+    animation: v-checkbox-check-in var(--v-motion-hover) var(--v-ease-out) both;
   }
 
   &__content {
@@ -135,17 +146,19 @@
     position: relative;
     overflow: hidden;
     background: var(--v-color-surface);
-    transition: border-color var(--v-motion-fast) var(--v-ease-out);
+    transition: border-color var(--v-motion-hover) var(--v-ease-out);
   }
 
-  &--expressive &--checked &__box,
-  &--expressive &--indeterminate &__box {
+  &--expressive#{&}--checked &__box,
+  &--expressive#{&}--indeterminate &__box,
+  &--expressive#{&}--checked:hover:not(&--disabled) &__box {
     background: var(--v-color-surface);
     border-color: var(--v-color-primary);
   }
 
-  // Indeterminate has no spring fill; keep the solid primary box visible in expressive mode.
-  &--expressive#{&}--indeterminate &__box {
+  // Indeterminate has no spring fill; keep the solid primary box visible in expressive mode (hover included).
+  &--expressive#{&}--indeterminate &__box,
+  &--expressive#{&}--indeterminate:hover:not(&--disabled) &__box {
     background: var(--v-color-primary);
     border-color: transparent;
   }
@@ -248,6 +261,7 @@
 
   &__error {
     color: var(--v-color-error-strong);
+    @include field-message-enter;
   }
 
   &__helper-icon,
@@ -258,10 +272,27 @@
   }
 }
 
+@include field-message-keyframes;
+
+@keyframes v-checkbox-check-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
 
-  .v-checkbox__box,
-  .v-checkbox__icon {
+  .v-checkbox__box {
     transition: none;
+  }
+
+  .v-checkbox__icon,
+  .v-checkbox__error {
+    animation: none;
   }
 }

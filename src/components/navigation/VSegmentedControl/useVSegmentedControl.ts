@@ -12,13 +12,16 @@ export function useVSegmentedControl(
   const trackRef = ref<HTMLElement | null>(null)
   const segmentRefs = ref<HTMLElement[]>([])
   const indicator = ref({ width: 0, height: 0, x: 0 })
+  // Liga a transição do indicador só depois da 1ª medição pintada (montagem não anima).
+  const ready = ref(false)
   const isExpressive = computed(() => props.motion === 'expressive')
   const targetX = ref(0)
   const targetWidth = ref(0)
   const targetHeight = ref(0)
-  const springX = useSpringValue(targetX, { stiffness: 320, damping: 24 })
-  const springWidth = useSpringValue(targetWidth, { stiffness: 280, damping: 22 })
-  const springHeight = useSpringValue(targetHeight, { stiffness: 280, damping: 22 })
+  // Amortecimento perto do crítico: o indicador chega sem quicar de forma visível.
+  const springX = useSpringValue(targetX, { stiffness: 320, damping: 32 })
+  const springWidth = useSpringValue(targetWidth, { stiffness: 280, damping: 30 })
+  const springHeight = useSpringValue(targetHeight, { stiffness: 280, damping: 30 })
 
   watch(
     () => props.modelValue,
@@ -35,9 +38,11 @@ export function useVSegmentedControl(
       `v-segmented-control--${config.value.size}`,
       `v-segmented-control--${config.value.variant}`,
       {
+        'v-segmented-control--tone-neutral': props.tone === 'neutral',
         'v-segmented-control--disabled': config.value.disabled,
         'v-segmented-control--expressive': isExpressive.value,
         'v-segmented-control--full-width': props.fullWidth,
+        'v-segmented-control--ready': ready.value,
       },
     ],
     role: 'radiogroup',
@@ -55,7 +60,7 @@ export function useVSegmentedControl(
     const x = isExpressive.value ? springX.value.value : indicator.value.x
     const width = isExpressive.value ? springWidth.value.value : indicator.value.width
     const height = isExpressive.value ? springHeight.value.value : indicator.value.height
-    const scaleX = isExpressive.value ? 1 + Math.min(Math.abs(springX.value.value - indicator.value.x) * 0.002, 0.08) : 1
+    const scaleX = isExpressive.value ? 1 + Math.min(Math.abs(springX.value.value - indicator.value.x) * 0.002, 0.04) : 1
     return {
       width: `${width}px`,
       height: `${height}px`,
@@ -84,6 +89,13 @@ export function useVSegmentedControl(
         targetX.value = next.x
         targetWidth.value = next.width
         targetHeight.value = next.height
+      }
+      if (!ready.value && next.width && typeof requestAnimationFrame !== 'undefined') {
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            ready.value = true
+          })
+        })
       }
     })
   }

@@ -61,7 +61,8 @@ export function useVAgentChip(props: VAgentChipProps, emit: VAgentChipEmit) {
       },
     ],
     role: 'status' as const,
-    'aria-live': isPending.value ? ('polite' as const) : undefined,
+    // Fixo: região viva que liga e desliga perde o anúncio do desfecho (pending → done).
+    'aria-live': 'polite' as const,
     'aria-busy': isPending.value || undefined,
     'aria-label': props.ariaLabel ?? `${config.value.label}, ${config.value.status}`,
     'data-test-id': 'v-agent-chip',

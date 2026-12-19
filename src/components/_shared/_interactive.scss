@@ -10,13 +10,70 @@
   }
 }
 
+// Hover e cor respondem em --v-motion-hover (150ms, ease-out); o press encurta para --v-motion-press (100ms).
 @mixin v-interactive-transition($props...) {
   transition-property: background-color, color, border-color, box-shadow, transform, opacity;
-  transition-duration: var(--v-motion-fast);
-  transition-timing-function: var(--v-ease-standard, ease);
+  transition-duration: var(--v-motion-hover, var(--v-motion-fast));
+  transition-timing-function: var(--v-ease-out, ease-out);
 
   &:active {
     transition-duration: var(--v-motion-press);
+  }
+}
+
+// Mover o que já está na tela (indicador, thumb, largura, reordenação): --v-motion-layout + ease-in-out.
+@mixin v-layout-transition($props...) {
+  @if length($props) == 0 {
+    transition-property: transform;
+  } @else {
+    transition-property: $props;
+  }
+  transition-duration: var(--v-motion-layout, var(--v-motion-normal));
+  transition-timing-function: var(--v-ease-in-out, ease-in-out);
+}
+
+// Entrada/saída para <Transition name="..."> de superfícies que aparecem (painel, banner, item):
+// entra em ease-out subindo alguns px e crescendo de .98; sai mais rápido, em ease-in.
+// Em reduced-motion os tokens zeram (duração 0, offset 0, escala 1) e sobra só a troca de opacidade.
+@mixin v-enter-exit($name, $y: var(--v-overlay-offset, 4px), $scale: var(--v-overlay-scale-from, 0.98)) {
+  .#{$name}-enter-active {
+    transition:
+      opacity var(--v-motion-enter, var(--v-motion-normal)) var(--v-ease-out, ease-out),
+      transform var(--v-motion-enter, var(--v-motion-normal)) var(--v-ease-out, ease-out);
+  }
+  .#{$name}-leave-active {
+    transition:
+      opacity var(--v-motion-exit, var(--v-motion-fast)) var(--v-ease-in, ease-in),
+      transform var(--v-motion-exit, var(--v-motion-fast)) var(--v-ease-in, ease-in);
+  }
+  .#{$name}-enter-from,
+  .#{$name}-leave-to {
+    opacity: 0;
+    transform: translateY(#{$y}) scale(#{$scale});
+  }
+}
+
+// Só opacidade (backdrops, trocas de conteúdo no mesmo lugar).
+@mixin v-fade($name) {
+  .#{$name}-enter-active {
+    transition: opacity var(--v-motion-enter, var(--v-motion-normal)) var(--v-ease-out, ease-out);
+  }
+  .#{$name}-leave-active {
+    transition: opacity var(--v-motion-exit, var(--v-motion-fast)) var(--v-ease-in, ease-in);
+  }
+  .#{$name}-enter-from,
+  .#{$name}-leave-to {
+    opacity: 0;
+  }
+}
+
+// Itens de <TransitionGroup name="...">: entram/saem como v-enter-exit e os vizinhos
+// deslizam para o lugar novo (classe -move) em vez de pular.
+@mixin v-list-transition($name, $y: var(--v-overlay-offset, 4px), $scale: var(--v-overlay-scale-from, 0.98)) {
+  @include v-enter-exit($name, $y, $scale);
+
+  .#{$name}-move {
+    transition: transform var(--v-motion-layout, var(--v-motion-normal)) var(--v-ease-in-out, ease-in-out);
   }
 }
 

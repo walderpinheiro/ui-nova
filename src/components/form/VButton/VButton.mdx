@@ -39,4 +39,4 @@ Respeitar `prefers-reduced-motion`.
 ## Accessibility
 Semântica nativa `<button>`, foco visível com anel `0 0 0 3px rgba(99,102,241,.3)`, `aria-label` obrigatório em icon buttons, target mínimo 44×44px, teclado Enter/Space conforme padrão nativo.
 ## Anatomy
-Root → optional leading icon → label/slot → optional loading spinner. Focus ring externo. Data-test-ids: `v-button` (root, `data-variant`/`data-size`/`data-state`), `v-button-label`, `v-button-icon`, `v-button-spinner`.
+Root → optional leading icon → label/slot → optional loading spinner. Só o slot `#icon`, sem rótulo, em qualquer variante: o botão não escreve rótulo nenhum e vira um quadrado do lado da altura (`v-button--icon-only`); passe `ariaLabel`. Focus ring externo. Data-test-ids: `v-button` (root, `data-variant`/`data-size`/`data-state`), `v-button-label`, `v-button-icon`, `v-button-spinner`.

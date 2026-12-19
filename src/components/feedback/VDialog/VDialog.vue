@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import './VDialog.scss'
 import { computed, useSlots } from 'vue'
 import { VIcon } from '../../primitives/VIcon'
 import VButton from '../../form/VButton/VButton.vue'
@@ -7,6 +6,7 @@ import VSpinner from '../VSpinner/VSpinner.vue'
 import { V_DIALOG_CLOSE_ICON } from './mountVDialog'
 import { useVDialog } from './useVDialog'
 import type { VDialogEmits, VDialogProps } from './VDialog.types'
+import './VDialog.scss'
 
 const props = withDefaults(defineProps<VDialogProps>(), {
   modelValue: undefined,
@@ -60,9 +60,13 @@ const showBody = computed(() => Boolean(slots.default) || vm.config.value.loadin
 
 <template>
   <Teleport to="body">
+    <!--
+      O Transition envolve a raiz: antes o v-if ficava por fora e fechar nunca animava.
+      A raiz só marca o tempo; o fundo e o painel animam por dentro (ver VDialog.scss).
+    -->
+    <Transition name="v-dialog" appear>
     <div v-if="vm.isOpen.value" v-bind="vm.rootAttrs.value">
       <div v-bind="vm.backdropAttrs.value" @click="vm.onBackdropClick()" />
-      <Transition name="v-dialog-surface" appear>
         <section
           :ref="(element) => vm.setPanelRef(element)"
           v-bind="vm.panelAttrs.value"
@@ -70,6 +74,8 @@ const showBody = computed(() => Boolean(slots.default) || vm.config.value.loadin
           :aria-labelledby="title || $slots.title ? vm.titleId : undefined"
           :aria-describedby="ariaDescribedby || (description || $slots.description ? vm.descriptionId : undefined)"
           @keydown="vm.onPanelKeydown($event)"
+          @animationend="vm.onNudgeEnd($event)"
+          @animationcancel="vm.onNudgeEnd($event)"
         >
           <header v-if="showHeader" class="v-dialog__header" data-test-id="dialog-header">
             <slot name="header">
@@ -163,7 +169,7 @@ const showBody = computed(() => Boolean(slots.default) || vm.config.value.loadin
             </div>
           </footer>
         </section>
-      </Transition>
     </div>
+    </Transition>
   </Teleport>
 </template>

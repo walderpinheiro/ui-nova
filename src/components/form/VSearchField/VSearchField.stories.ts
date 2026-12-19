@@ -14,7 +14,7 @@ const meta = {
   component: VSearchField,
   args: {
     size: 'md',
-    placeholder: 'Search products, docs, or anything...',
+    placeholder: 'Search products and docs',
     clearable: true,
   },
   decorators: [
@@ -29,11 +29,11 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   parameters: {
-    docs: { description: { story: 'Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo. Props: `label="Search"`, `placeholder="Search for anything..."`.' } },
+    docs: { description: { story: 'Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo. Props: `label="Search"`, `placeholder="Search orders, customers, invoices"`.' } },
   },
   args: {
     label: 'Search',
-    placeholder: 'Search for anything...',
+    placeholder: 'Search orders, customers, invoices',
   },
 }
 
@@ -73,7 +73,7 @@ export const WithSuggestions: Story = {
       <VSearchField
         v-model="query"
         label="Search"
-        placeholder="Search products, docs, or anything..."
+        placeholder="Search products and docs"
         :suggestions="suggestions"
       />
     `,
@@ -94,11 +94,11 @@ export const Loading: Story = {
 
 export const Disabled: Story = {
   parameters: {
-    docs: { description: { story: 'Variação **Desabilitado**. Props: `label="Search"`, `placeholder="Search for anything..."`, `disabled=true`.' } },
+    docs: { description: { story: 'Variação **Desabilitado**. Props: `label="Search"`, `placeholder="Search orders, customers, invoices"`, `disabled=true`.' } },
   },
   args: {
     label: 'Search',
-    placeholder: 'Search for anything...',
+    placeholder: 'Search orders, customers, invoices',
     disabled: true,
   },
 }

@@ -15,9 +15,9 @@
   font-size: var(--v-font-size-text-medium);
   line-height: var(--v-line-height-text-medium);
   transition:
-    background var(--v-motion-fast) var(--v-ease-out),
-    box-shadow var(--v-motion-fast) var(--v-ease-out),
-    opacity var(--v-motion-fast) var(--v-ease-out);
+    background var(--v-motion-hover) var(--v-ease-out),
+    box-shadow var(--v-motion-hover) var(--v-ease-out),
+    opacity var(--v-motion-hover) var(--v-ease-out);
 
   &--sm {
     min-height: var(--v-top-bar-height-sm, calc(var(--v-space-8) + var(--v-space-1)));
@@ -66,8 +66,14 @@
   &--app {
     background: var(--v-color-surface);
 
-    .v-top-bar__content {
-      justify-content: center;
+    // Centraliza com margens automáticas (e não justify-content: center): quando o conteúdo
+    // não cabe, as margens zeram e o começo continua alcançável pelo scroll.
+    .v-top-bar__content > :first-child {
+      margin-inline-start: auto;
+    }
+
+    .v-top-bar__content > :last-child {
+      margin-inline-end: auto;
     }
   }
 
@@ -101,12 +107,34 @@
     min-width: 0;
   }
 
+  // Área central: ocupa o que sobra entre a marca e as ações e nunca passa por baixo delas.
+  // O que não cabe é cortado com fade na borda e desliza na horizontal (mesmo padrão do __nav).
+  // padding + margem negativa no bloco dão folga ao anel de foco sem mudar a altura da barra.
   &__content {
     display: inline-flex;
     align-items: center;
     gap: var(--v-space-3);
     flex: 1 1 auto;
     min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    padding-block: var(--v-space-1);
+    margin-block: calc(-1 * var(--v-space-1));
+
+    &::-webkit-scrollbar { display: none; }
+
+    &[data-overflow-end] {
+      mask-image: linear-gradient(to right, #000 calc(100% - var(--v-space-6)), transparent);
+    }
+
+    &[data-overflow-start] {
+      mask-image: linear-gradient(to right, transparent, #000 var(--v-space-6));
+    }
+
+    &[data-overflow-start][data-overflow-end] {
+      mask-image: linear-gradient(to right, transparent, #000 var(--v-space-6), #000 calc(100% - var(--v-space-6)), transparent);
+    }
   }
 
   &__actions {
@@ -161,9 +189,10 @@
     }
 
     &--active {
-      background: var(--v-color-primary-500);
+      // primary-600: mesmo tom e contraste do indicador do segmented e da aba em pílula.
+      background: var(--v-color-primary-600);
       color: var(--v-color-on-primary);
-      font-weight: var(--v-font-weight-semibold);
+      // Peso igual ao das outras pílulas: ativar não alarga o item nem empurra os vizinhos.
     }
 
     &:disabled {
@@ -186,7 +215,8 @@
 
 @media (prefers-reduced-motion: reduce) {
 
-  .v-top-bar {
+  .v-top-bar,
+  .v-top-bar__nav-item {
     transition: none;
   }
 }

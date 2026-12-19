@@ -34,12 +34,14 @@ Uso: texto, fundos, bordas sutis, superfícies.
 
 ### Brand (Primary) 50–900
 
-Escala de 10 passos (50–900). Ancoragem confirmada no pôster (seção 16):
+Escala de 10 passos (50–900). A cor de destaque é tinta escura (escala zinc), não mais o indigo do pôster:
 
-- `primary-500: #6366F1`
-- `primary-600: #4F46E5`
+- `primary-500: #3F3F46`
+- `primary-600: #27272A`
 
-Uso: ações primárias, foco, estados ativos, links.
+No tema escuro a escala inverte: `primary-600: #F4F4F5`, e o texto por cima (`--v-color-on-primary`) passa a `#18181B`.
+Uso: ações primárias, foco, estados ativos, links. Como a tinta não se distingue do texto pela cor, link leva sublinhado.
+Para voltar a uma marca colorida, sobrescreva `--v-color-primary-50…900` e `--v-color-on-primary` (ver `src/templates/_shared/templateThemes.ts`).
 
 ### Semânticas
 
@@ -123,7 +125,7 @@ Bordas consistentes e delicadas:
 | Hover | 1px |
 | Focus | 2px |
 
-Cor base: `--v-color-border: #dbe3f0`. Foco usa cor de foco (`--v-color-focus: #6366f1`) com 2px + anel visível via `:focus-visible`.
+Cor base: `--v-color-border: #dbe3f0`. Foco usa cor de foco (`--v-color-focus`, igual a `primary-500`) com 2px + anel visível via `:focus-visible`.
 
 ## 8. Superfícies (07)
 
@@ -225,7 +227,7 @@ Estrutura `primitive → semantic → component`, conforme o pôster:
 ```json
 {
   "colors": {
-    "primary": { "500": "#6366F1", "600": "#4F46E5" }
+    "primary": { "500": "#3F3F46", "600": "#27272A" }
   },
   "surface": {
     "default": "#FFFFFF",
@@ -293,7 +295,7 @@ Estrutura por componente (skill): `VButton.vue` (SFC enxuto) · `VButton.scss` �
 
 ## 20. Correspondência com `src/tokens/_tokens.scss` (fonte única; emite `:root --v-*` para live editing)
 
-Expansão total: 145 tokens. Paleta base Tailwind v3 documentada no topo de `_tokens.scss` (indigo bate exato nas âncoras 500 `#6366F1` / 600 `#4F46E5`).
+Expansão total: 145 tokens. Paleta base Tailwind v3 documentada no topo de `_tokens.scss` (primária em tinta: 500 `#3F3F46` / 600 `#27272A`).
 
 | Conceito do pôster | Token `--v-*` real | Status |
 |---|---|---|

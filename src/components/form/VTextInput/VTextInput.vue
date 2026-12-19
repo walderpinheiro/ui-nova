@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import './VTextInput.scss'
 import { VIcon } from '../../primitives/VIcon'
 import { VButton } from '../VButton'
 import { useVTextInput } from './useVTextInput'
 import type { VTextInputProps } from './VTextInput.types'
+import './VTextInput.scss'
 
 const props = withDefaults(defineProps<VTextInputProps>(), {
   modelValue: '',

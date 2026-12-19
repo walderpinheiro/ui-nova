@@ -47,17 +47,30 @@
     overflow: hidden;
     cursor: pointer;
     transition:
-      border-color var(--v-motion-fast) var(--v-ease-out),
-      transform var(--v-motion-fast) var(--v-ease-out);
+      border-color var(--v-motion-hover) var(--v-ease-out),
+      box-shadow var(--v-motion-hover) var(--v-ease-out),
+      transform var(--v-motion-hover) var(--v-ease-out);
 
     &:hover {
-      border-color: var(--v-color-primary);
+      border-color: var(--v-color-border-strong);
+    }
+
+    &:active:not(:disabled) {
+      transform: scale(var(--v-state-press-scale-spring));
+      transition-duration: var(--v-motion-press);
     }
 
     &:focus-visible {
       outline: var(--v-focus-ring-width) solid var(--v-color-focus);
       outline-offset: var(--v-field-focus-outline-offset);
     }
+  }
+
+  // A cor escolhida ganha um anel (a classe existia sem estilo; só o check indicava a seleção).
+  &__swatch--selected {
+    border-color: var(--v-color-surface);
+    // Anel na cor do texto: neutro, não briga com a cor da própria amostra.
+    box-shadow: 0 0 0 var(--v-focus-ring-width, 2px) var(--v-color-text);
   }
 
   &__trigger-checker,
@@ -89,8 +102,9 @@
   // então as variáveis são definidas aqui.
   &__popover {
     --vcp-handle-size: var(--v-color-picker-handle-size);
-    --vcp-radius: var(--v-radius-md);
-    --vcp-shadow: var(--v-shadow-lg);
+    // Mesmo raio e sombra dos outros painéis ancorados.
+    --vcp-radius: var(--v-overlay-radius, var(--v-radius-md));
+    --vcp-shadow: var(--v-overlay-shadow, var(--v-shadow-lg));
     --v-overlay-max-height: 100vh;
     @include v-overlay-surface;
     box-sizing: border-box;
@@ -129,7 +143,7 @@
     position: absolute;
     width: var(--vcp-handle-size);
     height: var(--vcp-handle-size);
-    border: var(--v-field-focus-outline-width) solid var(--v-color-on-primary);
+    border: var(--v-field-focus-outline-width) solid var(--v-color-white);
     border-radius: 50%;
     box-shadow: 0 0 0 1px color-mix(in srgb, var(--v-color-neutral-900) 25%, transparent);
     transform: translate(-50%, -50%);
@@ -168,6 +182,7 @@
   }
 
   &__hex-error {
+    @include field-message-enter;
     margin: var(--v-space-1) 0 0;
     color: var(--v-color-error-base);
     font-size: var(--v-font-size-caption);
@@ -187,6 +202,23 @@
     border: var(--v-border-width) solid var(--v-color-border);
     border-radius: var(--v-radius-sm);
     cursor: pointer;
+    transition:
+      border-color var(--v-motion-hover) var(--v-ease-out),
+      transform var(--v-motion-hover) var(--v-ease-out);
+
+    &:hover {
+      border-color: var(--v-color-primary);
+    }
+
+    &:active {
+      transform: scale(var(--v-state-press-scale-spring));
+      transition-duration: var(--v-motion-press);
+    }
+
+    &:focus-visible {
+      outline: var(--v-focus-ring-width) solid var(--v-color-focus);
+      outline-offset: var(--v-field-focus-outline-offset);
+    }
   }
 
   &__recent-clear {
@@ -209,11 +241,18 @@
   @media (prefers-reduced-motion: reduce) {
 
     &__trigger,
-    &__swatch {
+    &__swatch,
+    &__recent-swatch {
       transition: none;
+    }
+
+    &__hex-error {
+      animation: none;
     }
   }
 }
+
+@include field-message-keyframes;
 // Painel teleportado para o body: a regra de reduced-motion fica no nível raiz (fora de .v-color-picker).
 @media (prefers-reduced-motion: reduce) {
   .v-overlay-enter-active,

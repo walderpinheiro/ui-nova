@@ -2,9 +2,9 @@ import type { IconifyIcon } from '@iconify/types'
 import bellIcon from '@iconify-icons/keyline-icons/bell'
 import fileTextIcon from '@iconify-icons/keyline-icons/file-text'
 import folderIcon from '@iconify-icons/keyline-icons/folder'
+import folderPlusIcon from '@iconify-icons/keyline-icons/folder-plus'
 import plusIcon from '@iconify-icons/keyline-icons/plus'
 import searchIcon from '@iconify-icons/keyline-icons/search'
-import sparklesIcon from '@iconify-icons/keyline-icons/sparkles'
 import type { VEmptyStateAction, VEmptyStateProps, VEmptyStateVariant } from './VEmptyState.types'
 
 export const V_EMPTY_STATE_ACTION_ICONS: Record<string, IconifyIcon> = {
@@ -16,7 +16,7 @@ export const V_EMPTY_STATE_VARIANT_ICONS: Record<VEmptyStateVariant, IconifyIcon
   results: searchIcon,
   files: fileTextIcon,
   notifications: bellIcon,
-  create: sparklesIcon,
+  create: folderPlusIcon,
 }
 
 const VARIANT_COPY: Record<VEmptyStateVariant, { title: string; description: string; action?: VEmptyStateAction }> = {
@@ -37,7 +37,7 @@ const VARIANT_COPY: Record<VEmptyStateVariant, { title: string; description: str
   },
   notifications: {
     title: 'No notifications',
-    description: "You're all caught up! We'll notify you when something new happens.",
+    description: 'New mentions, replies and approvals will show up here.',
     action: { label: 'View settings' },
   },
   create: {

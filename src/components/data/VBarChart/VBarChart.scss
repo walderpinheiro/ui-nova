@@ -1,7 +1,8 @@
 @import '../../_shared/_interactive.scss';
 
 .v-bar-chart {
-  --v-bar-chart-bar: var(--v-color-primary-100);
+  // Barras em cinza e só a barra ativa em indigo: uma série em tons pastel de roxo não destaca nada.
+  --v-bar-chart-bar: var(--v-color-neutral-200);
   --v-bar-chart-bar-active: var(--v-color-primary);
   --v-bar-chart-text: var(--v-color-text-muted);
   --v-bar-chart-text-active: var(--v-color-text);
@@ -18,15 +19,16 @@
     --v-bar-chart-bar-active: var(--v-color-neutral-900);
   }
 
-  // Tinted/gradient backgrounds stay light in both themes, so text uses fixed ink.
+  // Colored panels stay light in both themes, so text uses fixed ink.
   &--inverse {
     --v-bar-chart-bar: rgb(255 255 255 / 45%);
     --v-bar-chart-bar-active: rgb(255 255 255 / 100%);
-    --v-bar-chart-text: rgb(15 23 42 / 55%);
-    --v-bar-chart-text-active: rgb(15 23 42 / 90%);
+    --v-bar-chart-text: rgb(24 24 27 / 55%);
+    --v-bar-chart-text-active: rgb(24 24 27 / 90%);
   }
 
   &__plot {
+    position: relative;
     display: flex;
     align-items: stretch;
     gap: var(--v-bar-chart-gap);
@@ -37,6 +39,8 @@
 
   &__column {
     position: relative;
+    // Acima da linha de referência, que passa por trás das barras.
+    z-index: 1;
     display: flex;
     flex: 1 1 0;
     flex-direction: column;
@@ -52,7 +56,8 @@
     width: 100%;
     max-width: 2.25rem;
     min-height: 4px;
-    transition: height var(--v-motion-normal) var(--v-ease-out);
+    // Mudança de dado: a barra já está na tela, então a altura se ajusta em layout + ease-in-out.
+    transition: height var(--v-motion-layout) var(--v-ease-in-out);
   }
 
   &__bar {
@@ -61,9 +66,12 @@
     height: 100%;
     padding: 0;
     border: 0;
-    border-radius: var(--v-radius-sm) var(--v-radius-sm) 2px 2px;
+    border-radius: var(--v-radius-sm) var(--v-radius-sm) var(--v-radius-4) var(--v-radius-4);
     background: var(--v-bar-chart-bar);
-    transition: background-color var(--v-motion-fast) var(--v-ease-out);
+    transform-origin: center bottom;
+    transition: background-color var(--v-motion-hover) var(--v-ease-out);
+    // Entrada única: as barras crescem juntas da base, sem cascata.
+    animation: v-bar-chart-grow var(--v-motion-emphasis) var(--v-ease-out) backwards;
 
     // Sem scale: barras de dados não devem pulsar; o press usa só a cor ativa.
     @include v-pressed(var(--v-bar-chart-bar-active), false);
@@ -77,6 +85,49 @@
     background: var(--v-bar-chart-bar-active);
   }
 
+  // Anomalia: a cor de status aparece só na barra fora do esperado, ativa ou não.
+  &__column--danger &__bar,
+  &--interactive &__column--danger &__bar:hover {
+    background: var(--v-color-error-base);
+  }
+
+  &__column--warning &__bar,
+  &--interactive &__column--warning &__bar:hover {
+    background: var(--v-color-warning-base);
+  }
+
+  // Linha de referência: tracejada, na altura do valor, por trás das barras.
+  &__threshold {
+    position: absolute;
+    inset-inline: 0;
+    bottom: calc(var(--v-bar-chart-height, 120px) * var(--v-bar-chart-threshold, 0));
+    height: 0;
+    border-top: var(--v-border-width) dashed var(--v-color-border-strong);
+    pointer-events: none;
+  }
+
+  &__threshold-label {
+    position: absolute;
+    inset-inline-end: 0;
+    bottom: var(--v-space-1);
+    padding-inline: var(--v-space-1);
+    border-radius: var(--v-radius-sm);
+    background: var(--v-color-surface);
+    font-size: var(--v-font-size-caption);
+    line-height: var(--v-line-height-caption);
+    color: var(--v-bar-chart-text);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &--inverse &__threshold {
+    border-top-color: rgb(24 24 27 / 35%);
+  }
+
+  &--inverse &__threshold-label {
+    background: transparent;
+  }
+
   &--interactive &__bar {
     cursor: pointer;
 
@@ -85,8 +136,8 @@
     }
 
     &:focus-visible {
-      outline: 2px solid var(--v-color-focus, var(--v-color-primary));
-      outline-offset: 2px;
+      outline: var(--v-focus-ring-width) solid var(--v-color-focus, var(--v-color-primary));
+      outline-offset: var(--v-focus-ring-offset);
     }
   }
 
@@ -103,6 +154,8 @@
     color: var(--v-bar-chart-text-active);
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
+    // Sem atraso: no modo "active" o valor nasce a cada troca de barra e precisa responder na hora.
+    animation: v-bar-chart-value-in var(--v-motion-enter) var(--v-ease-out);
   }
 
   &__labels {
@@ -120,6 +173,7 @@
     font-size: var(--v-font-size-caption);
     line-height: var(--v-line-height-caption);
     color: var(--v-bar-chart-text);
+    transition: color var(--v-motion-hover) var(--v-ease-out);
 
     &--active {
       color: var(--v-bar-chart-text-active);
@@ -128,9 +182,28 @@
   }
 }
 
+@keyframes v-bar-chart-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes v-bar-chart-value-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--v-overlay-offset));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .v-bar-chart__slot,
-  .v-bar-chart__bar {
+  .v-bar-chart__bar,
+  .v-bar-chart__label {
     transition: none;
+  }
+
+  .v-bar-chart__bar,
+  .v-bar-chart__value {
+    animation: none;
   }
 }

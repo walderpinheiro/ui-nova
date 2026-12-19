@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import './VNavItem.scss'
 import { VIcon } from '../../primitives/VIcon'
 import VBadge from '../../feedback/VBadge/VBadge.vue'
 import VSpinner from '../../feedback/VSpinner/VSpinner.vue'
 import VTag from '../../primitives/VTag/VTag.vue'
 import { useVNavItem } from './useVNavItem'
 import type { VNavItemEmits, VNavItemProps } from './VNavItem.types'
+import './VNavItem.scss'
 
 const props = withDefaults(defineProps<VNavItemProps>(), {
   size: 'md',
@@ -81,6 +81,10 @@ const vm = useVNavItem(props, emit)
     >
       {{ vm.config.value.tag }}
     </VTag>
+
+    <span v-if="!collapsed && meta" class="v-nav-item__meta" data-test-id="v-nav-item-meta">{{ meta }}</span>
+
+    <kbd v-if="!collapsed && shortcut" class="v-nav-item__shortcut" data-test-id="v-nav-item-shortcut">{{ shortcut }}</kbd>
 
     <span
       v-if="!collapsed && $slots.trailing"

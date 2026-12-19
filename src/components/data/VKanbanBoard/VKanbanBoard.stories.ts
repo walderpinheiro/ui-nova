@@ -52,7 +52,7 @@ const boardColumns = (): VKanbanColumn[] => [
     title: 'Done',
     icon: circleCheckFillIcon,
     color: 'var(--v-color-success-base)',
-    items: [{ id: 'WEB-101', code: 'WEB-101', title: 'Kickoff with stakeholders', tags: [TAGS.growth], priority: 1, due: 'Sep 2' }],
+    items: [{ id: 'WEB-101', code: 'WEB-101', title: 'Kickoff with stakeholders', tags: [TAGS.growth], priority: 1, due: 'Sep 2', done: true }],
   },
 ]
 

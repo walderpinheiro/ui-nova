@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import './VDashboardColumn.scss'
 import { computed } from 'vue'
 import { VButton } from '../../form/VButton'
 import { VIcon } from '../../primitives/VIcon'
 import { DASHBOARD_COLUMN_UI_ICONS } from './mountVDashboardColumn'
 import { useVDashboardColumn } from './useVDashboardColumn'
 import type { VDashboardColumnEmits, VDashboardColumnProps } from './VDashboardColumn.types'
+import './VDashboardColumn.scss'
 
 const props = withDefaults(defineProps<VDashboardColumnProps>(), {
   variant: 'fixed',

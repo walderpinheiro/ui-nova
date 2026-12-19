@@ -150,6 +150,8 @@ const hasIcon = computed(() => Boolean(props.node.iconData || props.node.iconCol
       :badge="node.badge"
       :badge-tone="node.badgeTone"
       :tag="node.tag"
+      :meta="node.meta"
+      :shortcut="node.shortcut"
       :icon-color="node.iconColor"
       :active="isActive"
       :disabled="node.disabled"

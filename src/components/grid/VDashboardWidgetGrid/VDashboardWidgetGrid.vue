@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import './VDashboardWidgetGrid.scss'
 import { VButton } from '../../form/VButton'
 import { useVDashboardWidgetGrid } from './useVDashboardWidgetGrid'
 import type { VDashboardWidgetGridEmits, VDashboardWidgetGridProps } from './VDashboardWidgetGrid.types'
+import './VDashboardWidgetGrid.scss'
 
 const props = withDefaults(defineProps<VDashboardWidgetGridProps>(), {
   cols: 12,

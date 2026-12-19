@@ -50,12 +50,12 @@
       color: var(--v-color-on-primary);
 
       &:hover:not(:disabled) {
-        background: color-mix(in srgb, white var(--v-state-hover-mix), var(--v-color-primary));
+        background: color-mix(in srgb, var(--v-color-on-primary) var(--v-state-hover-mix), var(--v-color-primary));
         color: var(--v-color-on-primary);
       }
 
       &--open {
-        background: color-mix(in srgb, white var(--v-state-hover-mix), var(--v-color-primary));
+        background: color-mix(in srgb, var(--v-color-on-primary) var(--v-state-hover-mix), var(--v-color-primary));
       }
     }
   }
@@ -97,7 +97,7 @@
     transition:
       background var(--v-toolbar-motion-hover) var(--v-ease-out),
       color var(--v-toolbar-motion-hover) var(--v-ease-out),
-      transform var(--v-toolbar-motion-press) var(--v-ease-standard);
+      transform var(--v-toolbar-motion-press) var(--v-ease-out);
 
     &:hover:not(:disabled) {
       background: var(--v-toolbar-icon-hover-bg);
@@ -142,10 +142,10 @@
 
   &__item {
     justify-content: flex-start;
-    // Estado interativo compartilhado (press/foco). A transição fica como está:
-    // v-interactive-transition sobrescreveria o `transition` próprio do item.
-    @include v-pressed;
-    @include v-focus-ring;
+    // Estado interativo compartilhado (press/foco). Item de menu não encolhe no press:
+    // só o fundo responde, com a transição rápida herdada de .v-dropdown-menu__item.
+    @include v-pressed(var(--v-dropdown-hover-bg), false);
+    @include v-focus-ring(true);
   }
 
   &__item-label {

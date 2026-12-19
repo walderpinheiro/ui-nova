@@ -20,18 +20,27 @@
     visibility: hidden;
   }
 
+  // Enquanto o painel sai (data-state="closing"), a raiz continua visível para a
+  // saída rodar de verdade; só some quando o <Transition> termina (data-state="closed").
+  &--closed[data-state='closing'] {
+    visibility: visible;
+  }
+
   &__backdrop {
     @apply absolute inset-0 bg-overlay duration-normal ease-out;
     background: var(--v-color-overlay);
     opacity: 1;
     transition-property: opacity;
-    transition-duration: var(--v-motion-normal);
+    transition-duration: var(--v-motion-enter);
     transition-timing-function: var(--v-ease-out);
     pointer-events: auto;
 
+    // Sai mais rápido do que entra, em ease-in.
     &--hidden {
       opacity: 0;
       pointer-events: none;
+      transition-duration: var(--v-motion-exit);
+      transition-timing-function: var(--v-ease-in);
     }
   }
 
@@ -47,6 +56,7 @@
     max-width: calc(100vw - var(--v-space-8));
     max-height: 100vh;
     overflow: hidden;
+    transition: opacity var(--v-motion-hover) var(--v-ease-out);
 
     &:focus-visible {
       outline: var(--v-focus-ring-width) solid var(--v-color-focus);
@@ -58,7 +68,7 @@
     top: 0;
     right: 0;
     height: 100%;
-    border-radius: var(--v-radius-md) 0 0 var(--v-radius-md);
+    border-radius: var(--v-radius-24) 0 0 var(--v-radius-24);
     border-right-width: 0;
   }
 
@@ -66,7 +76,7 @@
     top: 0;
     left: 0;
     height: 100%;
-    border-radius: 0 var(--v-radius-md) var(--v-radius-md) 0;
+    border-radius: 0 var(--v-radius-24) var(--v-radius-24) 0;
     border-left-width: 0;
   }
 
@@ -77,7 +87,7 @@
     width: 100%;
     max-width: none;
     max-height: 85vh;
-    border-radius: var(--v-radius-md) var(--v-radius-md) 0 0;
+    border-radius: var(--v-radius-24) var(--v-radius-24) 0 0;
     border-bottom-width: 0;
   }
 
@@ -88,7 +98,7 @@
     width: 100%;
     max-width: none;
     max-height: 85vh;
-    border-radius: 0 0 var(--v-radius-md) var(--v-radius-md);
+    border-radius: 0 0 var(--v-radius-24) var(--v-radius-24);
     border-top-width: 0;
   }
 
@@ -161,20 +171,21 @@
     max-height: 100vh;
   }
 
+  // O sheet desliza inteiro a partir da borda em que está preso (não é um popover com fade).
   &--right {
-    --v-sheet-enter-transform: translateX(var(--v-space-6));
+    --v-sheet-enter-transform: translateX(100%);
   }
 
   &--left {
-    --v-sheet-enter-transform: translateX(calc(var(--v-space-6) * -1));
+    --v-sheet-enter-transform: translateX(-100%);
   }
 
   &--bottom {
-    --v-sheet-enter-transform: translateY(var(--v-space-6));
+    --v-sheet-enter-transform: translateY(100%);
   }
 
   &--top {
-    --v-sheet-enter-transform: translateY(calc(var(--v-space-6) * -1));
+    --v-sheet-enter-transform: translateY(-100%);
   }
 
   &__header {
@@ -272,21 +283,17 @@
   }
 }
 
+// Entrada: desliza da borda em ease-out. Saída: volta para a borda em ease-in, mais curta.
 .v-sheet-surface-enter-active {
-  transition:
-    opacity var(--v-motion-normal) var(--v-ease-out),
-    transform var(--v-motion-normal) var(--v-ease-out);
+  transition: transform var(--v-motion-layout) var(--v-ease-out);
 }
 
 .v-sheet-surface-leave-active {
-  transition:
-    opacity var(--v-motion-card-hover) var(--v-ease-in),
-    transform var(--v-motion-card-hover) var(--v-ease-in);
+  transition: transform var(--v-motion-normal) var(--v-ease-in);
 }
 
 .v-sheet-surface-enter-from,
 .v-sheet-surface-leave-to {
-  opacity: 0;
   transform: var(--v-sheet-enter-transform);
 }
 
@@ -304,7 +311,6 @@
 
   .v-sheet-surface-enter-from,
   .v-sheet-surface-leave-to {
-    opacity: 1;
     transform: none;
   }
 }

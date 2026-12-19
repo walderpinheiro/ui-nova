@@ -5,7 +5,7 @@ import branchIcon from '@iconify-icons/keyline-icons/git-branch'
 import cloudIcon from '@iconify-icons/keyline-icons/cloud'
 import globeIcon from '@iconify-icons/keyline-icons/globe'
 import settingsIcon from '@iconify-icons/keyline-icons/settings'
-import sparklesIcon from '@iconify-icons/keyline-icons/sparkles'
+import chartBarIcon from '@iconify-icons/keyline-icons/chart-bar'
 import shareIcon from '@iconify-icons/keyline-icons/share'
 import layoutIcon from '@iconify-icons/keyline-icons/layout-dashboard'
 import folderIcon from '@iconify-icons/keyline-icons/folder'
@@ -27,8 +27,8 @@ const environmentSections: VActionListSection[] = [
       { value: 'servers', label: 'Local Servers', icon: globeIcon, hint: '0', trailing: 'chevron' },
     ],
   },
-  { id: 'usage', label: 'Usage', items: [{ value: 'claude', label: 'Claude', icon: sparklesIcon, trailing: 'chevron' }] },
-  { id: 'repository', label: 'Repository', items: [{ value: 'repo', label: 'acme/synara', icon: shareIcon, href: 'https://example.com' }] },
+  { id: 'usage', label: 'Usage', items: [{ value: 'usage', label: 'Build minutes', icon: chartBarIcon, hint: '412 / 2,000', trailing: 'chevron' }] },
+  { id: 'repository', label: 'Repository', items: [{ value: 'repo', label: 'synara/desktop', icon: shareIcon, href: 'https://example.com' }] },
   {
     id: 'editor',
     label: 'Editor',

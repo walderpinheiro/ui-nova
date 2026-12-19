@@ -18,23 +18,28 @@
     background: var(--v-card-bg);
     border: var(--v-border-width) solid var(--v-card-border, var(--v-color-border));
     border-radius: var(--v-radius-lg, var(--v-radius-md));
-    box-shadow: var(--v-shadow-sm);
+    // Tile em repouso: borda fina, sem sombra e sem entrada em cascata (conteúdo estático aparece direto).
+    box-shadow: none;
     overflow: hidden;
     transition:
-      transform var(--v-motion-fast) var(--v-ease-out),
-      box-shadow var(--v-motion-fast) var(--v-ease-out),
+      box-shadow var(--v-motion-hover) var(--v-ease-out),
+      border-color var(--v-motion-hover) var(--v-ease-out),
       opacity var(--v-motion-normal) var(--v-ease-out);
 
     &--interactive {
       cursor: pointer;
 
+      // Hover: a borda escurece e a sombra sobe um degrau; o tile não sai do lugar.
       &:hover {
-        transform: translateY(-2px);
-        box-shadow: var(--v-card-hover-shadow, var(--v-shadow-md));
+        border-color: var(--v-color-neutral-300);
+        box-shadow: var(--v-shadow-sm);
+      }
 
-        .v-masonry-grid__media img {
-          transform: scale(1.02);
-        }
+      // Press: a sombra recolhe e a borda firma, sem encolher o tile.
+      &:active {
+        border-color: var(--v-color-border-strong);
+        box-shadow: none;
+        transition-duration: var(--v-motion-press);
       }
 
       &:focus-visible {
@@ -57,7 +62,6 @@
       display: block;
       width: 100%;
       height: auto;
-      transition: transform var(--v-motion-fast) var(--v-ease-out);
     }
   }
 
@@ -114,7 +118,7 @@
     gap: var(--v-space-3);
     min-height: var(--v-grid-demo-masonry-min-height);
     border: var(--v-grid-demo-border-width) dashed var(--v-color-border);
-    border-radius: var(--v-radius-md);
+    border-radius: var(--v-radius-lg, var(--v-radius-md));
     color: var(--v-color-text-muted);
     padding: var(--v-space-6);
   }
@@ -123,33 +127,30 @@
     break-inside: avoid;
     margin-bottom: var(--v-masonry-gap, var(--v-space-6));
     height: var(--v-grid-demo-masonry-skeleton-height);
-    border-radius: var(--v-radius-md);
-    background: linear-gradient(90deg,
-        var(--v-color-neutral-100) 25%,
-        var(--v-color-neutral-200) 50%,
-        var(--v-color-neutral-100) 75%);
-    background-size: 200% 100%;
-    // Shimmer é ambient por natureza: usa o token de loop lento (1.6s, antes 1.2s).
-    animation: v-masonry-shimmer var(--v-motion-ambient) ease-in-out infinite;
+    border-radius: var(--v-radius-lg, var(--v-radius-md));
+    // Loading: bloco chapado com pulso discreto de opacidade (padrão de placeholder da lib), sem shimmer.
+    background: var(--v-skeleton-bg, var(--v-color-neutral-100));
+    animation: v-masonry-pulse var(--v-motion-ambient) var(--v-ease-in-out) infinite;
   }
 
-  @keyframes v-masonry-shimmer {
-    0% {
-      background-position: 200% 0;
+  @keyframes v-masonry-pulse {
+    0%,
+    100% {
+      opacity: 1;
     }
 
-    100% {
-      background-position: -200% 0;
+    50% {
+      opacity: 0.55;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
 
-    &__tile,
-    &__tile .v-masonry-grid__media img {
+    &__tile {
       transition: none;
     }
 
+    // Sem loop: placeholder estático e liso.
     &__skeleton {
       animation: none;
     }

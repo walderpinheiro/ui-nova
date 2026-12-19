@@ -14,7 +14,8 @@
   font-family: var(--v-font-family-sans);
   color: var(--v-color-text);
   background: var(--v-color-surface);
-  box-shadow: var(--v-shadow-md);
+  // Controle em repouso: contorno fino + sombra leve (a sombra média fazia o campo parecer flutuar).
+  box-shadow: 0 0 0 var(--v-border-width, 1px) var(--v-color-border), var(--v-shadow-sm);
 
   &--sm {
     --v-time-range-height: var(--v-field-height-sm);
@@ -75,6 +76,7 @@
 
   &__duration {
     font-size: var(--v-font-size-text-medium);
+    font-variant-numeric: tabular-nums;
     color: var(--v-color-text-muted);
     white-space: nowrap;
   }
@@ -86,5 +88,11 @@
     min-width: 0;
     padding: 0;
     border-radius: var(--v-radius-circle);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__input {
+      transition: none;
+    }
   }
 }

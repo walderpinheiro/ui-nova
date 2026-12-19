@@ -42,7 +42,7 @@ export const Default: Story = {
           :likes="item.likes"
         >
           <template #media>
-            <div :style="{ height: item.h + 'px', background: 'linear-gradient(135deg,var(--v-color-primary-200),var(--v-color-info-soft))' }" />
+            <div :style="{ height: item.h + 'px', background: 'var(--v-color-neutral-100)' }" />
           </template>
         </VMasonryItem>
       </VMasonryGrid>

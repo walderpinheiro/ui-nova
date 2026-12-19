@@ -3,7 +3,6 @@ import { ref } from 'vue'
 import walletIcon from '@iconify-icons/keyline-icons/wallet'
 import usersIcon from '@iconify-icons/keyline-icons/users'
 import clockIcon from '@iconify-icons/keyline-icons/clock'
-import sparklesIcon from '@iconify-icons/keyline-icons/sparkles'
 import chartIcon from '@iconify-icons/keyline-icons/chart-bar'
 import sendIcon from '@iconify-icons/keyline-icons/send'
 import VBarChart from '../../data/VBarChart/VBarChart.vue'
@@ -80,7 +79,7 @@ export const InContext: Story = {
   },
   render: () => ({
     components: { VWidgetCell, VBarChart, VAvatar, VCardGrid },
-    setup: () => ({ walletIcon, usersIcon, clockIcon, sparklesIcon, sales, activity: [
+    setup: () => ({ walletIcon, usersIcon, clockIcon, sales, activity: [
       { who: 'Olivia Chen', initials: 'OC', what: 'Atualizou as configurações', when: '2 min' },
       { who: 'Marco Diaz', initials: 'MD', what: 'Adicionou um membro', when: '12 min' },
       { who: 'Priya Shah', initials: 'PS', what: 'Concluiu um marco', when: '1 h' },
@@ -100,7 +99,7 @@ export const InContext: Story = {
             </li>
           </ul>
         </VWidgetCell>
-        <VWidgetCell stretch size="small" variant="action" title="Trabalhe em equipe" :icon="sparklesIcon" description="Convide a equipe e produza mais juntos." action-label="Convidar equipe" closable />
+        <VWidgetCell stretch size="small" variant="action" title="Convidar equipe" :icon="usersIcon" description="Até 5 pessoas podem editar este painel." action-label="Convidar equipe" closable />
       </VCardGrid>
     `,
   }),
@@ -112,14 +111,14 @@ export const Variants: Story = {
   },
   render: () => ({
     components: { VWidgetCell, VBarChart },
-    setup: () => ({ walletIcon, chartIcon, sendIcon, sparklesIcon, sales, products }),
+    setup: () => ({ walletIcon, chartIcon, sendIcon, sales, products }),
     template: `
       <div style="display:flex;flex-wrap:wrap;gap:16px">
         <VWidgetCell data-test-id="docs-widget-cell-variant-stat-card" size="small" title="Pedidos" :icon="walletIcon" value="1.284" delta="+12%" />
         <VWidgetCell data-test-id="docs-widget-cell-variant-chart-cell" size="small" variant="chart" title="Vendas" subtitle="Esta semana" :icon="chartIcon">
           <VBarChart :data="sales" :height="80" aria-label="Vendas por dia" />
         </VWidgetCell>
-        <VWidgetCell data-test-id="docs-widget-cell-variant-list-cell" size="small" variant="list" title="Produtos mais vendidos" :icon="sparklesIcon" :items="products" />
+        <VWidgetCell data-test-id="docs-widget-cell-variant-list-cell" size="small" variant="list" title="Produtos mais vendidos" :icon="chartIcon" :items="products" />
         <VWidgetCell data-test-id="docs-widget-cell-variant-action-cell" size="small" variant="action" title="Compartilhar relatório" :icon="sendIcon" description="Envie este dashboard para a equipe." action-label="Compartilhar" />
         <VWidgetCell data-test-id="docs-widget-cell-variant-placeholder-cell" size="small" variant="placeholder" action-label="Adicionar widget" description="Escolha um widget para começar." />
       </div>
@@ -144,7 +143,7 @@ export const Sizes: Story = {
 
 export const States: Story = {
   parameters: {
-    docs: { description: { story: 'Estados: **padrão**, **hover** (elevação sutil), **foco** (anel no `:focus-within`), **selecionada** (`selectable` + `v-model:selected`; clique na superfície ou use o botão ✓ com `aria-pressed`), **carregando** (spinner, shimmer e `aria-busy`) e **desativada**.' } },
+    docs: { description: { story: 'Estados: **padrão**, **hover** (borda mais escura), **foco** (anel no `:focus-within`), **selecionada** (`selectable` + `v-model:selected`; clique na superfície ou use o botão ✓ com `aria-pressed`), **carregando** (spinner sobre um véu e `aria-busy`) e **desativada**.' } },
   },
   render: () => ({
     components: { VWidgetCell },
@@ -189,6 +188,6 @@ export const ListCell: Story = {
 }
 
 export const Loading: Story = {
-  parameters: { docs: { description: { story: 'Estado **loading**: spinner e shimmer sobre o conteúdo, com `aria-busy`.' } } },
+  parameters: { docs: { description: { story: 'Estado **loading**: spinner sobre o conteúdo esmaecido, com `aria-busy`.' } } },
   args: { loading: true },
 }

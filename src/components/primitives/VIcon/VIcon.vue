@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import './VIcon.scss'
 import { computed } from 'vue'
 import type { VIconProps } from './VIcon.types'
+import './VIcon.scss'
 
 const props = withDefaults(defineProps<VIconProps>(), {
   size: 'md',

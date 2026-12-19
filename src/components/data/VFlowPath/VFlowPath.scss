@@ -20,8 +20,8 @@
     padding: var(--v-space-3) var(--v-space-4);
     border: 1px solid var(--v-color-border);
     border-radius: var(--v-radius-md);
+    // Diagrama parado: nó com borda fina, sem sombra e sem se "montar" sozinho ao aparecer.
     background: var(--v-color-surface);
-    box-shadow: var(--v-shadow-sm);
   }
 
   &__node-icon {
@@ -29,11 +29,8 @@
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    width: 2rem;
-    height: 2rem;
-    border-radius: var(--v-radius-sm);
-    color: var(--v-color-success-strong);
-    background: var(--v-color-success-soft);
+    // Ícone solto, sem quadradinho pastel atrás.
+    color: var(--v-color-text-muted);
   }
 
   &__node-text {
@@ -89,6 +86,7 @@
     height: 2px;
     background: var(--v-flow-edge-color);
     transform: translateY(-50%);
+    transition: background-color var(--v-motion-normal) var(--v-ease-out);
 
     &::before,
     &::after {
@@ -101,6 +99,7 @@
       border-radius: var(--v-radius-circle);
       background: var(--v-color-surface);
       transform: translateY(-50%);
+      transition: border-color var(--v-motion-normal) var(--v-ease-out);
     }
 
     &::before {
@@ -115,13 +114,21 @@
   &--animated &__edge--active &__line {
     background: repeating-linear-gradient(90deg, var(--v-flow-edge-color) 0 6px, transparent 6px 10px);
     background-size: 20px 2px;
-    animation: v-flow-path-dash var(--v-motion-emphasis) linear infinite;
+    // Único movimento contínuo do diagrama, e só na aresta em execução (prop `animated` + status active).
+    animation: v-flow-path-dash var(--v-motion-ambient) linear infinite;
   }
 
   &__chip {
     position: relative;
     z-index: 1;
     gap: var(--v-space-3);
+  }
+
+  // Métricas da aresta: etiqueta neutra sobre a linha (o badge outlined viria em indigo).
+  & &__chip {
+    border-color: var(--v-color-border);
+    background: var(--v-color-surface);
+    color: var(--v-color-text);
   }
 
   &__metric {
@@ -192,5 +199,11 @@
 @media (prefers-reduced-motion: reduce) {
   .v-flow-path--animated .v-flow-path__edge--active .v-flow-path__line {
     animation: none;
+  }
+
+  .v-flow-path__line,
+  .v-flow-path__line::before,
+  .v-flow-path__line::after {
+    transition: none;
   }
 }

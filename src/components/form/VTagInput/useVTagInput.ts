@@ -27,6 +27,8 @@ export function useVTagInput(props: VTagInputProps, emit: VTagInputEmit) {
   const open = ref(false)
   const highlightedIndex = ref(-1)
   const leavingTags = ref<string[]>([])
+  // Posições em saída: com allowDuplicates o valor sozinho não identifica qual tag está saindo.
+  const leavingIndexes = ref<number[]>([])
   const liveMessage = ref('')
 
   const tags = computed(() => props.modelValue ?? [])
@@ -82,19 +84,39 @@ export function useVTagInput(props: VTagInputProps, emit: VTagInputEmit) {
     return true
   }
 
-  const removeTag = async (tag: string) => {
+  const removeTag = async (tag: string, index?: number) => {
     if (config.value.disabled || config.value.readonly || !config.value.closable) return
+    // Remove só a ocorrência pedida (ou a última): antes, com duplicatas, todas as iguais saíam juntas.
+    const at = index !== undefined && tags.value[index] === tag ? index : tags.value.lastIndexOf(tag)
+    if (at < 0 || leavingIndexes.value.includes(at)) return
     leavingTags.value = [...leavingTags.value, tag]
+    leavingIndexes.value = [...leavingIndexes.value, at]
     await nextTick()
     window.setTimeout(() => {
-      const next = tags.value.filter((item) => item !== tag)
+      const current = tags.value[at] === tag ? at : tags.value.lastIndexOf(tag)
+      const next = current < 0 ? tags.value : tags.value.filter((_, i) => i !== current)
       emit('update:modelValue', next)
       emit('remove', tag)
       announce(`Tag ${tag} removed`)
-      leavingTags.value = leavingTags.value.filter((item) => item !== tag)
+      const leavingAt = leavingTags.value.indexOf(tag)
+      if (leavingAt >= 0) leavingTags.value = leavingTags.value.filter((_, i) => i !== leavingAt)
+      // As posições depois da removida descem uma casa.
+      leavingIndexes.value = leavingIndexes.value
+        .filter((i) => i !== at)
+        .map((i) => (current >= 0 && i > current ? i - 1 : i))
       inputRef.value?.focus()
     }, 120)
   }
+
+  // Chave estável por tag; duplicatas ganham sufixo para não repetir a key do v-for.
+  const tagEntries = computed(() => {
+    const seen = new Map<string, number>()
+    return tags.value.map((tag, index) => {
+      const count = seen.get(tag) ?? 0
+      seen.set(tag, count + 1)
+      return { tag, index, key: count ? `${tag}::${count}` : tag }
+    })
+  })
 
   const addFromPaste = (text: string) => {
     const parts = text.split(/[,;\n]+/).map((part) => part.trim()).filter(Boolean)
@@ -138,7 +160,7 @@ export function useVTagInput(props: VTagInputProps, emit: VTagInputEmit) {
 
     if (event.key === 'Backspace' && !query.value && tags.value.length) {
       event.preventDefault()
-      removeTag(tags.value[tags.value.length - 1])
+      removeTag(tags.value[tags.value.length - 1], tags.value.length - 1)
       return
     }
 
@@ -263,6 +285,8 @@ export function useVTagInput(props: VTagInputProps, emit: VTagInputEmit) {
     open,
     highlightedIndex,
     leavingTags,
+    leavingIndexes,
+    tagEntries,
     liveMessage,
     liveId,
     listboxId,

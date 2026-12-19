@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import { useSlots } from 'vue'
-import './VSplitView.scss'
 import { VButton } from '../../form/VButton'
 import { useVSplitView } from './useVSplitView'
 import type { VSplitViewEmits, VSplitViewProps } from './VSplitView.types'
+import './VSplitView.scss'
 
 const props = withDefaults(defineProps<VSplitViewProps>(), {
   orientation: 'vertical',

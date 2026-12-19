@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import './VWindow.scss'
 import { VButton } from '../../form/VButton'
 import { VIcon } from '../../primitives/VIcon'
 import VSpinner from '../../feedback/VSpinner/VSpinner.vue'
@@ -7,6 +6,7 @@ import { VNavItem } from '../../navigation/VNavItem'
 import appWindowIcon from '@iconify-icons/keyline-icons/app-window-2'
 import { useVWindow } from './useVWindow'
 import type { VWindowEmits, VWindowProps } from './VWindow.types'
+import './VWindow.scss'
 
 const props = withDefaults(defineProps<VWindowProps>(), {
   size: 'md',
@@ -28,7 +28,11 @@ const vm = useVWindow(props, emit as never)
 
 function onKeydown(event: KeyboardEvent) {
   if (props.disabled) return
-  if (props.resizable && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.key)) {
+  // Setas só redimensionam com o foco na própria janela ou no handle de resize;
+  // dentro de inputs, listas ou botões do conteúdo elas seguem o comportamento nativo.
+  const target = event.target as HTMLElement | null
+  const onWindowOrHandle = event.target === event.currentTarget || Boolean(target?.closest?.('.v-window__resize'))
+  if (props.resizable && onWindowOrHandle && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.key)) {
     event.preventDefault()
     vm.onResizeKey(event.key)
     return
@@ -38,11 +42,13 @@ function onKeydown(event: KeyboardEvent) {
 </script>
 
 <template>
-  <div
-    v-if="vm.config.value.variant === 'modal' && vm.config.value.open"
-    v-bind="vm.backdropAttrs.value"
-    @click="vm.onBackdropClick()"
-  />
+  <Transition name="v-window-backdrop">
+    <div
+      v-if="vm.config.value.variant === 'modal' && vm.config.value.open"
+      v-bind="vm.backdropAttrs.value"
+      @click="vm.onBackdropClick()"
+    />
+  </Transition>
   <section
     :ref="(el) => { vm.rootEl.value = el as unknown as HTMLElement | null }"
     v-bind="vm.rootAttrs.value"

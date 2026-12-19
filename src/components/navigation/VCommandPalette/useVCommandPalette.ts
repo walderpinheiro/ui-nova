@@ -107,6 +107,14 @@ export function useVCommandPalette(props: VCommandPaletteProps, emit: VCommandPa
     selectItem(item)
   }
 
+  // Mantém o item destacado visível ao navegar por teclado (o hover não rola a lista).
+  function revealSelected(): void {
+    void nextTick(() => {
+      const selected = panelRef.value?.querySelector<HTMLElement>('[aria-selected="true"]')
+      if (selected && typeof selected.scrollIntoView === 'function') selected.scrollIntoView({ block: 'nearest' })
+    })
+  }
+
   function onPanelKeydown(event: KeyboardEvent): void {
     if (event.key === 'Escape' && config.value.dismissible) {
       event.preventDefault()
@@ -119,15 +127,19 @@ export function useVCommandPalette(props: VCommandPaletteProps, emit: VCommandPa
     if (event.key === 'ArrowDown') {
       event.preventDefault()
       selectedIndex.value = (selectedIndex.value + 1) % flatItems.value.length
+      revealSelected()
     } else if (event.key === 'ArrowUp') {
       event.preventDefault()
       selectedIndex.value = (selectedIndex.value - 1 + flatItems.value.length) % flatItems.value.length
+      revealSelected()
     } else if (event.key === 'Home') {
       event.preventDefault()
       selectedIndex.value = 0
+      revealSelected()
     } else if (event.key === 'End') {
       event.preventDefault()
       selectedIndex.value = flatItems.value.length - 1
+      revealSelected()
     } else if (event.key === 'Enter' && selectedItem.value) {
       event.preventDefault()
       selectItem(selectedItem.value)

@@ -39,7 +39,7 @@ if (isVitest) {
     pwExpect(['50%', '9999px']).toContain(radius)
     await pwExpect(success).toHaveCSS('background-color', 'rgb(209, 250, 229)')
     await pwExpect(outlined).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
-    await pwExpect(outlined).toHaveCSS('color', 'rgb(79, 70, 229)')
+    await pwExpect(outlined).toHaveCSS('color', 'rgb(17, 24, 39)')
   })
 
   test('VBadge sizes scale typography', async ({ page }) => {

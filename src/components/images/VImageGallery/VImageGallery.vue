@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import './VImageGallery.scss'
+import { computed } from 'vue'
 import { VIcon } from '../../primitives/VIcon'
 import VButton from '../../form/VButton/VButton.vue'
 import VSpinner from '../../feedback/VSpinner/VSpinner.vue'
@@ -7,6 +7,7 @@ import VDialog from '../../feedback/VDialog/VDialog.vue'
 import { V_IMAGE_GALLERY_ICONS } from './mountVImageGallery'
 import { useVImageGallery } from './useVImageGallery'
 import type { VImageGalleryProps } from './VImageGallery.types'
+import './VImageGallery.scss'
 
 const props = withDefaults(defineProps<VImageGalleryProps>(), {
   images: () => [],
@@ -29,6 +30,15 @@ const vm = useVImageGallery(props, emit)
 function onLightboxVisibility(open: boolean) {
   if (!open) vm.closeLightbox()
 }
+
+// Filmstrip: janela de 5 miniaturas que acompanha a imagem atual (antes eram sempre as 5 primeiras,
+// então da 6ª em diante não havia miniatura). O índice continua sendo o absoluto da imagem.
+const FILMSTRIP_SIZE = 5
+const filmstrip = computed(() => {
+  const images = vm.config.value.images
+  const start = Math.max(0, Math.min(vm.lightboxIndex.value - 2, images.length - FILMSTRIP_SIZE))
+  return images.slice(start, start + FILMSTRIP_SIZE).map((image, offset) => ({ image, index: start + offset }))
+})
 </script>
 
 <template>
@@ -126,8 +136,10 @@ function onLightboxVisibility(open: boolean) {
             <VIcon :icon="V_IMAGE_GALLERY_ICONS.prev" size="md" />
           </VButton>
 
+          <!-- key pelo índice: cada imagem nova monta de novo e repete a entrada (fade + leve crescer). -->
           <img
             v-if="vm.config.value.images[vm.lightboxIndex.value]"
+            :key="vm.lightboxIndex.value"
             class="v-image-gallery-lightbox__image"
             :src="vm.config.value.images[vm.lightboxIndex.value].src"
             :alt="vm.config.value.images[vm.lightboxIndex.value].alt"
@@ -151,7 +163,7 @@ function onLightboxVisibility(open: boolean) {
             Semântica nativa mantém foco, Enter/Space e type="button"; o estilo de foco e ativo vem do SCSS.
           -->
           <button
-            v-for="(image, index) in vm.config.value.images.slice(0, 5)"
+            v-for="{ image, index } in filmstrip"
             :key="`film-${image.id ?? index}`"
             type="button"
             class="v-image-gallery-lightbox__filmstrip-thumb"

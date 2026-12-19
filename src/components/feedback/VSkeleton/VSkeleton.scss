@@ -104,11 +104,14 @@
     }
   }
 
+  // Carregando = pulso discreto: um véu liso de --v-skeleton-highlight clareia o bloco
+  // (equivale a opacidade 1 → .55 → 1) e volta. Sem faixa de gradiente atravessando.
   &__shimmer {
     position: absolute;
     inset: 0;
-    background: linear-gradient(90deg, transparent, var(--v-skeleton-highlight), transparent);
-    animation: v-skeleton-shimmer var(--v-skeleton-duration) var(--v-ease-in-out) infinite;
+    background: var(--v-skeleton-highlight);
+    opacity: 0;
+    animation: v-skeleton-pulse var(--v-skeleton-duration) var(--v-ease-in-out) infinite;
     pointer-events: none;
   }
 
@@ -143,18 +146,21 @@
   }
 }
 
-@keyframes v-skeleton-shimmer {
-  0% {
-    transform: translateX(-100%);
+@keyframes v-skeleton-pulse {
+  0%,
+  100% {
+    opacity: 0;
   }
 
-  100% {
-    transform: translateX(100%);
+  50% {
+    opacity: 0.45;
   }
 }
 
+// Sem movimento sobra o bloco liso, que já diz "carregando".
 @media (prefers-reduced-motion: reduce) {
   .v-skeleton__shimmer {
     animation: none;
+    opacity: 0;
   }
 }

@@ -99,6 +99,20 @@ export function useVSelect(props: VSelectProps, emit: VSelectEmit) {
       next = current < 0 ? (target > 0 ? 0 : values.length - 1) : (current + target + values.length) % values.length
     }
     setActive(values[next])
+    revealActive()
+  }
+
+  // Navegação por teclado: o destaque anda e a lista só rola quando ele chega na borda
+  // (`block: 'nearest'`). O hover não chama isto, então passar o mouse não move a lista.
+  const revealActive = () => {
+    void nextTick(() => {
+      const id = activeDescendant.value
+      if (!id) return
+      const option = document.getElementById(id)
+      if (option && panelRef.value?.contains(option) && typeof option.scrollIntoView === 'function') {
+        option.scrollIntoView({ block: 'nearest' })
+      }
+    })
   }
 
   const setOpen = (open: boolean) => {
@@ -128,6 +142,7 @@ export function useVSelect(props: VSelectProps, emit: VSelectEmit) {
       if (!isOpen.value) {
         setOpen(true)
         if (event.key === 'ArrowUp') moveActive('last')
+        else revealActive()
       } else {
         moveActive(event.key === 'ArrowDown' ? 1 : -1)
       }

@@ -1,6 +1,5 @@
 <script setup lang="ts">
 
-import './VDropdownMenu.scss'
 
 import { VIcon } from '../../primitives/VIcon'
 
@@ -11,6 +10,7 @@ import { DROPDOWN_MENU_UI_ICONS } from './mountVDropdownMenu'
 import { useVDropdownMenu } from './useVDropdownMenu'
 
 import type { VDropdownMenuItem, VDropdownMenuProps } from './VDropdownMenu.types'
+import './VDropdownMenu.scss'
 
 
 
@@ -236,6 +236,7 @@ function submenuItems(item: VDropdownMenuItem) {
 
 
 
+              <Transition name="v-dropdown-submenu">
               <div
 
                 v-if="item.children?.length && activeSubmenu === item.value"
@@ -291,6 +292,7 @@ function submenuItems(item: VDropdownMenuItem) {
                 </button>
 
               </div>
+              </Transition>
 
             </div>
 

@@ -10,12 +10,12 @@
   border-color: var(--v-color-border);
   font-family: var(--v-font-family-sans);
   transition:
-    border-color var(--v-motion-fast) var(--v-ease-out),
-    box-shadow var(--v-motion-fast) var(--v-ease-out);
+    border-color var(--v-motion-hover) var(--v-ease-out),
+    box-shadow var(--v-motion-hover) var(--v-ease-out);
 
   &:focus-within {
     border-color: var(--v-color-primary);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--v-color-primary) 16%, transparent);
+    box-shadow: 0 0 0 var(--v-field-focus-spread, 3px) color-mix(in srgb, var(--v-color-primary) var(--v-field-focus-halo-mix, 24%), transparent);
   }
 
   &--disabled {
@@ -72,21 +72,24 @@
 
   .v-button.v-prompt-bar__voice {
     gap: var(--v-space-1);
+    // `width: auto` não interpola: quem anima a abertura é o min-width (controle ↔ 6.5rem).
     transition:
-      width var(--v-motion-spring-duration) var(--v-ease-spring),
-      min-width var(--v-motion-spring-duration) var(--v-ease-spring);
+      min-width var(--v-motion-layout) var(--v-ease-in-out),
+      background-color var(--v-motion-hover) var(--v-ease-out),
+      color var(--v-motion-hover) var(--v-ease-out);
   }
 
   .v-button.v-prompt-bar__voice--recording {
-    color: var(--v-color-primary-text);
+    color: var(--v-color-text);
   }
 
   .v-button.v-prompt-bar__voice--expanded {
     width: auto;
     min-width: 6.5rem;
     padding-inline: var(--v-space-3);
-    color: var(--v-color-primary-text);
-    background: color-mix(in srgb, var(--v-color-primary) 12%, transparent);
+    // Gravando: pílula neutra; quem mostra atividade são as barras do nível de voz.
+    color: var(--v-color-text);
+    background: var(--v-color-neutral-100);
   }
 
   .v-button.v-prompt-bar__voice--unsupported {
@@ -106,7 +109,7 @@
     height: 100%;
     border-radius: var(--v-checkbox-link-focus-radius);
     background: var(--v-color-primary);
-    animation: v-prompt-bar-voice-bar var(--v-motion-slow) ease-in-out infinite alternate;
+    animation: v-prompt-bar-voice-bar var(--v-motion-slow) var(--v-ease-in-out) infinite alternate;
   }
 
   &__voice-time {
@@ -120,9 +123,9 @@
     color: var(--v-color-on-primary);
     background: var(--v-color-primary);
     transition:
-      background var(--v-motion-fast) var(--v-ease-out),
+      background-color var(--v-motion-hover) var(--v-ease-out),
       transform var(--v-motion-press) var(--v-ease-out),
-      border-radius var(--v-motion-spring-duration) var(--v-ease-spring);
+      border-radius var(--v-motion-normal) var(--v-ease-in-out);
   }
 
   .v-button.v-prompt-bar__action--ready:not(:disabled) {
@@ -139,14 +142,14 @@
   }
 
   &--expressive .v-button.v-prompt-bar__action--busy {
-    animation: v-prompt-bar-action-morph var(--v-motion-spring-duration) var(--v-ease-spring);
+    animation: v-prompt-bar-action-morph var(--v-motion-emphasis) var(--v-ease-in-out);
   }
 
   &__action-icon {
     @apply inline-flex items-center justify-center;
     transition:
-      opacity var(--v-motion-fast) var(--v-ease-out),
-      transform var(--v-motion-fast) var(--v-ease-out);
+      opacity var(--v-motion-hover) var(--v-ease-out),
+      transform var(--v-motion-hover) var(--v-ease-out);
   }
 
   &__action-icon--send {
@@ -159,12 +162,12 @@
     align-items: center;
     justify-content: center;
     opacity: 0;
-    transform: scale(0.7);
+    transform: scale(0.85);
   }
 
   .v-button.v-prompt-bar__action--busy .v-prompt-bar__action-icon--send {
     opacity: 0;
-    transform: translateY(-6px) scale(0.7);
+    transform: translateY(calc(var(--v-overlay-offset, 4px) * -1)) scale(0.85);
   }
 
   .v-button.v-prompt-bar__action--busy .v-prompt-bar__action-icon--stop {
@@ -189,7 +192,7 @@
   }
 
   45% {
-    transform: scale(1.06);
+    transform: scale(1.04);
   }
 
   100% {
@@ -212,6 +215,15 @@
 
     .v-button.v-prompt-bar__action:not(:disabled):active {
       transform: none;
+    }
+
+    // Equalizador parado, mas ainda legível como "gravando".
+    .v-prompt-bar__voice-bar:nth-child(odd) {
+      transform: scaleY(0.55);
+    }
+
+    .v-prompt-bar__voice-bar:nth-child(3n) {
+      transform: scaleY(0.8);
     }
   }
 }

@@ -37,22 +37,19 @@
     z-index: var(--v-popover-z-index, 1000);
     box-sizing: border-box;
     min-width: var(--v-dropdown-menu-min-width);
-    padding: var(--v-space-1);
+    padding: var(--v-overlay-inset, var(--v-space-1));
     background: var(--v-popover-bg);
     border: var(--v-border-width) solid var(--v-popover-border);
-    border-radius: var(--v-radius-12);
+    // Raio concêntrico: painel 14 = item 8 + inset 6.
+    border-radius: var(--v-overlay-radius, var(--v-dropdown-menu-radius));
     box-shadow: var(--v-dropdown-menu-shadow);
     overflow: visible;
-    opacity: 0;
+    // Nasce do ponto do clique: o composable sobrescreve com a origem exata
+    // quando o menu é empurrado para caber na viewport.
+    transform-origin: top left;
     pointer-events: none;
-    transition:
-      opacity var(--v-dropdown-motion-open) var(--v-ease-out),
-      transform var(--v-dropdown-motion-open) var(--v-ease-out);
-    transform: translateY(var(--v-space-1));
 
     &--open {
-      opacity: 1;
-      transform: translateY(0);
       pointer-events: auto;
     }
 
@@ -81,15 +78,17 @@
     color: var(--v-color-text);
     background: transparent;
     border: none;
-    border-radius: var(--v-radius-8);
-    font-weight: var(--v-font-weight-medium);
+    border-radius: var(--v-overlay-item-radius, var(--v-radius-8));
     font-size: var(--v-font-size-text-medium);
     line-height: var(--v-line-height-text-medium);
     font-family: var(--v-font-family-sans);
     font-weight: var(--v-font-weight-regular);
     text-align: left;
     cursor: pointer;
-    @include v-interactive-transition;
+    // Destaque de item de menu: rápido, sem escala de press.
+    transition:
+      background var(--v-motion-fast) var(--v-ease-out),
+      color var(--v-motion-fast) var(--v-ease-out);
 
     &:hover {
       background: var(--v-dropdown-hover-bg);
@@ -99,16 +98,25 @@
     @include v-focus-ring(true);
 
     &--selected {
-      color: var(--v-color-primary-text);
-      background: var(--v-color-primary-50);
+      color: var(--v-color-text);
+      background: var(--v-dropdown-item-selected-bg);
+      font-weight: var(--v-font-weight-medium, 500);
     }
 
+    // Submenu aberto: o item pai fica marcado enquanto o ponteiro está no submenu.
+    &--submenu[aria-expanded='true'] {
+      background: var(--v-dropdown-hover-bg);
+    }
+
+    // Destrutivo em repouso só pinta o texto; o fundo vermelho aparece no hover/press,
+    // como no VDropdownMenu.
     &--destructive {
       color: var(--v-dropdown-destructive-text);
-      background: var(--v-dropdown-destructive-bg);
+      background: transparent;
 
-      &:hover {
-        background: color-mix(in srgb, var(--v-dropdown-destructive-text) 12%, var(--v-dropdown-destructive-bg));
+      &:hover,
+      &:active:not(:disabled) {
+        background: var(--v-dropdown-destructive-bg);
       }
     }
 
@@ -169,18 +177,61 @@
     left: calc(100% + var(--v-space-1));
     z-index: 1;
     min-width: var(--v-dropdown-menu-min-width);
-    padding: var(--v-space-1);
+    padding: var(--v-overlay-inset, var(--v-space-1));
     background: var(--v-popover-bg);
     border: var(--v-border-width) solid var(--v-popover-border);
-    border-radius: var(--v-radius-12);
+    border-radius: var(--v-overlay-radius, var(--v-dropdown-menu-radius));
     box-shadow: var(--v-dropdown-menu-shadow);
-
-
+    transform-origin: left top;
   }
+}
+
+.v-context-menu-enter-active {
+  transition:
+    opacity var(--v-dropdown-motion-open) var(--v-ease-out),
+    transform var(--v-dropdown-motion-open) var(--v-ease-out);
+}
+
+.v-context-menu-leave-active {
+  pointer-events: none;
+  transition:
+    opacity var(--v-dropdown-motion-close) var(--v-ease-in),
+    transform var(--v-dropdown-motion-close) var(--v-ease-in);
+}
+
+.v-context-menu-enter-from,
+.v-context-menu-leave-to {
+  opacity: 0;
+  transform: scale(var(--v-overlay-scale-from, 0.97));
+}
+
+// Submenu: desliza a partir do item pai.
+.v-context-submenu-enter-active {
+  transition:
+    opacity var(--v-overlay-motion-open) var(--v-ease-out),
+    transform var(--v-overlay-motion-open) var(--v-ease-out);
+}
+
+.v-context-submenu-leave-active {
+  pointer-events: none;
+  transition:
+    opacity var(--v-overlay-motion-close) var(--v-ease-in),
+    transform var(--v-overlay-motion-close) var(--v-ease-in);
+}
+
+.v-context-submenu-enter-from,
+.v-context-submenu-leave-to {
+  opacity: 0;
+  transform: translateX(calc(-1 * var(--v-overlay-offset))) scale(var(--v-overlay-scale-from));
 }
 
 @media (prefers-reduced-motion: reduce) {
 
+  .v-context-menu-enter-active,
+  .v-context-menu-leave-active,
+  .v-context-submenu-enter-active,
+  .v-context-submenu-leave-active,
+  .v-context-menu__submenu,
   .v-context-menu,
   .v-context-menu__menu,
   .v-context-menu__item {

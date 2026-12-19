@@ -26,7 +26,7 @@ export const Default: Story = {
       const prompt = ref('')
       return { prompt }
     },
-    template: '<VPromptBar v-model="prompt" placeholder="Ask anything…" />',
+    template: '<VPromptBar v-model="prompt" placeholder="Describe the change you need…" />',
   }),
 }
 
@@ -71,7 +71,7 @@ export const Busy: Story = {
       const prompt = ref('Summarize the latest release notes')
       return { prompt }
     },
-    template: '<VPromptBar v-model="prompt" busy placeholder="Ask anything…" />',
+    template: '<VPromptBar v-model="prompt" busy placeholder="Describe the change you need…" />',
   }),
 }
 

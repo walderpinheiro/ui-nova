@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import './VSearchField.scss'
 import { computed } from 'vue'
 import { VIcon } from '../../primitives/VIcon'
 import { VKbd } from '../../primitives/VKbd'
@@ -8,6 +7,7 @@ import { VButton } from '../VButton'
 import { V_MOTION_DEFAULT } from '../../../motion/types'
 import { useVSearchField } from './useVSearchField'
 import type { VSearchFieldProps } from './VSearchField.types'
+import './VSearchField.scss'
 
 const props = withDefaults(defineProps<VSearchFieldProps>(), {
   modelValue: '',
@@ -154,7 +154,7 @@ defineExpose({ inputEl: inputRef })
               class="v-searchfield__option"
               role="option"
               tabindex="-1"
-              :aria-selected="false"
+              :aria-selected="selectedIndex === index"
               :data-active="selectedIndex === index ? 'true' : undefined"
               :data-test-id="`v-searchfield-option-${index}`"
               @click="selectSuggestion(suggestion, index)"

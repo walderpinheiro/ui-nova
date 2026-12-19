@@ -35,23 +35,24 @@ export const TwoPanels: Story = {
   },
   render: () => ({
     components: { VResizablePanel },
+    // Um cartão só: a moldura é do contêiner. O painel da esquerda perde a própria moldura e fica
+    // só com a borda direita, que é a divisória (com a alça em cima). A direita é conteúdo comum.
     template: `
       <div
-        style="display:flex;align-items:stretch;height:360px;width:100%;max-width:100%;overflow:hidden;border:1px solid var(--v-color-border);border-radius:var(--v-radius-md)"
+        style="display:flex;align-items:stretch;height:360px;width:100%;max-width:100%;overflow:hidden;background:var(--v-color-surface);border:1px solid var(--v-color-border);border-radius:var(--v-radius-lg)"
         data-test-id="docs-resizable-two-row"
       >
         <VResizablePanel
           data-test-id="docs-resizable-two-left"
           variant="left"
           size="sm"
-          style="height:100%;flex-shrink:0"
+          :min="120"
+          style="height:100%;flex-shrink:1;min-width:0;border-width:0 1px 0 0;border-radius:0"
         >Left panel</VResizablePanel>
-        <VResizablePanel
+        <div
           data-test-id="docs-resizable-two-right"
-          variant="right"
-          size="sm"
-          style="height:100%;flex:1;min-width:0"
-        >Right panel</VResizablePanel>
+          style="flex:1 1 0;min-width:96px;padding:var(--v-space-4);box-sizing:border-box"
+        >Right panel</div>
       </div>
     `,
   }),

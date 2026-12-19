@@ -123,8 +123,8 @@ export const UtilityPanelOpen: Story = {
 }
 
 export const CustomBrandAndSearch: Story = {
-  parameters: { docs: { description: { story: 'Marca e busca personalizadas: `brandName="Acme"`, `searchPlaceholder`, `searchShortcut="/"` e `searchQuery` preenchida (exibe o botão de limpar).' } } },
-  args: { brandName: 'Acme', searchPlaceholder: 'Buscar no Acme…', searchShortcut: '/', searchQuery: 'relatório', userAvatar: 'AC', utilityOpen: false },
+  parameters: { docs: { description: { story: 'Marca e busca personalizadas: `brandName="Oficina Sul"`, `searchPlaceholder`, `searchShortcut="/"` e `searchQuery` preenchida (exibe o botão de limpar).' } } },
+  args: { brandName: 'Oficina Sul', searchPlaceholder: 'Buscar na Oficina Sul…', searchShortcut: '/', searchQuery: 'relatório', userAvatar: 'OS', utilityOpen: false },
   render: renderDashboard(),
 }
 

@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import './VBarChart.scss'
 import { useVBarChart } from './useVBarChart'
 import type { VBarChartEmits, VBarChartProps } from './VBarChart.types'
+import './VBarChart.scss'
 
 const props = withDefaults(defineProps<VBarChartProps>(), {
   active: undefined,
@@ -24,7 +24,7 @@ const vm = useVBarChart(props, emit)
         v-for="bar in vm.config.value.bars"
         :key="bar.key"
         class="v-bar-chart__column"
-        :class="{ 'v-bar-chart__column--active': bar.active }"
+        :class="[{ 'v-bar-chart__column--active': bar.active }, bar.tone ? `v-bar-chart__column--${bar.tone}` : null]"
         data-test-id="v-bar-chart-column"
         :data-active="bar.active || undefined"
       >
@@ -41,6 +41,14 @@ const vm = useVBarChart(props, emit)
           />
         </span>
       </div>
+      <span
+        v-if="vm.config.value.threshold !== null"
+        class="v-bar-chart__threshold"
+        data-test-id="v-bar-chart-threshold"
+        aria-hidden="true"
+      >
+        <span v-if="thresholdLabel" class="v-bar-chart__threshold-label">{{ thresholdLabel }}</span>
+      </span>
     </div>
     <div v-if="showLabels" class="v-bar-chart__labels" aria-hidden="true">
       <span

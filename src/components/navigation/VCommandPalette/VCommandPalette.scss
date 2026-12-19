@@ -36,14 +36,14 @@
     font-size: var(--v-font-size-text-small);
     line-height: var(--v-line-height-text-small);
     transition:
-      background var(--v-motion-fast) var(--v-ease-standard),
-      border-color var(--v-motion-fast) var(--v-ease-standard),
-      color var(--v-motion-fast) var(--v-ease-standard);
+      background-color var(--v-motion-hover) var(--v-ease-out),
+      border-color var(--v-motion-hover) var(--v-ease-out),
+      color var(--v-motion-hover) var(--v-ease-out);
 
     &:hover {
       color: var(--v-color-text);
-      background: color-mix(in srgb, var(--v-color-primary) var(--v-state-hover-mix), var(--v-color-surface));
-      border-color: var(--v-color-primary-200);
+      background: var(--v-color-neutral-100);
+      border-color: var(--v-color-neutral-300);
     }
 
     &:focus-visible {
@@ -51,8 +51,8 @@
       outline-offset: var(--v-focus-ring-offset);
     }
 
-    // Pressed distinto do hover: fundo primary mais forte, sem scale (trigger compacto).
-    @include v-pressed(color-mix(in srgb, var(--v-color-primary) var(--v-state-pressed-mix), var(--v-color-surface)), false);
+    // Pressed distinto do hover: fundo neutro mais forte, sem scale (trigger compacto).
+    @include v-pressed(var(--v-color-neutral-200), false);
 
     &:disabled,
     &[aria-disabled='true'] {
@@ -67,7 +67,11 @@
     color: var(--v-color-text-muted);
   }
 
-  &__shortcut,
+  // O atalho do gatilho e da busca é um VKbd: a tecla já tem borda e fundo, sem segunda caixa em volta.
+  &__shortcut {
+    flex-shrink: 0;
+  }
+
   &__result-shortcut {
     @apply inline-flex items-center justify-center rounded-8 font-semibold;
     min-height: var(--v-space-6);
@@ -80,18 +84,32 @@
     font-family: inherit;
   }
 
+  // Fixo na viewport (e não preso ao root): ao fechar o root volta a ser inline,
+  // e o fade de saída precisa continuar cobrindo a tela inteira.
   &__backdrop {
-    @apply absolute inset-0;
+    position: fixed;
+    inset: 0;
+    // Scrim chapado: sem blur de fundo.
     background: var(--v-color-overlay);
-    backdrop-filter: blur(var(--v-space-2));
-    -webkit-backdrop-filter: blur(var(--v-space-2));
     opacity: 1;
+    visibility: visible;
     pointer-events: auto;
-    transition: opacity var(--v-motion-normal) var(--v-ease-out);
+    transition:
+      opacity var(--v-motion-enter) var(--v-ease-out),
+      visibility var(--v-motion-enter);
+
+    .stage & {
+      position: absolute;
+    }
 
     &--hidden {
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
+      z-index: calc(var(--v-z-index-modal) - 1);
+      transition:
+        opacity var(--v-motion-exit) var(--v-ease-in),
+        visibility var(--v-motion-exit);
     }
   }
 
@@ -109,9 +127,8 @@
     border-radius: var(--v-radius-16);
     box-shadow: var(--v-shadow-xl);
     pointer-events: auto;
-    transition:
-      transform var(--v-motion-normal) var(--v-ease-out),
-      opacity var(--v-motion-normal) var(--v-ease-out);
+    transform-origin: top center;
+    transition: opacity var(--v-motion-hover) var(--v-ease-out);
 
     &:focus-visible {
       outline: var(--v-focus-ring-width) solid var(--v-color-focus);
@@ -173,7 +190,7 @@
     @apply flex flex-col;
     flex: 1 1 auto;
     min-height: var(--v-space-0);
-    padding: var(--v-space-1);
+    padding: var(--v-overlay-inset, var(--v-space-1));
     overflow-x: hidden;
     overflow-y: auto;
     scrollbar-width: none;
@@ -189,7 +206,8 @@
   }
 
   &__group-label {
-    @apply px-4 py-2 text-text-small font-semibold uppercase tracking-wide;
+    // Rótulo de grupo em sentence case: sem caixa alta com tracking.
+    @apply px-4 py-2 text-text-small font-medium;
     color: var(--v-color-text-muted);
     font-size: var(--v-font-size-text-small);
     line-height: var(--v-line-height-text-small);
@@ -203,15 +221,16 @@
     margin: 0;
     padding: 0 var(--v-dropdown-item-padding-x);
     border: 0;
-    border-radius: var(--v-radius-8);
+    border-radius: var(--v-overlay-item-radius, var(--v-radius-8));
     color: var(--v-color-text);
     background: transparent;
     font-size: var(--v-font-size-text-medium);
     line-height: var(--v-line-height-text-medium);
     font-family: inherit;
+    // Destaque de lista: rápido, só cor (acompanha seta e mouse sem rastro).
     transition:
-      background var(--v-motion-fast) var(--v-ease-standard),
-      color var(--v-motion-fast) var(--v-ease-standard);
+      background-color var(--v-motion-fast) var(--v-ease-out),
+      color var(--v-motion-fast) var(--v-ease-out);
 
     &:hover:not(&--selected):not(&--disabled) {
       background: var(--v-color-neutral-50);
@@ -223,16 +242,16 @@
     }
 
     &--selected {
-      background: var(--v-color-primary-50);
+      background: var(--v-color-neutral-100);
       color: var(--v-color-text);
 
       .v-command-palette__result-icon {
-        color: var(--v-color-primary-text);
+        color: var(--v-color-text);
       }
 
       .v-command-palette__result-shortcut {
-        border-color: var(--v-color-primary-200);
-        color: var(--v-color-primary-text);
+        border-color: var(--v-color-neutral-300);
+        color: var(--v-color-text);
         background: var(--v-color-surface);
       }
     }
@@ -271,7 +290,7 @@
     @apply block rounded-8;
     width: 100%;
     height: var(--v-space-4);
-    background: color-mix(in srgb, var(--v-color-primary) 8%, var(--v-color-neutral-100));
+    background: var(--v-color-neutral-100);
 
     &--short {
       width: 72%;
@@ -320,17 +339,31 @@
   }
 }
 
-.v-command-palette-surface-enter-active,
-.v-command-palette-surface-leave-active {
+.v-command-palette-surface-enter-active {
   transition:
-    opacity var(--v-motion-normal) var(--v-ease-out),
-    transform var(--v-motion-normal) var(--v-ease-out);
+    opacity var(--v-motion-enter) var(--v-ease-out),
+    transform var(--v-motion-enter) var(--v-ease-out);
+}
+
+// Saída mais curta e em ease-in. O root já voltou a ser inline nesse momento,
+// então o painel fica fixo na viewport para sair do mesmo lugar em que estava.
+.v-command-palette-surface-leave-active {
+  position: fixed;
+  z-index: var(--v-z-index-modal);
+  pointer-events: none;
+  transition:
+    opacity var(--v-motion-exit) var(--v-ease-in),
+    transform var(--v-motion-exit) var(--v-ease-in);
+
+  .stage & {
+    position: absolute;
+  }
 }
 
 .v-command-palette-surface-enter-from,
 .v-command-palette-surface-leave-to {
   opacity: 0;
-  transform: translateX(-50%) scale(var(--v-state-press-scale));
+  transform: translateX(-50%) translateY(calc(var(--v-overlay-offset) * -1)) scale(var(--v-overlay-scale-from));
 }
 
 @media (prefers-reduced-motion: reduce) {

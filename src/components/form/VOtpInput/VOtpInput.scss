@@ -35,20 +35,30 @@
     color: var(--v-color-text);
     font-size: var(--v-font-size-text-large);
     font-weight: var(--v-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
     transition:
-      border-color var(--v-motion-fast) var(--v-ease-out),
-      box-shadow var(--v-motion-fast) var(--v-ease-out),
-      background var(--v-motion-fast) var(--v-ease-out);
+      border-color var(--v-motion-hover) var(--v-ease-out),
+      box-shadow var(--v-motion-hover) var(--v-ease-out),
+      background-color var(--v-motion-hover) var(--v-ease-out);
 
+    // Mesmo halo de foco dos outros campos (borda + 3px suaves).
     &--active {
       border-color: var(--v-color-primary-500);
-      box-shadow: 0 0 0 3px color-mix(in srgb, var(--v-color-primary-500) 30%, transparent);
+      box-shadow: 0 0 0 var(--v-field-focus-spread, 3px) color-mix(in srgb, var(--v-color-primary-500) var(--v-field-focus-halo-mix, 24%), transparent);
     }
   }
 
+  &--error &__slot--active {
+    box-shadow: 0 0 0 var(--v-field-focus-spread, 3px) color-mix(in srgb, var(--v-color-error-base) var(--v-field-focus-halo-mix, 24%), transparent);
+  }
+
+  &--success &__slot--active {
+    box-shadow: 0 0 0 var(--v-field-focus-spread, 3px) color-mix(in srgb, var(--v-color-success-base) var(--v-field-focus-halo-mix, 24%), transparent);
+  }
+
+  // Preenchido: só a borda firma; sem tingir o fundo com a cor da marca.
   &--expressive &__slot--filled {
-    border-color: var(--v-color-primary);
-    background: color-mix(in srgb, var(--v-color-primary) 8%, var(--v-color-surface));
+    border-color: var(--v-color-border-strong);
   }
 
   &--error &__slot {
@@ -67,7 +77,7 @@
   }
 
   &--shaking &__slots {
-    animation: v-otp-shake var(--v-motion-normal) var(--v-ease-out);
+    animation: v-otp-shake var(--v-motion-layout) var(--v-ease-in-out);
   }
 
   &__separator {
@@ -100,6 +110,7 @@
 
   &__error,
   &__success {
+    @include field-message-enter;
     display: inline-flex;
     align-items: center;
     gap: var(--v-space-1);
@@ -109,8 +120,13 @@
     color: var(--v-color-error-base);
   }
 
+  // success-strong: o base sobre fundo claro ficava abaixo de 4.5:1 em texto pequeno.
   &__success {
-    color: var(--v-color-success-base);
+    color: var(--v-color-success-strong, var(--v-color-success-base));
+  }
+
+  &__countdown {
+    font-variant-numeric: tabular-nums;
   }
 
   &__resend-wrap {
@@ -124,6 +140,9 @@
   }
 }
 
+@include field-message-keyframes;
+
+// Balanço amortecido: recusa clara, sem pulo. A distância vem do token de offset (0 em reduced motion).
 @keyframes v-otp-shake {
 
   0%,
@@ -131,12 +150,16 @@
     transform: translateX(0);
   }
 
-  25% {
-    transform: translateX(-4px);
+  20% {
+    transform: translateX(calc(var(--v-overlay-offset, 4px) * -1));
   }
 
-  75% {
-    transform: translateX(4px);
+  50% {
+    transform: translateX(var(--v-overlay-offset, 4px));
+  }
+
+  80% {
+    transform: translateX(calc(var(--v-overlay-offset, 4px) * -0.5));
   }
 }
 
@@ -146,5 +169,10 @@
   .v-otp-input--shaking .v-otp-input__slots {
     animation: none;
     transition: none;
+  }
+
+  .v-otp-input__error,
+  .v-otp-input__success {
+    animation: none;
   }
 }

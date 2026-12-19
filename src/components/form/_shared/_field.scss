@@ -49,3 +49,32 @@
     outline-offset: $offset;
   }
 }
+
+// Mensagem de erro/sucesso que aparece por mudança de estado: desce alguns px com fade.
+// Duração e deslocamento vêm de tokens, então em reduced-motion ela simplesmente aparece.
+@mixin field-message-enter {
+  animation: v-field-message-in var(--v-motion-normal) var(--v-ease-out) both;
+}
+
+// Emite o keyframe usado por field-message-enter (incluir uma vez, na raiz do arquivo).
+@mixin field-message-keyframes {
+  @keyframes v-field-message-in {
+    from {
+      opacity: 0;
+      transform: translateY(calc(var(--v-overlay-offset, 4px) * -1));
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+// Casca de campo (borda, halo e fundo): hover e foco respondem em --v-motion-hover.
+// Sem scale no foco: ampliar o campo borra o texto em subpixel.
+@mixin field-shell-transition {
+  transition:
+    border-color var(--v-motion-hover) var(--v-ease-out),
+    box-shadow var(--v-motion-hover) var(--v-ease-out),
+    background-color var(--v-motion-hover) var(--v-ease-out);
+}

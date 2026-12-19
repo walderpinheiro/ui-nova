@@ -16,7 +16,7 @@ const meta = {
     active: { description: 'Índice da barra em destaque (`v-model:active`). Padrão: última; `-1` = nenhuma.', control: 'number' },
     height: { description: 'Altura da área de plot em px.', control: 'number' },
     variant: { description: '`pill` (cápsulas) ou `solid` (cantos discretos).', control: 'inline-radio', options: ['pill', 'solid'] },
-    tone: { description: '`primary`, `neutral` ou `inverse` (barras brancas para fundos com gradiente).', control: 'inline-radio', options: ['primary', 'neutral', 'inverse'] },
+    tone: { description: '`primary`, `neutral` ou `inverse` (barras brancas para fundos coloridos).', control: 'inline-radio', options: ['primary', 'neutral', 'inverse'] },
     showValue: { description: 'Quais barras exibem o valor: `active`, `all` ou `none`.', control: 'inline-radio', options: ['active', 'all', 'none'] },
     showLabels: { description: 'Rótulos do eixo X.', control: 'boolean' },
     interactive: { description: 'Barras viram botões que mudam a barra ativa.', control: 'boolean' },
@@ -57,15 +57,45 @@ export const Interactive: Story = {
 }
 
 export const InverseOnGradient: Story = {
-  parameters: { docs: { description: { story: 'Variação **Inverse** sobre gradiente (hero do Clawback/Carrier).' } } },
+  parameters: { docs: { description: { story: 'Variação **Inverse** sobre um painel de cor chapada (hero do Clawback/Carrier).' } } },
   args: { tone: 'inverse' },
   render: (args) => ({
     components: { VBarChart },
     setup: () => ({ args }),
-    template: `<div style="padding:24px;border-radius:20px;background:linear-gradient(135deg,#c7d7fe,#7aa2f7);">
+    template: `<div style="padding:24px;border-radius:20px;background:#a5b4fc;">
       <VBarChart v-bind="args" />
     </div>`,
   }),
+}
+
+export const Anomaly: Story = {
+  name: 'Limite e anomalia',
+  parameters: {
+    docs: {
+      description: {
+        story: 'Barras neutras, linha tracejada no limite e cor de status só na barra que passou dele. Props: `tone="neutral"`, `threshold`, `thresholdLabel` e `tone: "danger"` no dado.',
+      },
+    },
+  },
+  args: {
+    variant: 'solid',
+    tone: 'neutral',
+    active: -1,
+    showValue: 'none',
+    height: 120,
+    threshold: 400,
+    thresholdLabel: 'Limite 400 ms',
+    data: [
+      { label: '09h', value: 212 },
+      { label: '10h', value: 248 },
+      { label: '11h', value: 231 },
+      { label: '12h', value: 296 },
+      { label: '13h', value: 512, tone: 'danger' as const },
+      { label: '14h', value: 344 },
+      { label: '15h', value: 268 },
+      { label: '16h', value: 239 },
+    ],
+  },
 }
 
 export const SolidNeutral: Story = {

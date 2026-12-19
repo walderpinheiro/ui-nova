@@ -43,6 +43,8 @@ export function useVPanel(props: VPanelProps, emit?: VPanelEmit) {
 
   const onKeydown = (event: KeyboardEvent) => {
     if (!props.interactive) return
+    // Enter/Espaço vindos de um botão ou link dentro do painel são deles, não do painel.
+    if (event.target !== event.currentTarget) return
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault()
       onActivate(event)

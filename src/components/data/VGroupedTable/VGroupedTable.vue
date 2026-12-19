@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import './VGroupedTable.scss'
 import chevronDownIcon from '@iconify-icons/keyline-icons/chevron-down'
 import VButton from '../../form/VButton/VButton.vue'
 import { VBadge } from '../../feedback/VBadge'
 import { VIcon } from '../../primitives/VIcon'
 import { useVGroupedTable } from './useVGroupedTable'
 import type { VGroupedTableEmits, VGroupedTableProps } from './VGroupedTable.types'
+import './VGroupedTable.scss'
 
 const props = withDefaults(defineProps<VGroupedTableProps>(), {
   collapsible: true,
@@ -20,6 +20,14 @@ const props = withDefaults(defineProps<VGroupedTableProps>(), {
 const emit = defineEmits<VGroupedTableEmits>()
 const root = ref<HTMLElement | null>(null)
 const vm = useVGroupedTable(props, emit, root)
+
+// Só as linhas de um grupo que a pessoa abriu entram animadas; a tabela já pronta aparece parada.
+// Set fora da reatividade de propósito: é lido no render que o próprio toggle dispara.
+const openedByUser = new Set<string>()
+function toggleGroup(groupId: string) {
+  openedByUser.add(groupId)
+  vm.toggleGroup(groupId)
+}
 </script>
 
 <template>
@@ -58,7 +66,7 @@ const vm = useVGroupedTable(props, emit, root)
               v-bind="collapsible ? { variant: 'ghost', 'aria-expanded': !group.collapsed } : {}"
               class="v-grouped-table__group-toggle"
               data-test-id="v-grouped-table-group-toggle"
-              @click="vm.toggleGroup(group.id)"
+              @click="toggleGroup(group.id)"
             >
               <slot name="group-header" :group="group">
                 <span v-if="group.icon" class="v-grouped-table__group-icon" :style="{ color: group.color }" aria-hidden="true">
@@ -82,6 +90,7 @@ const vm = useVGroupedTable(props, emit, root)
             v-for="row in group.rows"
             :key="row.id"
             class="v-grouped-table__row"
+            :class="{ 'v-grouped-table__row--enter': openedByUser.has(group.id) }"
             :tabindex="interactive ? 0 : undefined"
             data-test-id="v-grouped-table-row"
             @click="vm.onRowActivate(row, group)"

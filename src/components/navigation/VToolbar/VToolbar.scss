@@ -2,7 +2,11 @@
   @apply flex items-center font-sans text-text-medium;
   box-sizing: border-box;
   display: flex;
+  // Em largura estreita os grupos descem para a linha de baixo em vez de sair do pai.
+  flex-wrap: wrap;
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   align-items: center;
   gap: var(--v-toolbar-gap);
   min-height: var(--v-toolbar-height-md);
@@ -73,7 +77,6 @@
       border-radius: var(--v-radius-pill);
 
       &:hover:not(:disabled) {
-        transform: none;
         background: color-mix(in srgb, var(--v-color-neutral-900) 6%, transparent);
       }
     }
@@ -105,7 +108,10 @@
 
   &__group {
     display: inline-flex;
+    flex-wrap: wrap;
     align-items: center;
+    min-width: 0;
+    max-width: 100%;
     gap: var(--v-toolbar-gap);
   }
 
@@ -154,18 +160,18 @@
     transition:
       background var(--v-toolbar-motion-hover) var(--v-ease-out),
       color var(--v-toolbar-motion-hover) var(--v-ease-out),
-      transform var(--v-toolbar-motion-press) var(--v-ease-standard),
+      transform var(--v-toolbar-motion-press) var(--v-ease-out),
       opacity var(--v-toolbar-motion-hover) var(--v-ease-out);
 
+    // Hover só muda cor: o botão não levanta (o salto de 1px brigava com a escala do press).
     &:hover:not(:disabled) {
-      background: var(--v-color-primary-50);
+      background: var(--v-toolbar-icon-hover-bg);
       color: var(--v-color-text);
-      transform: translateY(calc(var(--v-space-1) * -0.25));
     }
 
     &:active:not(:disabled) {
       transform: scale(var(--v-state-press-scale));
-      background: color-mix(in srgb, var(--v-color-primary-500) var(--v-state-pressed-mix), var(--v-color-primary-50));
+      background: var(--v-color-neutral-200);
     }
 
     &:focus-visible {
@@ -188,31 +194,30 @@
 
     &--active,
     &--toggle.v-toolbar__button--active {
-      background: var(--v-color-primary-500);
-      color: var(--v-color-on-primary);
+      background: var(--v-toolbar-icon-active-bg);
+      color: var(--v-toolbar-icon-active-color);
     }
 
     &--primary {
       min-height: calc(var(--v-toolbar-height-sm) - var(--v-space-1));
       padding: 0 var(--v-space-3);
-      background: var(--v-color-primary-500);
-      color: var(--v-color-on-primary);
+      background: var(--v-toolbar-primary-bg);
+      color: var(--v-toolbar-primary-text);
       font-weight: var(--v-font-weight-semibold);
 
       &:hover:not(:disabled) {
-        background: var(--v-color-primary-600);
-        color: var(--v-color-on-primary);
-        transform: translateY(calc(var(--v-space-1) * -0.25));
+        background: var(--v-toolbar-primary-hover);
+        color: var(--v-toolbar-primary-text);
       }
 
       &:active:not(:disabled) {
         transform: scale(var(--v-state-press-scale));
-        background: var(--v-color-primary-600);
+        background: var(--v-toolbar-primary-hover);
       }
     }
 
     &--menu-open {
-      background: var(--v-color-primary-50);
+      background: var(--v-toolbar-icon-hover-bg);
       color: var(--v-color-text);
     }
   }
@@ -232,14 +237,14 @@
     transition:
       background var(--v-toolbar-motion-hover) var(--v-ease-out),
       color var(--v-toolbar-motion-hover) var(--v-ease-out),
-      transform var(--v-toolbar-motion-press) var(--v-ease-standard),
+      transform var(--v-toolbar-motion-press) var(--v-ease-out),
       opacity var(--v-toolbar-motion-hover) var(--v-ease-out);
   }
 
   &__button--active.v-button,
   &__button.v-button--ghost.v-toolbar__button--active {
-    background: var(--v-color-primary-500);
-    color: var(--v-color-on-primary);
+    background: var(--v-toolbar-icon-active-bg);
+    color: var(--v-toolbar-icon-active-color);
   }
 
   &--sm &__button {
@@ -280,11 +285,14 @@
     display: flex;
     flex-direction: column;
     min-width: var(--v-toolbar-group-min-width);
-    padding: var(--v-space-1);
+    // Mesmo desenho dos outros menus: painel 14 = item 8 + inset 6.
+    padding: var(--v-overlay-inset, var(--v-space-1));
     background: var(--v-toolbar-bg);
     border: var(--v-border-width) solid var(--v-toolbar-border);
-    border-radius: var(--v-toolbar-button-radius);
+    border-radius: var(--v-overlay-radius, var(--v-toolbar-radius));
     box-shadow: var(--v-toolbar-shadow);
+    // Ancorado à direita do gatilho: cresce a partir desse canto.
+    transform-origin: top right;
   }
 
   // Override do VButton ghost: só layout do item (cor, hover, foco e disabled vêm do VButton).
@@ -293,7 +301,13 @@
     gap: var(--v-space-2);
     width: 100%;
     padding: var(--v-space-2) var(--v-space-3);
+    border-radius: var(--v-overlay-item-radius, var(--v-toolbar-button-radius));
     text-align: left;
+
+    // Item de menu não encolhe no press.
+    &:active:not(:disabled) {
+      transform: none;
+    }
   }
 
   &__menu-icon {
@@ -304,8 +318,31 @@
   }
 }
 
+// Menu de overflow: entra/sai como os outros menus (antes aparecia seco).
+.v-toolbar-menu-enter-active {
+  transition:
+    opacity var(--v-overlay-motion-open) var(--v-ease-out),
+    transform var(--v-overlay-motion-open) var(--v-ease-out);
+}
+
+.v-toolbar-menu-leave-active {
+  pointer-events: none;
+  transition:
+    opacity var(--v-overlay-motion-close) var(--v-ease-in),
+    transform var(--v-overlay-motion-close) var(--v-ease-in);
+}
+
+.v-toolbar-menu-enter-from,
+.v-toolbar-menu-leave-to {
+  opacity: 0;
+  transform: translateY(calc(-1 * var(--v-overlay-offset))) scale(var(--v-overlay-scale-from));
+}
+
 @media (prefers-reduced-motion: reduce) {
 
+  .v-toolbar-menu-enter-active,
+  .v-toolbar-menu-leave-active,
+  .v-toolbar__menu,
   .v-toolbar,
   .v-toolbar__button,
   .v-toolbar__loader {

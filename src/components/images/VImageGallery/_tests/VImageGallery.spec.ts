@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 
 import { afterEach, describe, expect, it } from 'vitest'
-import { flushPromises, mount } from '@vue/test-utils'
+import { enableAutoUnmount, flushPromises, mount } from '@vue/test-utils'
 import VImageGallery from '../VImageGallery.vue'
 import { mountVImageGallery } from '../mountVImageGallery'
 
@@ -14,6 +14,11 @@ const images = [
 afterEach(() => {
   document.body.innerHTML = ''
 })
+
+// Desmonta cada galeria ao fim do teste (roda antes da limpeza do body acima: hooks em pilha).
+// Sem isso, uma galeria de um teste anterior com o lightbox aberto continuava ouvindo setas no
+// document e tentava atualizar um diálogo cujo DOM já tinha sido apagado, quebrando o teste seguinte.
+enableAutoUnmount(afterEach)
 
 describe('VImageGallery mount helpers', () => {
   it('normalizes layout and empty state', () => {

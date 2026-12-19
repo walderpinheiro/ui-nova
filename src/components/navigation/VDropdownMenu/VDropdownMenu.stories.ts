@@ -72,7 +72,7 @@ export const RowActions: Story = {
     docs: { description: { story: 'Ações de linha de tabela: gatilho apenas com ícone (`triggerStyle="icon"`), submenu em "Compartilhar" e exclusão destrutiva separada por divisor.' } },
   },
   args: { triggerStyle: 'icon', variant: 'ghost', label: 'Ações da linha', ariaLabel: 'Ações da linha', menuAlign: 'end' },
-  render: (args) => ({ components: { VDropdownMenu }, setup: () => ({ args }), template: `<div style="${SPACER};display:flex;justify-content:flex-end;width:320px"><VDropdownMenu v-bind="args" /></div>` }),
+  render: (args) => ({ components: { VDropdownMenu }, setup: () => ({ args }), template: `<div style="${SPACER};display:flex;justify-content:flex-end;width:320px;max-width:100%"><VDropdownMenu v-bind="args" /></div>` }),
 }
 
 export const SelectionMenu: Story = {
@@ -116,7 +116,7 @@ export const InsideOverflowHidden: Story = {
   render: (args) => ({
     components: { VDropdownMenu },
     setup: () => ({ args }),
-    template: '<div style="height:96px;width:280px;overflow:hidden;padding:8px;border:1px dashed var(--v-color-border)"><VDropdownMenu v-bind="args" /></div>',
+    template: '<div style="height:96px;width:280px;max-width:100%;overflow:hidden;padding:8px;border:1px dashed var(--v-color-border)"><VDropdownMenu v-bind="args" /></div>',
   }),
   play: async ({ canvasElement }) => {
     const trigger = canvasElement.querySelector<HTMLButtonElement>('[data-test-id="dropdown-trigger"]')

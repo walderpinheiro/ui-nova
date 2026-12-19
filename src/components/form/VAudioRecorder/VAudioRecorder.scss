@@ -12,10 +12,16 @@
   font-family: var(--v-font-family-sans);
   color: var(--v-color-text);
   background: var(--v-color-surface);
-  box-shadow: var(--v-shadow-md);
+  // Controle em repouso: contorno fino + sombra leve (a sombra média fazia o campo parecer flutuar).
+  box-shadow: 0 0 0 var(--v-border-width, 1px) var(--v-color-border), var(--v-shadow-sm);
 
   &--sm {
     --v-audio-height: var(--v-field-height-sm);
+  }
+
+  // A classe já era aplicada, mas não tinha estilo: desabilitado parecia ativo.
+  &.is-disabled {
+    opacity: var(--v-state-disabled-opacity);
   }
 
   &__pill {
@@ -40,11 +46,12 @@
     font-weight: var(--v-font-weight-medium);
     font-variant-numeric: tabular-nums;
     color: var(--v-color-text-muted);
+    transition: color var(--v-motion-hover) var(--v-ease-out);
   }
 
   &--recording &__time,
   &--paused &__time {
-    color: var(--v-color-primary);
+    color: var(--v-color-text);
   }
 
   &__rec-dot {
@@ -54,8 +61,10 @@
     background: currentColor;
   }
 
+  // Ponto de gravação vermelho: o sinal que todo mundo já lê como "gravando".
   &--recording &__rec-dot {
-    animation: v-audio-recorder-pulse var(--v-motion-ambient) ease-in-out infinite alternate;
+    background: var(--v-color-error-base);
+    animation: v-audio-recorder-pulse var(--v-motion-ambient) var(--v-ease-in-out) infinite alternate;
   }
 
   &__wave {
@@ -66,6 +75,7 @@
     min-width: 0;
     height: 1.25rem;
     overflow: hidden;
+    transition: opacity var(--v-motion-hover) var(--v-ease-out);
   }
 
   &__bar {
@@ -74,7 +84,9 @@
     max-width: 3px;
     border-radius: var(--v-radius-pill);
     background: var(--v-color-neutral-400);
-    transition: height var(--v-motion-fast) linear;
+    transition:
+      height var(--v-motion-fast) linear,
+      background-color var(--v-motion-hover) var(--v-ease-out);
 
     &.is-empty {
       height: 2px;
@@ -115,14 +127,13 @@
 }
 
 @keyframes v-audio-recorder-pulse {
+  // Só opacidade: o ponto "respira" sem encolher.
   from {
     opacity: 1;
-    transform: scale(1);
   }
 
   to {
     opacity: 0.35;
-    transform: scale(0.7);
   }
 }
 
@@ -131,7 +142,9 @@
     animation: none;
   }
 
-  .v-audio-recorder__bar {
+  .v-audio-recorder__bar,
+  .v-audio-recorder__wave,
+  .v-audio-recorder__time {
     transition: none;
   }
 }
