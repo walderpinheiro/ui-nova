@@ -33,8 +33,12 @@ watch(() => route.path, () => (mobileOpen.value = false))
 .docs__side {
   position: sticky;
   top: var(--site-header-h);
+  width: 280px;
   height: calc(100vh - var(--site-header-h));
   background: var(--v-sidebar-bg);
+}
+.docs__side:has(.v-sidebar--collapsed) {
+  width: auto;
 }
 .docs__main {
   min-width: 0;

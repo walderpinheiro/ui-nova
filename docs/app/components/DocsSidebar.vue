@@ -12,6 +12,34 @@ const collapsed = defineModel<boolean>('collapsed', { default: false })
 
 const iaCategory = byCategory.find((c) => c.id === 'ia')
 
+/** Ícones que o VSidebar resolve de fato (Keyline). */
+const SECTION_ICON: Record<string, string> = {
+  guias: 'book',
+  ia: 'sparkle',
+  'ia-componentes': 'bot',
+  'ia-a2ui': 'globe',
+  fundamentos: 'grid',
+  acoes: 'zap',
+  formularios: 'file',
+  selecao: 'sliders',
+  navegacao: 'layers',
+  layout: 'design',
+  superficies: 'folder',
+  overlays: 'inbox',
+  feedback: 'bell',
+  dados: 'database',
+  graficos: 'chart',
+  midia: 'users',
+  composables: 'settings',
+}
+
+/** Hosts estáticos costumam servir `/docs/`; as rotas da docs não têm barra final. */
+function normalizePath(path: string) {
+  return path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path
+}
+
+const activeItem = computed(() => normalizePath(route.path))
+
 function pageItem(page: { title: string; to: string; icon?: string }, extra: Partial<VSidebarItem> = {}): VSidebarItem {
   return { value: page.to, label: page.title, href: page.to, icon: page.icon, ...extra }
 }
@@ -22,36 +50,57 @@ function componentItem(entry: IndexEntry, children: VSidebarItem[] = []): VSideb
     value: to,
     label: entry.name,
     href: to,
-    defaultOpen: children.length ? true : undefined,
     children: children.length ? children : undefined,
   }
 }
 
+function containsActive(item: VSidebarItem, path: string): boolean {
+  if (item.value === path || item.href === path) return true
+  return Boolean(item.children?.some((child) => containsActive(child, path)))
+}
+
+function withRouteOpen(item: VSidebarItem, path: string): VSidebarItem {
+  if (!item.children?.length) return item
+  const children = item.children.map((child) => withRouteOpen(child, path))
+  return {
+    ...item,
+    children,
+    defaultOpen: containsActive({ ...item, children }, path) ? true : undefined,
+  }
+}
+
 const items = computed<VSidebarItem[]>(() => {
+  const path = activeItem.value
+
   const guides: VSidebarItem = {
     value: 'guias',
     label: 'Guias',
-    type: 'group',
+    icon: SECTION_ICON.guias,
     children: GUIDE_PAGES.map((g) => pageItem(g)),
   }
 
-  const iaChildren: VSidebarItem[] = [
-    ...IA_PAGES.map((g) => pageItem(g)),
-  ]
+  const iaChildren: VSidebarItem[] = IA_PAGES.map((g) => pageItem(g))
   const iaComponents = iaCategory?.items ?? []
   if (iaComponents.length) {
-    iaChildren.push({ value: 'ia-componentes', label: 'Componentes de IA', type: 'heading' })
-    for (const e of iaComponents) iaChildren.push(componentItem(e))
+    iaChildren.push({
+      value: 'ia-componentes',
+      label: 'Componentes de IA',
+      icon: SECTION_ICON['ia-componentes'],
+      children: iaComponents.map((e) => componentItem(e)),
+    })
   }
-  iaChildren.push({ value: 'ia-a2ui', label: 'A2UI', type: 'heading' })
-  A2UI_PAGES.forEach((g, i) => {
-    iaChildren.push(pageItem(g, i === 0 ? { tag: a2uiVersion } : {}))
+  iaChildren.push({
+    value: 'ia-a2ui',
+    label: 'A2UI',
+    icon: SECTION_ICON['ia-a2ui'],
+    tag: a2uiVersion,
+    children: A2UI_PAGES.map((g) => pageItem(g)),
   })
 
   const ia: VSidebarItem = {
     value: 'ia',
     label: 'IA',
-    type: 'group',
+    icon: SECTION_ICON.ia,
     children: iaChildren,
   }
 
@@ -63,7 +112,7 @@ const items = computed<VSidebarItem[]>(() => {
       return {
         value: c.id,
         label: c.label,
-        type: 'group' as const,
+        icon: SECTION_ICON[c.id] ?? c.icon ?? 'folder',
         children: roots.map((e) =>
           componentItem(
             e,
@@ -74,15 +123,8 @@ const items = computed<VSidebarItem[]>(() => {
     })
     .filter((g) => g.children.length)
 
-  return [guides, ia, ...categories]
+  return [guides, ia, ...categories].map((item) => withRouteOpen(item, path))
 })
-
-/** Hosts estáticos costumam servir `/docs/`; as rotas da docs não têm barra final. */
-function normalizePath(path: string) {
-  return path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path
-}
-
-const activeItem = computed(() => normalizePath(route.path))
 
 function onSelect() {
   emit('navigate')
@@ -114,7 +156,7 @@ function onSidebarClick(event: MouseEvent) {
       brand-name="Nova UI"
       brand-icon="layers"
       search-placeholder="Filtrar…"
-      search-shortcut=""
+      search-shortcut="⌘K"
       width="100%"
       aria-label="Navegação da documentação"
       @select="onSelect"
@@ -126,5 +168,18 @@ function onSidebarClick(event: MouseEvent) {
 .docs-vsidebar {
   height: 100%;
   min-height: 0;
+}
+
+/* A docs pinta `a` com a cor de destaque e sublinha no hover; o VSidebar
+   precisa manter o visual nativo dos itens, da pill do chevron e das linhas. */
+.docs-vsidebar :deep(.v-sidebar a),
+.docs-vsidebar :deep(.v-sidebar a:hover) {
+  text-decoration: none;
+}
+
+.docs-vsidebar :deep(.v-sidebar) {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
 }
 </style>
