@@ -134,23 +134,22 @@
   }
 
   &__thumb {
-    position: absolute;
-    top: 50%;
+    position: relative;
+    top: auto;
+    left: auto;
     width: var(--v-slider-thumb-size);
     height: var(--v-slider-thumb-size);
     padding: 0;
     border: var(--v-slider-focus-ring-width) solid var(--v-color-primary-600);
     border-radius: var(--v-radius-circle);
     background: var(--v-color-surface);
-    transform: translate(-50%, -50%);
+    transform: none;
     cursor: grab;
     transition:
       box-shadow var(--v-motion-hover) var(--v-ease-out),
       border-color var(--v-motion-hover) var(--v-ease-out),
       transform var(--v-motion-hover) var(--v-ease-out),
-      background-color var(--v-motion-hover) var(--v-ease-out),
-      left var(--v-motion-fast) var(--v-ease-out),
-      bottom var(--v-motion-fast) var(--v-ease-out);
+      background-color var(--v-motion-hover) var(--v-ease-out);
 
     &::after {
       content: '';
@@ -175,7 +174,7 @@
     &--dragging,
     &:active {
       cursor: grabbing;
-      transform: translate(-50%, -50%) scale(1.08);
+      transform: scale(1.08);
       background: var(--v-color-primary-600);
       box-shadow: var(--v-shadow-sm);
       transition-duration: var(--v-motion-press);
@@ -186,26 +185,50 @@
     transition-property: box-shadow, border-color, transform, background-color;
   }
 
-  &--vertical &__thumb {
-    left: 50%;
-    top: auto;
-    transform: translate(-50%, 50%);
-
-    &--dragging,
-    &:active {
-      transform: translate(-50%, 50%) scale(1.08);
-    }
+  // A âncora do tooltip ocupa a caixa do thumb e recebe left/bottom.
+  // Assim o VTooltip mede um gatilho real no centro do valor, e o balão
+  // acompanha o thumb em vez de ficar preso no início da trilha.
+  &__thumb-anchor.v-tooltip {
+    position: absolute;
+    top: 50%;
+    display: inline-flex;
+    width: var(--v-slider-thumb-size);
+    height: var(--v-slider-thumb-size);
+    transform: translate(-50%, -50%);
+    transition:
+      left var(--v-motion-fast) var(--v-ease-out),
+      bottom var(--v-motion-fast) var(--v-ease-out);
   }
 
-  // VTooltip (modo controlado) envolve o thumb: o wrapper não gera caixa,
-  // então o thumb continua posicionado sobre o track.
-  &__thumb-anchor.v-tooltip {
-    display: contents;
-    position: static;
+  &--dragging &__thumb-anchor.v-tooltip {
+    transition-property: none;
+  }
+
+  &__thumb-anchor.v-tooltip .v-tooltip__trigger {
+    display: inline-flex;
+    width: 100%;
+    height: 100%;
   }
 
   &__thumb-anchor.v-tooltip .v-tooltip__trigger:focus-within {
     outline: none;
+  }
+
+  &--vertical &__thumb-anchor.v-tooltip {
+    top: auto;
+    left: 50%;
+    transform: translate(-50%, 50%);
+  }
+
+  &--vertical &__thumb {
+    left: auto;
+    top: auto;
+    transform: none;
+
+    &--dragging,
+    &:active {
+      transform: scale(1.08);
+    }
   }
 
   &__marks {
@@ -253,6 +276,7 @@
 @media (prefers-reduced-motion: reduce) {
 
   .v-slider__thumb,
+  .v-slider__thumb-anchor,
   .v-slider__fill,
   .v-slider__wake,
   .v-slider__wake-bar {
