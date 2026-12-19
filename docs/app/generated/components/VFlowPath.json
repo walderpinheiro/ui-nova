@@ -12,7 +12,7 @@
  "description": "Caminho de fluxo linear (agentes, serviços, etapas) com métricas na aresta. Em containers estreitos (< 34rem) vira vertical via container query. Slots: `node`, `edge`.",
  "tagline": "",
  "usageNotes": "",
- "example": "<VFlowPath :nodes=\"nodes\" :edges=\"[{ status: 'success', metrics: [{ value: '188 ms', label: 'latency' }] }]\" />",
+ "example": "<script setup lang=\"ts\">\nimport { VFlowPath } from 'vueui-nova-kit'\n\nconst nodes = [\n  { id: 'pedido', title: 'Pedido recebido', subtitle: 'Loja virtual, 14h02' },\n  { id: 'pagamento', title: 'Pagamento aprovado', subtitle: 'Pix, R$ 189,90' },\n  { id: 'envio', title: 'Pedido enviado', subtitle: 'Entrega em 2 dias úteis' },\n]\nconst edges = [\n  { label: 'Cobrança', metrics: [{ value: '4 s', label: 'para aprovar' }] },\n  { label: 'Separação', metrics: [{ value: '35 min', label: 'no estoque' }] },\n]\n</script>\n\n<template>\n  <VFlowPath :nodes=\"nodes\" :edges=\"edges\" aria-label=\"Caminho do pedido\" />\n</template>",
  "returns": [],
  "demo": false,
  "props": [

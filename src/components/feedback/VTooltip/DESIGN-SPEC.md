@@ -65,9 +65,9 @@ Seção "States — How the tooltip behaves in different states" (7 células):
 
 Storyboard de 4 fases:
 - **Idle** — "Initial state." (só trigger).
-- **Show** — "Fading in… Fades in + moves up. 120ms ease-out." (≈ `--v-motion-fast: 100ms` + `--v-ease-out`; ease-out = entrada).
+- **Show** — "Fading in… Fades in + moves up. 120ms ease-out." (implementado com `--v-motion-hover: 150ms` + `--v-ease-out`; ease-out = entrada).
 - **Visible** — "Static while hovered or focused."
-- **Hide** — "Fading out… Fades out. 100ms ease-in." (= `--v-motion-fast` + `--v-ease-in`; ease-in = saída).
+- **Hide** — "Fading out… Fades out. 100ms ease-in." (= `--v-motion-fast: 100ms` + `--v-ease-in`; ease-in = saída).
 - Deslocamento pequeno (slide 4–24px do DS), fade 0–100%, escala sutil; animar só `transform`/`opacity`; `prefers-reduced-motion` desativa animações (ver acessibilidade).
 
 ## 7) Acessibilidade observada
@@ -97,4 +97,4 @@ Tabela "Accessibility — Inclusive by design" (8 itens):
 - `tooltip-light`
 - `tooltip-rich-content`
 
-Tokens de design vistos na imagem: background color #1F2937 (`--v-color-neutral-800`-like); text color #FFFFFF (`--v-color-surface`); border color rgba(255,255,255,0.08); shadow `0 8px 24px rgba(0,0,0,0.15)` (`--v-shadow-lg`); border radius 8px (`--v-radius-sm`); arrow size 6px; padding X/Y 12px/8px (`--v-space-3`/`--v-space-2`); font size 14px (`--v-font-size-medium`); max width MD 200px; z-index 1000.
+Tokens de design vistos na imagem: background color #1F2937 (`--v-color-neutral-800`-like); text color #FFFFFF (`--v-color-surface`); border color rgba(255,255,255,0.08); shadow `0 8px 24px rgba(0,0,0,0.15)` (implementado com `--v-shadow-sm`; na variante `light`, `--v-shadow-md`); border radius 8px (`--v-radius-sm`); arrow size 6px; padding X/Y 12px/8px (`--v-space-3`/`--v-space-2`); font size 14px (`--v-font-size-medium`); max width MD 200px; z-index 1000.

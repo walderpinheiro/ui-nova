@@ -12,7 +12,7 @@
  "description": "Tabela agrupada e responsiva ao **container** (não à viewport): colunas aparecem/somem conforme a largura do painel e podem \"colapsar\" inline na coluna principal — o padrão \"tables that split, stretch and snap\". Slots `cell-{key}` (recebem `row`, `group`, `value`, `inline`) e `group-header`.",
  "tagline": "",
  "usageNotes": "",
- "example": "<VGroupedTable :columns=\"columns\" :groups=\"groups\" v-model:collapsed=\"collapsed\">\n  <template #cell-name=\"{ row }\">…</template>\n</VGroupedTable>",
+ "example": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { VGroupedTable } from 'vueui-nova-kit'\nimport type { VGroupedTableColumn } from 'vueui-nova-kit'\n\nconst columns: VGroupedTableColumn[] = [\n  { key: 'cliente', label: 'Cliente' },\n  { key: 'valor', label: 'Valor', align: 'end' },\n  { key: 'fechamento', label: 'Fechamento', align: 'end', minWidth: 480, collapseInto: 'cliente' },\n]\nconst groups = [\n  {\n    id: 'proposta',\n    label: 'Proposta',\n    rows: [\n      { id: 1, cliente: 'Padaria Estrela', valor: 'R$ 4.500', fechamento: '27 ago' },\n      { id: 2, cliente: 'Clínica Vida', valor: 'R$ 24.000', fechamento: '15 out' },\n    ],\n  },\n  {\n    id: 'negociacao',\n    label: 'Negociação',\n    rows: [\n      { id: 3, cliente: 'Estúdio Lume', valor: 'R$ 18.000', fechamento: '22 out' },\n      { id: 4, cliente: 'Mercado Bom Dia', valor: 'R$ 9.800', fechamento: '3 nov' },\n    ],\n  },\n]\nconst recolhidos = ref<string[]>([])\n</script>\n\n<template>\n  <VGroupedTable v-model:collapsed=\"recolhidos\" :columns=\"columns\" :groups=\"groups\" aria-label=\"Negócios por etapa\" />\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -140,7 +140,7 @@
     "kind": "number"
    },
    "declaredIn": "src/components/data/VGroupedTable/VGroupedTable.types.ts",
-   "default": "undefined"
+   "default": null
   },
   {
    "name": "ariaLabel",

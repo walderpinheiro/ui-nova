@@ -4,7 +4,7 @@ import * as VSpinnerStories from './VSpinner.stories';
 <Meta of={VSpinnerStories} />
 # Spinner
 **Categoria:** feedback  
-Indicador de carregamento flexível para comunicar progresso e estados de espera: confirma processamento em botões ("Creating project…"), sobreposições ("Loading your project… This may take a few seconds.") e conteúdo inline (listas, tabelas, secções). Pro tip: emparelhar sempre o spinner com um rótulo descritivo (prop `label` ou texto visualmente escondido) para melhor acessibilidade.
+Indicador de carregamento para estados de espera em botões, sobreposições e conteúdo inline; use sempre com um rótulo descritivo (prop `label` ou o texto oculto padrão).
 
 ## Component
 <Canvas of={VSpinnerStories.Default} />
@@ -25,16 +25,19 @@ Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variaç�
 ## Props
 <Controls />
 ## States
-Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.
+Spinning (padrão) · Idle (`paused` ou `loading=false`: anel e pontos param) · Disabled (opacidade reduzida, sem animação) · Resolved (`lattice` com `resolved="success"` ou `"error"`).
 ## Motion
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Hover | background/transform | 100ms | standard |
-| Focus | outline/box-shadow | 100ms | standard |
-| Enter/Exit | opacity/transform | 160ms | standard |
+| Anel (`circular`, `ring`, `inline`) | rotação em laço | `700ms` | `linear` |
+| Pontos (`dots`) | translateY e opacidade em laço | `1400ms` | `ease-in-out` |
+| Grade (`lattice`) | opacidade e escala em laço, em onda por coluna | `700ms` | `ease-in-out` |
 
-Respeitar `prefers-reduced-motion`.
+Com movimento reduzido o anel continua girando, mais devagar (`1600ms` por volta); pontos e grade deixam de pular e de escalar e ficam só com um pulso de opacidade.
 ## Accessibility
-Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.
+- A raiz tem `role="status"` e `aria-live="polite"`, com `aria-busy` enquanto `loading` e `aria-disabled` com `disabled`.
+- Sempre há nome acessível: `ariaLabel`, o `label` visível ou, com `label=""`, o texto "Loading" visualmente oculto.
+- Com `decorative`, a raiz recebe `aria-hidden="true"` e perde o `role`; use quando o contexto já anuncia o carregamento.
+- O indicador (anel, pontos ou grade) tem `aria-hidden="true"`.
 ## Anatomy
-Root → optional leading visual → content/slot → optional actions/feedback.
+Root → indicador (anel com trilha, três pontos ou grade `lattice`) → label visível ou texto oculto para leitor de tela → slot padrão.

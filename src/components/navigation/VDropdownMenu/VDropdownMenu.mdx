@@ -4,18 +4,29 @@ import * as VDropdownMenuStories from './VDropdownMenu.stories';
 <Meta of={VDropdownMenuStories} />
 # Dropdown Menu
 **Categoria:** navigation  
-Lista de ações e navegação compacta ("Action list and compact navigation"): acesso a ações/links a partir de um único gatilho, mantendo a interface limpa e focada. Título do hero: "PRIMARY EXAMPLE — Small menu. Fast actions. Everything you need, right where you need it." Atributos: **Flexible** (ações, links e menus aninhados), **Accessible** (keyboard friendly, screen reader ready), **Modern** (limpo, consistente).
+Menu de ações e links aberto a partir de um único gatilho, com ícones, divisores, item destrutivo, item selecionado e submenus; use para ações que não precisam ficar sempre visíveis.
 
 ## Component
 <Canvas of={VDropdownMenuStories.Default} />
 ## Uso
 ```vue
 <script setup lang="ts">
+import { ref } from 'vue'
 import { VDropdownMenu } from 'vueui-nova-kit'
+
+const ultimaAcao = ref('nenhuma')
+const itens = [
+  { value: 'ver', label: 'Ver detalhes', icon: 'eye' },
+  { value: 'renomear', label: 'Renomear', icon: 'edit' },
+  { value: 'duplicar', label: 'Duplicar', icon: 'duplicate' },
+  { value: 'separador', label: '', divider: true },
+  { value: 'excluir', label: 'Excluir', icon: 'trash', destructive: true },
+]
 </script>
 
 <template>
-  <VDropdownMenu size="md" variant="secondary" label="More options" />
+  <VDropdownMenu label="Ações" :items="itens" @select="ultimaAcao = $event" />
+  <p>Última ação: {{ ultimaAcao }}</p>
 </template>
 ```
 Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variação tem uma story com o código ("Show code").
@@ -25,16 +36,20 @@ Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variaç�
 ## Props
 <Controls />
 ## States
-Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.
+Gatilho: Default · Hover · Focus-visible · Pressed · Open · Disabled · Loading. Item: Default · Hover · Focus-visible · Pressed · Selected · Destructive · Disabled · Submenu aberto.
 ## Motion
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Hover | background/transform | 100ms | standard |
-| Focus | outline/box-shadow | 100ms | standard |
-| Enter/Exit | opacity/transform | 160ms | standard |
-
-Respeitar `prefers-reduced-motion`.
+| Hover do gatilho | background, color, border | 150ms | ease-out |
+| Press do gatilho | transform (0.98) | 100ms | ease-out |
+| Abrir menu / submenu | opacity, transform | 180ms | ease-out |
+| Fechar menu / submenu | opacity, transform | 120ms | ease-in |
+| Giro da seta | transform | 200ms | ease-in-out |
+| Realce de item | background, color | 100ms | ease-out |
 ## Accessibility
-Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.
+- Gatilho é um `<button>` com `aria-haspopup="menu"`, `aria-expanded`, `aria-label` e, conforme o estado, `aria-disabled` e `aria-busy`; o painel tem `role="menu"`, os itens `role="menuitem"` e o divisor `role="separator"`.
+- No gatilho, Enter, Espaço e seta para baixo abrem o menu e focam o primeiro item; Esc fecha e devolve o foco ao gatilho.
+- Nos itens, setas para cima e para baixo circulam, Home e End vão às pontas, seta para a direita abre o submenu, seta para a esquerda volta ao item pai, Enter e Espaço ativam e Tab fecha.
+- Item desabilitado recebe `aria-disabled` e `tabindex="-1"`; clique fora fecha o menu.
 ## Anatomy
-Root → optional leading visual → content/slot → optional actions/feedback.
+Root → trigger (ícone opcional → label → seta → spinner com `loading`) ou slot `trigger` → menu (teleportado para `body`) → item (check → ícone → label → seta de submenu) ou separator → submenu.

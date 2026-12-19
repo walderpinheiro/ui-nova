@@ -4,7 +4,7 @@ import * as VCommandItemStories from './VCommandItem.stories';
 <Meta of={VCommandItemStories} />
 # Command Item
 **Categoria:** navigation  
-Componente VueUI Nova para **command item**, seguindo tokens semânticos e Light Mode como referência principal.
+Linha de comando com ícone, rótulo e atalho de teclado; use como opção de uma paleta de comandos ou de uma lista de ações dentro de um `listbox`.
 
 ## Component
 <Canvas of={VCommandItemStories.Default} />
@@ -18,6 +18,8 @@ import { VCommandItem } from 'vueui-nova-kit'
   <VCommandItem id="open-settings" label="Open settings" icon="settings" shortcut="⌘," size="md" variant="default" />
 </template>
 ```
+A prop `variant` muda o peso da linha, não o fundo: `primary` marca a ação principal da lista (rótulo em peso médio e ícone na cor primária) e `subtle` apaga o texto de uma ação secundária.
+
 Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variação tem uma story com o código ("Show code").
 
 ## Variations
@@ -25,16 +27,15 @@ Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variaç�
 ## Props
 <Controls />
 ## States
-Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.
+Default · Hover (só com ponteiro) · Focus-visible · Pressed · Selected · Disabled · Loading (com spinner, também bloqueia o clique).
 ## Motion
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Hover | background/transform | 100ms | standard |
-| Focus | outline/box-shadow | 100ms | standard |
-| Enter/Exit | opacity/transform | 160ms | standard |
-
-Respeitar `prefers-reduced-motion`.
+| Hover / press / seleção | background-color, color | 100ms | ease-out |
 ## Accessibility
-Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.
+- A raiz é um `<button type="button">` com `role="option"`, `aria-selected` e, conforme o estado, `aria-disabled` e `aria-busy`; o `aria-label` vem de `ariaLabel` ou do `label`.
+- Só o item selecionado entra na ordem de tabulação (`tabindex="0"`); os outros ficam com `tabindex="-1"`.
+- Enter e Espaço emitem `click` e `select`; item desabilitado ou carregando não emite.
+- Ícone e spinner são decorativos (`aria-hidden`).
 ## Anatomy
-Root → optional leading visual → content/slot → optional actions/feedback.
+Root (`button`) → loader (spinner, só com `loading`) → icon (slot `icon`) → label (slot padrão) → shortcut (`VKbd`).

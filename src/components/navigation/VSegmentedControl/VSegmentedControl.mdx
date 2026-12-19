@@ -16,8 +16,8 @@ Controle segmentado inline de escolha única entre opções relacionadas — alt
 
 1. **Container** — trilho com borda sutil e fundo `--v-segmented-bg`
 2. **Segment** — opção clicável com divisórias verticais entre itens
-3. **Selected indicator** — bloco deslizante com fundo azul-claro e borda brand
-4. **Label** — texto do segmento
+3. **Selected indicator** — bloco deslizante preenchido com a cor primária (tinta escura), com o texto em `--v-color-on-primary`; com `tone="neutral"` vira uma pílula na cor da superfície, com borda
+4. **Label** — texto do segmento, com contagem discreta opcional depois dele (`count` na opção)
 5. **Optional icon** — ícone à esquerda do label (ou sozinho em icon-only)
 
 ## Variants
@@ -30,10 +30,12 @@ Controle segmentado inline de escolha única entre opções relacionadas — alt
 | Icon only | Lista / grade / calendário (exige `ariaLabel`) |
 | Icon + text | List / Grid / Calendar |
 | Pill | Light / Dark / System com radius total |
+| Neutral (`tone="neutral"`) | Filtros e abas de painel: trilho cinza e pílula clara, sem cor de marca |
+| With count (`count` na opção) | Para revisar 9 / Em ajuste 6 / Liberados 24 |
 
 ## States
 
-Default · Hover (fundo azul-claro) · Focus-visible (anel 2px) · Pressed · Selected (indicador + texto brand) · Disabled (opacidade reduzida).
+Default · Hover (fundo neutro) · Focus-visible (anel 2px) · Pressed · Selected (indicador na cor primária + texto em `--v-color-on-primary`; em `tone="neutral"`, pílula clara + texto padrão) · Disabled (opacidade reduzida).
 
 ## Props
 
@@ -49,10 +51,13 @@ Default · Hover (fundo azul-claro) · Focus-visible (anel 2px) · Pressed · Se
 
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Indicator slide | `transform`, `width` | 200ms (`--v-segmented-motion`) | `ease-in-out` |
-| Hover / pressed | `background`, `color` | 100ms | standard |
+| Indicator slide | transform, width, height | 250ms | ease-in-out |
+| Texto do selecionado | color | 250ms | ease-in-out |
+| Hover | background, color | 150ms | ease-out |
+| Pressed | transform do conteúdo (0.98) | 100ms | ease-out |
+| Disabled | opacity | 150ms | ease-out |
 
-Respeitar `prefers-reduced-motion`.
+Na montagem o indicador já aparece no lugar, sem deslizar. Com `motion="expressive"`, o indicador segue uma mola calculada em JavaScript no lugar da transição CSS.
 
 ## Accessibility
 
@@ -70,11 +75,20 @@ Respeitar `prefers-reduced-motion`.
 ## Uso
 ```vue
 <script setup lang="ts">
+import { ref } from 'vue'
 import { VSegmentedControl } from 'vueui-nova-kit'
+
+const visualizacao = ref('lista')
+const opcoes = [
+  { value: 'lista', label: 'Lista', icon: 'list' },
+  { value: 'grade', label: 'Grade', icon: 'grid' },
+  { value: 'agenda', label: 'Agenda', icon: 'calendar' },
+]
 </script>
 
 <template>
-  <VSegmentedControl size="md" variant="default" aria-label="Select view mode" />
+  <VSegmentedControl v-model="visualizacao" :options="opcoes" aria-label="Modo de visualização" />
+  <p>Mostrando as tarefas em: {{ visualizacao }}</p>
 </template>
 ```
 Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variação tem uma story com o código ("Show code").

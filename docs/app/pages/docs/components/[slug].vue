@@ -115,6 +115,8 @@ function literal(v: unknown): string {
   return JSON.stringify(v, null, 2)
     .replace(/"([A-Za-z_$][\w$]*)":/g, '$1:')
     .replace(/"/g, "'")
+    // datas dos exemplos: { $date: '2024-04-01T00:00:00' } → new Date('2024-04-01T00:00:00')
+    .replace(/\{\s*\$date:\s*'([^']+)'\s*\}/g, "new Date('$1')")
 }
 
 function storyCode(s: Story): string {
@@ -160,6 +162,7 @@ const sections = computed(() => {
   if (m.docs?.accessibility) out.push({ id: 'acessibilidade', label: 'Acessibilidade' })
   if (m.docs?.states) out.push({ id: 'estados', label: 'Estados' })
   if (m.docs?.motion) out.push({ id: 'motion', label: 'Motion' })
+  if (m.docs?.anatomy) out.push({ id: 'anatomia', label: 'Anatomia' })
   if (m.implemented && !isModule.value) out.push({ id: 'props', label: 'Props' }, { id: 'events', label: 'Events' }, { id: 'slots', label: 'Slots' })
   return out
 })
@@ -184,7 +187,7 @@ const sections = computed(() => {
           <VBadge variant="success">A2UI · {{ a2ui.a2ui }}</VBadge>
         </NuxtLink>
       </div>
-      <p v-if="meta.description" class="cp__lead">{{ meta.description }}</p>
+      <p v-if="meta.description" class="cp__lead" v-html="inlineMd(meta.description)" />
       <nav v-if="sections.length > 2" class="cp__toc" aria-label="Nesta página">
         <a v-for="s in sections" :key="s.id" :href="`#${s.id}`">{{ s.label }}</a>
       </nav>
@@ -198,15 +201,15 @@ const sections = computed(() => {
       <CodeBlock v-if="meta.example" :code="meta.example" :lang="isModule ? 'ts' : 'vue'" title="Exemplo" class="cp__example" />
       <div v-if="meta.returns?.length" class="cp__returns">
         <h3>Retorno</h3>
-        <table>
-          <thead>
-            <tr><th>Nome</th><th>Tipo</th><th>Descrição</th></tr>
+        <table role="table">
+          <thead role="rowgroup">
+            <tr role="row"><th role="columnheader">Nome</th><th role="columnheader">Tipo</th><th role="columnheader">Descrição</th></tr>
           </thead>
-          <tbody>
-            <tr v-for="r in meta.returns" :key="r.name">
-              <td><code>{{ r.name }}</code></td>
-              <td><code>{{ r.type }}</code></td>
-              <td>{{ r.description }}</td>
+          <tbody role="rowgroup">
+            <tr v-for="r in meta.returns" :key="r.name" role="row">
+              <td role="cell"><code>{{ r.name }}</code></td>
+              <td role="cell"><code>{{ r.type }}</code></td>
+              <td role="cell" v-html="inlineMd(r.description)" />
             </tr>
           </tbody>
         </table>
@@ -246,7 +249,7 @@ const sections = computed(() => {
         <div class="cp__api">
           <div v-for="a in meta.api.filter((x) => x.exported)" :key="a.name" class="cp__api-item">
             <div class="cp__api-name"><VTag variant="soft">{{ a.kind }}</VTag> <code>{{ a.name }}</code></div>
-            <p v-if="a.description" class="cp__api-desc">{{ a.description }}</p>
+            <p v-if="a.description" class="cp__api-desc" v-html="inlineMd(a.description)" />
             <CodeBlock :code="a.signature" lang="ts" compact />
           </div>
         </div>
@@ -286,7 +289,12 @@ const sections = computed(() => {
       <section v-if="meta.docs?.motion" class="cp__section prose-lite">
         <h2 id="motion">Motion</h2>
         <div class="cp__md" v-html="md(meta.docs.motion)" />
-        <p class="cp__hint">Todas as transições respeitam <code>prefers-reduced-motion</code> e os tokens <code>--v-duration-*</code>.</p>
+        <p class="cp__hint">As durações vêm dos tokens <code>--v-motion-*</code> e as curvas dos <code>--v-ease-*</code>. Com <code>prefers-reduced-motion</code>, as durações vão a zero.</p>
+      </section>
+
+      <section v-if="meta.docs?.anatomy" class="cp__section prose-lite">
+        <h2 id="anatomia">Anatomia</h2>
+        <div class="cp__md" v-html="md(meta.docs.anatomy)" />
       </section>
 
       <section v-if="!isModule" class="cp__section">
@@ -369,9 +377,12 @@ const sections = computed(() => {
 }
 .cp__stories {
   display: grid;
+  /* coluna explícita: uma linha de código comprida não alarga o cartão além da página */
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
 }
 .story {
+  min-width: 0;
   border: 1px solid var(--site-border);
   border-radius: var(--site-radius);
   background: var(--site-surface);
@@ -448,7 +459,11 @@ const sections = computed(() => {
 }
 .cp__api {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
+}
+.cp__api-item {
+  min-width: 0;
 }
 .cp__api-name {
   display: flex;
@@ -514,5 +529,110 @@ const sections = computed(() => {
 }
 .cp__a2ui {
   text-decoration: none;
+}
+.cp__title,
+.cp__lead,
+.story__desc {
+  overflow-wrap: anywhere;
+}
+/* Código no meio do texto pode ser longo (uma união de tipos, uma lista de ícones):
+   quebra dentro do parágrafo em vez de empurrar a linha para fora da página. */
+.cp__lead :deep(code),
+.cp__hint :deep(code),
+.cp__api-desc :deep(code),
+.story__desc :deep(code),
+.prose-lite :deep(p code),
+.prose-lite :deep(li code) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.cp__lead :deep(code),
+.cp__api-desc :deep(code),
+.cp__returns :deep(code) {
+  font-size: 0.92em;
+}
+/* Celular: nome longo cabe no título e o palco do exemplo ganha largura útil. */
+@media (max-width: 640px) {
+  .cp__title {
+    font-size: clamp(28px, 9vw, 42px);
+  }
+  .cp__section {
+    margin-top: 36px;
+  }
+  .story__head {
+    padding: 14px 14px 0;
+  }
+  .story__stage {
+    margin: 12px 10px;
+    padding: 20px 12px;
+  }
+  .story__code summary {
+    padding: 10px 14px;
+  }
+  /* Tabelas do markdown (Motion, estados): cada linha vira um bloco, primeira célula em destaque
+     e as outras em sequência. Quatro colunas não cabem em 390px sem cortar a última. */
+  .prose-lite :deep(table),
+  .prose-lite :deep(tbody),
+  .prose-lite :deep(tr) {
+    display: block;
+  }
+  .prose-lite :deep(thead) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .prose-lite :deep(tbody tr) {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--site-border);
+  }
+  .prose-lite :deep(td) {
+    display: inline;
+    padding: 0;
+    border: 0;
+    color: var(--site-text-muted);
+    overflow-wrap: anywhere;
+  }
+  .prose-lite :deep(td:first-child) {
+    display: block;
+    margin-bottom: 2px;
+    color: var(--site-text);
+    font-weight: 600;
+  }
+  .prose-lite :deep(td + td + td)::before {
+    content: ' · ';
+  }
+  .prose-lite :deep(td code) {
+    white-space: normal;
+  }
+  /* Tabela de retorno: cada linha vira um bloco, sem rolagem lateral. */
+  .cp__returns table,
+  .cp__returns tbody,
+  .cp__returns tr,
+  .cp__returns td {
+    display: block;
+  }
+  .cp__returns thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .cp__returns tr {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--site-border);
+  }
+  .cp__returns td {
+    padding: 2px 0;
+    border: 0;
+    overflow-wrap: anywhere;
+  }
+  .cp__returns td code {
+    white-space: normal;
+  }
 }
 </style>

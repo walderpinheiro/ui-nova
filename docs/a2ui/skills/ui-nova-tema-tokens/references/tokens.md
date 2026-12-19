@@ -1,6 +1,6 @@
-<!-- GERADO por scripts/gen-skill-refs.mjs a partir de ui-nova-build/src/tokens/_tokens.scss — ui-nova 1.0.0. NÃO edite à mão. -->
+<!-- GERADO por scripts/gen-skill-refs.mjs a partir de ui-nova-build/src/tokens/_tokens.scss — ui-nova 1.1.0. NÃO edite à mão. -->
 
-# Tokens --v-* (719 nomes únicos)
+# Tokens --v-* (728 nomes únicos)
 
 ## Semânticos (use estes primeiro — invertem certo no dark)
 
@@ -11,7 +11,7 @@
 - **space** (10): `--v-space-0` `--v-space-1` `--v-space-2` `--v-space-3` `--v-space-4` `--v-space-6` `--v-space-8` `--v-space-12` `--v-space-16` `--v-space-24`
 - **radius** (13): `--v-radius-0` `--v-radius-4` `--v-radius-8` `--v-radius-12` `--v-radius-16` `--v-radius-24` `--v-radius-xl` `--v-radius-sm` `--v-radius-md` `--v-radius-lg` `--v-radius-circle` `--v-radius-full` `--v-radius-pill`
 - **font** (17): `--v-font-family-sans` `--v-font-family-mono` `--v-font-size-display-1` `--v-font-size-display-2` `--v-font-size-h1` `--v-font-size-h2` `--v-font-size-h3` `--v-font-size-h4` `--v-font-size-h5` `--v-font-size-text-large` `--v-font-size-text-medium` `--v-font-size-text-small` `--v-font-size-caption` `--v-font-weight-regular` `--v-font-weight-medium` `--v-font-weight-semibold` `--v-font-weight-bold`
-- **motion** (13): `--v-motion-fast` `--v-motion-card-hover` `--v-motion-normal` `--v-motion-press` `--v-motion-slow` `--v-motion-spin-duration` `--v-motion-spring-duration` `--v-motion-spring-bounce` `--v-motion-feedback` `--v-motion-emphasis` `--v-motion-ambient` `--v-motion-stagger-tight` `--v-motion-stagger-normal`
+- **motion** (17): `--v-motion-fast` `--v-motion-card-hover` `--v-motion-normal` `--v-motion-press` `--v-motion-slow` `--v-motion-spin-duration` `--v-motion-spring-duration` `--v-motion-spring-bounce` `--v-motion-feedback` `--v-motion-emphasis` `--v-motion-hover` `--v-motion-enter` `--v-motion-exit` `--v-motion-layout` `--v-motion-ambient` `--v-motion-stagger-tight` `--v-motion-stagger-normal`
 - **shadow** (4): `--v-shadow-sm` `--v-shadow-md` `--v-shadow-lg` `--v-shadow-xl`
 - **border** (2): `--v-border-width` `--v-border-width-focus`
 - **z** (8): `--v-z-index-base` `--v-z-index-sticky` `--v-z-index-dropdown` `--v-z-index-popover` `--v-z-index-drawer` `--v-z-index-modal` `--v-z-index-toast` `--v-z-index-tooltip`
@@ -49,11 +49,12 @@
 - **color-teal** (3): `--v-color-teal-light` `--v-color-teal-base` `--v-color-teal-dark`
 - **color-text** (2): `--v-color-text` `--v-color-text-muted`
 - **color-warning** (4): `--v-color-warning-soft` `--v-color-warning-base` `--v-color-warning-strong` `--v-color-warning-contrast`
+- **color-white** (1): `--v-color-white`
 - **dashboard** (1): `--v-dashboard-widget-handle-radius`
 - **date** (11): `--v-date-picker-max-width` `--v-date-picker-height-sm` `--v-date-picker-height-md` `--v-date-picker-height-lg` `--v-date-picker-nav-size` `--v-date-picker-day-size` `--v-date-picker-panel-width` `--v-date-picker-dot-size` `--v-date-picker-dot-offset` `--v-date-range-picker-max-width` `--v-date-range-picker-preset-min-width`
 - **dropdown** (21): `--v-dropdown-trigger-radius` `--v-dropdown-trigger-padding-x` `--v-dropdown-height-sm` `--v-dropdown-height-md` `--v-dropdown-height-lg` `--v-dropdown-menu-min-width` `--v-dropdown-menu-radius` `--v-dropdown-menu-shadow` `--v-dropdown-item-height` `--v-dropdown-item-padding-x` `--v-dropdown-item-icon-size` `--v-dropdown-item-gap` `--v-dropdown-divider-width` `--v-dropdown-hover-bg` `--v-dropdown-item-selected-bg` `--v-dropdown-destructive-bg` `--v-dropdown-destructive-text` `--v-dropdown-motion-hover` `--v-dropdown-motion-open` `--v-dropdown-motion-close` `--v-dropdown-motion-press`
 - **ease** (5): `--v-ease-standard` `--v-ease-out` `--v-ease-in` `--v-ease-in-out` `--v-ease-spring`
-- **field** (9): `--v-field-height-sm` `--v-field-height-md` `--v-field-height-lg` `--v-field-focus-spread` `--v-field-focus-outline-width` `--v-field-focus-outline-offset` `--v-field-min-target` `--v-field-border-width-strong` `--v-field-gap-tight`
+- **field** (10): `--v-field-height-sm` `--v-field-height-md` `--v-field-height-lg` `--v-field-focus-spread` `--v-field-focus-halo-mix` `--v-field-focus-outline-width` `--v-field-focus-outline-offset` `--v-field-min-target` `--v-field-border-width-strong` `--v-field-gap-tight`
 - **file** (5): `--v-file-upload-drop-min-height` `--v-file-upload-drop-min-height-compact` `--v-file-upload-drop-min-height-large` `--v-file-upload-thumb-size` `--v-file-upload-border-width`
 - **filter** (1): `--v-filter-bar-chip-min-height`
 - **flex** (4): `--v-flex-gap-sm` `--v-flex-gap-md` `--v-flex-gap-lg` `--v-flex-gap-xl`
@@ -68,7 +69,7 @@
 - **notification** (2): `--v-notification-badge-border-width` `--v-notification-tab-indicator-width`
 - **number** (7): `--v-number-input-height-sm` `--v-number-input-height-md` `--v-number-input-height-lg` `--v-number-input-stepper-size-sm` `--v-number-input-stepper-size-md` `--v-number-input-stepper-size-lg` `--v-number-input-focus-spread`
 - **otp** (3): `--v-otp-slot-size-sm` `--v-otp-slot-size-md` `--v-otp-slot-size-lg`
-- **overlay** (7): `--v-overlay-motion-open` `--v-overlay-motion-close` `--v-overlay-offset` `--v-overlay-scale-from` `--v-overlay-z-index` `--v-overlay-radius` `--v-overlay-shadow`
+- **overlay** (9): `--v-overlay-motion-open` `--v-overlay-motion-close` `--v-overlay-offset` `--v-overlay-scale-from` `--v-overlay-z-index` `--v-overlay-radius` `--v-overlay-item-radius` `--v-overlay-inset` `--v-overlay-shadow`
 - **panel** (17): `--v-panel-bg` `--v-panel-surface` `--v-panel-border` `--v-panel-radius` `--v-panel-shadow` `--v-panel-padding-sm` `--v-panel-padding-md` `--v-panel-padding-lg` `--v-panel-title-color` `--v-panel-text-color` `--v-panel-footer-bg` `--v-panel-divider` `--v-panel-header-gap` `--v-panel-hover-bg` `--v-panel-filled-bg` `--v-panel-motion-enter` `--v-panel-motion-exit`
 - **password** (5): `--v-password-input-height-sm` `--v-password-input-height-md` `--v-password-input-height-lg` `--v-password-input-focus-spread` `--v-password-meter-segment-height`
 - **popover** (14): `--v-popover-bg` `--v-popover-border` `--v-popover-shadow` `--v-popover-radius` `--v-popover-arrow-size` `--v-popover-z-index` `--v-popover-padding-sm` `--v-popover-padding-md` `--v-popover-padding-lg` `--v-popover-max-width-sm` `--v-popover-max-width-md` `--v-popover-max-width-lg` `--v-popover-gap` `--v-popover-transition`
@@ -99,6 +100,6 @@
 - **toast** (4): `--v-toast-height-sm` `--v-toast-height-md` `--v-toast-height-lg` `--v-toast-progress-height`
 - **toolbar** (24): `--v-toolbar-group-min-width` `--v-toolbar-bg` `--v-toolbar-border` `--v-toolbar-divider` `--v-toolbar-radius` `--v-toolbar-shadow` `--v-toolbar-gap` `--v-toolbar-gap-compact` `--v-toolbar-padding-x` `--v-toolbar-padding-x-compact` `--v-toolbar-height-sm` `--v-toolbar-height-md` `--v-toolbar-height-lg` `--v-toolbar-icon` `--v-toolbar-icon-hover-bg` `--v-toolbar-icon-active-bg` `--v-toolbar-icon-active-color` `--v-toolbar-icon-disabled` `--v-toolbar-primary-bg` `--v-toolbar-primary-hover` `--v-toolbar-primary-text` `--v-toolbar-button-radius` `--v-toolbar-motion-hover` `--v-toolbar-motion-press`
 - **tooltip** (7): `--v-tooltip-warm-delay` `--v-tooltip-warm-cooldown` `--v-tooltip-max-width-sm` `--v-tooltip-max-width-md` `--v-tooltip-max-width-lg` `--v-tooltip-max-width-xl` `--v-tooltip-arrow-size`
-- **tree** (29): `--v-tree-bg` `--v-tree-text-color` `--v-tree-item-hover-bg` `--v-tree-item-active-bg` `--v-tree-item-selected-bg` `--v-tree-icon-color` `--v-tree-icon-folder-color` `--v-tree-icon-doc-color` `--v-tree-indicator-color` `--v-tree-indicator-width` `--v-tree-indent-size` `--v-tree-transition` `--v-tree-focus-ring-width` `--v-tree-focus-ring-color` `--v-tree-focus-ring-offset` `--v-tree-item-disabled-opacity` `--v-tree-item-height-sm` `--v-tree-item-height-md` `--v-tree-item-height-lg` `--v-tree-node-gap` `--v-tree-node-padding-x` `--v-tree-toggle-size` `--v-tree-chevron-size` `--v-tree-icon-size` `--v-tree-count-bg` `--v-tree-count-color` `--v-tree-count-min-width` `--v-tree-count-padding-x` `--v-tree-count-padding-y`
+- **tree** (30): `--v-tree-bg` `--v-tree-text-color` `--v-tree-item-hover-bg` `--v-tree-item-active-bg` `--v-tree-item-selected-bg` `--v-tree-icon-color` `--v-tree-icon-folder-color` `--v-tree-icon-doc-color` `--v-tree-indicator-color` `--v-tree-indicator-width` `--v-tree-indent-size` `--v-tree-transition` `--v-tree-focus-ring-width` `--v-tree-focus-ring-color` `--v-tree-focus-ring-offset` `--v-tree-item-disabled-opacity` `--v-tree-item-height-sm` `--v-tree-item-height-md` `--v-tree-item-height-lg` `--v-tree-node-gap` `--v-tree-node-padding-x` `--v-tree-toggle-size` `--v-tree-chevron-size` `--v-tree-icon-size` `--v-tree-guide` `--v-tree-count-bg` `--v-tree-count-color` `--v-tree-count-min-width` `--v-tree-count-padding-x` `--v-tree-count-padding-y`
 - **widget** (3): `--v-widget-bg` `--v-widget-header-bg` `--v-widget-border`
 - **window** (6): `--v-window-sm-width` `--v-window-sm-height` `--v-window-md-width` `--v-window-md-height` `--v-window-lg-width` `--v-window-lg-height`

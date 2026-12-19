@@ -12,7 +12,7 @@
  "description": "Painel lateral flexível para inspecionar e editar conteúdo, propriedades e definições do item selecionado. Organiza controlos com abas e secções colapsáveis.",
  "tagline": "A flexible side panel for inspecting and editing content, properties, and settings.",
  "usageNotes": "",
- "example": "<VInspectorPanel v-model:open=\"showInspector\" title=\"Inspector\">\n  <template #general>\n    <!-- campos da secção General -->\n  </template>\n</VInspectorPanel>",
+ "example": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { VButton, VInspectorPanel } from 'vueui-nova-kit'\n\nconst aberto = ref(true)\nconst abas = [\n  { value: 'propriedades', label: 'Propriedades' },\n  { value: 'estilo', label: 'Estilo' },\n]\nconst secoes = [\n  { value: 'geral', label: 'Geral', tab: 'propriedades', expanded: true },\n  { value: 'tamanho', label: 'Tamanho', tab: 'propriedades' },\n  { value: 'tipografia', label: 'Tipografia', tab: 'estilo', expanded: true },\n]\n</script>\n\n<template>\n  <VButton variant=\"secondary\" size=\"sm\" @click=\"aberto = !aberto\">\n    {{ aberto ? 'Ocultar propriedades' : 'Mostrar propriedades' }}\n  </VButton>\n\n  <VInspectorPanel v-model=\"aberto\" title=\"Botão Comprar\" size=\"compact\" :tabs=\"abas\" :sections=\"secoes\">\n    <template #geral>Rótulo: Comprar agora</template>\n    <template #tamanho>Largura: 160 px. Altura: 40 px.</template>\n    <template #tipografia>Fonte: Inter, 14 px, peso 600.</template>\n  </VInspectorPanel>\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -27,7 +27,7 @@
     "kind": "boolean"
    },
    "declaredIn": "src/components/containment/VInspectorPanel/VInspectorPanel.types.ts",
-   "default": "undefined"
+   "default": null
   },
   {
    "name": "modelValue",
@@ -40,7 +40,7 @@
     "kind": "boolean"
    },
    "declaredIn": "src/components/containment/VInspectorPanel/VInspectorPanel.types.ts",
-   "default": "undefined"
+   "default": null
   },
   {
    "name": "title",
@@ -464,7 +464,7 @@
  "docs": {
   "accessibility": "- `role=\"complementary\"` com `aria-label` ou `aria-labelledby`.\n- Navegação por teclado: Tab/Shift+Tab, setas nas tabs, Enter/Space nas secções.\n- `Esc` fecha o painel e devolve o foco ao elemento que o abriu.\n- Estados expostos via `aria-selected`, `aria-expanded`, `aria-busy`, `aria-disabled`.\n- Foco visível em todos os controlos interativos.",
   "states": "Default · Hover row · Focus field · Collapsed group · Loading · Disabled",
-  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Slide in/out | transform, opacity | 300ms / 100ms | ease-out |\n| Tab switch | color, underline | 100ms | ease-out |\n| Section collapse | opacity | 160ms | ease-out |\n\nRespeitar `prefers-reduced-motion`.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Abrir | transform, opacity | 250ms, 150ms | ease-out |\n| Fechar | transform, opacity | 200ms | ease-in |\n| Troca de aba | opacity | 150ms entra, 100ms sai | ease-out, ease-in |\n| Recolher grupo | altura, opacity | 250ms, 200ms | ease-in-out, ease-out |\n| Hover de linha e botão | background-color | 150ms | ease-out |\n| Press (ações, fechar) | scale(.98) | 100ms | ease-out |",
   "anatomy": "1. **Panel container** — invólucro principal (`aside`, `role=\"complementary\"`).\n2. **Header** — título + ações + botão fechar.\n3. **Tabs** — alternância Properties / Styles / Interactions (ou Meta na variante `tabs`).\n4. **Section group** — grupos colapsáveis (General, Layout, Appearance, Advanced).\n5. **Field label** — etiqueta descritiva de cada campo.\n6. **Value / input** — controlos de edição no slot da secção.\n7. **Divider** — separação visual entre secções (`border-top`).\n8. **Close / collapse action** — `×` no header; chevron nas secções."
  },
  "libCategory": "containment",

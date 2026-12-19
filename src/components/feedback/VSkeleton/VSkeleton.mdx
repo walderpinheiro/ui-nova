@@ -4,7 +4,7 @@ import * as VSkeletonStories from './VSkeleton.stories';
 <Meta of={VSkeletonStories} />
 # Skeleton
 **Categoria:** feedback  
-Placeholder de carregamento flexível para conteúdo que está a caminho: melhora a velocidade percebida e mantém o utilizador envolvido enquanto dashboard, cartões, tabelas e gráficos carregam. O skeleton deve espelhar forma e layout do conteúdo real para uma transição coesa (Pro tip: "Use VSkeleton to match the shape and layout of your real content for a smoother, more cohesive loading experience.").
+Placeholder de carregamento com a forma do conteúdo que está a caminho (texto, avatar, card, linha de tabela ou gráfico); use enquanto os dados reais carregam.
 
 ## Component
 <Canvas of={VSkeletonStories.Default} />
@@ -25,26 +25,26 @@ Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variaç�
 ## Props
 <Controls />
 ## States
-Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.
+Animated (padrão: pulso de opacidade e `aria-busy`) · Default (`animated=false`, bloco parado) · Paused (pulso suspenso) · Disabled (opacidade reduzida, sem pulso).
 ## Motion
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Hover | background/transform | 100ms | standard |
-| Focus | outline/box-shadow | 100ms | standard |
-| Enter/Exit | opacity/transform | 160ms | standard |
+| Carregando (`animated`) | opacidade de um véu claro (pulso em laço) | `1600ms` | `ease-in-out` |
 
-Respeitar `prefers-reduced-motion`.
+Não há faixa de brilho atravessando a forma. Com movimento reduzido o pulso para e sobra o bloco liso.
 ## Accessibility
-Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.
+- A raiz tem `role="status"` e `aria-busy="true"` enquanto `animated` está ligado e o componente não está desabilitado; aceita `ariaLabel`.
+- As formas têm `aria-hidden="true"`: o skeleton não carrega texto nem dado real.
+- `disabled` expõe `aria-disabled="true"`.
 ## Anatomy
-Root → optional leading visual → content/slot → optional actions/feedback.
+Root → formas da variante (linhas, círculo, mídia + linhas, ponto + células ou barras) → véu de pulso dentro de cada forma → slot padrão.
 
 ## Tokens
 
 | Token | Uso |
 |---|---|
 | `--v-skeleton-bg` | Fundo do placeholder |
-| `--v-skeleton-highlight` | Brilho da animação shimmer |
+| `--v-skeleton-highlight` | Cor do véu que clareia a forma durante o pulso |
 | `--v-skeleton-duration` | Duração do pulse |
 | `--v-radius-circle` | Variantes avatar / dot circulares |
 | `--v-radius-md` | Retângulos e linhas de texto |

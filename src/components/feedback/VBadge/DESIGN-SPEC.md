@@ -25,11 +25,11 @@ Elementos relevantes têm IDs estáveis: `badge` (raiz), `badge-label`, `badge-i
 | `success` | Fundo success soft e texto success strong. |
 | `warning` | Fundo warning soft, texto warning strong e ícone de alerta automático. |
 | `danger` | Fundo error soft e texto error strong. |
-| `count` | Fundo primary 50, label `Count` por fallback e count azul interno. |
+| `count` | Fundo neutro claro, label `Count` por fallback e contador interno na cor primária (tinta), com texto `--v-color-on-primary`. |
 | `dot` | Fundo neutro claro, dot success e label de estado. |
-| `outlined` | Fundo transparente, contorno e texto primary. |
+| `outlined` | Fundo transparente, contorno neutro (`--v-color-neutral-300`) e texto `--v-color-text`. |
 | `purple` | Fundo purple light e texto purple dark; usado no hero para `Beta`. |
-| `primary` | Fundo primary 600 e texto branco; usado para destaque, como `Pro`. |
+| `primary` | Fundo primary 600 (tinta) e texto `--v-color-on-primary`; usado para destaque, como `Pro`. |
 
 `default` e `subtle` permanecem aliases legados de `neutral`. `count` é selecionado automaticamente quando `count` é fornecido sem `variant`; `dot` pode ser combinado com outra variante para manter o tom do badge.
 
@@ -50,7 +50,7 @@ Todos os tamanhos usam a escala existente de spacing e tipografia; não há valo
 - **Hover** — somente para badges interativos; usa uma mistura sutil do token da variante.
 - **Focus-visible** — anel primary/focus de 2px com offset tokenizado.
 - **Pressed** — escala sutil de `0.98` durante `:active`.
-- **Selected** — `selected` aplica fundo primary sólido e texto branco; em modo não-controlado alterna após click/Enter/Espaço.
+- **Selected** — `selected` aplica fundo primary sólido e texto `--v-color-on-primary`; em modo não-controlado alterna após click/Enter/Espaço.
 - **Disabled** — `disabled`/`loading` desabilita um botão interativo e aplica a opacidade disabled.
 - **Loading** — spinner preserva a geometria e expõe `aria-busy="true"`.
 
@@ -92,11 +92,14 @@ Slots: `default` para o label e `icon` para substituir o visual textual opcional
 
 | Trigger | Propriedades | Token / easing |
 |---|---|---|
-| Entrada | `opacity`, `transform: scale(0.98 → 1)` | `--v-motion-normal`, `--v-ease-out` |
-| Hover / focus / seleção | `background-color`, `transform`, `box-shadow`, `opacity` | `--v-motion-fast`, `--v-ease-standard` |
+| Entrada (só com `animate`) | `opacity`, `transform: scale(0.98 → 1)` | `--v-motion-normal` (200ms), `--v-ease-out` |
+| Hover / focus / seleção | `background-color`, `transform`, `box-shadow`, `opacity` | `--v-motion-hover` (150ms), `--v-ease-out`; no press, `--v-motion-press` (100ms) |
+| Contador muda | `opacity`, `transform: translateY()` do número | `--v-motion-normal` (200ms), `--v-ease-out` |
+| Dot com `live` | `opacity` em laço | `--v-motion-ambient` (1600ms), `--v-ease-in-out` |
+| Saída (`leaving`) | `opacity`, `transform: scale()` | `--v-chip-leaving-duration` (150ms), `--v-ease-in` |
 | Loading | `VSpinner (decorative)` | `--v-motion-spin-duration`, linear |
 
-Em `prefers-reduced-motion: reduce`, entrada, transições e spinner são neutralizados.
+Em `prefers-reduced-motion: reduce`, entrada, transições, o pulso do dot e a troca do contador são neutralizados; o spinner continua girando, mais devagar.
 
 ## 9. Acessibilidade
 
@@ -115,7 +118,7 @@ O SCSS usa somente utilities Tailwind e tokens `--v-*` existentes:
 - Success: `--v-color-success-soft` / `--v-color-success-strong` / `--v-color-success-base`.
 - Warning: `--v-color-warning-soft` / `--v-color-warning-strong` / `--v-color-warning-base`.
 - Danger: `--v-color-error-soft` / `--v-color-error-strong` / `--v-color-error-base`.
-- Primary: `--v-color-primary-50`, `--v-color-primary-600`, `--v-color-primary-hover`, `--v-color-on-primary`.
+- Primary: `--v-color-primary-500`, `--v-color-primary-600`, `--v-color-primary-hover`, `--v-color-on-primary`.
 - Spacing, radius, motion, focus, opacity, font and loader: tokens globais equivalentes.
 
 TOKEN_REQUEST: o poster nomeia aliases específicos `--v-badge-*` (`bg`, `color`, `border`, superfícies semânticas, dot-size e font-size), mas esses tokens ainda não existem na fonte central. O componente usa os tokens semânticos mais próximos e não duplica valores; a centralização desses aliases pode ser feita pelo coordenador sem alterar esta pasta.

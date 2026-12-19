@@ -44,6 +44,7 @@ const vm = useVBarChart(props, emit)
       <span
         v-if="vm.config.value.threshold !== null"
         class="v-bar-chart__threshold"
+        :class="{ 'v-bar-chart__threshold--top': (vm.config.value.threshold ?? 0) > 0.85 }"
         data-test-id="v-bar-chart-threshold"
         aria-hidden="true"
       >

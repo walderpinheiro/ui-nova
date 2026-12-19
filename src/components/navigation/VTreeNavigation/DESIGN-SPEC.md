@@ -46,14 +46,14 @@ Fileira States (6 células, idênticas):
 | Expanded | Chevron `v`, filhos visíveis |
 | Hover node | Fundo `--v-tree-item-hover-bg` |
 | Focus node | Anel de foco 2px (`--v-tree-focus-ring` / focus indicator) |
-| Selected node | Fundo `--v-tree-item-selected-bg`/`-active-bg`, texto brand |
+| Selected node | Fundo `--v-tree-item-selected-bg` (cinza neutro), texto na cor padrão em semibold e barra de posição em `--v-tree-indicator-color` (primária) |
 | Disabled | Texto/ícone esmaecidos (`--v-tree-item-disabled-opacity`), não interativo |
 
 Pressed: sem célula própria (feedback = hover/active). Loading: sem célula, mas lazy loading suportado (carregamento assíncrono de filhos, Pro tip).
 
 ## 5) Micro-interações (click, hover, teclado, overlays)
 
-- **Click**: toggle expande/colapsa com animação de altura; click no label seleciona (single ou multiple via `:multiple="false"`); chevron e linha ambos acionáveis.
+- **Click**: toggle expande/colapsa (os filhos entram com fade e deslocamento curto; fechar é imediato); click no label seleciona (single ou multiple via `:multiple="false"`); chevron e linha ambos acionáveis.
 - **Hover**: destaque de fundo da linha.
 - **Teclado**: navegação completa — Arrow keys (cima/baixo entre nós, direita expande, esquerda colapsa), Enter/Space seleciona/expande; Tab move foco; foco visível gerenciado; anuncia estado expand/collapse e níveis aninhados.
 - **Overlays**: nenhum próprio; painel de preview do Pôster é composição de página (botão "Open in Editor", menu `…`).
@@ -61,7 +61,7 @@ Pressed: sem célula própria (feedback = hover/active). Loading: sem célula, m
 ## 6) Motion (durações, easing, transições, cruzando com tokens --v-motion-*/--v-ease-*)
 
 - (Doc): "Expands and collapses with a **200ms ease-out** animation." (Pôster): "Expand — Smooth height animation (**200ms, ease-out**)" / "Collapse — Smooth collapse animation (**200ms, ease-in**)", com diagramas de indentação/conectores.
-- Cruzamento DESIGN.md: 200ms dentro da faixa 100–300ms (entre `--v-motion-normal: 160ms` e `--v-motion-slow: 300ms`); expand → `--v-ease-out`, collapse → `--v-ease-in` (`--v-tree-transition` mapeia para esses tokens); animar `height`/`transform`/`opacity` dos filhos; `prefers-reduced-motion` zera.
+- Cruzamento com os tokens: `--v-tree-transition` vale `--v-motion-normal` (200ms) e gira a seta em `--v-ease-out`; os filhos entram em `--v-motion-enter` (220ms) + `--v-ease-out`, com `opacity` + `transform` (4px), sem animar altura; o collapse é imediato (a lista é plana); hover da linha em `--v-motion-hover` (150ms); `prefers-reduced-motion` zera.
 
 ## 7) Acessibilidade observada
 

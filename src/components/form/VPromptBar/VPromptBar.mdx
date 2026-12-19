@@ -29,11 +29,14 @@ Idle · Ready to send · Busy (stop) · Dictation recording · Disabled.
 ## Motion
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Voice expand | min-width/background | spring | ease-spring |
-| Busy morph | border-radius/scale | spring | ease-spring |
-| EQ bars | scaleY | 600ms | ease-in-out |
+| Focus | border-color/box-shadow | 150ms | ease-out |
+| Voice expand | min-width | 250ms | ease-in-out |
+| Busy morph | border-radius | 200ms | ease-in-out |
+| Send/stop icon | opacity/transform | 150ms | ease-out |
+| Press | transform scale(.96) | 100ms | ease-out |
+| EQ bars | scaleY (loop alternado) | 300ms | ease-in-out |
 
-Respeitar `prefers-reduced-motion`.
+Com movimento reduzido, as barras do equalizador ficam paradas em alturas fixas.
 ## Accessibility
 Textarea com `aria-label`, botões com labels dedicados, `aria-pressed` no mic, `aria-busy` quando ocupado.
 ## Anatomy

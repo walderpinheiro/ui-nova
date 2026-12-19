@@ -48,6 +48,10 @@ function scaleFrom(base: string): Record<string, string> {
     '--v-color-primary': mixText(86),
     '--v-color-primary-hover': mixText(72),
     '--v-color-primary-text': mixText(86),
+    // a primária padrão é tinta e inverte no escuro; uma marca colorida pede texto branco nos dois temas
+    '--v-color-on-primary': 'var(--v-color-white)',
+    '--v-button-text': 'var(--v-color-white)',
+    '--v-segmented-text-active': 'var(--v-color-white)',
   }
 }
 
@@ -101,20 +105,22 @@ onBeforeUnmount(() => {
   if (appliedGlobally.value) resetTokens()
 })
 
-const colorsCode = `/* app.css — importe DEPOIS de 'vueui-nova-kit/style.css' */
-:root {
-  /* escala da primária: 50 (mais clara) → 900 (mais escura) */
+const colorsCode = `/* app.css: importe DEPOIS de 'vueui-nova-kit/style.css' */
+
+/* A lib vem em tinta e inverte a escala no escuro.
+   Uma marca colorida é declarada nos dois temas. */
+:root,
+[data-theme='dark'] {
+  /* escala da primária: os componentes leem 500, 600 e 700 */
   --v-color-primary-500: var(--v-color-purple-base);
   --v-color-primary-600: color-mix(in srgb, var(--v-color-purple-base) 86%, black);
   --v-color-primary-700: var(--v-color-purple-dark);
 
-  /* aliases semânticos usados pelos componentes */
-  --v-color-primary: var(--v-color-primary-600);
-  --v-color-primary-hover: var(--v-color-primary-700);
-  --v-color-primary-text: var(--v-color-primary-600);
+  /* texto e ícone sobre a primária */
+  --v-color-on-primary: var(--v-color-white);
 }
 
-/* no escuro, ajuste só o que precisa de mais contraste */
+/* no escuro, texto e link na cor da marca pedem mais contraste */
 [data-theme='dark'] {
   --v-color-primary-text: color-mix(in srgb, var(--v-color-purple-base) 60%, white);
 }`
@@ -147,18 +153,27 @@ const typeCode = `:root {
 }`
 
 const motionCode = `:root {
-  /* durações */
-  --v-motion-fast: 0.1s;      /* hover, foco */
-  --v-motion-normal: 0.16s;   /* transições padrão */
-  --v-motion-slow: 0.3s;      /* painéis, overlays */
-  --v-motion-emphasis: 0.42s; /* entradas destacadas */
-  --v-motion-press: 80ms;     /* feedback de clique */
+  /* durações, por intenção (valores padrão da lib) */
+  --v-motion-press: 100ms;    /* toque */
+  --v-motion-hover: 150ms;    /* hover, cor e borda */
+  --v-motion-normal: 200ms;   /* troca de estado em controles */
+  --v-motion-enter: 220ms;    /* overlay entrando */
+  --v-motion-exit: 150ms;     /* overlay saindo, mais rápido que a entrada */
+  --v-motion-layout: 250ms;   /* mover o que já está na tela */
+  --v-motion-emphasis: 300ms; /* ênfase rara */
 
   /* curvas */
-  --v-ease-standard: cubic-bezier(0.2, 0, 0, 1);
-  --v-ease-out: cubic-bezier(0, 0, 0.2, 1);
-  --v-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --v-ease-out: cubic-bezier(0.23, 1, 0.32, 1);       /* entrar e responder */
+  --v-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);    /* mover */
+  --v-ease-in: cubic-bezier(0.4, 0, 1, 1);            /* sair */
+  --v-ease-spring: cubic-bezier(0.32, 1.06, 0.48, 1); /* mola sem quique visível */
 }`
+
+const motionJsCode = `import { V_MOTION_DURATION, V_MOTION_EASING, vMotionDuration } from 'vueui-nova-kit'
+
+V_MOTION_DURATION.enter   // 220
+V_MOTION_EASING.out       // 'cubic-bezier(0.23, 1, 0.32, 1)'
+vMotionDuration('enter')  // 220, ou 0 com movimento reduzido`
 
 const runtimeCode = `import { setToken, resetTokens, listTokens } from 'vueui-nova-kit'
 
@@ -173,7 +188,7 @@ const reduced = useReducedMotion() // Ref<boolean>, reage à preferência do SO
 <\/script>
 
 <template>
-  <!-- todo componente animado aceita motion="default" | "expressive" | "none" -->
+  <!-- motion="default" | "expressive" | "none" nos componentes que têm a prop -->
   <VButton :motion="reduced ? 'none' : 'expressive'">Salvar</VButton>
 </template>`
 </script>
@@ -190,8 +205,9 @@ const reduced = useReducedMotion() // Ref<boolean>, reage à preferência do SO
 
     <h2 id="ao-vivo">Experimente ao vivo</h2>
     <p>
-      Os controles abaixo mudam tokens apenas dentro da caixa de exemplo. Os novos valores derivam de outros
-      tokens da paleta (<code>--v-color-purple-base</code>, <code>--v-color-pink-base</code>…).
+      Os controles abaixo mudam tokens apenas dentro da caixa de exemplo. A primária padrão é tinta escura; as
+      outras opções derivam de tokens da paleta (<code>--v-color-purple-base</code>,
+      <code>--v-color-pink-base</code>…) e fixam o texto sobre a primária em branco.
     </p>
     <div class="custom">
       <div class="custom__controls">
@@ -238,12 +254,24 @@ const reduced = useReducedMotion() // Ref<boolean>, reage à preferência do SO
 
     <h2 id="cores">Cores</h2>
     <p>
-      A primária tem uma escala de <code>--v-color-primary-50</code> a <code>--v-color-primary-900</code> e
-      três aliases semânticos: <code>--v-color-primary</code> (fundos de ação),
-      <code>--v-color-primary-hover</code> e <code>--v-color-primary-text</code> (texto e links). Superfícies
-      e texto usam <code>--v-color-bg</code>, <code>--v-color-surface</code>, <code>--v-color-text</code>,
+      A cor de destaque padrão é tinta escura: a escala de <code>--v-color-primary-50</code> a
+      <code>--v-color-primary-900</code> usa os cinzas zinc e inverte no tema escuro, onde o botão primário fica
+      claro. Ela aparece só em ação primária, controle ligado, indicador de posição, link e foco; hover e seleção
+      são neutros.
+    </p>
+    <p>
+      Sobre a escala há três aliases: <code>--v-color-primary</code> (fundos de ação),
+      <code>--v-color-primary-hover</code> e <code>--v-color-primary-text</code> (texto e links). O texto sobre a
+      primária vem de <code>--v-color-on-primary</code>, branco no claro e escuro no tema escuro. Para um branco
+      que não muda com o tema, use <code>--v-color-white</code>. Superfícies e texto usam
+      <code>--v-color-bg</code>, <code>--v-color-surface</code>, <code>--v-color-text</code>,
       <code>--v-color-text-muted</code> e <code>--v-color-border</code>. Estados usam
       <code>--v-color-success-*</code>, <code>--v-color-error-*</code> e <code>--v-color-info-*</code>.
+    </p>
+    <p>
+      Para trocar a marca, declare os passos 500, 600 e 700 da escala, que os componentes leem direto, e o
+      <code>--v-color-on-primary</code>. Trocar só o alias <code>--v-color-primary</code> não muda o botão
+      primário.
     </p>
     <CodeBlock :code="colorsCode" lang="css" title="app.css" />
     <p class="hint">
@@ -263,10 +291,20 @@ const reduced = useReducedMotion() // Ref<boolean>, reage à preferência do SO
 
     <h2 id="motion">Motion</h2>
     <p>
-      Durações e curvas também são tokens. Componentes com animação aceitam a prop
-      <code>motion</code> (<code>default</code>, <code>expressive</code> ou <code>none</code>).
+      Durações e curvas também são tokens, nomeados pela intenção. A regra da lib: entrar com
+      <code>ease-out</code>, mover o que já está na tela com <code>ease-in-out</code>, sair com
+      <code>ease-in</code> e mais rápido que a entrada, tudo entre 100 e 300ms e sem quique visível.
     </p>
     <CodeBlock :code="motionCode" lang="css" />
+    <p>
+      Os mesmos valores existem em JavaScript, para animação feita por script. Veja
+      <NuxtLink to="/docs/components/motiontokens">Tokens de motion em JS</NuxtLink>.
+    </p>
+    <CodeBlock :code="motionJsCode" lang="ts" />
+    <p>
+      VButton, VCheckbox, VRadioGroup, VSwitch e outros controles aceitam a prop <code>motion</code>:
+      <code>default</code>, <code>expressive</code> (resposta em mola nos gestos) ou <code>none</code>.
+    </p>
 
     <h2 id="runtime">Tokens em runtime</h2>
     <p>Para editores de tema ou preferências do usuário, use os helpers exportados pela entrada principal:</p>

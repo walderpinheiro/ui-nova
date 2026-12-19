@@ -25,15 +25,17 @@ Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variaç�
 ## Props
 <Controls />
 ## States
-Pending · Success · Error · Expressive fill animation quando `motion="expressive"`.
+Pending (cronômetro correndo e fundo pulsando) · Success · Error (com botão de retry) · com `motion="expressive"` (padrão), o erro treme uma vez.
 ## Motion
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Pending fill | scaleX | spring | ease-spring |
-| Success/Error | icon appear | 160ms | ease-out |
+| Pending | opacidade do fundo (pulso em laço) | `1600ms` | `ease-in-out` |
+| Troca de status | cor, fundo, borda | `200ms` | `ease-out` |
+| Success/Error | ícone (opacidade, escala) | `200ms` | `ease-out` |
+| Error com `expressive` | translateX (tremor de 2px) | `300ms` | `ease-in-out` |
 
-Respeitar `prefers-reduced-motion`.
+Com movimento reduzido, o pulso para e o fundo de pending fica num tom parado.
 ## Accessibility
-`role="status"`, `aria-live="polite"` e `aria-busy` durante pending. Retry com `aria-label` configurável.
+`role="status"` com `aria-live="polite"` fixo, e `aria-busy` durante pending. Retry com `aria-label` configurável (`retryLabel`).
 ## Anatomy
 Root → fill (pending) → label → duration → status icon → optional retry button.

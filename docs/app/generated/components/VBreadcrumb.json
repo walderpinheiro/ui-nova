@@ -12,7 +12,7 @@
  "description": "Trilha de navegação hierárquica que mostra onde o usuário está e permite voltar rapidamente aos níveis anteriores.",
  "tagline": "",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { VBreadcrumb } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VBreadcrumb size=\"md\" variant=\"default\" />\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -392,7 +392,7 @@
  "docs": {
   "accessibility": "- `<nav aria-label=\"Breadcrumb\">` com lista ordenada interna\n- Foco visível em links e overflow\n- Teclado: Tab entre links, Enter ativa, Escape fecha overflow\n- Página atual com `aria-current=\"page\"`",
   "states": "Default · Hover · Focus-visible · Pressed · Current page · Disabled",
-  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Item hover/focus | background/color | 100ms | ease-out |\n| Overflow open | opacity/transform | 160ms | ease-out |\n| Pressed | transform scale(0.98) | 80ms | ease-out |\n\nRespeitar `prefers-reduced-motion`.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover / foco do item | background, color | 150ms | ease-out |\n| Press do item | background | 100ms | ease-out |\n| Abrir overflow | opacity, transform | 180ms | ease-out |\n| Fechar overflow | opacity, transform | 120ms | ease-in |\n| Item do overflow | background, color | 100ms | ease-out |",
   "anatomy": "1. **Home icon (optional)** — ícone de casa antes do primeiro item (`default` / `overflow`).\n2. **Breadcrumb item (link)** — nível clicável com hover, focus e pressed.\n3. **Separator** — chevron `›` entre itens; customizável via slot `#separator`.\n4. **Current page** — último item em negrito, `aria-current=\"page\"`, sem link.\n5. **Overflow** — botão `…` com menu dropdown para níveis ocultos."
  },
  "libCategory": "navigation",

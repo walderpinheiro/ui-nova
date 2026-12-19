@@ -17,10 +17,10 @@ Controle de navegação página a página. Divide grandes volumes em páginas di
 
 - **Previous button** — seta `‹` (ou `Prev` na variante compact)
 - **Page item** — célula clicável com número
-- **Active state** — página atual com fundo primary e texto branco
+- **Active state** — página atual: fundo `neutral-200`, um degrau acima do hover, número em semibold e `aria-current="page"`
 - **Ellipsis** — indicador `…` não-clicável para intervalos grandes
 - **Next button** — seta `›` (ou `Next` na variante compact)
-- **Page size** (opcional) — `VDropdownMenu` inline à direita + texto "Showing X–Y of Z results"
+- **Page size** (opcional) — `VSelect` inline à direita + texto "Showing X–Y of Z results"
 
 ## Variants
 
@@ -36,7 +36,7 @@ Controle de navegação página a página. Divide grandes volumes em páginas di
 
 Default · Hover · Focus-visible · Pressed · Active (página selecionada) · Disabled (componente inteiro) · Loading (spinner sobre os controles).
 
-Layout inline com page size: paginação à esquerda, "Items per page" + dropdown + "Showing X–Y of Z results" à direita.
+Layout inline com page size: paginação à esquerda, "Items per page" + select + "Showing X–Y of Z results" à direita. Em tela estreita esse bloco desce para a linha de baixo e, se as páginas não couberem, o grupo de botões rola de lado em vez de sair do contêiner.
 
 <Canvas of={VPaginationStories.FirstPage} />
 <Canvas of={VPaginationStories.LastPage} />
@@ -59,12 +59,9 @@ Layout inline com page size: paginação à esquerda, "Items per page" + dropdow
 
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Hover | background | 160ms | ease-out |
-| Pressed | transform | 80ms | ease-in |
-| Active change | background/color | 300ms | ease-in-out |
-| Focus | outline | 100ms | standard |
-
-Respeitar `prefers-reduced-motion`.
+| Hover | background, color | 150ms | ease-out |
+| Pressed | background | 100ms | ease-out |
+| Active change | background, color | 150ms | ease-out |
 
 ## Accessibility
 

@@ -28,7 +28,10 @@ export interface VBarChartProps {
   /** Bars become buttons that set `active` on click/focus. */
   interactive?: boolean
   max?: number
-  /** Valor de referência (meta, limite): desenha uma linha tracejada nessa altura. */
+  /**
+   * Valor de referência (meta, limite): desenha uma linha tracejada nessa altura.
+   * Sem `max`, a escala cresce para incluir o limite. Com `max` menor que o limite, a linha não é desenhada.
+   */
   threshold?: number
   /** Texto curto na ponta da linha de referência (ex.: "Meta 80"). */
   thresholdLabel?: string

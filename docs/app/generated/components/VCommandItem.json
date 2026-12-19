@@ -9,10 +9,10 @@
  "typesFile": "src/components/navigation/VCommandItem/VCommandItem.types.ts",
  "storyFile": "src/components/navigation/VCommandItem/VCommandItem.stories.ts",
  "title": "Command Item",
- "description": "Componente VueUI Nova para **command item**, seguindo tokens semânticos e Light Mode como referência principal.",
+ "description": "Linha de comando com ícone, rótulo e atalho de teclado; use como opção de uma paleta de comandos ou de uma lista de ações dentro de um `listbox`.",
  "tagline": "",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { VCommandItem } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VCommandItem id=\"open-settings\" label=\"Open settings\" icon=\"settings\" shortcut=\"⌘,\" size=\"md\" variant=\"default\" />\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -317,7 +317,7 @@
     "variant": "default"
    },
    "render": {
-    "template": "<div role=\"listbox\" style=\"width:360px;padding:8px;border:1px solid var(--v-color-border);border-radius:12px;background:var(--v-color-surface);\">\n  <VCommandItem id=\"settings\" label=\"Open settings\" icon=\"settings\" shortcut=\"⌘,\" selected />\n  <VCommandItem id=\"docs\" label=\"View documentation\" icon=\"document\" shortcut=\"⌘D\" />\n  <VCommandItem id=\"home\" label=\"Go to dashboard\" icon=\"home\" shortcut=\"⌘H\" />\n  <VCommandItem id=\"disabled\" label=\"Disabled action\" icon=\"moon\" disabled />\n</div>",
+    "template": "<div role=\"listbox\" style=\"width:360px;max-width:100%;padding:8px;border:1px solid var(--v-color-border);border-radius:12px;background:var(--v-color-surface);\">\n  <VCommandItem id=\"settings\" label=\"Open settings\" icon=\"settings\" shortcut=\"⌘,\" selected />\n  <VCommandItem id=\"docs\" label=\"View documentation\" icon=\"document\" shortcut=\"⌘D\" />\n  <VCommandItem id=\"home\" label=\"Go to dashboard\" icon=\"home\" shortcut=\"⌘H\" />\n  <VCommandItem id=\"disabled\" label=\"Disabled action\" icon=\"moon\" disabled />\n</div>",
     "state": {},
     "kinds": {},
     "fns": {},
@@ -338,7 +338,7 @@
     "variant": "default"
    },
    "render": {
-    "template": "<div style=\"display:flex;flex-direction:column;gap:4px;width:360px;\">\n  <VCommandItem size=\"sm\" label=\"Small command\" icon=\"search\" shortcut=\"⌘K\" />\n  <VCommandItem size=\"md\" label=\"Medium command\" icon=\"search\" shortcut=\"⌘K\" selected />\n  <VCommandItem size=\"lg\" label=\"Large command\" icon=\"search\" shortcut=\"⌘K\" />\n</div>",
+    "template": "<div style=\"display:flex;flex-direction:column;gap:4px;width:360px;max-width:100%;\">\n  <VCommandItem size=\"sm\" label=\"Small command\" icon=\"search\" shortcut=\"⌘K\" />\n  <VCommandItem size=\"md\" label=\"Medium command\" icon=\"search\" shortcut=\"⌘K\" selected />\n  <VCommandItem size=\"lg\" label=\"Large command\" icon=\"search\" shortcut=\"⌘K\" />\n</div>",
     "state": {},
     "kinds": {},
     "fns": {},
@@ -359,7 +359,7 @@
     "variant": "default"
    },
    "render": {
-    "template": "<div style=\"display:flex;flex-direction:column;gap:4px;width:360px;\">\n  <VCommandItem variant=\"default\" label=\"Default item\" icon=\"bolt\" shortcut=\"⌘1\" />\n  <VCommandItem variant=\"primary\" label=\"Primary accent\" icon=\"plus\" shortcut=\"⌘2\" selected />\n  <VCommandItem variant=\"subtle\" label=\"Subtle item\" icon=\"clock\" shortcut=\"⌘3\" />\n</div>",
+    "template": "<div style=\"display:flex;flex-direction:column;gap:4px;width:360px;max-width:100%;\">\n  <VCommandItem variant=\"default\" label=\"Default item\" icon=\"bolt\" shortcut=\"⌘1\" />\n  <VCommandItem variant=\"primary\" label=\"Primary accent\" icon=\"plus\" shortcut=\"⌘2\" selected />\n  <VCommandItem variant=\"subtle\" label=\"Subtle item\" icon=\"clock\" shortcut=\"⌘3\" />\n</div>",
     "state": {},
     "kinds": {},
     "fns": {},
@@ -377,10 +377,10 @@
   "variant": "default"
  },
  "docs": {
-  "accessibility": "Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.",
-  "states": "Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.",
-  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | background/transform | 100ms | standard |\n| Focus | outline/box-shadow | 100ms | standard |\n| Enter/Exit | opacity/transform | 160ms | standard |\n\nRespeitar `prefers-reduced-motion`.",
-  "anatomy": ""
+  "accessibility": "- A raiz é um `<button type=\"button\">` com `role=\"option\"`, `aria-selected` e, conforme o estado, `aria-disabled` e `aria-busy`; o `aria-label` vem de `ariaLabel` ou do `label`.\n- Só o item selecionado entra na ordem de tabulação (`tabindex=\"0\"`); os outros ficam com `tabindex=\"-1\"`.\n- Enter e Espaço emitem `click` e `select`; item desabilitado ou carregando não emite.\n- Ícone e spinner são decorativos (`aria-hidden`).",
+  "states": "Default · Hover (só com ponteiro) · Focus-visible · Pressed · Selected · Disabled · Loading (com spinner, também bloqueia o clique).",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover / press / seleção | background-color, color | 100ms | ease-out |",
+  "anatomy": "Root (`button`) → loader (spinner, só com `loading`) → icon (slot `icon`) → label (slot padrão) → shortcut (`VKbd`)."
  },
  "libCategory": "navigation",
  "navParent": "VCommandPalette"

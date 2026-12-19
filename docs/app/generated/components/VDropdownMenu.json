@@ -9,10 +9,10 @@
  "typesFile": "src/components/navigation/VDropdownMenu/VDropdownMenu.types.ts",
  "storyFile": "src/components/navigation/VDropdownMenu/VDropdownMenu.stories.ts",
  "title": "Dropdown Menu",
- "description": "Lista de ações e navegação compacta (\"Action list and compact navigation\"): acesso a ações/links a partir de um único gatilho, mantendo a interface limpa e focada. Título do hero: \"PRIMARY EXAMPLE — Small menu. Fast actions. Everything you need, right where you need it.\" Atributos: **Flexible** (ações, links e menus aninhados), **Accessible** (keyboard friendly, screen reader ready), **Modern** (limpo, consistente).",
+ "description": "Menu de ações e links aberto a partir de um único gatilho, com ícones, divisores, item destrutivo, item selecionado e submenus; use para ações que não precisam ficar sempre visíveis.",
  "tagline": "",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { VDropdownMenu } from 'vueui-nova-kit'\n\nconst ultimaAcao = ref('nenhuma')\nconst itens = [\n  { value: 'ver', label: 'Ver detalhes', icon: 'eye' },\n  { value: 'renomear', label: 'Renomear', icon: 'edit' },\n  { value: 'duplicar', label: 'Duplicar', icon: 'duplicate' },\n  { value: 'separador', label: '', divider: true },\n  { value: 'excluir', label: 'Excluir', icon: 'trash', destructive: true },\n]\n</script>\n\n<template>\n  <VDropdownMenu label=\"Ações\" :items=\"itens\" @select=\"ultimaAcao = $event\" />\n  <p>Última ação: {{ ultimaAcao }}</p>\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -1187,7 +1187,7 @@
     "menuAlign": "end"
    },
    "render": {
-    "template": "<div style=\"min-height:300px;padding:8px;display:flex;justify-content:flex-end;width:320px\"><VDropdownMenu v-bind=\"args\" /></div>",
+    "template": "<div style=\"min-height:300px;padding:8px;display:flex;justify-content:flex-end;width:320px;max-width:100%\"><VDropdownMenu v-bind=\"args\" /></div>",
     "state": {
      "args": {
       "size": "md",
@@ -1593,7 +1593,7 @@
     ]
    },
    "render": {
-    "template": "<div style=\"height:96px;width:280px;overflow:hidden;padding:8px;border:1px dashed var(--v-color-border)\"><VDropdownMenu v-bind=\"args\" /></div>",
+    "template": "<div style=\"height:96px;width:280px;max-width:100%;overflow:hidden;padding:8px;border:1px dashed var(--v-color-border)\"><VDropdownMenu v-bind=\"args\" /></div>",
     "state": {
      "args": {
       "size": "md",
@@ -1809,10 +1809,10 @@
   ]
  },
  "docs": {
-  "accessibility": "Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.",
-  "states": "Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.",
-  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | background/transform | 100ms | standard |\n| Focus | outline/box-shadow | 100ms | standard |\n| Enter/Exit | opacity/transform | 160ms | standard |\n\nRespeitar `prefers-reduced-motion`.",
-  "anatomy": ""
+  "accessibility": "- Gatilho é um `<button>` com `aria-haspopup=\"menu\"`, `aria-expanded`, `aria-label` e, conforme o estado, `aria-disabled` e `aria-busy`; o painel tem `role=\"menu\"`, os itens `role=\"menuitem\"` e o divisor `role=\"separator\"`.\n- No gatilho, Enter, Espaço e seta para baixo abrem o menu e focam o primeiro item; Esc fecha e devolve o foco ao gatilho.\n- Nos itens, setas para cima e para baixo circulam, Home e End vão às pontas, seta para a direita abre o submenu, seta para a esquerda volta ao item pai, Enter e Espaço ativam e Tab fecha.\n- Item desabilitado recebe `aria-disabled` e `tabindex=\"-1\"`; clique fora fecha o menu.",
+  "states": "Gatilho: Default · Hover · Focus-visible · Pressed · Open · Disabled · Loading. Item: Default · Hover · Focus-visible · Pressed · Selected · Destructive · Disabled · Submenu aberto.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover do gatilho | background, color, border | 150ms | ease-out |\n| Press do gatilho | transform (0.98) | 100ms | ease-out |\n| Abrir menu / submenu | opacity, transform | 180ms | ease-out |\n| Fechar menu / submenu | opacity, transform | 120ms | ease-in |\n| Giro da seta | transform | 200ms | ease-in-out |\n| Realce de item | background, color | 100ms | ease-out |",
+  "anatomy": "Root → trigger (ícone opcional → label → seta → spinner com `loading`) ou slot `trigger` → menu (teleportado para `body`) → item (check → ícone → label → seta de submenu) ou separator → submenu."
  },
  "libCategory": "navigation",
  "navParent": null

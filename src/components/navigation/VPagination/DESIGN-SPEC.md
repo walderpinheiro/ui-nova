@@ -62,7 +62,8 @@ Tamanhos ("Consistent sizing"):
 - **SM** — Height 28px · **MD (Default)** — Height 36px ·
   **LG** — Height 44px (mesma fileira `< 1 [2] 3 >`, só escala).
 - Largura do item 32px (anatomy 32×36px no MD); gap horizontal 8px;
-  radius 8px; borda 1px; fonte 14px (ver tokens).
+  radius 8px no pôster (no código o grupo usa `--v-radius-md`, 12px);
+  borda 1px; fonte 14px (ver tokens).
 
 ## 4) Estados (default, hover, focus, pressed, disabled, loading se houver)
 
@@ -71,7 +72,9 @@ Tabela States (8 linhas × Previous/Page item/Next + Description):
 - **Default** — "Normal appearance."
 - **Hover** — "Pointer over element." (fundo tintado no `<`).
 - **Focus** — "Keyboard focused." (anel azul no `<` e na página 3).
-- **Active** — "Currently selected page." (página 3 azul + texto branco).
+- **Active** — "Currently selected page." (no pôster, página 3 azul + texto
+  branco; no código, fundo `neutral-200`, um degrau acima do hover, com número
+  em semibold, sem a cor primária).
 - **Pressed** — "Mouse/touch press." (fundo mais escuro no `<`).
 - **Disabled (prev)** — "First page, previous disabled." (`<` apagado).
 - **Disabled (next)** — "Last page, next disabled." (`>` apagado).
@@ -82,7 +85,7 @@ Tabela States (8 linhas × Previous/Page item/Next + Description):
 ## 5) Micro-interações (click, hover, teclado, overlays)
 
 - Click na página/Prev/Next troca a página (controlado por `v-model`).
-- Hover: fade de fundo sutil; Pressed: leve scale down.
+- Hover: fade de fundo sutil; Pressed: só escurece o fundo (sem scale, porque as células são coladas).
 - "Active change": transição suave ao mover o destaque (ver §6).
 - Select de page size (10 ⌄): abre dropdown 10/20/50…, recalcula total e
   texto "Showing 21–30 of 240 results", volta à página 1.
@@ -102,14 +105,12 @@ Faixa Motion ("Subtle, purposeful motion", 4 estágios `< 1 2 3 >`):
 
 Mapeamento (DESIGN.md §10/§20):
 
-- 120ms hover → `var(--v-motion-normal) (160ms)` (aproximação; sem token
-  120ms) ou `fast` 100ms — documentar a escolha, nunca hardcodar.
-- 80ms pressed → `var(--v-motion-fast) (100ms)` + `var(--v-ease-in)`;
-  `transform: scale(<1)` dentro da faixa 0.98–1.02.
-- 200ms active → `var(--v-motion-slow) (300ms)` é o mais próximo, ou compor
-  com `normal`; easing `var(--v-ease-in-out)`.
-- Hover usa `var(--v-ease-out)` (entrada).
-- Só `transform`/`opacity` (+ `background-color` no hover).
+- Hover → `var(--v-motion-hover) (150ms)` + `var(--v-ease-out)`.
+- Pressed → `var(--v-motion-press) (100ms)`; só o fundo escurece, sem
+  `transform` (encolher uma célula abria frestas nas divisórias).
+- Active change → mesma transição de `background`/`color` do hover
+  (150ms, `var(--v-ease-out)`); não há passo próprio de 200ms ease-in-out.
+- Só `background`, `color` e `box-shadow` são animados.
 - `prefers-reduced-motion`: troca de ativo instantânea.
 
 ## 7) Acessibilidade observada
@@ -120,8 +121,8 @@ Painel Accessibility (7 checks):
 - Screen reader support — "Proper labels and aria-current"
   (`aria-current="page"` no ativo, `aria-label` "Go to page N",
   "Previous/Next page").
-- Focus visible — "Clear focus indicator" (anel 2px
-  `solid var(--color-primary-400)`).
+- Focus visible — "Clear focus indicator" (anel 2px; no código,
+  `solid var(--v-color-focus)`, para dentro da célula).
 - Sufficient contrast — "Meets WCAG 2.1 AA (≥ 4.5:1)" (texto
   `var(--color-text-primary)`, ativo #FFFFFF sobre primary-600).
 - Disabled semantics — "Uses disabled attribute".

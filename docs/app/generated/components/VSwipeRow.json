@@ -9,10 +9,10 @@
  "typesFile": "src/components/navigation/VSwipeRow/VSwipeRow.types.ts",
  "storyFile": "src/components/navigation/VSwipeRow/VSwipeRow.stories.ts",
  "title": "SwipeRow",
- "description": "Linha com ações reveladas por **swipe horizontal** (arraste o conteúdo para a esquerda; as ações ficam à direita, então arrastar para a direita é bloqueado). Teclado: **Seta esquerda** revela as ações, **Seta direita**/**Esc** fecha; clicar fora também fecha. Emite `action` com a ação clicada.",
+ "description": "Linha com ações reveladas por **swipe horizontal** (arraste o conteúdo para a esquerda; as ações ficam à direita, então arrastar para a direita é bloqueado). Teclado: **Seta esquerda** revela as ações, **Seta direita**/**Esc** fecha; clicar fora também fecha. O arraste só funciona com `motion=\"expressive\"`; soltar depois de um quarto do caminho abre as ações (ou fecha, na volta), e um gesto rápido decide antes disso.",
  "tagline": "",
  "usageNotes": "",
- "example": "<VSwipeRow :actions=\"[{ key: 'delete', label: 'Excluir', intent: 'destructive' }]\" @action=\"onAction\">\n  Mensagem da caixa de entrada\n</VSwipeRow>",
+ "example": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { VSwipeRow } from 'vueui-nova-kit'\n\nconst ultima = ref('nenhuma')\n</script>\n\n<template>\n  <VSwipeRow\n    :actions=\"[\n      { key: 'arquivar', label: 'Arquivar' },\n      { key: 'excluir', label: 'Excluir', intent: 'destructive' },\n    ]\"\n    motion=\"expressive\"\n    @action=\"(acao) => (ultima = acao.label)\"\n  >\n    <div style=\"padding: 16px; background: var(--v-color-surface)\">\n      <strong>Marina Duarte</strong>\n      <div>Proposta revisada em anexo</div>\n    </div>\n  </VSwipeRow>\n  <p>Última ação: {{ ultima }}</p>\n</template>",
  "returns": [],
  "demo": false,
  "props": [

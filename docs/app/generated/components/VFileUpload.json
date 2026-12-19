@@ -12,7 +12,7 @@
  "description": "Upload de arquivos com dropzone, validação, progresso e lista de arquivos.",
  "tagline": "",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { VFileUpload } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VFileUpload size=\"md\" multiple accept=\"image/*,.pdf\" />\n</template>",
  "returns": [],
  "demo": false,
  "props": [

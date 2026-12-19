@@ -4,7 +4,7 @@ import * as VProgressStories from './VProgress.stories';
 <Meta of={VProgressStories} />
 # Progress
 **Categoria:** feedback  
-Indicador de progresso linear e circular que comunica claramente o status de conclusão de uma tarefa ou processo. Usar para atividade contínua, fluxos multi-step ou resultado de ações concluídas. Anotação hero: "Clear progress at every step". Pilares: Informative (clearly communicates current status), Responsive (works across different sizes and contexts), Reassuring (builds trust with clear visual feedback).
+Barra linear, barra em blocos ou anel que mostra quanto de uma tarefa já foi concluído; use para uploads, fluxos de vários passos e carregamentos sem duração conhecida.
 
 ## Component
 <Canvas of={VProgressStories.Linear} />
@@ -25,19 +25,25 @@ Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variaç�
 ## Props
 <Controls />
 ## States
-Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.
+Determinate · Indeterminate (sem valor, `aria-busy`) · Success (100% e ícone de check) · Error (ícone de alerta) · Em blocos (`segments`, só na barra linear com valor conhecido).
 ## Motion
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Hover | background/transform | 100ms | standard |
-| Focus | outline/box-shadow | 100ms | standard |
-| Enter/Exit | opacity/transform | 160ms | standard |
+| Valor muda (linear) | scaleX da barra | `250ms` | `ease-in-out` |
+| Valor muda (circular) | stroke-dashoffset do anel | `250ms` | `ease-in-out` |
+| Troca de estado | cor da barra ou do anel | `200ms` | `ease-out` |
+| Bloco acende ou apaga (`segments`) | fundo | `200ms` | `ease-out` |
+| Indeterminado linear | translateX em laço | `1600ms` | `ease-in-out` |
+| Indeterminado circular | rotação em laço | `700ms` | `linear` |
 
-Respeitar `prefers-reduced-motion`.
+Com movimento reduzido, o indeterminado para: a barra ocupa a trilha toda com listras e o anel vira tracejado.
 ## Accessibility
-Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.
+- A trilha (linear) ou o `<svg>` (circular) tem `role="progressbar"`, com `aria-valuemin`, `aria-valuemax` e `aria-valuenow` quando há valor.
+- O indeterminado omite os valores e marca `aria-busy="true"`.
+- O nome acessível vem de `ariaLabel`, do texto de `label` ou de um padrão por estado; `ariaValuetext` descreve o valor em palavras (ex.: "5 de 7").
+- Os ícones de sucesso e de erro são decorativos (`aria-hidden`).
 ## Anatomy
-Root → optional leading visual → content/slot → optional actions/feedback.
+Linear: Root → ícone de status (success ou error) → trilha → valor (barra contínua ou blocos) → label. Circular: Root → anel (trilha + valor) → centro (ícone de status ou label).
 
 ## Tokens
 
@@ -47,14 +53,12 @@ Root → optional leading visual → content/slot → optional actions/feedback.
 | `--v-progress-fill-bg` | Preenchimento (primary por default) |
 | `--v-progress-fill-success` / `--v-progress-fill-error` | Variantes semânticas |
 | `--v-progress-size-sm/md/lg` | Altura do trilho linear |
-| `--v-progress-ring-width-sm/md/lg` | Espessura do anel circular |
 | `--v-focus-ring-width`, `--v-focus-ring-offset` | Foco no track / circular |
 
 Customização típica:
 
 ```css
-:root {
-  --v-progress-ring-width-md: 4px;
+.v-progress {
   --v-progress-fill-bg: var(--v-color-info-base);
 }
 ```

@@ -73,7 +73,7 @@ const meta = {
     docs: {
       description: {
         component: [
-          'Quadro Kanban com cards ricos (tags, código, prioridade, prazo, checklist, responsável), drag-and-drop nativo e alternativa por teclado (**Alt + ←/→** muda de coluna, **Alt + ↑/↓** reordena) com anúncio em live region. Controlado via `v-model:columns`; o helper puro `moveKanbanItem` também é exportado. Slot `card` substitui o conteúdo do card.',
+          'Quadro Kanban com cards ricos (tags, código, prioridade, prazo, checklist, responsável), drag-and-drop nativo e alternativa por teclado (**Alt + ←/→** muda de coluna, **Alt + ↑/↓** reordena) com anúncio em live region. Controlado via `v-model:columns`; o helper puro `moveKanbanItem` também é exportado. Slot `card` substitui o conteúdo do card. `done: true` no item esmaece o título e põe um check na frente. Durante o arrasto, o lugar de soltar aparece como um vão listrado e o lugar de origem fica tracejado.',
           '',
           '```vue',
           '<VKanbanBoard v-model:columns="columns" @add="openNewTask" />',
@@ -100,7 +100,7 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
-  parameters: { docs: { description: { story: 'Variação **Padrão**. Arraste cards entre colunas ou foque um card e use Alt + setas.' } } },
+  parameters: { docs: { description: { story: 'Variação **Padrão**. Arraste cards entre colunas ou foque um card e use Alt + setas. Ao arrastar, um vão listrado mostra onde o card vai cair; o card da coluna Done usa `done: true` (título esmaecido com check).' } } },
 }
 
 export const Compact: Story = {

@@ -27,7 +27,7 @@ export const GROUPS = [
   { id: 'graficos', label: 'Gráficos e métricas', icon: 'chart', description: 'Barras, funil, KPIs e fluxos com métricas.' },
   { id: 'midia', label: 'Mídia e pessoas', icon: 'users', description: 'Avatares, grupos de avatares e galerias de imagens.' },
   { id: 'ia', label: 'IA', icon: 'zap', description: 'Componentes feitos para interfaces de agentes: prompt, voz, raciocínio e execução de ferramentas.' },
-  { id: 'composables', label: 'Composables e utilitários', icon: 'settings', description: 'Funções use*, springs e gestos. Não são componentes: são lógica reutilizável.' },
+  { id: 'composables', label: 'Composables e utilitários', icon: 'settings', description: 'Funções use*, tokens de motion em JS, springs e gestos. Não são componentes: são lógica reutilizável.' },
 ]
 
 /** nome da página → grupo */
@@ -71,7 +71,7 @@ export const TAXONOMY = {
   VPromptBar: 'ia', VThoughtLine: 'ia', VAgentChip: 'ia', VAudioRecorder: 'ia',
   // Composables e utilitários
   useTheme: 'composables', useReducedMotion: 'composables', useSpringValue: 'composables', usePointerDrag: 'composables',
-  useWarmTooltipGroup: 'composables', useAudioRecorder: 'composables', springs: 'composables', gestures: 'composables',
+  useWarmTooltipGroup: 'composables', useAudioRecorder: 'composables', motionTokens: 'composables', springs: 'composables', gestures: 'composables',
 }
 
 /**
@@ -102,7 +102,7 @@ export const ORDER = {
   graficos: ['VStatCard', 'VBarChart', 'VBarList', 'VFunnelChart', 'VFlowPath'],
   midia: ['VAvatar', 'VImageGallery'],
   ia: ['VPromptBar', 'VThoughtLine', 'VAgentChip', 'VAudioRecorder'],
-  composables: ['useTheme', 'useReducedMotion', 'useSpringValue', 'usePointerDrag', 'useWarmTooltipGroup', 'useAudioRecorder', 'springs', 'gestures'],
+  composables: ['useTheme', 'useReducedMotion', 'useSpringValue', 'usePointerDrag', 'useWarmTooltipGroup', 'useAudioRecorder', 'motionTokens', 'springs', 'gestures'],
 }
 
 // ícones: só nomes aceitos pelo registry do VCommandPalette (busca da docs)

@@ -1,0 +1,18 @@
+<header class="hdr" :class="{ 'is-scrolled': scrolled }">
+  <div class="hdr__inner site-wrap">
+    <SiteLogo />
+    <nav ref="nav" class="hdr__nav" aria-label="Principal" @pointerover="trackLink" @pointerleave="releaseLink" @focusin="trackLink" @focusout="releaseLink">
+      <span class="hdr__hover" :class="{ 'is-on': hover.on }" :style="{ '--x': hover.x + 'px', '--w': hover.w + 'px' }" aria-hidden="true"></span>
+      <DocLink v-for="l in links" :key="l.to" :to="l.to" class="hdr__link">{{ l.label }}</DocLink>
+    </nav>
+    <div class="hdr__actions">
+      <button type="button" class="hdr__search" aria-label="Buscar na documentação" @click="go('/docs')">
+        <VIcon :icon="icons.search" size="md" />
+        <span class="hdr__search-text">Buscar…</span>
+        <VKbd :keys="isMac ? ['⌘', 'K'] : ['Ctrl', 'K']" size="sm" />
+      </button>
+      <ThemeToggle />
+      <VButton class="hdr__cta" size="sm" shape="pill" variant="primary" @click="go('/docs/instalacao')">Começar</VButton>
+    </div>
+  </div>
+</header>

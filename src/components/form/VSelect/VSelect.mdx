@@ -11,11 +11,21 @@ Campo de seleção single-choice com label, placeholder, ícone opcional, valida
 ## Uso
 ```vue
 <script setup lang="ts">
+import { ref } from 'vue'
 import { VSelect } from 'vueui-nova-kit'
+
+const estado = ref('')
+const estados = [
+  { value: 'sp', label: 'São Paulo' },
+  { value: 'rj', label: 'Rio de Janeiro' },
+  { value: 'mg', label: 'Minas Gerais' },
+  { value: 'ba', label: 'Bahia' },
+]
 </script>
 
 <template>
-  <VSelect size="md" label="Product" placeholder="Select option" />
+  <VSelect v-model="estado" :options="estados" label="Estado" placeholder="Selecione o estado" clearable />
+  <p>Valor selecionado: {{ estado || 'nenhum' }}</p>
 </template>
 ```
 Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variação tem uma story com o código ("Show code").
@@ -29,13 +39,13 @@ Default · Hover · Focus · Open · Selected · Error · Disabled.
 ## Motion
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Hover | border-color/background | 120ms | ease-out |
-| Focus ring | box-shadow/transform | 120ms | ease-out |
-| Open | chevron rotate + panel fade/slide | 160ms | standard |
+| Hover/Focus | border-color/box-shadow/background | 150ms | ease-out |
+| Open | panel opacity/translateY/scale(.98→1) | 180ms | ease-out |
+| Close | panel opacity/transform | 120ms | ease-in |
+| Open/Close | chevron rotate(180deg) | 200ms | ease-in-out |
 | Option hover | background | 100ms | ease-out |
-| Check reveal | opacity/transform | 120ms | ease-out |
+| Error message | opacity/translateY | 200ms | ease-out |
 
-Respeitar `prefers-reduced-motion`.
 ## Accessibility
 Combobox/listbox com `aria-expanded`, `aria-controls`, `aria-selected`, `aria-invalid` e `aria-describedby` para erros. Teclado: Tab, ↑/↓, Enter, Esc. Label via `for`/`id` ou `aria-label`.
 ## Anatomy

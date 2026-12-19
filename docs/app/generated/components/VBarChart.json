@@ -9,10 +9,10 @@
  "typesFile": "src/components/data/VBarChart/VBarChart.types.ts",
  "storyFile": "src/components/data/VBarChart/VBarChart.stories.ts",
  "title": "BarChart",
- "description": "Gráfico de barras verticais leve (sem dependências) para tendências curtas — barras em cápsula com destaque na barra ativa, como no hero do Clawback.",
+ "description": "Gráfico de barras verticais leve (sem dependências) para tendências curtas — barras em cápsula com destaque na barra ativa, como no hero do Clawback. `threshold` desenha uma linha tracejada de referência (meta ou limite), com `thresholdLabel` na ponta. `tone: \"danger\"` ou `\"warning\"` no dado pinta só aquela barra com a cor de status. A linha só aparece quando `threshold` cabe na escala do gráfico.",
  "tagline": "",
  "usageNotes": "",
- "example": "<VBarChart :data=\"months\" v-model:active=\"month\" interactive />",
+ "example": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { VBarChart } from 'vueui-nova-kit'\n\nconst vendas = [\n  { label: 'Jan', value: 62, display: 'R$ 62 mil' },\n  { label: 'Fev', value: 71, display: 'R$ 71 mil' },\n  { label: 'Mar', value: 68, display: 'R$ 68 mil' },\n  { label: 'Abr', value: 84, display: 'R$ 84 mil' },\n  { label: 'Mai', value: 93, display: 'R$ 93 mil' },\n]\nconst ativo = ref(4)\n</script>\n\n<template>\n  <VBarChart\n    v-model:active=\"ativo\"\n    :data=\"vendas\"\n    :threshold=\"80\"\n    threshold-label=\"Meta 80\"\n    interactive\n    aria-label=\"Vendas por mês, em milhares de reais\"\n  />\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -40,7 +40,7 @@
     "kind": "number"
    },
    "declaredIn": "src/components/data/VBarChart/VBarChart.types.ts",
-   "default": "undefined"
+   "default": null
   },
   {
    "name": "height",
@@ -149,6 +149,32 @@
    "deprecated": false,
    "control": {
     "kind": "number"
+   },
+   "declaredIn": "src/components/data/VBarChart/VBarChart.types.ts",
+   "default": null
+  },
+  {
+   "name": "threshold",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "Valor de referência (meta, limite): desenha uma linha tracejada nessa altura.\nSem `max`, a escala cresce para incluir o limite. Com `max` menor que o limite, a linha não é desenhada.",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/data/VBarChart/VBarChart.types.ts",
+   "default": null
+  },
+  {
+   "name": "thresholdLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Texto curto na ponta da linha de referência (ex.: \"Meta 80\").",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
    },
    "declaredIn": "src/components/data/VBarChart/VBarChart.types.ts",
    "default": null
@@ -395,7 +421,7 @@
   {
    "key": "InverseOnGradient",
    "name": "Inverse On Gradient",
-   "description": "Variação **Inverse** sobre gradiente (hero do Clawback/Carrier).",
+   "description": "Variação **Inverse** sobre um painel de cor chapada (hero do Clawback/Carrier).",
    "args": {
     "data": [
      {
@@ -452,7 +478,7 @@
     "interactive": false
    },
    "render": {
-    "template": "<div style=\"padding:24px;border-radius:20px;background:linear-gradient(135deg,#c7d7fe,#7aa2f7);\">\n      <VBarChart v-bind=\"args\" />\n    </div>",
+    "template": "<div style=\"padding:24px;border-radius:20px;background:#a5b4fc;\">\n      <VBarChart v-bind=\"args\" />\n    </div>",
     "state": {
      "args": {
       "data": [
@@ -517,6 +543,96 @@
     "aliases": {},
     "icons": {}
    }
+  },
+  {
+   "key": "GoalAbove",
+   "name": "Meta acima das barras",
+   "description": "A meta ainda não foi alcançada: sem `max`, a escala cresce para incluir o `threshold`, a linha fica no topo e as barras encolhem para caber. Props: `threshold`, `thresholdLabel`.",
+   "args": {
+    "data": [
+     {
+      "label": "Jan",
+      "value": 42
+     },
+     {
+      "label": "Fev",
+      "value": 51
+     },
+     {
+      "label": "Mar",
+      "value": 64
+     },
+     {
+      "label": "Abr",
+      "value": 70
+     },
+     {
+      "label": "Mai",
+      "value": 83
+     }
+    ],
+    "height": 120,
+    "variant": "solid",
+    "tone": "neutral",
+    "showValue": "active",
+    "showLabels": true,
+    "interactive": false,
+    "threshold": 120,
+    "thresholdLabel": "Meta 120"
+   },
+   "render": null
+  },
+  {
+   "key": "Anomaly",
+   "name": "Limite e anomalia",
+   "description": "Barras neutras, linha tracejada no limite e cor de status só na barra que passou dele. Props: `tone=\"neutral\"`, `threshold`, `thresholdLabel` e `tone: \"danger\"` no dado.",
+   "args": {
+    "data": [
+     {
+      "label": "09h",
+      "value": 212
+     },
+     {
+      "label": "10h",
+      "value": 248
+     },
+     {
+      "label": "11h",
+      "value": 231
+     },
+     {
+      "label": "12h",
+      "value": 296
+     },
+     {
+      "label": "13h",
+      "value": 512,
+      "tone": "danger"
+     },
+     {
+      "label": "14h",
+      "value": 344
+     },
+     {
+      "label": "15h",
+      "value": 268
+     },
+     {
+      "label": "16h",
+      "value": 239
+     }
+    ],
+    "height": 120,
+    "variant": "solid",
+    "tone": "neutral",
+    "showValue": "none",
+    "showLabels": true,
+    "interactive": false,
+    "active": -1,
+    "threshold": 400,
+    "thresholdLabel": "Limite 400 ms"
+   },
+   "render": null
   },
   {
    "key": "SolidNeutral",

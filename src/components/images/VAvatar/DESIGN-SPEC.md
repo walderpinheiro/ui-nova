@@ -45,6 +45,7 @@ Variantes (7 cards):
 - **Team** — "Team or project" (3 círculos "A" azul, "B" roxo, "C" verde).
 - **With badge** — "Role or status" (foto + selo coroa laranja).
 - **Square (rounded)** — "Alternative shape" (foto em quadrado `radius` grande).
+  No repo o raio do quadrado acompanha o tamanho: cerca de 6px em 24px até 16px em 64px.
 
 Tamanhos ("Consistent sizing", 5 fotos em escala + px):
 
@@ -71,12 +72,14 @@ Grade States (8 cards, 2 fileiras):
 
 ## 5) Micro-interações (click, hover, teclado, overlays)
 
-- Hover: lift (translateY -1px) + sombra + `scale(1.05)`.
+- Hover (avatar interativo): anel de 2px em `--v-color-border-strong` que acompanha a
+  forma do avatar; sem lift, sem sombra e sem `scale(1.05)`.
 - Focus (teclado): anel aparece; avatar focável/selecionável (`tabindex`,
   Enter/Espaço ativam quando for botão).
 - Click em selecionável: selo check aparece (overlay canto superior direito).
-- Presença: dot faz fade-in quando o status muda.
-- Loading: spinner/pulse enquanto a imagem carrega; fallback entra se falhar.
+- Presença: quando o status muda, o dot troca de cor com transição (sem fade-in de entrada).
+- Loading (`loading`): spinner sobre fundo estático, sem pulso. A foto que termina de
+  baixar entra com fade; fallback entra se falhar.
 - Group: "+3" abre lista/tooltip de membros (interação do `VGroupAvatar`).
 - Status nunca é o único meio (sempre com label/ícone/texto — ver §7).
 
@@ -93,18 +96,22 @@ Faixa Motion ("Subtle, purposeful motion", 6 estágios com setas):
 
 Mapeamento para tokens (DESIGN.md §10/§20):
 
-- 120ms ≈ entre `--v-motion-fast (100ms)` e `--v-motion-normal (160ms)` →
-  usar `var(--v-motion-fast)` (ou `normal` se o token de 120ms não existir;
-  nunca hardcodar 120ms fora de token).
-- 150ms ≈ `var(--v-motion-normal)`; 200ms/1000ms → `var(--v-motion-slow)`
-  (300ms) para o dot e token de pulse/spin
-  (`--v-motion-spin-duration`) para loading — checar `_tokens.scss`; se não
-  houver 200ms/1000ms, propor token antes de hardcodar.
+- Hover: anel via `box-shadow` em `var(--v-motion-hover)` (150ms) + `var(--v-ease-out)`;
+  o repo não aplica o `scale(1.05)` do pôster.
+- Press: `scale(0.98)` em `var(--v-motion-press)` (100ms).
+- Focus: anel via `outline`, sem transição.
+- Selected: o check entra com fade + `scale(0.85 → 1)` em `var(--v-motion-normal)` (200ms)
+  + `var(--v-ease-out)`.
+- Status: troca de cor do dot em `var(--v-motion-normal)` (200ms); sem fade-in.
+- Foto: fade-in em `var(--v-motion-normal)` (200ms) quando termina de carregar; foto em
+  cache aparece direto.
+- Loading: o movimento é só o do `VSpinner`; o fundo não pulsa.
 - Easings: `ease-out` → `var(--v-ease-out)` (entrada),
   `ease-in-out` → `var(--v-ease-in-out)`; padrão `var(--v-ease-standard)`
-  `cubic-bezier(.2,.8,.2,1)`.
+  `cubic-bezier(0.23, 1, 0.32, 1)`.
 - Só `transform`/`opacity` (+ `box-shadow` no hover é aceitável por ser sutil).
-- `prefers-reduced-motion`: sem scale/lift/pulse (estado final imediato).
+- `prefers-reduced-motion`: sem scale no press, sem fade da foto e sem animação do
+  check (estado final imediato).
 
 ## 7) Acessibilidade observada
 

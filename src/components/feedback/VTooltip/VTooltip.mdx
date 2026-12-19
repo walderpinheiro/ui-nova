@@ -4,7 +4,7 @@ import * as VTooltipStories from './VTooltip.stories';
 <Meta of={VTooltipStories} />
 # Tooltip
 **Categoria:** feedback  
-Dica contextual (contextual helper hint) que exibe informação breve e contextual ao dar hover, focus ou tap num elemento. Explica recursos, reduz carga cognitiva e mantém a interface limpa e focada. Promessa hero: "Explain more with less. Small hints.
+Balão de dica que mostra uma informação curta quando o ponteiro passa, o foco chega ou o dedo segura um elemento; use para explicar um controle, nunca para informação essencial.
 
 ## Component
 <Canvas of={VTooltipStories.Default} />
@@ -15,7 +15,9 @@ import { VTooltip } from 'vueui-nova-kit'
 </script>
 
 <template>
-  <VTooltip content="This is a helpful tooltip" size="md" variant="default" placement="top" />
+  <VTooltip content="This is a helpful tooltip" size="md" variant="default" placement="top">
+    <button type="button">Hover me</button>
+  </VTooltip>
 </template>
 ```
 Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variação tem uma story com o código ("Show code").
@@ -25,16 +27,18 @@ Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variaç�
 ## Props
 <Controls />
 ## States
-Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.
+Hidden · Visible (hover, foco ou toque longo no gatilho) · Disabled (gatilho esmaecido, o balão não aparece) · Controlado (`open` definido força a visibilidade e ignora hover, foco e teclado).
 ## Motion
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Hover | background/transform | 100ms | standard |
-| Focus | outline/box-shadow | 100ms | standard |
-| Enter/Exit | opacity/transform | 160ms | standard |
+| Mostrar | opacidade, deslocamento de 4px e escala | `150ms` | `ease-out` |
+| Esconder | opacidade, deslocamento e escala | `100ms` | `ease-in` |
 
-Respeitar `prefers-reduced-motion`.
+Com `motion="expressive"` (padrão), o hover espera 400ms antes de mostrar; se outro tooltip acabou de aparecer, o próximo abre na hora e sem animação. Ao sair do gatilho, o balão espera `hideDelay` (500ms por padrão) antes de esconder.
 ## Accessibility
-Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.
+- O balão tem `role="tooltip"`; enquanto está visível, o gatilho e o primeiro elemento focável dentro dele recebem `aria-describedby` com o id do balão.
+- Aparece com hover, com foco e com toque longo (500ms); `Escape` esconde.
+- O ponteiro pode entrar no balão sem que ele feche; o balão não recebe foco.
+- `disabled` marca o gatilho com `aria-disabled` e impede o balão de aparecer.
 ## Anatomy
-Root → optional leading visual → content/slot → optional actions/feedback.
+Root → gatilho (slot padrão) → balão teleportado para o `body` → seta opcional → conteúdo (ícone da variante + texto ou slot `content`).

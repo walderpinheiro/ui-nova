@@ -29,11 +29,11 @@ Empty · Active · Filled · Error · Success · Disabled.
 ## Motion
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Focus ring | box-shadow | 100ms | ease-out |
-| Error | translateX shake | 280ms | ease-out |
-| Success | opacity | 100ms | ease-out |
+| Active slot | border-color/box-shadow | 150ms | ease-out |
+| Error | translateX shake (4px) | 250ms | ease-in-out |
+| Error/Success message | opacity/translateY | 200ms | ease-out |
+| Fill (`motion="expressive"`) | slot scale(.96→1) via JS | variável | spring |
 
-Respeitar `prefers-reduced-motion`.
 ## Accessibility
 Input lógico único com `inputmode="numeric"` e `autocomplete="one-time-code"`, slots `aria-hidden`, erro com `role="alert"`.
 ## Anatomy

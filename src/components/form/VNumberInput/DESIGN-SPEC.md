@@ -7,6 +7,7 @@
 > Sidebar esquerda (contexto de navegação da doc, não parte do componente): logo VueUI Nova "Build beautiful, faster.", busca `Search… ⌘K`, nav Getting Started / Foundations / Components (expandido: Alerts, Avatar, Badge, Button, Card, Input, Select, Tabs, Tooltip, **Number Input ativo**, Checkbox, Radio, Switch, Slider, Date Picker) / Patterns / Resources, card "Design. Build. Ship faster." com botão circular `›`, toggle claro/escuro, `v1.0.0`.
 > Texto decorativo manuscrito no fundo: "Small components. Big possibilities."
 > Footer da página: logo VueUI Nova + "Thoughtful components for modern products."
+> Cor primária, anel de foco e tempos de motion abaixo seguem o código atual (tinta escura, escala zinc); o poster mostra a primária indigo e os tempos antigos.
 
 ## 1) Objetivo do componente
 
@@ -18,19 +19,19 @@ Anatomia oficial exibida no diagrama "Anatomy — The building blocks of a numbe
 
 | Parte | Obrigatória | Observado na imagem |
 |---|---|---|
-| Field (container) | sim | Retângulo arredondado (`radius 10px`), fundo `--number-bg #FFFFFF`, borda `--number-border #E5E7EB`, altura `--number-height 40px` |
+| Field (container) | sim | Retângulo arredondado (`radius 12px` no código, `--v-radius-md`; `10px` no poster), fundo `--number-bg #FFFFFF`, borda `--number-border #E5E7EB`, altura `--number-height 40px` |
 | Value | sim | Texto do valor `#111827`, ex.: `42`; fonte `--number-font-size 14px` |
 | Increment button | sim | Botão `^` no topo da coluna stepper à direita, tamanho `--number-stepper-size 32px` |
 | Decrement button | sim | Botão `v` na base da coluna stepper à direita |
 | Prefix (optional) | não | À esquerda do valor, ex.: `$` em Price `$ 29.99` e Currency `$ 99.00` |
 | Suffix (optional) | não | À direita do valor, ex.: `%` em Discount `10 %` e Percentage `25 %` |
 | Helper text (optional) | não | Texto auxiliar sob o campo, ex.: "Minimum of 0, maximum of 1000"; no contexto: "Base product price", "Applied at checkout", "Units in stock" |
-| Focus ring | estado | Anel externo azul `0 0 0 3px rgba(99,102,241,…)` no estado Focus (ver Motion) |
+| Focus ring | estado | Borda `--v-color-primary` + halo externo de 3px da mesma cor a 24% no estado Focus (ver Motion) |
 
 Elementos da seção "In context" (formulário "Product pricing", janela com semáforo vermelho/amarelo/verde):
 
 - Card "Product pricing" com ícone de engrenagem em quadrado arredondado, subtítulo "Set the base price, discounts, and inventory for your product."
-- Ações à direita: `Cancel` (secondary/outline), `Save changes` (primary azul).
+- Ações à direita: `Cancel` (secondary/outline), `Save changes` (primary).
 - Três campos rotulados: `Price` (`$ 29.99` + stepper), `Discount` (`10 %` + stepper), `Inventory` (`100` + stepper).
 - Card lateral "Real-world ready — VNumberInput helps users enter accurate values with confidence, from pricing to quantities and beyond."
 
@@ -62,8 +63,8 @@ Alturas seguem a escala do sistema; target mínimo de toque **44×44px** (ver ac
 |---|---|
 | Default | `42`, borda `#E5E7EB`, fundo branco |
 | Hover | `42` com fundo/borda subtilmente alterados |
-| Focus | `42` + anel de foco azul visível ao redor do campo |
-| Pressed stepper | `42` com botão `^` do stepper pressionado (fundo azul-claro no botão) |
+| Focus | `42` + borda e halo de foco em `--v-color-primary` ao redor do campo |
+| Pressed stepper | `42` com botão `^` do stepper pressionado (fundo neutro mais escuro no botão) |
 | Invalid | `-1` com borda vermelha `#EF4444`; legenda "Invalid — Must be ≥ 0" |
 | Disabled | `42` acinzentado, fundo neutro, sem interação |
 
@@ -87,9 +88,9 @@ Borda default/hover `1px`, focus `2px` + anel via `:focus-visible`; inválido us
 
 | Movimento | Duração / easing (literal ou inferido da imagem) | Token `--v-*` correspondente |
 |---|---|---|
-| Step feedback | Efeito de escala **rápido e subtil ao clicar** ("A quick, subtle scale effect on click") | `--v-motion-fast: 100ms` + `--v-ease-out`; `transform: scale(0.98–1.02)` |
-| Hover | **Transição suave de fundo e borda** ("Gentle background and border transition") | `--v-motion-fast: 100ms` + `--v-ease-out` (`background`/`border-color`) |
-| Focus ring | **Anel de foco suave para navegação por teclado** ("Smooth focus ring for keyboard navigation") | `--v-motion-fast: 100ms` + `--v-ease-out` (`box-shadow` do anel `0 0 0 3px rgba(99,102,241,0.3)`) |
+| Step feedback | Efeito de escala **rápido e subtil ao clicar** ("A quick, subtle scale effect on click") | `--v-motion-press: 100ms` + `--v-ease-out`; `transform: scale(0.98)` (press do VButton do stepper) |
+| Hover | **Transição suave de fundo e borda** ("Gentle background and border transition") | `--v-motion-hover: 150ms` + `--v-ease-out` (`background-color`/`border-color`) |
+| Focus ring | **Anel de foco suave para navegação por teclado** ("Smooth focus ring for keyboard navigation") | `--v-motion-hover: 150ms` + `--v-ease-out` (`box-shadow` do halo de 3px em `--v-color-primary` a 24%) |
 
 Regras gerais: motion apenas em `transform`/`opacity` (e `background`/`border-color`/`box-shadow` baratos); saída usa `ease-in`; `prefers-reduced-motion: reduce` zera transições/animações.
 
@@ -100,18 +101,18 @@ Exemplo SCSS (tokens `--v-*`, convenção do repo):
   background: var(--v-color-surface); // #FFFFFF
   color: var(--v-color-text); // #111827
   border: 1px solid var(--v-color-border); // #E5E7EB
-  border-radius: var(--v-radius-md); // 10px
+  border-radius: var(--v-radius-md); // 12px
   height: 40px;
   font-size: var(--v-font-size-md); // 14px
   transition:
-    border-color var(--v-motion-fast) var(--v-ease-out),
-    box-shadow var(--v-motion-fast) var(--v-ease-out),
-    background var(--v-motion-fast) var(--v-ease-out);
+    border-color var(--v-motion-hover) var(--v-ease-out),
+    box-shadow var(--v-motion-hover) var(--v-ease-out),
+    background-color var(--v-motion-hover) var(--v-ease-out);
 
   &:hover { background: var(--v-color-surface-hover); border-color: var(--v-color-border-hover); }
   &:focus-within {
-    border-color: var(--v-color-primary); // #6366F1
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3);
+    border-color: var(--v-color-primary); // #27272a
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--v-color-primary) 24%, transparent);
   }
   &[aria-invalid="true"] { border-color: var(--v-color-danger); } // #EF4444
   &:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -148,18 +149,18 @@ Exemplo SCSS (tokens `--v-*`, convenção do repo):
 - `docs-number-input-size-{sm,md,lg}`
 - `docs-number-input-state-{default,hover,focus,pressed-stepper,invalid,disabled}`
 
-## Tokens da página (transcrição literal do card "Design tokens — Key tokens for customization")
+## Tokens da página (card "Design tokens — Key tokens for customization", com os valores do código atual)
 
 | Token | Valor |
 |---|---|
 | `--number-bg` | `#FFFFFF` |
 | `--number-border` | `#E5E7EB` |
-| `--number-border-focus` | `#6366F1` |
+| `--number-border-focus` | `#27272a` (`--v-color-primary`; no poster, indigo `#6366F1`) |
 | `--number-text` | `#111827` |
 | `--number-placeholder` | `#9CA3AF` |
 | `--number-invalid` | `#EF4444` |
 | `--number-stepper-size` | `32px` |
-| `--number-radius` | `10px` |
+| `--number-radius` | `12px` (`--v-radius-md`; no poster, `10px`) |
 | `--number-font-size` | `14px` |
 | `--number-height` | `40px` |
 

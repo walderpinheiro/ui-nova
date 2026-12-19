@@ -12,7 +12,7 @@
  "description": "Controle segmentado inline de escolha única entre opções relacionadas — alternativa compacta a tabs para trocar views, períodos ou ordenação.",
  "tagline": "",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { VSegmentedControl } from 'vueui-nova-kit'\n\nconst visualizacao = ref('lista')\nconst opcoes = [\n  { value: 'lista', label: 'Lista', icon: 'list' },\n  { value: 'grade', label: 'Grade', icon: 'grid' },\n  { value: 'agenda', label: 'Agenda', icon: 'calendar' },\n]\n</script>\n\n<template>\n  <VSegmentedControl v-model=\"visualizacao\" :options=\"opcoes\" aria-label=\"Modo de visualização\" />\n  <p>Mostrando as tarefas em: {{ visualizacao }}</p>\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -108,6 +108,24 @@
    "defaultValue": "default"
   },
   {
+   "name": "tone",
+   "type": "VSegmentedControlTone",
+   "expandedType": "VSegmentedControlTone",
+   "required": false,
+   "description": "",
+   "deprecated": false,
+   "control": {
+    "kind": "select",
+    "options": [
+     "primary",
+     "neutral"
+    ]
+   },
+   "declaredIn": "src/components/navigation/VSegmentedControl/VSegmentedControl.types.ts",
+   "default": "\"primary\"",
+   "defaultValue": "primary"
+  },
+  {
    "name": "ariaLabel",
    "type": "string",
    "expandedType": "string",
@@ -153,6 +171,7 @@
   "fullWidth": false,
   "size": "md",
   "variant": "default",
+  "tone": "primary",
   "motion": "expressive"
  },
  "hasModel": true,
@@ -282,6 +301,67 @@
    "render": null
   },
   {
+   "key": "Neutral",
+   "name": "Tom neutro",
+   "description": "Trilho cinza e pílula clara, sem cor de marca. Props: `tone=\"neutral\"`.",
+   "args": {
+    "size": "sm",
+    "variant": "default",
+    "ariaLabel": "Período",
+    "tone": "neutral",
+    "options": [
+     {
+      "value": "day",
+      "label": "24h"
+     },
+     {
+      "value": "week",
+      "label": "7d"
+     },
+     {
+      "value": "month",
+      "label": "30d"
+     },
+     {
+      "value": "quarter",
+      "label": "90d"
+     }
+    ],
+    "modelValue": "week"
+   },
+   "render": null
+  },
+  {
+   "key": "WithCounts",
+   "name": "Com contagem",
+   "description": "Cada opção leva uma contagem discreta depois do rótulo. Props: `count` na opção, `tone=\"neutral\"`.",
+   "args": {
+    "size": "md",
+    "variant": "default",
+    "ariaLabel": "Situação dos contratos",
+    "tone": "neutral",
+    "options": [
+     {
+      "value": "review",
+      "label": "Para revisar",
+      "count": 9
+     },
+     {
+      "value": "redline",
+      "label": "Em ajuste",
+      "count": 6
+     },
+     {
+      "value": "cleared",
+      "label": "Liberados",
+      "count": 24
+     }
+    ],
+    "modelValue": "review"
+   },
+   "render": null
+  },
+  {
    "key": "Sizes",
    "name": "Sizes",
    "description": "Variação **Tamanhos**.",
@@ -343,7 +423,7 @@
     ]
    },
    "render": {
-    "template": "<div style=\"width:420px\"><VSegmentedControl v-bind=\"args\" /></div>",
+    "template": "<div style=\"width:420px;max-width:100%\"><VSegmentedControl v-bind=\"args\" /></div>",
     "state": {
      "args": {
       "size": "md",
@@ -465,9 +545,9 @@
  },
  "docs": {
   "accessibility": "- Container: `role=\"radiogroup\"`\n- Segmentos: `role=\"radio\"` com `aria-checked`\n- Navegação por setas ←/→, Home/End\n- `aria-label` no grupo (obrigatório em icon-only)\n- Foco visível em cada segmento",
-  "states": "Default · Hover (fundo azul-claro) · Focus-visible (anel 2px) · Pressed · Selected (indicador + texto brand) · Disabled (opacidade reduzida).",
-  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Indicator slide | `transform`, `width` | 200ms (`--v-segmented-motion`) | `ease-in-out` |\n| Hover / pressed | `background`, `color` | 100ms | standard |\n\nRespeitar `prefers-reduced-motion`.",
-  "anatomy": "1. **Container** — trilho com borda sutil e fundo `--v-segmented-bg`\n2. **Segment** — opção clicável com divisórias verticais entre itens\n3. **Selected indicator** — bloco deslizante com fundo azul-claro e borda brand\n4. **Label** — texto do segmento\n5. **Optional icon** — ícone à esquerda do label (ou sozinho em icon-only)"
+  "states": "Default · Hover (fundo neutro) · Focus-visible (anel 2px) · Pressed · Selected (indicador na cor primária + texto em `--v-color-on-primary`; em `tone=\"neutral\"`, pílula clara + texto padrão) · Disabled (opacidade reduzida).",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Indicator slide | transform, width, height | 250ms | ease-in-out |\n| Texto do selecionado | color | 250ms | ease-in-out |\n| Hover | background, color | 150ms | ease-out |\n| Pressed | transform do conteúdo (0.98) | 100ms | ease-out |\n| Disabled | opacity | 150ms | ease-out |\n\nNa montagem o indicador já aparece no lugar, sem deslizar. Com `motion=\"expressive\"`, o indicador segue uma mola calculada em JavaScript no lugar da transição CSS.",
+  "anatomy": "1. **Container** — trilho com borda sutil e fundo `--v-segmented-bg`\n2. **Segment** — opção clicável com divisórias verticais entre itens\n3. **Selected indicator** — bloco deslizante preenchido com a cor primária (tinta escura), com o texto em `--v-color-on-primary`; com `tone=\"neutral\"` vira uma pílula na cor da superfície, com borda\n4. **Label** — texto do segmento, com contagem discreta opcional depois dele (`count` na opção)\n5. **Optional icon** — ícone à esquerda do label (ou sozinho em icon-only)"
  },
  "libCategory": "navigation",
  "navParent": null

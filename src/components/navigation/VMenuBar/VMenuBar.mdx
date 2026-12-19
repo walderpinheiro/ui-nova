@@ -4,18 +4,42 @@ import * as VMenuBarStories from './VMenuBar.stories';
 <Meta of={VMenuBarStories} />
 # Menu Bar
 **Categoria:** navigation  
-Componente VueUI Nova para **menu bar**, seguindo tokens semânticos e Light Mode como referência principal.
+Barra horizontal de menus no estilo de aplicativo desktop: cada rótulo abre um painel de itens com ícones, atalhos de teclado, divisores e submenus.
 
 ## Component
 <Canvas of={VMenuBarStories.Default} />
 ## Uso
 ```vue
 <script setup lang="ts">
+import { ref } from 'vue'
 import { VMenuBar } from 'vueui-nova-kit'
+
+const ultimaAcao = ref('nenhuma')
+const menus = [
+  {
+    value: 'arquivo',
+    label: 'Arquivo',
+    children: [
+      { value: 'novo', label: 'Novo documento', shortcut: 'Ctrl+N' },
+      { value: 'abrir', label: 'Abrir', shortcut: 'Ctrl+O' },
+      { value: 'salvar', label: 'Salvar', shortcut: 'Ctrl+S' },
+    ],
+  },
+  {
+    value: 'editar',
+    label: 'Editar',
+    children: [
+      { value: 'desfazer', label: 'Desfazer', shortcut: 'Ctrl+Z' },
+      { value: 'refazer', label: 'Refazer', shortcut: 'Ctrl+Y' },
+    ],
+  },
+  { value: 'ajuda', label: 'Ajuda', children: [{ value: 'sobre', label: 'Sobre o editor' }] },
+]
 </script>
 
 <template>
-  <VMenuBar size="md" variant="default" aria-label="Application menu" />
+  <VMenuBar :items="menus" aria-label="Menu do editor" @select="ultimaAcao = $event" />
+  <p>Última ação: {{ ultimaAcao }}</p>
 </template>
 ```
 Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variação tem uma story com o código ("Show code").
@@ -25,16 +49,21 @@ Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variaç�
 ## Props
 <Controls />
 ## States
-Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.
+Barra: Default · Disabled · Loading. Rótulo: Default · Hover · Focus-visible · Pressed · Open · Disabled. Item: Default · Hover · Focus-visible · Pressed · Selected · Destructive · Disabled · Submenu aberto.
 ## Motion
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Hover | background/transform | 100ms | standard |
-| Focus | outline/box-shadow | 100ms | standard |
-| Enter/Exit | opacity/transform | 160ms | standard |
+| Hover do rótulo | background, color | 150ms | ease-out |
+| Press do rótulo | transform (0.98) | 100ms | ease-out |
+| Abrir painel / submenu | opacity, transform | 180ms | ease-out |
+| Fechar painel / submenu | opacity, transform | 120ms | ease-in |
+| Realce de item | background, color | 100ms | ease-out |
+| Disabled / loading | opacity | 150ms | ease-out |
 
-Respeitar `prefers-reduced-motion`.
+Trocar de menu com a barra já aberta reaproveita o mesmo painel, sem animar de novo.
 ## Accessibility
-Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.
+- A raiz tem `role="menubar"` e `aria-label` (padrão "Menu bar"), mais `aria-disabled` e `aria-busy` conforme o estado. Cada rótulo é um `<button>` com `aria-haspopup="menu"` e `aria-expanded`; o painel tem `role="menu"`, os itens `role="menuitem"` e o divisor `role="separator"`.
+- Na barra, setas para a esquerda e para a direita, Home e End movem o foco entre os rótulos; Enter, Espaço e seta para baixo abrem o menu e focam o primeiro item; Esc fecha e devolve o foco ao rótulo.
+- No painel, setas para cima e para baixo circulam, Home e End vão às pontas, seta para a direita abre o submenu, seta para a esquerda volta ao item pai, Enter e Espaço ativam e Tab fecha.
 ## Anatomy
-Root → optional leading visual → content/slot → optional actions/feedback.
+Root (`menubar`) → loader (spinner, só com `loading`) → rótulos dos menus (ou slot padrão) → painel (teleportado para `body`) → item (check → ícone → label → atalho `VKbd` → seta de submenu) ou separator → submenu.

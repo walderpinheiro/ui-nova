@@ -122,7 +122,7 @@ export const ResponsiveBreakpoints: Story = {
 
 export const AutoFillMinWidth: Story = {
   parameters: {
-    docs: { description: { story: 'Com `minCardWidth=240` o número de colunas é calculado pela largura do **container**: cada card nunca fica menor que 240px e as colunas aumentam/diminuem sozinhas. O container abaixo é redimensionável (arraste o canto inferior direito).' } },
+    docs: { description: { story: 'Com `minCardWidth=240` o número de colunas é calculado pela largura do **container**: cada card nunca fica menor que 240px (ou que o próprio container, quando ele é mais estreito) e as colunas aumentam/diminuem sozinhas. O container abaixo é redimensionável (arraste o canto inferior direito).' } },
   },
   args: { minCardWidth: 240, gap: 4 },
   render: (args) => ({

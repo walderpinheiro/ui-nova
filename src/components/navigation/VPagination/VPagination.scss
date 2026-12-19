@@ -162,10 +162,14 @@
       min-width: var(--v-pagination-item-width, var(--v-space-8));
     }
 
-    // Página ativa: variant="secondary" do VButton; aqui só a ordem e a leitura de foco.
+    // Página ativa. O fundo precisa estar aqui: a regra-base acima (.v-pagination__controls
+    // .v-pagination__btn) vence o .v-button--secondary, e a ativa ficava igual às outras.
+    // Um degrau acima do hover (neutral-100), para "onde estou" não se confundir com "passei por cima".
     &--active {
       z-index: 1;
-      font-weight: var(--v-font-weight-medium);
+      color: var(--v-color-text);
+      background: var(--v-color-neutral-200);
+      font-weight: var(--v-font-weight-semibold);
     }
 
     &--nav {

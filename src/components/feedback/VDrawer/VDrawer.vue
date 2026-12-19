@@ -11,8 +11,10 @@ const props = withDefaults(defineProps<VDrawerProps>(), {
   modelValue: undefined,
   open: undefined,
   title: undefined,
-  placement: 'right',
-  size: 'md',
+  // Sem valor padrão aqui: com 'right'/'md' de saída, os aliases `side` e `width` nunca eram lidos.
+  // O padrão (right, md) é aplicado logo abaixo, depois de olhar os dois nomes.
+  placement: undefined,
+  size: undefined,
   showClose: true,
   dismissible: true,
   disabled: false,

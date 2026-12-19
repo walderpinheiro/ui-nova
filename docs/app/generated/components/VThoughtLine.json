@@ -12,7 +12,7 @@
  "description": "Linha expansível de raciocínio do agente com timer, trace de passos e resumo ao concluir.",
  "tagline": "",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { VThoughtLine } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VThoughtLine label=\"Reasoning\" :duration=\"0\" :default-expanded=\"false\" />\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -225,8 +225,8 @@
  "docs": {
   "accessibility": "Header como `<button>` com `aria-expanded`. Trace oculto quando colapsado.",
   "states": "Thinking (timer ativo) · Complete (`duration` > 0) · Expanded/Collapsed trace.",
-  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Expand trace | height/opacity | 200ms | ease-out |\n| Step reveal | opacity/transform | stagger 60ms | ease-out |\n\nRespeitar `prefers-reduced-motion`.",
-  "anatomy": ""
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Abrir trace | altura, padding | `250ms` | `ease-in-out` |\n| Abrir trace | opacidade | `200ms` | `ease-out` |\n| Fechar trace | altura / opacidade | `250ms` / `150ms` | `ease-in-out` / `ease-in` |\n| Abrir/fechar | rotação do chevron | `250ms` | `ease-in-out` |\n| Passo aparece | opacidade, translateY | `200ms` (atraso de `40ms` por passo, até `200ms`) | `ease-out` |\n| Thinking | rotação do spinner | `700ms` | `linear` |",
+  "anatomy": "Header (glyph + label + timer + chevron) → expandable trace com steps."
  },
  "libCategory": "feedback",
  "navParent": null

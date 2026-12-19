@@ -12,7 +12,7 @@
  "description": "Estado vazio amigável para quando não há nada para mostrar: transforma momentos vazios em próximos passos úteis com ilustração, título, descrição e ação. Cobre cenários comuns (sem projetos, sem resultados, sem ficheiros, sem notificações, onboarding de criação).",
  "tagline": "A flexible empty state component for when there's nothing to show.",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { VEmptyState } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VEmptyState size=\"md\" variant=\"default\" title=\"No projects yet\" description=\"Get started by creating your first project.\" />\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -353,10 +353,10 @@
   }
  },
  "docs": {
-  "accessibility": "Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.",
-  "states": "Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.",
-  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | background/transform | 100ms | standard |\n| Focus | outline/box-shadow | 100ms | standard |\n| Enter/Exit | opacity/transform | 160ms | standard |\n\nRespeitar `prefers-reduced-motion`.",
-  "anatomy": ""
+  "accessibility": "- A raiz tem `role=\"region\"` e aceita `ariaLabel`; `loading` expõe `aria-busy` e `disabled` expõe `aria-disabled`.\n- O título é um heading (`h2` por padrão; `headingLevel` aceita 2, 3 ou 4) e a descrição é um `<p>`.\n- A ilustração tem `aria-hidden=\"true\"`: a informação está no título e na descrição.\n- A ação padrão é um `VButton` nativo, desabilitado em `disabled` e `loading`.",
+  "states": "Default · Compact · Sem ilustração (`showIllustration=false`) · Disabled (esmaecido, sem interação) · Loading (`aria-busy`, spinner abaixo do conteúdo e ação desabilitada).",
+  "motion": "Sem animação própria.",
+  "anatomy": "Root → ilustração opcional (ícone da variante ou slot `illustration`) → título → descrição → ação → spinner em loading."
  },
  "libCategory": "feedback",
  "navParent": null

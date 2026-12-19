@@ -10,7 +10,7 @@ Conjunto de controles inline para buscar, filtrar e refinar data views: ajuda a 
 
 Anatomy numerada (6 partes, idênticas):
 
-1. **Container** — barra que envolve todos os controles.
+1. **Container** — barra que envolve todos os controles. Na implementação a linha de controles quebra: quando a própria barra tem até 34rem de largura, a busca ocupa a linha inteira e os selects dividem a de baixo, sem sair do contêiner.
 2. **Search input** — campo com ícone de lupa + placeholder ("Search…" / textos completos acima); no Visual com atalho ⌘K.
 3. **Filter chip** — filtro ativo removível: label + × (ex.: Design/Marketing/+2; Active com dot verde/Draft; Electronics; Jan 1–Jan 31; High Priority; Alex Chen).
 4. **Select control** — dropdown de filtro (Status/All, Category/All, Assignee/All) com chevron; label pequeno acima do valor no hero.
@@ -56,7 +56,7 @@ Pressed: sem célula (feedback no chip/botão). Tokens: `--vf-bg/surface/border/
 ## 6) Motion (durações, easing, transições, cruzando com tokens --v-motion-*/--v-ease-*)
 
 - Chip add: "Fades in with a subtle scale (150ms)" (Design) / "Chip add animation" (Visual). Chip remove: "Fades out and scales down (150ms)" (Design) / "Chip remove animation" (Visual). Diagramas: Design ×→✓ Design ×; Marketing ×→× Marketing; Visual +Filter→Active ×; Active ×→Active(esmaecido).
-- Cruzamento DESIGN.md: 150ms ≈ `--v-motion-normal: 160ms`; easing implícito ease-out → `--v-ease-out` (Visual explicita "150ms ease-out animation" para fade+scale); animar `opacity` + `transform: scale(.98–1.02)`; `prefers-reduced-motion` zera.
+- Cruzamento DESIGN.md: o chip entra em `--v-motion-enter` (220ms) + `--v-ease-out` e sai em `--v-motion-exit` (150ms) + `--v-ease-in` (Visual explicita "150ms ease-out animation" para fade+scale); anima `opacity` + `transform: scale(0.9 → 1)`; os chips vizinhos e o "Clear all" deslizam para o lugar em `--v-motion-layout` (250ms) + `--v-ease-in-out`; durante `loading` a contagem de resultados recua para `opacity: 0.55` em `--v-motion-normal` (200ms); `prefers-reduced-motion` zera.
 
 ## 7) Acessibilidade observada
 

@@ -12,7 +12,7 @@
  "description": "Disparador de ação versátil para ações primárias, secundárias e contextuais. É o controle de ação fundamental do sistema: confirma formulários (\"Save changes\"), cria recursos (\"Create project\"), cancela fluxos (\"Cancel\"), abre menus contextuais (\"…\") e sinaliza processamento (loading). Card lateral da doc resume a diretriz de uso: \"Buttons help users take action and make progress. Keep labels clear and concise.\"",
  "tagline": "A versatile action trigger for primary, secondary, and contextual actions.",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { VButton } from 'vueui-nova-kit'\n\nconst salvando = ref(false)\n\nfunction salvar() {\n  salvando.value = true\n  setTimeout(() => (salvando.value = false), 1500)\n}\n</script>\n\n<template>\n  <div style=\"display: flex; flex-wrap: wrap; gap: 8px\">\n    <VButton variant=\"primary\" :loading=\"salvando\" @click=\"salvar\">Salvar alterações</VButton>\n    <VButton variant=\"secondary\">Cancelar</VButton>\n    <VButton variant=\"destructive\">Excluir</VButton>\n  </div>\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -293,7 +293,7 @@
       "size": "md",
       "variant": "primary"
      },
-     "label": "Primary"
+     "label": "Save changes"
     },
     "kinds": {
      "args": "plain",
@@ -319,7 +319,7 @@
       "size": "md",
       "variant": "primary"
      },
-     "label": "Primary"
+     "label": "Save changes"
     },
     "kinds": {
      "args": "plain",
@@ -345,7 +345,7 @@
       "size": "md",
       "variant": "secondary"
      },
-     "label": "Secondary"
+     "label": "Cancel"
     },
     "kinds": {
      "args": "plain",
@@ -371,7 +371,7 @@
       "size": "md",
       "variant": "ghost"
      },
-     "label": "Ghost"
+     "label": "Skip for now"
     },
     "kinds": {
      "args": "plain",
@@ -397,7 +397,7 @@
       "size": "md",
       "variant": "outline"
      },
-     "label": "Outline"
+     "label": "Export CSV"
     },
     "kinds": {
      "args": "plain",
@@ -457,7 +457,7 @@
       "size": "md",
       "variant": "destructive"
      },
-     "label": "Destructive"
+     "label": "Delete project"
     },
     "kinds": {
      "args": "plain",
@@ -471,27 +471,35 @@
   {
    "key": "Icon",
    "name": "Icon",
-   "description": "Variação **Ícone**. Props: `variant=\"icon\"`, `ariaLabel=\"Favorite\"`. Slots usados: `#icon`.",
+   "description": "Variação **Ícone**. Props: `variant=\"icon\"`, `ariaLabel=\"Settings\"`. Slots usados: `#icon`.",
    "args": {
     "size": "md",
     "variant": "icon",
-    "ariaLabel": "Favorite"
+    "ariaLabel": "Settings"
    },
    "render": {
-    "template": "<VButton v-bind=\"args\"><template #icon>♥</template></VButton>",
+    "template": "<VButton v-bind=\"args\"><template #icon><VIcon :icon=\"settingsIcon\" size=\"sm\" /></template></VButton>",
     "state": {
      "args": {
       "size": "md",
       "variant": "icon",
-      "ariaLabel": "Favorite"
+      "ariaLabel": "Settings"
+     },
+     "settingsIcon": {
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M9.8826 3.31L9.6447 5.26C9.5876 5.73 9.3203 6.14 8.9222 6.37L8.7712 6.46C8.3732 6.7 7.8905 6.73 7.467 6.55L5.6993 5.78C5.0174 5.49 4.228 5.76 3.8579 6.41L3.1967 7.59C2.8267 8.24 2.9918 9.07 3.5819 9.53L5.1117 10.71C5.4781 11 5.6935 11.44 5.6935 11.91V12.09C5.6935 12.56 5.4781 13 5.1117 13.29L3.5819 14.47C2.9918 14.93 2.8267 15.76 3.1967 16.41L3.8579 17.59C4.228 18.24 5.0174 18.51 5.6993 18.22L7.467 17.45C7.8905 17.27 8.3732 17.3 8.7712 17.54L8.9222 17.63C9.3203 17.86 9.5876 18.27 9.6447 18.74L9.8826 20.69C9.9744 21.44 10.5987 22 11.3388 22H12.6612C13.4013 22 14.0256 21.44 14.1173 20.69L14.3554 18.74C14.4124 18.27 14.6798 17.86 15.0778 17.63L15.2287 17.54C15.6268 17.3 16.1095 17.27 16.5329 17.45L18.3007 18.22C18.9826 18.51 19.772 18.24 20.1421 17.59L20.8033 16.41C21.1733 15.76 21.0082 14.93 20.4181 14.47L18.8883 13.29C18.5219 13 18.3066 12.56 18.3066 12.09V11.91C18.3066 11.44 18.5219 11 18.8883 10.71L20.4181 9.53C21.0082 9.07 21.1733 8.24 20.8033 7.59L20.1421 6.41C19.772 5.76 18.9826 5.49 18.3007 5.78L16.5329 6.55C16.1095 6.73 15.6268 6.7 15.2287 6.46L15.0778 6.37C14.6798 6.14 14.4124 5.73 14.3554 5.26L14.1173 3.31C14.0256 2.56 13.4013 2 12.6612 2H11.3388C10.5987 2 9.9744 2.56 9.8826 3.31ZM12 9.5C13.3807 9.5 14.5 10.6193 14.5 12C14.5 13.3807 13.3807 14.5 12 14.5C10.6193 14.5 9.5 13.3807 9.5 12C9.5 10.6193 10.6193 9.5 12 9.5Z\"/>"
      }
     },
     "kinds": {
-     "args": "plain"
+     "args": "plain",
+     "settingsIcon": "plain"
     },
     "fns": {},
     "aliases": {},
-    "icons": {}
+    "icons": {
+     "settingsIcon": "settings"
+    }
    }
   },
   {
@@ -503,7 +511,7 @@
     "variant": "loading"
    },
    "render": {
-    "template": "<VButton v-bind=\"args\">Loading</VButton>",
+    "template": "<VButton v-bind=\"args\">Saving</VButton>",
     "state": {
      "args": {
       "size": "md",
@@ -544,12 +552,22 @@
     "variant": "primary"
    },
    "render": {
-    "template": "<div style=\"display:flex;gap:12px;align-items:center\"><VButton variant=\"icon\" size=\"sm\" aria-label=\"Favorite\">♥</VButton><VButton variant=\"icon\" size=\"md\" aria-label=\"Favorite\">♥</VButton><VButton variant=\"icon\" size=\"lg\" aria-label=\"Favorite\">♥</VButton></div>",
-    "state": {},
-    "kinds": {},
+    "template": "<div style=\"display:flex;gap:12px;align-items:center\"><VButton variant=\"icon\" size=\"sm\" aria-label=\"Settings\"><VIcon :icon=\"settingsIcon\" size=\"sm\" /></VButton><VButton variant=\"icon\" size=\"md\" aria-label=\"Settings\"><VIcon :icon=\"settingsIcon\" size=\"sm\" /></VButton><VButton variant=\"icon\" size=\"lg\" aria-label=\"Settings\"><VIcon :icon=\"settingsIcon\" size=\"md\" /></VButton></div>",
+    "state": {
+     "settingsIcon": {
+      "width": 24,
+      "height": 24,
+      "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M9.8826 3.31L9.6447 5.26C9.5876 5.73 9.3203 6.14 8.9222 6.37L8.7712 6.46C8.3732 6.7 7.8905 6.73 7.467 6.55L5.6993 5.78C5.0174 5.49 4.228 5.76 3.8579 6.41L3.1967 7.59C2.8267 8.24 2.9918 9.07 3.5819 9.53L5.1117 10.71C5.4781 11 5.6935 11.44 5.6935 11.91V12.09C5.6935 12.56 5.4781 13 5.1117 13.29L3.5819 14.47C2.9918 14.93 2.8267 15.76 3.1967 16.41L3.8579 17.59C4.228 18.24 5.0174 18.51 5.6993 18.22L7.467 17.45C7.8905 17.27 8.3732 17.3 8.7712 17.54L8.9222 17.63C9.3203 17.86 9.5876 18.27 9.6447 18.74L9.8826 20.69C9.9744 21.44 10.5987 22 11.3388 22H12.6612C13.4013 22 14.0256 21.44 14.1173 20.69L14.3554 18.74C14.4124 18.27 14.6798 17.86 15.0778 17.63L15.2287 17.54C15.6268 17.3 16.1095 17.27 16.5329 17.45L18.3007 18.22C18.9826 18.51 19.772 18.24 20.1421 17.59L20.8033 16.41C21.1733 15.76 21.0082 14.93 20.4181 14.47L18.8883 13.29C18.5219 13 18.3066 12.56 18.3066 12.09V11.91C18.3066 11.44 18.5219 11 18.8883 10.71L20.4181 9.53C21.0082 9.07 21.1733 8.24 20.8033 7.59L20.1421 6.41C19.772 5.76 18.9826 5.49 18.3007 5.78L16.5329 6.55C16.1095 6.73 15.6268 6.7 15.2287 6.46L15.0778 6.37C14.6798 6.14 14.4124 5.73 14.3554 5.26L14.1173 3.31C14.0256 2.56 13.4013 2 12.6612 2H11.3388C10.5987 2 9.9744 2.56 9.8826 3.31ZM12 9.5C13.3807 9.5 14.5 10.6193 14.5 12C14.5 13.3807 13.3807 14.5 12 14.5C10.6193 14.5 9.5 13.3807 9.5 12C9.5 10.6193 10.6193 9.5 12 9.5Z\"/>"
+     }
+    },
+    "kinds": {
+     "settingsIcon": "plain"
+    },
     "fns": {},
     "aliases": {},
-    "icons": {}
+    "icons": {
+     "settingsIcon": "settings"
+    }
    }
   },
   {
@@ -586,7 +604,7 @@
       "variant": "primary",
       "disabled": true
      },
-     "label": "Primary"
+     "label": "Save changes"
     },
     "kinds": {
      "args": "plain",
@@ -607,7 +625,7 @@
     "loading": true
    },
    "render": {
-    "template": "<VButton v-bind=\"args\">Loading</VButton>",
+    "template": "<VButton v-bind=\"args\">Saving</VButton>",
     "state": {
      "args": {
       "size": "md",
@@ -638,7 +656,7 @@
       "size": "md",
       "variant": "inverse"
      },
-     "label": "Ask AI"
+     "label": "View report"
     },
     "kinds": {
      "args": "plain",
@@ -658,7 +676,7 @@
     "variant": "primary"
    },
    "render": {
-    "template": "<VButton variant=\"inverse\" shape=\"pill\"><VIcon :icon=\"arrowRightIcon\" size=\"sm\" />Ask AI</VButton>",
+    "template": "<VButton variant=\"inverse\" shape=\"pill\">View report<VIcon :icon=\"arrowRightIcon\" size=\"sm\" /></VButton>",
     "state": {
      "arrowRightIcon": {
       "width": 24,
@@ -693,7 +711,7 @@
       "variant": "primary",
       "type": "submit"
      },
-     "label": "Primary"
+     "label": "Save changes"
     },
     "kinds": {
      "args": "plain",
@@ -710,10 +728,10 @@
   "variant": "primary"
  },
  "docs": {
-  "accessibility": "Semântica nativa `<button>`, foco visível com anel `0 0 0 3px rgba(99,102,241,.3)`, `aria-label` obrigatório em icon buttons, target mínimo 44×44px, teclado Enter/Space conforme padrão nativo.",
-  "states": "Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.",
-  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Appear | opacity/transform | 100ms | ease-out |\n| Hover | background/box-shadow | 100ms | ease-out |\n| Press | transform scale(.98) | 80ms | ease-out |\n| Loading | spinner rotate | 200ms | linear |\n| Focus | outline/box-shadow | 100ms | ease-out |\n\nRespeitar `prefers-reduced-motion`.",
-  "anatomy": ""
+  "accessibility": "Semântica nativa `<button>`, foco visível com contorno de 2px em `--v-color-focus`, afastado 2px do botão, `aria-label` obrigatório em icon buttons, target mínimo 44×44px, teclado Enter/Space conforme padrão nativo.",
+  "states": "Default · Hover · Focus-visible · Pressed · Disabled · Loading (`loading` ou `variant=\"loading\"`, com `aria-busy` e clique bloqueado).",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | background/border/color/box-shadow | 150ms | ease-out |\n| Press | transform scale(.98) | 100ms | ease-out |\n| Release | transform | 150ms | ease-out |\n| Loading | spinner rotate | 700ms | linear |\n| Favorite (`motion=\"expressive\"`) | icon scale pop | 300ms | ease-out |\n| Fuse (`motion=\"expressive\"`) | undo bar width | 100ms | linear |",
+  "anatomy": "Root → optional leading icon → label/slot → optional loading spinner. Só o slot `#icon`, sem rótulo, em qualquer variante: o botão não escreve rótulo nenhum e vira um quadrado do lado da altura (`v-button--icon-only`); passe `ariaLabel`. Focus ring externo. Data-test-ids: `v-button` (root, `data-variant`/`data-size`/`data-state`), `v-button-label`, `v-button-icon`, `v-button-spinner`."
  },
  "libCategory": "form",
  "navParent": null

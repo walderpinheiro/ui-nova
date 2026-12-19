@@ -2,11 +2,14 @@
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
 export function inlineMd(s: string) {
+  // Trechos entre crases saem do texto antes da ênfase: `--v-motion-*` não pode virar itálico.
+  const codes: string[] = []
   return esc(s)
-    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/`([^`]+)`/g, (_, c: string) => `\u0000${codes.push(c) - 1}\u0000`)
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>')
     .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+    .replace(/\u0000(\d+)\u0000/g, (_, i: string) => `<code>${codes[Number(i)]}</code>`)
 }
 
 export function md(src: string) {
@@ -26,8 +29,9 @@ export function md(src: string) {
       const rows: string[][] = []
       while (i < lines.length && /^\s*\|/.test(lines[i])) rows.push(cells(lines[i++]))
       out.push(
-        `<table><thead><tr>${head.map((h) => `<th>${inlineMd(h)}</th>`).join('')}</tr></thead><tbody>${rows
-          .map((r) => `<tr>${r.map((c) => `<td>${inlineMd(c)}</td>`).join('')}</tr>`)
+        // roles explícitos: no celular as linhas viram blocos (display muda) e a tabela continua tabela para leitor de tela
+        `<table role="table"><thead role="rowgroup"><tr role="row">${head.map((h) => `<th role="columnheader">${inlineMd(h)}</th>`).join('')}</tr></thead><tbody role="rowgroup">${rows
+          .map((r) => `<tr role="row">${r.map((c) => `<td role="cell">${inlineMd(c)}</td>`).join('')}</tr>`)
           .join('')}</tbody></table>`,
       )
       continue

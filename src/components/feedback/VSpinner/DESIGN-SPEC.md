@@ -74,10 +74,10 @@ Elementos da seção "In context — Spinners in real product scenarios" (3 cart
 
 | Movimento | Duração / easing (literal da imagem) | Token `--v-*` correspondente |
 |---|---|---|
-| Continuous rotation | **1s linear infinite** | `--v-motion-spin-duration: 1s` (literal `--spinner-duration 1s` + `--spinner-easing linear`); `transform: rotate(360deg)` |
-| Bouncing dots | **1.4s ease-in-out infinite** | Sem token `--v-*` exato; variante Dots com `ease-in-out` e pulso dos pontos (tamanho `--spinner-dot-size 6px`, gap `--spinner-dot-gap 4px`) |
+| Continuous rotation | **1s linear infinite** | `--v-motion-spin-duration: 0.7s` no repo (o poster pede `--spinner-duration 1s` + `--spinner-easing linear`); `transform: rotate(360deg)` |
+| Bouncing dots | **1.4s ease-in-out infinite** | `--v-spinner-dots-duration` = 2 × `--v-motion-spin-duration` (1.4s) + `--v-ease-in-out`; variante Dots com pulso dos pontos (tamanho `--spinner-dot-size 6px`, gap `--spinner-dot-gap 4px`) |
 
-Regras gerais: rotação `linear infinite` para Circular/Ring; Dots com `ease-in-out infinite`; `prefers-reduced-motion: reduce` congela a animação (estado estático + texto).
+Regras gerais: rotação `linear infinite` para Circular/Ring; Dots com `ease-in-out infinite`; `prefers-reduced-motion: reduce` congela a animação (estado estático + texto). Na implementação a rotação não congela em reduced-motion: fica mais lenta (ver "Decisões de implementação").
 
 Exemplo SCSS (tokens `--v-*`, convenção do repo):
 
@@ -153,6 +153,6 @@ No repo equivalem a `--v-spinner-*` + `--v-color-border`, `--v-color-primary`, `
 ## Decisões de implementação (Lote 9.1)
 
 - **Acessibilidade (`decorative`)**: default `false`. Sem `decorative`, o root tem `role="status"` + `aria-live="polite"` e sempre há texto acessível não vazio: o `label` visível, ou, com `label=""`, o texto padrão "Loading" em `v-spinner__sr-only` (visualmente oculto). Com `decorative`, o root recebe `aria-hidden="true"` e não tem `role`; usar apenas quando o container já anuncia o carregamento (texto visível ou `aria-busy`).
-- **Reduced-motion**: `--v-motion-spin-duration` vale `--v-motion-ambient` em reduced-motion, portanto a rotação fica mais lenta, nunca mais rápida. O spec `VSpinner.spec.ts` compila `tokens.scss` e garante `reduced >= normal`.
+- **Reduced-motion**: `--v-motion-spin-duration` vale `--v-motion-ambient` em reduced-motion, portanto a rotação fica mais lenta, nunca mais rápida. O spec `VSpinner.spec.ts` compila `tokens.scss` e garante `reduced >= normal`. Dots e lattice, em reduced-motion, trocam o salto e a escala por um pulso de opacidade (`v-spinner-fade`) no mesmo ritmo lento.
 - **Dots**: duração = `calc(var(--v-motion-spin-duration) * 2)` (variável `--v-spinner-dots-duration`), ou seja, o dobro do anel, como no visual original. Sem token novo.
 - **xs**: `--v-spinner-size-xs` (`$v-space-3`, 12px). O valor final (12px ou 16px) será decidido por print no Lote 14.

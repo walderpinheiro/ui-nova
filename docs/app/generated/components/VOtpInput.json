@@ -12,7 +12,7 @@
  "description": "Campo de código de verificação com input lógico único, slots visuais, colar código completo e auto-submit.",
  "tagline": "A one-time password / verification code input for secure authentication flows.",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { VOtpInput } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VOtpInput :length=\"6\" size=\"md\" aria-label=\"Verification code\" />\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -426,8 +426,8 @@
  "docs": {
   "accessibility": "Input lógico único com `inputmode=\"numeric\"` e `autocomplete=\"one-time-code\"`, slots `aria-hidden`, erro com `role=\"alert\"`.",
   "states": "Empty · Active · Filled · Error · Success · Disabled.",
-  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Focus ring | box-shadow | 100ms | ease-out |\n| Error | translateX shake | 280ms | ease-out |\n| Success | opacity | 100ms | ease-out |\n\nRespeitar `prefers-reduced-motion`.",
-  "anatomy": ""
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Active slot | border-color/box-shadow | 150ms | ease-out |\n| Error | translateX shake (4px) | 250ms | ease-in-out |\n| Error/Success message | opacity/translateY | 200ms | ease-out |\n| Fill (`motion=\"expressive\"`) | slot scale(.96→1) via JS | variável | spring |",
+  "anatomy": "Root (`v-otp-input`) → slots → hidden input → helper/error/success/resend. Data-test-ids: `v-otp-input`, `v-otp-slot-{index}`, `v-otp-hidden-input`."
  },
  "libCategory": "form",
  "navParent": null

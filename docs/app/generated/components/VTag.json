@@ -12,7 +12,7 @@
  "description": "`VTag` é o chip de **ação** (e de token acionável). Use para disparar uma ação compacta, filtrar, ou representar um atributo que o usuário pode remover.",
  "tagline": "",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { VTag } from 'vueui-nova-kit'\n\nconst filtros = ref(['Em aberto', 'Prioridade alta', 'Financeiro'])\n\nfunction remover(filtro: string) {\n  filtros.value = filtros.value.filter((item) => item !== filtro)\n}\n</script>\n\n<template>\n  <div style=\"display: flex; flex-wrap: wrap; gap: 8px\">\n    <VTag\n      v-for=\"filtro in filtros\"\n      :key=\"filtro\"\n      removable\n      :remove-label=\"`Remover filtro ${filtro}`\"\n      @remove=\"remover(filtro)\"\n    >\n      {{ filtro }}\n    </VTag>\n  </div>\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -408,7 +408,7 @@
   "variant": "default"
  },
  "docs": {
-  "accessibility": "",
+  "accessibility": "Tag interativa usa `<button>` com foco visível e `aria-pressed` quando selecionada. Tag removível mantém o dismiss num botão próprio (`aria-label`), sem aninhar botões: com `removable`, `interactive` só liga se você passar a prop explicitamente.",
   "states": "",
   "motion": "",
   "anatomy": "Root (`button` quando `interactive`, `span` quando só `removable` ou overlay estática) → optional `#icon` → label → optional remove.\n\nData-test-ids: `v-tag`, `v-tag-icon`, `v-tag-label`, `v-tag-remove`.\n\nVariantes: `default` (ação), `outline`, `overlay` (sobre mídia), `soft` (token em campo)."

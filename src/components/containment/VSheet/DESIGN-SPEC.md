@@ -157,15 +157,15 @@ Cruzamento com tokens `DESIGN.md`:
 
 | Conceito | Token `--v-*` | Uso no Sheet |
 |---|---|---|
-| Slide-in 200–250ms | `--v-motion-slow: 300ms` / `--v-motion-normal: 160ms` (interpolar; `--sheet-transition-duration` do poster) | painel: `translateX(±24px→0)` / `translateY(24px→0)` + fade, `var(--v-ease-out)` |
-| Slide-out 150ms | `--v-motion-normal: 160ms` (≈150ms) | reverso com `var(--v-ease-in)` |
-| Slide 4–24px | distância do slide do pôster | deslocamento de entrada conforme lado (right/left/bottom) |
-| Fade 0–100% | opacity | backdrop `opacity 0→1`, painel `opacity 0→1` |
+| Slide-in 200–250ms | `--v-motion-layout: 250ms` (`--sheet-transition-duration` do poster) | painel desliza inteiro a partir da borda: `translateX(±100%→0)` / `translateY(±100%→0)`, sem fade, `var(--v-ease-out)` |
+| Slide-out 150ms | `--v-motion-normal: 200ms` | reverso com `var(--v-ease-in)` |
+| Slide 4–24px | distância do slide do pôster | no repo o deslocamento é a largura ou altura inteira do painel (100%), conforme o lado (right/left/bottom/top) |
+| Fade 0–100% | opacity | só no backdrop: `opacity 0→1` em `--v-motion-enter: 220ms` com `var(--v-ease-out)`; saída em `--v-motion-exit: 150ms` com `var(--v-ease-in)` |
 | Spring suave | `--v-ease-spring` (interativa) | opcional no settle do painel |
 
 Regras: animar só `transform`/`opacity`; backdrop e painel com transições separadas mas sincronizadas;
 `prefers-reduced-motion: reduce` zera durações (fade simples ou sem animação); sombra `--v-shadow-xl`
-(modais/sheets) no painel.
+(modais/sheets) no painel. Os cantos do painel no lado oposto à borda usam `--v-radius-24` (24px).
 
 ## 7) Acessibilidade observada
 

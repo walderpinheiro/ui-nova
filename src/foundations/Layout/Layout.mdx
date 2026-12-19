@@ -7,7 +7,7 @@ import * as LayoutStories from './Layout.stories';
 
 **Categoria:** Foundations
 
-Tokens de **flex/stack**, **z-index** e **breakpoints** para qualquer projecto que importe `vueui-nova-kit/tokens.css`. Gaps semânticos (`--v-flex-gap-*`, `--v-stack-gap-*`) apontam para a escala `--v-space-*`; camadas (`--v-z-index-*`) alimentam dropdowns, modais, toasts e tooltips.
+Tokens de **flex/stack**, **z-index** e **breakpoints** para qualquer projecto que importe `vueui-nova-kit/tokens.css`. Gaps semânticos (`--v-flex-gap-*`, `--v-stack-gap-*`) têm os valores da escala `--v-space-*` (o CSS emitido traz o valor em px, então sobrescrever `--v-space-4` em runtime não muda `--v-flex-gap-md`); camadas (`--v-z-index-*`) ordenam dropdown, drawer, modal, toast e tooltip nas utilities `z-*`. Nos componentes da lib, os overlays usam `--v-popover-z-index` e `--v-overlay-z-index` (os dois valem 1000); só `VCommandPalette` lê `--v-z-index-modal`.
 
 ## 1. Classes funcionais
 

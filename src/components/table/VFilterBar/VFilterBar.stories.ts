@@ -24,7 +24,7 @@ const selects = [
 
 const meta = {
   parameters: {
-    docs: { description: { component: 'Conjunto de controles inline para buscar, filtrar e refinar data views: ajuda a estreitar conteúdo rapidamente com interface limpa, consistente e flexível. (Design) valores: Flexible (search, selects, date ranges, chips…), Composable (mix-and-match p/ qualquer caso), Clean & Consistent. (Visual) valores: Discoverable (filtros comuns fáceis de achar/entender), Flexible, Fast (estreita resultados em segundos).' } },
+    docs: { description: { component: 'Barra de controles para buscar, filtrar e refinar uma lista ou tabela: busca, selects, período e chips removíveis dos filtros ativos, com contagem de resultados. Em largura estreita os controles quebram linha: a busca ocupa a linha inteira e os selects dividem a de baixo.' } },
   },
   title: 'table/VFilterBar',
   component: VFilterBar,

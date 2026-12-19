@@ -12,7 +12,7 @@
  "description": "Grelha de dashboard de 2 dimensões. Cada `VDashboardWidget` ocupa uma célula (`x`, `y`) com um span (`w` × `h`) e a grade resolve colisões e compactação vertical por si. No **modo de edição** os widgets podem ser arrastados pelo ícone de pega, redimensionados pelo canto inferior direito e movidos/redimensionados pelo teclado (setas movem; Shift + setas redimensionam).",
  "tagline": "A flexible layout grid for dashboard widgets with drag, resize, and responsive placement.",
  "usageNotes": "",
- "example": "<template>\n  <VDashboardWidgetGrid\n    :widgets=\"widgets\"\n    :cols=\"12\"\n    :row-height=\"128\"\n    @update:layout=\"onLayoutChange\"\n  />\n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { VButton, VDashboardWidget, VDashboardWidgetGrid, VProgress } from 'vueui-nova-kit'\n\nconst editando = ref(false)\n</script>\n\n<template>\n  <VDashboardWidgetGrid\n    v-model:edit-mode=\"editando\"\n    :cols=\"{ default: 1, sm: 4 }\"\n    :row-height=\"96\"\n    aria-label=\"Painel de vendas\"\n  >\n    <template #toolbar=\"{ editMode, toggle }\">\n      <VButton size=\"sm\" variant=\"ghost\" @click=\"toggle\">\n        {{ editMode ? 'Concluir edição' : 'Editar layout' }}\n      </VButton>\n    </template>\n    <VDashboardWidget id=\"receita\" title=\"Receita do mês\" :x=\"0\" :y=\"0\" :w=\"2\" :h=\"1\">R$ 84.620</VDashboardWidget>\n    <VDashboardWidget id=\"pedidos\" title=\"Pedidos\" :x=\"2\" :y=\"0\" :w=\"2\" :h=\"1\">1.248</VDashboardWidget>\n    <VDashboardWidget id=\"meta\" title=\"Meta do trimestre\" :x=\"0\" :y=\"1\" :w=\"4\" :h=\"1\">\n      <VProgress :value=\"72\" label=\"72% da meta\" />\n    </VDashboardWidget>\n  </VDashboardWidgetGrid>\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -699,7 +699,7 @@
   {
    "key": "ResponsiveColumns",
    "name": "Responsive Columns",
-   "description": "`cols` aceita um mapa por breakpoint (`{ default: 1, sm: 4, md: 8, lg: 12 }`) avaliado contra a **largura da própria grade**, não do tela. Arraste o canto inferior direito do container para estreitá-lo: os widgets são limitados às colunas disponíveis e se empilham.",
+   "description": "`cols` aceita um mapa por breakpoint (`{ default: 1, sm: 4, md: 8, lg: 12 }`) avaliado contra a **largura da própria grade**, não da tela. Arraste o canto inferior direito do container para estreitá-lo: os widgets são limitados às colunas disponíveis e se empilham.",
    "args": {
     "cols": {
      "default": 1,

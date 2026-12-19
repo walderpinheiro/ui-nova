@@ -32,6 +32,8 @@ Anatomia oficial do diagrama "Anatomy — Key parts of the section component" (6
 | 6. Footer (optional) | não | Linha de rodapé com separador (ex.: "ⓘ Changes are saved automatically."); [VSection-2 funde footer no container] |
 | Container | sim | Invólucro da secção ([VSection-2] parte 5 explícita: "Container"); superfície branca, `radius 16px`, borda ou sombra conforme variante |
 
+Implementação atual: o ícone fica solto, em `--v-color-text-muted`, sem contentor colorido.
+
 Elementos da secção "In context — A section component on a profile settings page":
 
 - Nav lateral: **Profile ativo** (azul, ícone pessoa), Account, Notifications, Billing, Security.
@@ -53,6 +55,8 @@ Elementos da secção "In context — A section component on a profile settings 
 | Tinted | Fundo tingido subtil azul-claro (Upgrade / Unlock more features with a Pro plan. Subtle background color for emphasis); [VSection-2: mesmo, "Subtle background tint"] | Destaque promocional/contextual |
 
 Nota de fusão: a página lista **Bordered**, o poster lista **Borderless**; ambas existem como opções (com/sem borda explícita).
+
+Implementação atual: Elevated mantém a borda e usa a sombra de repouso `--v-section-shadow: 0 1px 2px rgba(16, 24, 40, 0.06)`. Tinted usa `--v-color-primary-50`, que na escala atual é um cinza neutro (`#f4f4f5`), não azul-claro.
 
 ### Tamanhos ("Sizes — Three sizes for different use cases", 3 exemplares)
 
@@ -86,7 +90,7 @@ Nota de fusão: a página lista **Bordered**, o poster lista **Borderless**; amb
 
 | Movimento | Duração / easing (literal da imagem) | Token `--v-*` correspondente |
 |---|---|---|
-| Elevation + background (página) | **Subtle elevation and background transitions (150ms ease-out)** | `--v-motion-normal: 160ms` ≈ 150ms + `--v-ease-out` (`box-shadow`/`background`) |
+| Elevation + background (página) | **Subtle elevation and background transitions (150ms ease-out)** | `--v-section-transition` = `--v-motion-hover: 150ms` + `--v-ease-out` (`background-color`/`border-color`/`box-shadow`) |
 | Gentle entrance [VSection-2] | **Fades and slides up (120ms) for a smooth appearance** | `--v-motion-fast: 100ms` ≈ 120ms + `--v-ease-out` (`opacity`/`transform: translateY(8px → 0)`) |
 | Interactive feedback [VSection-2] | **Subtle background and shadow transitions (100ms)** | `--v-motion-fast: 100ms` + `--v-ease-out` |
 
@@ -97,16 +101,17 @@ Exemplo SCSS (tokens `--v-*`, convenção do repo):
 ```scss
 .v-section {
   background: var(--v-color-surface, #ffffff); // --v-section-bg #FFFFFF
-  border: 1px solid var(--v-color-border, #e5e7f0); // --v-section-border
+  border: 1px solid var(--v-section-border, #e9e9ec); // --v-section-border
   border-radius: var(--v-radius-lg, 16px); // --v-section-radius 16px
   padding: var(--v-space-6, 24px); // --v-section-padding 24px
-  box-shadow: 0 4px 16px rgba(16, 24, 40, 0.08); // --v-section-shadow
+  box-shadow: none; // sombra só em --elevated
   transition:
-    background var(--v-motion-normal) var(--v-ease-out),
-    box-shadow var(--v-motion-normal) var(--v-ease-out);
+    background-color var(--v-section-transition) var(--v-ease-out),
+    border-color var(--v-section-transition) var(--v-ease-out),
+    box-shadow var(--v-section-transition) var(--v-ease-out);
 
-  &--tinted { background: var(--v-color-surface-tinted, #f5f8ff); }
-  &--elevated { box-shadow: var(--v-shadow-md); border-color: transparent; }
+  &--tinted { background: var(--v-section-bg-tinted); } // --v-color-primary-50
+  &--elevated { box-shadow: var(--v-section-shadow); } // 0 1px 2px rgba(16, 24, 40, 0.06), com borda
   &--borderless { border-color: transparent; }
 
   &:hover { background: var(--v-color-surface-hover); }
@@ -162,7 +167,7 @@ Exemplo SCSS (tokens `--v-*`, convenção do repo):
 
 Tokens do poster [VSection-2] (nomes literais, valores só como swatches): `--section-bg`, `--section-border`, `--section-hover-bg`, `--section-focus-ring`, `--section-title-color`, `--section-description-color`, `--section-padding-sm` (12px), `--section-padding-md` (24px), `--section-padding-lg` (32px), `--section-radius`.
 
-No repo equivalem a `--v-color-surface`, `--v-color-border`, `--v-shadow-md`, `--v-radius-lg`, `--v-space-*`, `--v-color-focus`, `--v-motion-normal` + `--v-ease-out`.
+No repo equivalem a `--v-color-surface`, `--v-color-border`, `--v-radius-lg`, `--v-space-*`, `--v-color-focus`, `--v-motion-hover` + `--v-ease-out`. Valores atuais no repo que diferem da página: `--v-section-border` e `--v-section-footer-border` `#e9e9ec`, `--v-section-shadow` `0 1px 2px rgba(16, 24, 40, 0.06)`, `--v-section-bg-tinted` `--v-color-primary-50` (`#f4f4f5`).
 
 ## Uso Vue (transcrição literal do card "Vue usage — Use in your Vue components", fonte VSection.png)
 

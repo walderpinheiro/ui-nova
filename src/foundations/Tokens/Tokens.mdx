@@ -22,7 +22,7 @@ Todos os componentes VueUI Nova consomem **CSS custom properties** (`--v-*`) emi
 Importe **só os tokens** (CSS vars + API runtime) sem puxar componentes Vue:
 
 ```ts
-// CSS: emite :root com todos os --v-* (676 tokens)
+// CSS: emite :root com todos os --v-* (728 tokens)
 import 'vueui-nova-kit/tokens.css'
 
 // API runtime (Storybook, temas dinâmicos, testes)
@@ -46,10 +46,11 @@ Ideal para white-label, temas por tenant ou dark mode manual:
 
 ```css
 :root {
-  /* Brand */
-  --v-color-primary: #0d9488;
-  --v-color-primary-hover: #0f766e;
-  --v-color-focus: #14b8a6;
+  /* Marca: os passos da escala que os componentes leem */
+  --v-color-primary-500: #14b8a6;
+  --v-color-primary-600: #0d9488;
+  --v-color-primary-700: #0f766e;
+  --v-color-on-primary: #ffffff; /* texto sobre a primária */
 
   /* Forma */
   --v-radius-pill: 9999px;
@@ -64,13 +65,19 @@ Ideal para white-label, temas por tenant ou dark mode manual:
 }
 ```
 
+No `:root`, os aliases `--v-color-primary`, `--v-color-primary-hover`, `--v-color-focus` e `--v-color-primary-text` apontam para os passos `-600`, `-700`, `-500` e `-600` e acompanham a troca (no tema escuro, `--v-color-primary-text` tem valor fixo e precisa ser declarado à parte). Sobrescrever só `--v-color-primary` não muda o botão primário, o slider nem o segmented control, que leem a escala direto. Para uma marca completa, redefina a escala 50–900 inteira, como fazem os presets de `src/templates/_shared/templateThemes.ts`.
+
 ### 2. Escopo local (layout / página)
 
-Aplique tokens num container para isolar uma área sem afetar o resto:
+Aplique tokens num container para isolar uma área sem afetar o resto. Fora do `:root` os aliases não se recalculam, então declare escala e aliases juntos:
 
 ```css
 .checkout-theme {
+  --v-color-primary-600: #4338ca;
+  --v-color-primary-700: #3730a3;
   --v-color-primary: #4338ca;
+  --v-color-primary-hover: #3730a3;
+  --v-color-on-primary: #ffffff;
   --v-button-radius: var(--v-radius-pill);
 }
 ```
@@ -81,14 +88,14 @@ Aplique tokens num container para isolar uma área sem afetar o resto:
 import { setToken, resetTokens, listTokens } from 'vueui-nova-kit/tokens'
 import 'vueui-nova-kit/tokens.css'
 
-setToken('--v-color-primary', '#be185d')
+setToken('--v-color-primary-600', '#be185d')
 // …
 resetTokens()
 ```
 
 ## Catálogo completo com busca
 
-Todos os **676 tokens** emitidos em `:root` — incluindo espaçamento, flex, z-index, radius, cor, tipografia, sombra, motion, form, feedback, navigation, grid e demais famílias. Use a busca por **nome** (`--v-space-4`, `radius-pill`) ou **valor** (`9999px`, `#6366f1`). Filtre por categoria ou clique num token para copiar.
+Todos os **728 tokens** `--v-*` emitidos em `:root` — incluindo espaçamento, flex, z-index, radius, cor, tipografia, sombra, motion, form, feedback, navigation, grid e demais famílias. Use a busca por **nome** (`--v-space-4`, `radius-pill`) ou **valor** (`9999px`, `#6366f1`). Filtre por categoria ou clique num token para copiar.
 
 <Canvas of={TokensStories.Catalog} />
 
@@ -125,7 +132,11 @@ Estes tokens propagam para dezenas de componentes. Comece por eles ao criar um t
 
 | Token | Papel |
 |---|---|
-| `--v-color-primary`, `--v-color-primary-hover` | Ações, links, foco de marca |
+| `--v-color-primary-50` … `--v-color-primary-900` | Escala da cor de destaque: tinta escura (tons de zinc); no tema escuro a escala inverte |
+| `--v-color-primary`, `--v-color-primary-hover` | Aliases de `-600` e `-700`: ação primária, controle ligado, link |
+| `--v-color-on-primary` | Texto e ícone sobre a primária: `#ffffff` no claro, `#18181b` no escuro |
+| `--v-color-primary-text` | Texto na cor primária sobre fundo neutro ou tintado |
+| `--v-color-white` | Branco fixo nos dois temas (ícone sobre swatch do usuário, alça do seletor de cor) |
 | `--v-color-text`, `--v-color-text-muted` | Texto principal e secundário |
 | `--v-color-surface`, `--v-color-surface-muted`, `--v-color-bg` | Fundos |
 | `--v-color-border`, `--v-border-width` | Contornos |
@@ -139,9 +150,9 @@ Estes tokens propagam para dezenas de componentes. Comece por eles ao criar um t
 | Espaço | `--v-space-0` … `--v-space-24` |
 | Flex / stack | `--v-flex-gap-sm/md/lg/xl`, `--v-stack-gap-sm/md/lg` |
 | Z-index | `--v-z-index-dropdown`, `--v-z-index-modal`, `--v-z-index-toast`, `--v-z-index-tooltip`, … |
-| Raio | `--v-radius-0`, `--v-radius-4`, `--v-radius-8`, `--v-radius-12`, `--v-radius-16`, `--v-radius-24`, `--v-radius-sm/md/lg`, `--v-radius-circle`, `--v-radius-pill`, `--v-radius-full` |
+| Raio | `--v-radius-0`, `--v-radius-4`, `--v-radius-8`, `--v-radius-12`, `--v-radius-16`, `--v-radius-24`, `--v-radius-sm/md/lg/xl`, `--v-radius-circle`, `--v-radius-pill`, `--v-radius-full` |
 | Sombra | `--v-shadow-sm`, `--v-shadow-md`, `--v-shadow-lg`, `--v-shadow-xl` |
-| Motion | `--v-motion-fast`, `--v-motion-normal`, `--v-ease-out`, `--v-ease-spring` |
+| Motion | `--v-motion-press`, `--v-motion-hover`, `--v-motion-normal`, `--v-motion-enter`, `--v-motion-exit`, `--v-motion-layout`, `--v-ease-out`, `--v-ease-in-out`, `--v-ease-in`, `--v-ease-spring` |
 | Estado | `--v-state-disabled-opacity`, `--v-state-press-scale`, `--v-state-enter-scale` |
 | A11y | `--v-sr-only-size`, `--v-field-min-target`, `--v-button-min-target` |
 
@@ -166,7 +177,7 @@ Base compartilhada entre `VTag`, `VBadge` removível e tokens em `VTagInput`.
 | `--v-radius-pill` | `9999px` | Tag, badge removível, tabs pill |
 | `--v-chip-height-md` | `28px` | Altura de chip |
 | `--v-chip-soft-bg-mix` | `12%` | Variante soft |
-| `--v-tag-height-sm/md` | `24px` / `28px` | `VTag` |
+| `--v-tag-height-sm/md/lg` | `20px` / `24px` / `28px` | `VTag` |
 | `--v-state-press-scale` | `0.98` | Press em chips interativos |
 
 <Canvas of={TokensStories.ChipAndTagTokens} />
@@ -177,7 +188,7 @@ Campos compartilham altura, alvo mínimo e borda forte:
 
 | Token | Default | Uso |
 |---|---|---|
-| `--v-field-height-sm/md/lg` | `36px` / `40px` / `48px` | Inputs, select, date picker |
+| `--v-field-height-sm/md/lg` | `32px` / `40px` / `48px` | Inputs, select, date picker |
 | `--v-field-min-target` | `44px` | Hit area (WCAG) |
 | `--v-field-border-width-strong` | `2px` | Bordas de destaque, OTP, file upload |
 | `--v-sr-only-size` | `1px` | Utilitário screen-reader-only |
@@ -242,7 +253,7 @@ Sobrescrever tokens num wrapper afeta só os filhos — útil em Storybook e pá
 
 ## Boas práticas
 
-1. **Prefira tokens base** (`--v-color-primary`, `--v-radius-pill`, `--v-field-height-md`) antes de tokens de componente.
+1. **Prefira tokens base** (`--v-color-primary-*`, `--v-radius-pill`, `--v-field-height-md`) antes de tokens de componente.
 2. **Não use hex ou `px` literais** nos SCSS de componentes — adicione um token em `_tokens.scss` se faltar um.
 3. **Circle vs pill**: círculo = quadrado; cápsula = pill.
 4. **Motion**: use `--v-state-press-scale` / `--v-state-enter-scale` em vez de `scale(0.98)` fixo.

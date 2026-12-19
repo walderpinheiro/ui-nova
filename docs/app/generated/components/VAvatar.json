@@ -9,7 +9,7 @@
  "typesFile": "src/components/images/VAvatar/VAvatar.types.ts",
  "storyFile": "src/components/images/VAvatar/VAvatar.stories.ts",
  "title": "Avatar",
- "description": "Representar pessoas, times ou entidades: ajuda a reconhecer \"quem é quem\", mostra presença (online/busy) e dá toque humano ao produto. Hero: \"PRIMARY ACTION — Show people, teams, and presence. Avatars bring your product to life.\" Três atributos: **Recognizable** (pessoas, times e marcas), **Flexible** (imagens, iniciais e ícones), **Expressive** (estados de presença e uso contextual). Anotação: \"Real people.",
+ "description": "Representa uma pessoa, um time ou uma entidade com foto, iniciais ou ícone, e pode mostrar presença (`online`, `busy`, `offline`), selo e seleção. `VGroupAvatar` empilha vários avatares e resume o excedente em \"+N\".",
  "tagline": "",
  "usageNotes": "",
  "example": "<VAvatar src=\"/images/jane.jpg\" alt=\"Jane Doe\" size=\"md\"\n  status=\"online\" badge=\"pro\" />",
@@ -242,12 +242,12 @@
   {
    "key": "Default",
    "name": "Default",
-   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo. Props: `alt=\"Jane Doe\"`, `status=\"online\"`.",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo. Props: `alt=\"Marina Costa\"`, `status=\"online\"`.",
    "args": {
     "size": "md",
     "shape": "circle",
     "src": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=128&h=128&fit=crop",
-    "alt": "Jane Doe",
+    "alt": "Marina Costa",
     "status": "online"
    },
    "render": null
@@ -261,29 +261,29 @@
     "shape": "circle"
    },
    "render": {
-    "template": "<div style=\"display:flex;gap:16px;align-items:center;flex-wrap:wrap\">\n  <VAvatar :src=\"src\" alt=\"Jane Doe\" status=\"online\" />\n  <VGroupAvatar :members=\"group\" :max=\"2\" />\n  <VAvatar :src=\"src\" alt=\"Busy user\" status=\"busy\" />\n  <VAvatar initials=\"JD\" alt=\"Jane Doe\" />\n</div>",
+    "template": "<div style=\"display:flex;gap:16px;align-items:center;flex-wrap:wrap\">\n  <VAvatar :src=\"src\" alt=\"Marina Costa\" status=\"online\" />\n  <VGroupAvatar :members=\"group\" :max=\"2\" />\n  <VAvatar :src=\"src\" alt=\"Rafael Souza\" status=\"busy\" />\n  <VAvatar initials=\"MC\" alt=\"Marina Costa\" />\n</div>",
     "state": {
      "src": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=128&h=128&fit=crop",
      "group": [
       {
        "src": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=128&h=128&fit=crop",
-       "alt": "A"
+       "alt": "Rafael Souza"
       },
       {
        "src": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=128&h=128&fit=crop",
-       "alt": "B"
+       "alt": "Lívia Prado"
       },
       {
        "src": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=128&h=128&fit=crop",
-       "alt": "C"
+       "alt": "Tiago Nunes"
       },
       {
        "src": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=128&h=128&fit=crop",
-       "alt": "D"
+       "alt": "Bruna Alves"
       },
       {
        "src": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=128&h=128&fit=crop",
-       "alt": "E"
+       "alt": "Diego Lima"
       }
      ]
     },
@@ -305,7 +305,7 @@
     "shape": "circle"
    },
    "render": {
-    "template": "<div style=\"display:flex;gap:16px;align-items:center;flex-wrap:wrap\">\n  <VAvatar :src=\"src\" alt=\"Photo\" />\n  <VAvatar initials=\"JD\" alt=\"Jane Doe\" />\n  <VAvatar alt=\"Icon fallback\" />\n  <VGroupAvatar :members=\"group\" :max=\"2\" />\n  <VGroupAvatar :members=\"team\" :max=\"3\" />\n  <VAvatar :src=\"src\" alt=\"Pro\" badge=\"pro\" />\n  <VAvatar :src=\"src\" alt=\"Square\" shape=\"square\" />\n</div>",
+    "template": "<div style=\"display:flex;gap:16px;align-items:center;flex-wrap:wrap\">\n  <VAvatar :src=\"src\" alt=\"Photo\" />\n  <VAvatar initials=\"MC\" alt=\"Marina Costa\" />\n  <VAvatar alt=\"Icon fallback\" />\n  <VGroupAvatar :members=\"group\" :max=\"2\" />\n  <VGroupAvatar :members=\"team\" :max=\"3\" />\n  <VAvatar :src=\"src\" alt=\"Pro\" badge=\"pro\" />\n  <VAvatar :src=\"src\" alt=\"Square\" shape=\"square\" />\n</div>",
     "state": {
      "src": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=128&h=128&fit=crop",
      "group": [
@@ -316,24 +316,24 @@
        "src": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=128&h=128&fit=crop"
       },
       {
-       "initials": "C"
+       "initials": "TN"
       },
       {
-       "initials": "D"
+       "initials": "BA"
       },
       {
-       "initials": "E"
+       "initials": "DL"
       }
      ],
      "team": [
       {
-       "initials": "A"
+       "initials": "RS"
       },
       {
-       "initials": "B"
+       "initials": "LP"
       },
       {
-       "initials": "C"
+       "initials": "TN"
       }
      ]
     },
@@ -377,7 +377,7 @@
     "shape": "circle"
    },
    "render": {
-    "template": "<div style=\"display:flex;gap:12px;align-items:center;flex-wrap:wrap\">\n  <VAvatar :src=\"src\" alt=\"Default\" />\n  <VAvatar :src=\"src\" alt=\"Selectable\" selectable />\n  <VAvatar :src=\"src\" alt=\"Selected\" selectable selected />\n  <VAvatar :src=\"src\" alt=\"Online\" status=\"online\" />\n  <VAvatar :src=\"src\" alt=\"Busy\" status=\"busy\" />\n  <VAvatar alt=\"Loading\" loading />\n  <VAvatar initials=\"JD\" alt=\"Fallback\" />\n</div>",
+    "template": "<div style=\"display:flex;gap:12px;align-items:center;flex-wrap:wrap\">\n  <VAvatar :src=\"src\" alt=\"Default\" />\n  <VAvatar :src=\"src\" alt=\"Selectable\" selectable />\n  <VAvatar :src=\"src\" alt=\"Selected\" selectable selected />\n  <VAvatar :src=\"src\" alt=\"Online\" status=\"online\" />\n  <VAvatar :src=\"src\" alt=\"Busy\" status=\"busy\" />\n  <VAvatar alt=\"Loading\" loading />\n  <VAvatar initials=\"MC\" alt=\"Fallback\" />\n</div>",
     "state": {
      "src": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=128&h=128&fit=crop"
     },
@@ -819,13 +819,13 @@
      ],
      "few": [
       {
-       "initials": "A"
+       "initials": "RS"
       },
       {
-       "initials": "B"
+       "initials": "LP"
       },
       {
-       "initials": "C"
+       "initials": "TN"
       }
      ]
     },
@@ -855,7 +855,7 @@
   "size": "md",
   "shape": "circle",
   "src": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=128&h=128&fit=crop",
-  "alt": "Jane Doe",
+  "alt": "Marina Costa",
   "status": "online"
  },
  "docs": {

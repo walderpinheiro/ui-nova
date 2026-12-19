@@ -12,7 +12,7 @@
  "description": "Exibir coleções de imagens num layout limpo e flexível, com apresentação por miniaturas, seleção (simples ou múltipla) e pré-visualização expandida (lightbox) com animações suaves. Casos de uso citados: portfólios, showcases de produto e media libraries. Combina três capacidades: apresentação visual, seleção e expansão.",
  "tagline": "Visual collection and preview",
  "usageNotes": "",
- "example": "<template>\n  <VImageGallery\n    :images=\"images\"\n    layout=\"grid\"\n    :selectable=\"true\"\n    :multiple=\"true\"\n    @select=\"onSelect\"\n  />\n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { VImageGallery } from 'vueui-nova-kit'\n\n// Imagem de exemplo gerada aqui mesmo; no seu projeto, use o endereço de cada foto.\nconst capa = (tom: number) =>\n  `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 3'%3E%3Crect width='4' height='3' fill='gray' fill-opacity='${tom}'/%3E%3C/svg%3E`\n\nconst fotos = [\n  { id: 'serra', src: capa(0.3), alt: 'Serra ao amanhecer' },\n  { id: 'praia', src: capa(0.45), alt: 'Praia vazia no fim da tarde' },\n  { id: 'feira', src: capa(0.6), alt: 'Feira de rua' },\n  { id: 'ponte', src: capa(0.75), alt: 'Ponte iluminada à noite' },\n]\nconst selecionadas = ref<number[]>([])\n</script>\n\n<template>\n  <VImageGallery v-model=\"selecionadas\" :images=\"fotos\" :columns=\"2\" selectable multiple />\n  <p>Fotos selecionadas: {{ selecionadas.length }}</p>\n</template>",
  "returns": [],
  "demo": false,
  "props": [

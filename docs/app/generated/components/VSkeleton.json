@@ -9,10 +9,10 @@
  "typesFile": "src/components/feedback/VSkeleton/VSkeleton.types.ts",
  "storyFile": "src/components/feedback/VSkeleton/VSkeleton.stories.ts",
  "title": "Skeleton",
- "description": "Placeholder de carregamento flexível para conteúdo que está a caminho: melhora a velocidade percebida e mantém o utilizador envolvido enquanto dashboard, cartões, tabelas e gráficos carregam. O skeleton deve espelhar forma e layout do conteúdo real para uma transição coesa (Pro tip: \"Use VSkeleton to match the shape and layout of your real content for a smoother, more cohesive loading experience.\").",
+ "description": "Placeholder de carregamento com a forma do conteúdo que está a caminho (texto, avatar, card, linha de tabela ou gráfico); use enquanto os dados reais carregam.",
  "tagline": "A flexible loading placeholder for content that's on its way.",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { VSkeleton } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VSkeleton size=\"md\" variant=\"text\" :lines=\"3\" animated />\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -238,10 +238,10 @@
   "animated": true
  },
  "docs": {
-  "accessibility": "Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.",
-  "states": "Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.",
-  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | background/transform | 100ms | standard |\n| Focus | outline/box-shadow | 100ms | standard |\n| Enter/Exit | opacity/transform | 160ms | standard |\n\nRespeitar `prefers-reduced-motion`.",
-  "anatomy": "Root → optional leading visual → content/slot → optional actions/feedback."
+  "accessibility": "- A raiz tem `role=\"status\"` e `aria-busy=\"true\"` enquanto `animated` está ligado e o componente não está desabilitado; aceita `ariaLabel`.\n- As formas têm `aria-hidden=\"true\"`: o skeleton não carrega texto nem dado real.\n- `disabled` expõe `aria-disabled=\"true\"`.",
+  "states": "Animated (padrão: pulso de opacidade e `aria-busy`) · Default (`animated=false`, bloco parado) · Paused (pulso suspenso) · Disabled (opacidade reduzida, sem pulso).",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Carregando (`animated`) | opacidade de um véu claro (pulso em laço) | `1600ms` | `ease-in-out` |\n\nNão há faixa de brilho atravessando a forma. Com movimento reduzido o pulso para e sobra o bloco liso.",
+  "anatomy": "Root → formas da variante (linhas, círculo, mídia + linhas, ponto + células ou barras) → véu de pulso dentro de cada forma → slot padrão."
  },
  "libCategory": "feedback",
  "navParent": null

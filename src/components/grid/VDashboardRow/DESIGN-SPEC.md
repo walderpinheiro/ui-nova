@@ -72,9 +72,9 @@ Elementos do "In context": título + subtítulo à esquerda, grupo de acções �
 
 | Movimento | Duração / easing (literal da imagem) | Token `--v-*` correspondente |
 |---|---|---|
-| Horizontal reflow | **(sem valor literal; "Items smoothly reflow when space changes.")** | `--v-motion-normal: 200ms` + `cubic-bezier(0.4, 0, 0.2, 1)` (token da página `--vdashboardrow--transition`; `transform`) |
+| Horizontal reflow | **(sem valor literal; "Items smoothly reflow when space changes.")** | `--v-motion-layout: 250ms` + `--v-ease-in-out` (`transform` dos itens; o token da página `--vdashboardrow--transition` é `200ms cubic-bezier(0.4, 0, 0.2, 1)`) |
 | Expand / collapse | **(sem valor literal; "Row expands or collapses with a smooth transition.")** | `--v-motion-normal: 200ms` + `cubic-bezier(0.4, 0, 0.2, 1)` (`height`/`transform`/`opacity`) |
-| Hover reveal | **(sem valor literal; "Action controls fade in on hover.")** | `--v-motion-fast: 100ms` + `--v-ease-out` (`opacity` dos controlos) |
+| Hover reveal | **(sem valor literal; "Action controls fade in on hover.")** | `--v-motion-hover: 150ms` + `--v-ease-out` (`opacity` dos controlos) |
 
 Regras gerais: animar apenas `transform`/`opacity` (altura só no expand/collapse); `prefers-reduced-motion: reduce` desliga reflow e reveals (mudança instantânea).
 
@@ -87,13 +87,16 @@ Exemplo SCSS (tokens `--v-*`, convenção do repo):
   justify-content: var(--v-dashboard-row-justify, space-between);
   gap: var(--v-dashboard-row-gap-medium, 16px); // compact 8px, spacious 24px
   background: transparent;
-  border-bottom: var(--v-dashboard-row-border-width, 1px) solid rgba(99, 102, 241, 0.1);
-  transition: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+  border-bottom: var(--v-border-width) solid var(--v-color-border); // só com `divider`
+  transition:
+    background-color var(--v-motion-hover) var(--v-ease-out),
+    box-shadow var(--v-motion-hover) var(--v-ease-out),
+    opacity var(--v-motion-hover) var(--v-ease-out);
 
   &[data-gap="compact"] { gap: 8px; }
   &[data-gap="spacious"] { gap: 24px; }
   &[data-wrap="true"] { flex-wrap: wrap; }
-  &[data-selected="true"] { background: var(--v-color-primary); color: #fff; }
+  &--selected { background: var(--v-color-neutral-100); box-shadow: inset 0 0 0 1px var(--v-color-primary); }
 
   @media (prefers-reduced-motion: reduce) { transition: none; }
 }
@@ -135,7 +138,7 @@ Exemplo SCSS (tokens `--v-*`, convenção do repo):
 | `--vdashboardrow-background` | `transparent` |
 | `--vdashboardrow-transition` | `200ms cubic-bezier(0.4, 0, 0.2, 1)` |
 
-No repo equivalem a `--v-space-2/4/6`, `--v-color-primary` (a 10%), `--v-motion-normal` + curva de easing padrão.
+No repo equivalem a `--v-space-2/4/6`, `--v-color-border` no divisor (neutro, sem tinta da primária), `--v-motion-hover` + `--v-ease-out` no feedback de hover e seleção e `--v-motion-layout` + `--v-ease-in-out` na reordenação dos itens.
 
 ## Uso Vue (transcrição literal do card "Vue usage — Use in your Vue components.")
 

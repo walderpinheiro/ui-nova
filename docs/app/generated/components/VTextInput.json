@@ -12,7 +12,7 @@
  "description": "Campo de texto de linha única para formulários e busca, com label, helper, erro, ícone, prefixo/sufixo e clear.",
  "tagline": "A flexible single-line text input for forms and search-like data entry.",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { VTextInput } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VTextInput size=\"md\" placeholder=\"Enter text\" label=\"Label\" />\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -359,11 +359,11 @@
   {
    "key": "Default",
    "name": "Default",
-   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo. Props: `label=\"Label\"`, `placeholder=\"Enter text\"`.",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo. Props: `label=\"Full name\"`, `placeholder=\"e.g. Marina Costa\"`.",
    "args": {
     "size": "md",
-    "placeholder": "Enter text",
-    "label": "Label"
+    "placeholder": "e.g. Marina Costa",
+    "label": "Full name"
    },
    "render": null
   },
@@ -401,7 +401,7 @@
    "description": "Variação **Erro**. Props: `label=\"Email address\"`, `modelValue=\"invalid\"`, `leadingIcon=\"mail\"`, `errorMessage=\"Please enter a valid email …\"`.",
    "args": {
     "size": "md",
-    "placeholder": "Enter text",
+    "placeholder": "e.g. Marina Costa",
     "label": "Email address",
     "modelValue": "invalid",
     "leadingIcon": "mail",
@@ -412,12 +412,12 @@
   {
    "key": "Disabled",
    "name": "Disabled",
-   "description": "Variação **Desabilitado**. Props: `label=\"Disabled input\"`, `modelValue=\"Cannot edit\"`, `disabled=true`.",
+   "description": "Variação **Desabilitado**. Props: `label=\"Billing plan\"`, `modelValue=\"Team, billed yearly\"`, `disabled=true`.",
    "args": {
     "size": "md",
-    "placeholder": "Enter text",
-    "label": "Disabled input",
-    "modelValue": "Cannot edit",
+    "placeholder": "e.g. Marina Costa",
+    "label": "Billing plan",
+    "modelValue": "Team, billed yearly",
     "disabled": true
    },
    "render": null
@@ -428,8 +428,8 @@
    "description": "Variação **Tamanhos**.",
    "args": {
     "size": "md",
-    "placeholder": "Enter text",
-    "label": "Label"
+    "placeholder": "e.g. Marina Costa",
+    "label": "Full name"
    },
    "render": {
     "template": "<div style=\"display:flex;flex-direction:column;gap:16px;max-width:420px\">\n  <VTextInput size=\"sm\" label=\"Small\" placeholder=\"Small input\" />\n  <VTextInput size=\"md\" label=\"Medium\" placeholder=\"Medium input\" />\n  <VTextInput size=\"lg\" label=\"Large\" placeholder=\"Large input\" />\n</div>",
@@ -446,8 +446,8 @@
    "description": "Variação **Limpável**. Interativo: o estado é mantido na própria story (`v-model`).",
    "args": {
     "size": "md",
-    "placeholder": "Enter text",
-    "label": "Label"
+    "placeholder": "e.g. Marina Costa",
+    "label": "Full name"
    },
    "render": {
     "template": "<VTextInput\n  v-model=\"search\"\n  label=\"Search\"\n  placeholder=\"Search products...\"\n  leading-icon=\"search\"\n  clearable\n  helper-text=\"Use clearable for search inputs to help users quickly reset their input.\"\n/>",
@@ -468,7 +468,7 @@
    "description": "Variação **Sucesso Message**. Props: `label=\"Usuário\"`, `modelValue=\"walder\"`, `successMessage=\"Nome disponível\"`.",
    "args": {
     "size": "md",
-    "placeholder": "Enter text",
+    "placeholder": "e.g. Marina Costa",
     "label": "Usuário",
     "modelValue": "walder",
     "successMessage": "Nome disponível"
@@ -481,7 +481,7 @@
    "description": "Variação **Somente leitura obrigatório**. Props: `label=\"ID\"`, `modelValue=\"ABC-123\"`, `readonly=true`, `required=true`.",
    "args": {
     "size": "md",
-    "placeholder": "Enter text",
+    "placeholder": "e.g. Marina Costa",
     "label": "ID",
     "modelValue": "ABC-123",
     "readonly": true,
@@ -516,14 +516,14 @@
  ],
  "playgroundArgs": {
   "size": "md",
-  "placeholder": "Enter text",
-  "label": "Label"
+  "placeholder": "e.g. Marina Costa",
+  "label": "Full name"
  },
  "docs": {
   "accessibility": "Label associado via `for`/`id`, `aria-describedby` para helper/erro/sucesso, `aria-invalid` no erro, clear focável com `aria-label`, ícones decorativos com `aria-hidden`, suporte a `autocomplete`/`name`/`type`.",
   "states": "Default · Hover · Focus-visible · Filled · Invalid · Success · Disabled · Readonly.",
-  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Focus ring | border-color/box-shadow/transform | 100ms | ease-out |\n| Placeholder → value | placeholder opacity | 100ms | ease-out |\n| Clear reveal | opacity/scale | 100ms | ease-out |\n\nRespeitar `prefers-reduced-motion`.",
-  "anatomy": ""
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover/Focus | border-color/box-shadow/background | 150ms | ease-out |\n| Placeholder → value | placeholder opacity | 100ms | ease-out |\n| Status icon (error/success) | opacity/scale(.98→1) | 200ms | ease-out |\n| Error/Success message | opacity/translateY | 200ms | ease-out |",
+  "anatomy": "Root (`v-text-input`) → label → control (leading icon, prefix, input, suffix, status icon, clear) → helper/error/success. Data-test-ids: `v-text-input`, `v-text-input-field`, `v-text-input-label`, `v-text-input-leading-icon`, `v-text-input-prefix`, `v-text-input-suffix`, `v-text-input-clear`, `v-text-input-helper`, `v-text-input-error`."
  },
  "libCategory": "form",
  "navParent": null

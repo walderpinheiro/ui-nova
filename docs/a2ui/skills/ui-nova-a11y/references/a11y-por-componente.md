@@ -1,11 +1,11 @@
-<!-- GERADO por scripts/gen-skill-refs.mjs a partir de components/*.json → docs.accessibility (DESIGN-SPEC.md / .mdx) — ui-nova 1.0.0. NÃO edite à mão. -->
+<!-- GERADO por scripts/gen-skill-refs.mjs a partir de components/*.json → docs.accessibility (DESIGN-SPEC.md / .mdx) — ui-nova 1.1.0. NÃO edite à mão. -->
 
 # Acessibilidade por componente
 
 O que cada componente JÁ garante (não reimplemente) e as props de a11y que você precisa preencher.
 
 ## VAccordion
-Triggers are native buttons with `aria-expanded`, `aria-controls`, and a visible `:focus-visible` ring. Panels use `role="region"` and `aria-labelledby`. `Enter` and `Space` use native button activation; Arrow Up/Down/Left/Right, Home, and End move focus between enabled triggers. Disabled triggers are removed from the tab order by native `disabled` semantics.
+- Cada trigger é um `<button>` nativo com `aria-expanded`, `aria-controls` e anel de foco em `:focus-visible`; o grupo tem `role="group"` e aceita `ariaLabel`. - Cada painel tem `role="region"` e `aria-labelledby`; fechado, recebe `aria-hidden` e `inert`. - `Enter` e `Space` usam a ativação nativa do botão; setas, `Home` e `End` movem o foco entre os triggers do grupo. - Item desabilitado usa `aria-disabled="true"`: continua focável, mas o clique não abre nem fecha.
 - props de a11y: `ariaLabel`
 
 ## VAccordionItem
@@ -15,7 +15,7 @@ Triggers are native buttons with `aria-expanded`, `aria-controls`, and a visible
 - props de a11y: `ariaLabel`
 
 ## VAgentChip
-`role="status"`, `aria-live="polite"` e `aria-busy` durante pending. Retry com `aria-label` configurável.
+`role="status"` com `aria-live="polite"` fixo, e `aria-busy` durante pending. Retry com `aria-label` configurável (`retryLabel`).
 - props de a11y: `ariaLabel`, `retryLabel`
 
 ## VAlert
@@ -45,13 +45,13 @@ O estado não depende apenas de cor: o label permanece textual, count/dot usam c
 - props de a11y: `ariaLabel`, `dismissLabel`
 
 ## VBarChart
-- props de a11y: `ariaLabel`
+- props de a11y: `thresholdLabel`, `ariaLabel`
 
 ## VBarList
 - props de a11y: `ariaLabel`
 
 ## VBottomUtilityBar
-Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.
+- A raiz é um `<footer>` com `role="contentinfo"` e `aria-label` (padrão "Utility bar", trocável pela prop `ariaLabel`). - `disabled` põe `aria-disabled="true"` e desliga os eventos de ponteiro; `loading` põe `aria-busy="true"`. - O spinner de carregamento é decorativo (`aria-hidden`); a barra não trata teclado, o foco fica com os controles colocados nos slots.
 - props de a11y: `ariaLabel`
 
 ## VBreadcrumb
@@ -59,7 +59,7 @@ Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme
 - props de a11y: `ariaLabel`
 
 ## VButton
-Semântica nativa `<button>`, foco visível com anel `0 0 0 3px rgba(99,102,241,.3)`, `aria-label` obrigatório em icon buttons, target mínimo 44×44px, teclado Enter/Space conforme padrão nativo.
+Semântica nativa `<button>`, foco visível com contorno de 2px em `--v-color-focus`, afastado 2px do botão, `aria-label` obrigatório em icon buttons, target mínimo 44×44px, teclado Enter/Space conforme padrão nativo.
 - props de a11y: `ariaLabel`
 
 ## VCanvasGrid
@@ -67,7 +67,7 @@ Checklist literal ("Accessibility — Built with accessibility in mind"): - Keyb
 - props de a11y: `ariaLabel`
 
 ## VCard
-`<article>` para conteúdo autónomo; cartão interativo com `role="button"` + teclado Enter/Space, foco visível 2px, `aria-selected`/`aria-disabled`/`aria-busy`, imagem com `alt`, seleção nunca só por cor (check ✓).
+`<article>` para conteúdo autónomo; cartão interativo com `role="button"`, `tabindex="0"` e teclado Enter/Space (só quando o foco está no próprio cartão; teclas vindas de um botão ou link interno ficam com ele), foco visível 2px, `aria-selected`/`aria-busy`, `aria-label` a partir de `ariaLabel` ou `title`, imagem com `alt`, seleção nunca só por cor (check ✓).
 - props de a11y: `ariaLabel`
 
 ## VCardGrid
@@ -82,15 +82,15 @@ Label associado via `<label>`, `aria-checked="mixed"` no indeterminate, Space pa
 1. **Full keyboard navigation (Tab, Arrow keys)** — todo o fluxo operável por teclado; setas movem handles, Enter confirma, Esc fecha. 2. **Proper labels for color channels (HEX, RGB)** — cada canal/campo com `<label>` associado e nome acessível. 3. **Announces selected color to screen readers** — valor HEX/RGB anunciado via `aria-live` a cada mudança. 4. **Maintains sufficient contrast in UI contexts** — `✓`/texto sobre swatches garante contraste mínimo (anel/overlay quando a cor é clara). 5. **Supports high contrast mode** — bordas/indicadores visíveis em forced-colors. 6. **Clear focus indicators** — anel de foco accent em trigger, sliders e swatches via `:focus-visible`. 7. **ARIA compliant and semantic structure** — papéis `dialog`/`slider`/`listbox`/`option` com `aria-valuenow/min/max/text` conforme APG.
 
 ## VCommandItem
-Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.
+- A raiz é um `<button type="button">` com `role="option"`, `aria-selected` e, conforme o estado, `aria-disabled` e `aria-busy`; o `aria-label` vem de `ariaLabel` ou do `label`. - Só o item selecionado entra na ordem de tabulação (`tabindex="0"`); os outros ficam com `tabindex="-1"`. - Enter e Espaço emitem `click` e `select`; item desabilitado ou carregando não emite. - Ícone e spinner são decorativos (`aria-hidden`).
 - props de a11y: `ariaLabel`
 
 ## VCommandPalette
-Checklist unificada (doc + guia, 9–10 itens): - `role="dialog"` com `aria-expanded` (guia: 'Uses role="dialog" with aria-expanded'). - Label acessível do input de busca. - Navegação completa por teclado (Arrow keys, Enter, Escape). - Enter seleciona, Escape fecha. - Indicadores de foco claros/visíveis. - Anuncia contagem de resultados e empty state (live regions / ARIA). - Suporta regiões ARIA; semântica de grupos e labels descritivos. - Alto contraste e `prefers-reduced-motion`. - "Follows WAI-ARIA best practices" (doc) / "ARIA compliant (aria-expanded, role='dialog')" (guia). - Grupo com `role="group"` + `aria-labelledby`; input `type="search"` ou `combobox` com `aria-controls`/`aria-activedescendant`.
+`role="dialog"` com `aria-modal`, `aria-expanded`, input `role="combobox"` com `aria-activedescendant`, grupos com `role="group"`, live region para contagem/empty, Arrow keys + Enter + Escape.
 - props de a11y: `shortcutLabel`, `searchLabel`, `ariaLabel`
 
 ## VContextMenu
-Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.
+- O menu abre no evento `contextmenu` da área do slot; o painel tem `role="menu"` e `aria-label` (prop `ariaLabel`), os itens `role="menuitem"` e o divisor `role="separator"`. Item com submenu recebe `aria-haspopup="menu"` e `aria-expanded`. - Ao abrir, o foco vai para o primeiro item habilitado; ao escolher um item ou fechar com Esc, o foco volta para o elemento de origem. - Teclado nos itens: setas para cima e para baixo, Home, End, seta para a direita abre o submenu, seta para a esquerda volta ao item pai, Enter e Espaço ativam, e digitar letras foca o item que começa com o texto digitado. - A área recebe `aria-disabled` com `disabled` e `aria-busy` com `loading`; item desabilitado recebe `aria-disabled` e `tabindex="-1"`.
 - props de a11y: `ariaLabel`
 
 ## VDashboardColumn
@@ -109,25 +109,25 @@ Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme
 Lista "Accessibility — Built with accessibility in mind" (8 itens): - ARIA label and role support. - Keyboard navigation (Tab, Arrow keys, Enter, Esc). - Visible focus indicator. - Screen reader friendly (announces selected date). - Proper color contrast. - Disabled dates are announced. - Supports both single and range selection. - Follows WAI-ARIA date picker best practices. - Implica `role="dialog"`/`grid` no calendário, dias desabilitados com `aria-disabled`, foco visível no input e nos dias.
 
 ## VDateRangePicker
-1. **Keyboard range selection (Tab, Arrow keys, Enter)** — fluxo completo por teclado: abrir, navegar dias, confirmar. 2. **Announces selected date range to screen readers** — start/end anunciados via `aria-live` a cada mudança e no Apply. 3. **Logical focus order (input → calendar → actions)** — foco segue campo → calendário → presets → Cancel → Apply. 4. **Clear and descriptive labels** — `label` + placeholder `Select date range`; ícone decorativo com `aria-hidden`. 5. **Disabled dates are properly announced** — dias indisponíveis com `aria-disabled="true"` e anúncio "indisponível". 6. **Meets WCAG 2.1 AA contrast requirements** — texto, dias selecionados (branco sobre `#6366F1`) e labels dentro do mínimo AA.
+1. **Keyboard range selection (Tab, Arrow keys, Enter)** — fluxo completo por teclado: abrir, navegar dias, confirmar. 2. **Announces selected date range to screen readers** — start/end anunciados via `aria-live` a cada mudança e no Apply. 3. **Logical focus order (input → calendar → actions)** — foco segue campo → calendário → presets → Cancel → Apply. 4. **Clear and descriptive labels** — `label` + placeholder `Select date range`; ícone decorativo com `aria-hidden`. 5. **Disabled dates are properly announced** — dias indisponíveis com `aria-disabled="true"` e anúncio "indisponível". 6. **Meets WCAG 2.1 AA contrast requirements** — texto, dias selecionados (`--v-color-on-primary` sobre `--v-color-primary`, `#27272a`) e labels dentro do mínimo AA.
 
 ## VDescriptionList
 - props de a11y: `ariaLabel`
 
 ## VDialog
-- Usa `role="dialog"` e `aria-modal="true"`. - Liga título e descrição ao container com `aria-labelledby` e `aria-describedby`. - Move o foco para o primeiro controle ao abrir, prende Tab/Shift+Tab e devolve o foco ao trigger ao fechar. - Escape e backdrop respeitam `dismissible`; o botão de fechar tem label configurável. - O conteúdo de ação deve manter contraste AA e usar controles nativos ou `VButton`.
+- Usa `role="dialog"` (`alertdialog` na confirmação destrutiva) e `aria-modal="true"`. - Liga título e descrição ao container com `aria-labelledby` e `aria-describedby`. - Move o foco para o primeiro controle ao abrir, prende Tab/Shift+Tab e devolve o foco ao trigger ao fechar. - Escape e backdrop respeitam `dismissible` e `persistent`; o botão de fechar tem label configurável. - O conteúdo de ação deve manter contraste AA e usar controles nativos ou `VButton`.
 - props de a11y: `ariaLabel`, `ariaDescribedby`, `closeLabel`
 
 ## VDrawer
-Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.
+- O painel é uma `<section>` com `role="dialog"` e `aria-modal="true"`, nomeada pelo título (`aria-labelledby`) ou por `ariaLabel`. - Ao abrir, o foco vai para o primeiro elemento focável do painel; `Tab` e `Shift+Tab` ficam presos nele; ao fechar, o foco volta para o elemento que estava focado antes. - `Escape` e clique no backdrop fecham quando `dismissible` está ligado; o botão de fechar recebe `aria-label` de `closeLabel`. - `disabled` e `loading` expõem `aria-disabled` e `aria-busy` no painel.
 - props de a11y: `ariaLabel`, `ariaDescribedby`, `closeLabel`
 
 ## VDropdownMenu
-Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.
+- Gatilho é um `<button>` com `aria-haspopup="menu"`, `aria-expanded`, `aria-label` e, conforme o estado, `aria-disabled` e `aria-busy`; o painel tem `role="menu"`, os itens `role="menuitem"` e o divisor `role="separator"`. - No gatilho, Enter, Espaço e seta para baixo abrem o menu e focam o primeiro item; Esc fecha e devolve o foco ao gatilho. - Nos itens, setas para cima e para baixo circulam, Home e End vão às pontas, seta para a direita abre o submenu, seta para a esquerda volta ao item pai, Enter e Espaço ativam e Tab fecha. - Item desabilitado recebe `aria-disabled` e `tabindex="-1"`; clique fora fecha o menu.
 - props de a11y: `ariaLabel`
 
 ## VEmptyState
-Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.
+- A raiz tem `role="region"` e aceita `ariaLabel`; `loading` expõe `aria-busy` e `disabled` expõe `aria-disabled`. - O título é um heading (`h2` por padrão; `headingLevel` aceita 2, 3 ou 4) e a descrição é um `<p>`. - A ilustração tem `aria-hidden="true"`: a informação está no título e na descrição. - A ação padrão é um `VButton` nativo, desabilitado em `disabled` e `loading`.
 - props de a11y: `ariaLabel`, `headingLevel`
 
 ## VFileUpload
@@ -141,7 +141,7 @@ Lista "Accessibility — Built with accessibility in mind" (6 itens): - ARIA com
 - props de a11y: `ariaLabel`
 
 ## VFunnelChart
-- props de a11y: `ariaLabel`
+- props de a11y: `shareLabel`, `ariaLabel`
 
 ## VGroupedTable
 - props de a11y: `ariaLabel`
@@ -161,15 +161,15 @@ Checklist do pôster (7 itens): - Suporta navegação por teclado (Tab, Arrow ke
 - props de a11y: `ariaLabel`
 
 ## VMenuBar
-Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.
+- A raiz tem `role="menubar"` e `aria-label` (padrão "Menu bar"), mais `aria-disabled` e `aria-busy` conforme o estado. Cada rótulo é um `<button>` com `aria-haspopup="menu"` e `aria-expanded`; o painel tem `role="menu"`, os itens `role="menuitem"` e o divisor `role="separator"`. - Na barra, setas para a esquerda e para a direita, Home e End movem o foco entre os rótulos; Enter, Espaço e seta para baixo abrem o menu e focam o primeiro item; Esc fecha e devolve o foco ao rótulo. - No painel, setas para cima e para baixo circulam, Home e End vão às pontas, seta para a direita abre o submenu, seta para a esquerda volta ao item pai, Enter e Espaço ativam e Tab fecha.
 - props de a11y: `ariaLabel`
 
 ## VNavItem
-Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.
+- Renderiza `<a>` quando há `href` e `<button type="button">` nos outros casos; o item ativo recebe `aria-current="page"`. - Com `expandable`, expõe `aria-expanded` e `aria-controls` (prop `ariaControls`). `disabled` e `loading` viram `aria-disabled` e `aria-busy` e tiram o item da tabulação (`tabindex="-1"`). - Recolhido (`collapsed`), o `label` vira `aria-label`; com o rótulo visível, o nome acessível vem do conteúdo (rótulo, contador e tag). - Enter e Espaço ativam o item quando ele é botão (emitem `click` e `select`); como link, vale o comportamento nativo.
 - props de a11y: `ariaControls`, `ariaLabel`
 
 ## VNotificationCenter
-Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.
+- O sino é um `VButton` com `aria-haspopup="dialog"`, `aria-expanded`, `aria-controls` e `aria-label` (`triggerLabel`). - O painel tem `role="region"` (`dialog` na variante `drawer`) com `aria-label`; a lista usa `role="list"`. - Uma região `role="status"` com `aria-live="polite"` anuncia a contagem de não lidas. - `Escape` e clique fora fecham o painel, e o foco volta para o elemento que estava focado ao abrir.
 - props de a11y: `ariaLabel`, `triggerLabel`, `markAllLabel`, `viewAllLabel`, `emptyLabel`, `closeLabel`, `expressiveLabel`
 
 ## VNotificationItem
@@ -177,7 +177,7 @@ Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme
 - props de a11y: `ariaLabel`, `dismissLabel`, `menuLabel`
 
 ## VNumberInput
-1. **Keyboard support (ArrowUp / ArrowDown)** — ajustar valor sem rato; stepper focável e operável por teclado. 2. **Proper labels and aria attributes** — `label` associado (`for`), `aria-label`/`aria-describedby` para prefixo/sufixo e ajuda. 3. **Validation errors announced to screen readers** — erro (`Must be ≥ 0`) via `aria-live`/`role="alert"`, com `aria-invalid="true"`. 4. **Sufficient target size (minimum 44x44px)** — botões do stepper com área de acerto mínima. 5. **Supports min, max, step constraints** — expostos como atributos `min`/`max`/`step` e `aria-valuemin`/`aria-valuemax`/`aria-valuenow` (semântica `spinbutton`). 6. **Compatible with screen readers** — valor e limites anunciados; prefixo/sufixo não poluem a leitura. 7. **Clear focus indication** — anel de foco sempre visível via `:focus-visible`, nunca removido sem substituto.
+`role="spinbutton"`, ArrowUp/ArrowDown, `aria-valuemin/max/now`, stepper focável, erro com `role="alert"`.
 
 ## VOtpInput
 Input lógico único com `inputmode="numeric"` e `autocomplete="one-time-code"`, slots `aria-hidden`, erro com `role="alert"`.
@@ -188,19 +188,19 @@ Input lógico único com `inputmode="numeric"` e `autocomplete="one-time-code"`,
 - props de a11y: `prevLabel`, `nextLabel`, `pageSizeLabel`, `ariaLabel`
 
 ## VPanel
-Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.
+- Raiz `<section>` com `aria-labelledby` apontando para o título (`h2` ou `h3`, conforme `headingLevel`); sem a prop `title`, o nome vem de `ariaLabel`. - Com `interactive`, a raiz recebe `role="button"` e `tabindex="0"`; Enter e Espaço emitem `click` só quando o foco está no próprio painel (teclas de um botão ou link interno ficam com ele). - Ícone do cabeçalho com `aria-hidden="true"`; anel de foco de 2px em `:focus-visible`.
 - props de a11y: `headingLevel`, `ariaLabel`
 
 ## VPasswordInput
-1. **Visibility toggle has descriptive label** — toggle com `aria-label`/`aria-pressed` descritivo (ex.: "Show password" / "Hide password"). 2. **Works with password managers** — usa `type="password"` nativo (standard input `type="password"`), `name`/`autocomplete` (`current-password`/`new-password`). 3. **Fully keyboard accessible (Tab, Enter, Space)** — campo e toggle operáveis por teclado. 4. **Clear error messages announced by screen readers** — erro ("Password is too weak") via `aria-live`/`role="alert"` + `aria-invalid`, com `aria-describedby` para requisitos. 5. **Strength feedback is not color-only** — força com texto ("Good", "Great password!") e ícones/checks além da cor. 6. **Meets WCAG 2.1 AA color contrast** — texto/ícones/erros dentro do contraste mínimo. 7. **(Implícito: alvo e foco)** — toggle com área mínima 44×44px e anel de foco visível via `:focus-visible`.
+Toggle com `aria-label`/`aria-pressed`, `type="password"` nativo, teclado completo, erro anunciado, feedback não só por cor.
 - props de a11y: `revealLabel`, `maskLabel`
 
 ## VPopover
-`role="dialog"` no painel; trigger com `aria-haspopup="dialog"` e `aria-expanded`; suporte a `aria-labelledby`/`aria-describedby`; Esc fecha; foco entra no painel e retorna ao trigger; click fora fecha.
+`role="dialog"` no painel; trigger com `aria-haspopup="dialog"` e `aria-expanded`; suporte a `aria-labelledby`/`aria-describedby`; Esc fecha; com `trigger="click"` o foco entra no painel ao abrir e retorna ao trigger ao fechar; click fora fecha.
 - props de a11y: `ariaLabel`, `ariaLabelledby`, `ariaDescribedby`
 
 ## VProgress
-Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.
+- A trilha (linear) ou o `<svg>` (circular) tem `role="progressbar"`, com `aria-valuemin`, `aria-valuemax` e `aria-valuenow` quando há valor. - O indeterminado omite os valores e marca `aria-busy="true"`. - O nome acessível vem de `ariaLabel`, do texto de `label` ou de um padrão por estado; `ariaValuetext` descreve o valor em palavras (ex.: "5 de 7"). - Os ícones de sucesso e de erro são decorativos (`aria-hidden`).
 - props de a11y: `ariaLabel`, `ariaValuetext`
 
 ## VPromptBar
@@ -215,11 +215,11 @@ Handle `role="separator"` with `tabindex="0"`, `aria-orientation`, `aria-valuemi
 - props de a11y: `ariaLabel`
 
 ## VSearchField
-Checklist literal ("Accessibility — Inclusive by design"): - Minimum hit target — 44 × 44px. - Labelled with accessible name — aria-label or `<label>`. - Keyboard navigation — Tab, Esc to close. - Clear action announced — aria-label="Clear search". - Suggestions use listbox — role="listbox" + aria-activedescendant. - Focus visible — Clear focus indicator. - High contrast support — Validated (WCAG AA). - Disabled state — aria-disabled="true".
+Nome acessível, `role="combobox"` + `listbox`, `aria-activedescendant`, clear com `aria-label`, foco visível.
 - props de a11y: `clearLabel`, `ariaLabel`
 
 ## VSection
-- Landmark `<section>` nativo - `aria-labelledby` apontando para o heading quando há título - Ações internas focáveis por teclado - Anel de foco visível em secções `interactive` - Contraste WCAG AA para título e descrição
+- Landmark `<section>` nativo - `aria-labelledby` apontando para o heading quando há título - Ações internas focáveis por teclado - Anel de foco de 2px em `:focus-visible` na seção (quando ela é focável) e nos filhos diretos do slot de ações - Contraste WCAG AA para título e descrição
 - props de a11y: `headingLevel`, `ariaLabel`
 
 ## VSegmentedControl
@@ -234,11 +234,11 @@ Segue o padrão dialog WAI-ARIA: `role="dialog"` + `aria-modal="true"`, título 
 - props de a11y: `closeLabel`, `ariaLabel`, `ariaDescribedby`
 
 ## VSidebar
-- ARIA compliant (`aria-expanded`, `aria-current`). - Navegação por teclado (Tab, Enter, Arrow keys). - Foco visível; screen-reader friendly; labels e estrutura claros. - "Works in both single and multiple mode" (expansão simples ou múltipla de seções).
-- props de a11y: `ariaLabel`
+`aside` semântico, `aria-current="page"` no item ativo, `aria-expanded` em seções, navegação por Tab/Enter/Space; ↑/↓ percorrem os itens visíveis, → abre/entra, ← fecha/volta ao pai, Home/End; `aria-controls` aponta para o submenu; foco visível.
+- props de a11y: `actionLabel`, `ariaLabel`
 
 ## VSkeleton
-Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.
+- A raiz tem `role="status"` e `aria-busy="true"` enquanto `animated` está ligado e o componente não está desabilitado; aceita `ariaLabel`. - As formas têm `aria-hidden="true"`: o skeleton não carrega texto nem dado real. - `disabled` expõe `aria-disabled="true"`.
 - props de a11y: `ariaLabel`
 
 ## VSlider
@@ -250,7 +250,7 @@ Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme
 - props de a11y: `ariaLabel`
 
 ## VSpinner
-Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.
+- A raiz tem `role="status"` e `aria-live="polite"`, com `aria-busy` enquanto `loading` e `aria-disabled` com `disabled`. - Sempre há nome acessível: `ariaLabel`, o `label` visível ou, com `label=""`, o texto "Loading" visualmente oculto. - Com `decorative`, a raiz recebe `aria-hidden="true"` e perde o `role`; use quando o contexto já anuncia o carregamento. - O indicador (anel, pontos ou grade) tem `aria-hidden="true"`.
 - props de a11y: `decorative`, `ariaLabel`
 
 ## VSplitView
@@ -261,21 +261,22 @@ Divisores `role="separator"` focaveis com `aria-orientation`, `aria-valuemin/max
 - props de a11y: `loadingLabel`
 
 ## VStepper
-Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.
+- A raiz é um `<nav>` com `aria-label` (padrão "Progress") e, conforme o estado, `aria-disabled` e `aria-busy`; as etapas ficam numa lista ordenada (`<ol>`) e a etapa atual recebe `aria-current="step"`. - Cada marcador é um botão com `aria-label` no formato "rótulo, step N of T"; só o marcador da etapa atual entra na tabulação (`tabindex="0"`). - Setas para a direita ou para baixo e para a esquerda ou para cima levam o foco à próxima ou à anterior etapa habilitada; Enter e Espaço selecionam a etapa (emitem `update:modelValue` e `step-click`). - Os conectores são decorativos (`aria-hidden`).
 - props de a11y: `ariaLabel`
 
 ## VSwitch
-`role="switch"`, Space/Enter para alternar, label visível, foco com anel de 2px, opacidade no disabled, área mínima 44×24px.
+`role="switch"`, Space/Enter para alternar, label visível, foco com anel de 2px, opacidade no disabled, área mínima de toque 44×44px.
 - props de a11y: `ariaLabel`
 
 ## VTable
 - Navegação por teclado (Tab, Shift+Tab, arrows); semântica de tabela (`table/thead/tbody/th/td`); elementos focáveis (headers, rows, checkboxes, actions); colunas ordenáveis anunciam `aria-sort`; seleção com `aria-selected`; contraste WCAG 2.1 AA (4.5:1); loading & empty states anunciados; todas as ações via teclado/tecnologia assistiva.
 
 ## VTabs
-Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.
+- A lista tem `role="tablist"` e `aria-label` (prop `ariaLabel`); cada aba é um `<button role="tab">` com `aria-selected`, `aria-disabled` e, quando há painel, `aria-controls`. O painel tem `role="tabpanel"`, `aria-labelledby` e `tabindex="0"`. - Só a aba selecionada entra na tabulação (`tabindex="0"`); setas para a esquerda e para a direita, Home e End movem o foco e já selecionam a aba, pulando as desabilitadas. - As abas que não cabem ficam num menu com `aria-label="More tabs"`.
 - props de a11y: `ariaLabel`
 
 ## VTag
+Tag interativa usa `<button>` com foco visível e `aria-pressed` quando selecionada. Tag removível mantém o dismiss num botão próprio (`aria-label`), sem aninhar botões: com `removable`, `interactive` só liga se você passar a prop explicitamente.
 - props de a11y: `ariaLabel`, `removeLabel`
 
 ## VTagInput
@@ -283,7 +284,7 @@ Combobox com `aria-expanded`, remove com `aria-label`, `aria-live` para adiçõe
 - props de a11y: `ariaLabel`
 
 ## VTextarea
-Checklist literal ("Accessibility — Built with accessibility in mind"): - ARIA compliant (aria-labelledby, aria-describedby). - Keyboard navigation (Tab, Shift+Tab). - Screen reader friendly. - Proper error announcement. - Resizable via keyboard. - Supports required and read-only states.
+Label associado via `for`/`id`, `aria-describedby` para helper/erro/contador, `aria-invalid` no erro ou acima do limite, erro com `role="alert"`, estados `required` (`aria-required`) e `readonly`.
 
 ## VTextInput
 Label associado via `for`/`id`, `aria-describedby` para helper/erro/sucesso, `aria-invalid` no erro, clear focável com `aria-label`, ícones decorativos com `aria-hidden`, suporte a `autocomplete`/`name`/`type`.
@@ -304,18 +305,21 @@ Header como `<button>` com `aria-expanded`. Trace oculto quando colapsado.
 - props de a11y: `startLabel`, `endLabel`
 
 ## VToast
-Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.
+- A raiz tem `role="status"` e `aria-live="polite"`; na variante `error`, `role="alert"` e `aria-live="assertive"`. Sempre com `aria-atomic`, e `aria-busy` em loading. - O timer de auto-dismiss pausa com o ponteiro sobre o toast ou com foco dentro dele; `Escape` com foco no toast dispensa. - O botão de fechar é um `VButton` com `aria-label` (`dismissLabel`); o ícone e a barra de progresso têm `aria-hidden`.
 - props de a11y: `dismissLabel`, `ariaLabel`
 
 ## VToolbar
-- Icon buttons têm `aria-labels` descritivos / nomes acessíveis. - Navegação por teclado (Tab, Arrow keys; Nav: + Enter, Space). - Indicadores de foco visíveis; grupos/divisórias anunciados adequadamente; funciona com screen readers (roles + labels; Nav: layouts horizontal e vertical, responsivo e contextual). - Contraste suficiente; suporta ações icon-only e icon+label; segue WAI-ARIA.
+`role="toolbar"` no container; `role="group"` nos grupos; `role="separator"` nas divisórias; `aria-label` em botões icon-only; ArrowLeft/Right/Home/End entre botões; Enter/Space ativam; overflow com `aria-expanded` + `role="menu"`.
 - props de a11y: `ariaLabel`
 
 ## VToolbarButton
 - props de a11y: `ariaLabel`
 
+## VToolbarGroup
+- props de a11y: `ariaLabel`
+
 ## VTooltip
-Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.
+- O balão tem `role="tooltip"`; enquanto está visível, o gatilho e o primeiro elemento focável dentro dele recebem `aria-describedby` com o id do balão. - Aparece com hover, com foco e com toque longo (500ms); `Escape` esconde. - O ponteiro pode entrar no balão sem que ele feche; o balão não recebe foco. - `disabled` marca o gatilho com `aria-disabled` e impede o balão de aparecer.
 - props de a11y: `ariaLabel`
 
 ## VTopBar
@@ -323,7 +327,7 @@ Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme
 - props de a11y: `ariaLabel`
 
 ## VTreeNavigation
-- `role="tree"` no container, `role="treeitem"` nos nós - `aria-expanded`, `aria-selected`, `aria-level` - Teclado: Arrow keys, Enter, Space, Home, End - Foco visível com `--v-tree-focus-ring-*` - Suporta seleção single e multiple (`aria-multiselectable`)
+- `role="tree"` no container, `role="treeitem"` nos nós - `aria-expanded`, `aria-selected`, `aria-level` - Teclado: Arrow keys, Enter, Space, Home, End - Foco visível com anel em `--v-color-focus`; só o nó em foco entra na tabulação - Suporta seleção single e multiple (`aria-multiselectable`)
 - props de a11y: `ariaLabel`
 
 ## VWidgetCell
@@ -331,6 +335,6 @@ Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme
 - props de a11y: `actionLabel`, `footerLabel`, `updatedLabel`, `ariaLabel`
 
 ## VWindow
-`role="dialog"` + `aria-modal` no modal (senão `role="region"`), título/label acessível, Tab percorre controles, Esc fecha, setas redimensionam, foco visível, focus trap no modal com retorno ao trigger, estrutura screen-reader friendly.
+`role="dialog"` + `aria-modal` no modal (senão `role="region"`), título/label acessível, Tab percorre controles, Esc fecha, setas redimensionam em passos de 16px quando `resizable` e o foco está na própria janela ou na alça, foco visível, focus trap no modal com retorno ao trigger, estrutura screen-reader friendly.
 - props de a11y: `ariaLabel`
 

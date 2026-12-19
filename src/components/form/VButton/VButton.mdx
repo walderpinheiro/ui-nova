@@ -11,11 +11,23 @@ Disparador de ação versátil para ações primárias, secundárias e contextua
 ## Uso
 ```vue
 <script setup lang="ts">
+import { ref } from 'vue'
 import { VButton } from 'vueui-nova-kit'
+
+const salvando = ref(false)
+
+function salvar() {
+  salvando.value = true
+  setTimeout(() => (salvando.value = false), 1500)
+}
 </script>
 
 <template>
-  <VButton size="md" variant="primary" />
+  <div style="display: flex; flex-wrap: wrap; gap: 8px">
+    <VButton variant="primary" :loading="salvando" @click="salvar">Salvar alterações</VButton>
+    <VButton variant="secondary">Cancelar</VButton>
+    <VButton variant="destructive">Excluir</VButton>
+  </div>
 </template>
 ```
 Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variação tem uma story com o código ("Show code").
@@ -25,18 +37,18 @@ Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variaç�
 ## Props
 <Controls />
 ## States
-Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.
+Default · Hover · Focus-visible · Pressed · Disabled · Loading (`loading` ou `variant="loading"`, com `aria-busy` e clique bloqueado).
 ## Motion
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Appear | opacity/transform | 100ms | ease-out |
-| Hover | background/box-shadow | 100ms | ease-out |
-| Press | transform scale(.98) | 80ms | ease-out |
-| Loading | spinner rotate | 200ms | linear |
-| Focus | outline/box-shadow | 100ms | ease-out |
+| Hover | background/border/color/box-shadow | 150ms | ease-out |
+| Press | transform scale(.98) | 100ms | ease-out |
+| Release | transform | 150ms | ease-out |
+| Loading | spinner rotate | 700ms | linear |
+| Favorite (`motion="expressive"`) | icon scale pop | 300ms | ease-out |
+| Fuse (`motion="expressive"`) | undo bar width | 100ms | linear |
 
-Respeitar `prefers-reduced-motion`.
 ## Accessibility
-Semântica nativa `<button>`, foco visível com anel `0 0 0 3px rgba(99,102,241,.3)`, `aria-label` obrigatório em icon buttons, target mínimo 44×44px, teclado Enter/Space conforme padrão nativo.
+Semântica nativa `<button>`, foco visível com contorno de 2px em `--v-color-focus`, afastado 2px do botão, `aria-label` obrigatório em icon buttons, target mínimo 44×44px, teclado Enter/Space conforme padrão nativo.
 ## Anatomy
 Root → optional leading icon → label/slot → optional loading spinner. Só o slot `#icon`, sem rótulo, em qualquer variante: o botão não escreve rótulo nenhum e vira um quadrado do lado da altura (`v-button--icon-only`); passe `ariaLabel`. Focus ring externo. Data-test-ids: `v-button` (root, `data-variant`/`data-size`/`data-state`), `v-button-label`, `v-button-icon`, `v-button-spinner`.

@@ -21,7 +21,7 @@ Chrome global do app: logo, navegação principal e ações globais no topo da a
 
 ## Variants
 
-A navegação em pills rola horizontalmente (sem scrollbar) com fade nas bordas quando excede a largura; o item ativo é rolado para a vista ao montar.
+A navegação em pills rola horizontalmente (sem scrollbar) com fade nas bordas quando excede a largura; o item ativo é rolado para a vista ao montar e, ao trocar de item, a rolagem até ele é suave (instantânea com `prefers-reduced-motion`). O item ativo é uma pílula preenchida com a cor primária, com o texto em `--v-color-on-primary`.
 
 <Canvas of={VTopBarStories.NarrowOverflow} />
 
@@ -45,11 +45,27 @@ Marca (`#leading`) e ações (`#actions`) nunca encolhem. A área central fica c
 ## Uso
 ```vue
 <script setup lang="ts">
-import { VTopBar } from 'vueui-nova-kit'
+import { ref } from 'vue'
+import { VButton, VTopBar } from 'vueui-nova-kit'
+
+const pagina = ref('painel')
+const paginas = [
+  { value: 'painel', label: 'Painel' },
+  { value: 'pedidos', label: 'Pedidos' },
+  { value: 'clientes', label: 'Clientes' },
+]
 </script>
 
 <template>
-  <VTopBar size="md" variant="default" bordered aria-label="Application header" />
+  <VTopBar v-model:active-item="pagina" :items="paginas" bordered aria-label="Cabeçalho da loja">
+    <template #leading>
+      <strong>Loja Aurora</strong>
+    </template>
+    <template #actions>
+      <VButton variant="outline" size="sm">Ajuda</VButton>
+    </template>
+  </VTopBar>
+  <p>Página atual: {{ pagina }}</p>
 </template>
 ```
 Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variação tem uma story com o código ("Show code").

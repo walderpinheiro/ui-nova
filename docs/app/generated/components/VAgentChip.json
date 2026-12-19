@@ -12,7 +12,7 @@
  "description": "Indicador compacto de execução de ferramenta do agente (pending, success, error) com duração e retry.",
  "tagline": "",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { VAgentChip } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VAgentChip label=\"search_docs\" status=\"pending\" :duration-ms=\"0\" />\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -188,10 +188,10 @@
   "durationMs": 0
  },
  "docs": {
-  "accessibility": "`role=\"status\"`, `aria-live=\"polite\"` e `aria-busy` durante pending. Retry com `aria-label` configurável.",
-  "states": "Pending · Success · Error · Expressive fill animation quando `motion=\"expressive\"`.",
-  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Pending fill | scaleX | spring | ease-spring |\n| Success/Error | icon appear | 160ms | ease-out |\n\nRespeitar `prefers-reduced-motion`.",
-  "anatomy": ""
+  "accessibility": "`role=\"status\"` com `aria-live=\"polite\"` fixo, e `aria-busy` durante pending. Retry com `aria-label` configurável (`retryLabel`).",
+  "states": "Pending (cronômetro correndo e fundo pulsando) · Success · Error (com botão de retry) · com `motion=\"expressive\"` (padrão), o erro treme uma vez.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Pending | opacidade do fundo (pulso em laço) | `1600ms` | `ease-in-out` |\n| Troca de status | cor, fundo, borda | `200ms` | `ease-out` |\n| Success/Error | ícone (opacidade, escala) | `200ms` | `ease-out` |\n| Error com `expressive` | translateX (tremor de 2px) | `300ms` | `ease-in-out` |\n\nCom movimento reduzido, o pulso para e o fundo de pending fica num tom parado.",
+  "anatomy": "Root → fill (pending) → label → duration → status icon → optional retry button."
  },
  "libCategory": "feedback",
  "navParent": null

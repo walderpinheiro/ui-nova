@@ -120,6 +120,12 @@
     font-variant-numeric: tabular-nums;
   }
 
+  // Linha perto do topo (meta acima das barras): o rótulo desce para baixo dela, senão sai do gráfico.
+  &__threshold--top &__threshold-label {
+    top: var(--v-space-1);
+    bottom: auto;
+  }
+
   &--inverse &__threshold {
     border-top-color: rgb(24 24 27 / 35%);
   }

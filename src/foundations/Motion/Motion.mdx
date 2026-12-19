@@ -27,26 +27,36 @@ Durações (`--v-motion-*`), curvas (`--v-ease-*`) e tokens de estado (`--v-stat
 
 ## 5. MotionMicro
 
-Micro-interações são transições curtas de feedback (press, hover, foco, estado) e ritmos de stagger que acompanham um elemento. Todos os tokens abaixo são declarados em `src/tokens/_tokens.scss` e expostos como `--v-motion-*`. Use-os no lugar de valores literais de duração.
+Micro-interações são transições curtas de feedback (press, hover, foco, estado) e ritmos de stagger que acompanham um elemento. Todos os tokens abaixo são declarados em `src/tokens/_tokens.scss` e expostos como `--v-motion-*` e `--v-ease-*`. Use-os no lugar de valores literais de duração. As durações e as curvas também existem em JS (`V_MOTION_DURATION`, `V_MOTION_EASING`), ver [Docs / Motion API](/?path=/docs/docs-motion-api--docs).
 
 | Token CSS | Valor padrão | Uso típico | Exemplos no repo |
 |---|---|---|---|
-| `--v-motion-fast` | 100ms | Hover, troca de cor, transição de thumb e de borda | `VCard`, `VSlider`, `VSplitView` |
-| `--v-motion-card-hover` | 150ms | Elevação de card no hover | `VCard` |
-| `--v-motion-press` | 80ms | Resposta ao pressionar (`:active`) | `VSegmentedControl`, `VPromptBar` |
-| `--v-motion-normal` | 160ms | Transição de estado padrão, settle de layout | `VTable`, `VBarChart`, `VSplitView` |
-| `--v-motion-slow` | 300ms | Transições amplas e de maior área | Zerado no reduced motion (sem uso direto verificado nos componentes) |
-| `--v-motion-feedback` | 160ms | Confirmação de ação (sucesso, erro) | Token declarado; sem uso direto nos componentes hoje |
-| `--v-motion-emphasis` | 420ms | Animação de destaque em loop curto | `VSlider` (wake bars) |
-| `--v-motion-ambient` | 1600ms | Animação ambiente contínua (pulso, brilho) | `VCard`, `VAudioRecorder`, `VMasonryGrid` |
-| `--v-motion-stagger-tight` | 40ms | Atraso entre itens de um grupo compacto | `VSlider` (barras do wake) |
-| `--v-motion-stagger-normal` | 60ms | Atraso entre itens de um grupo maior | `VThoughtLine` |
-| `--v-ease-out` | `cubic-bezier(0, 0, 0.2, 1)` | Entrada e assentamento | Maioria das micro-interações |
-| `--v-ease-standard` | `cubic-bezier(0.2, 0.8, 0.2, 1)` | Transições de tamanho e posição | `VSplitView` |
+| `--v-motion-press` | 100ms | Resposta ao pressionar (`:active`) | `VButton`, `VSegmentedControl`, `VPromptBar` |
+| `--v-motion-fast` | 100ms | Posição que segue o ponteiro, fundo de linha e de item de lista, saída de tooltip | `VSlider`, `VTable`, `VTooltip` |
+| `--v-motion-hover` | 150ms | Hover: troca de cor, borda e sombra | `VButton`, `VCard`, `VSlider` |
+| `--v-motion-card-hover` | 150ms | Mantido por compatibilidade; o hover de card usa `--v-motion-hover` | Sem uso direto nos componentes hoje |
+| `--v-motion-normal` | 200ms | Troca de estado em controles e feedback | `VSwitch`, `VTextInput`, `VTable` |
+| `--v-motion-feedback` | 200ms | Confirmação de ação (sucesso, erro) | Token declarado; sem uso direto nos componentes hoje |
+| `--v-motion-enter` | 220ms | Entrada de overlay e de conteúdo que aparece | `VDialog`, `VSheet`, `VToast` |
+| `--v-motion-exit` | 150ms | Saída, sempre mais curta que a entrada | `VDialog`, `VSheet`, `VToast` |
+| `--v-motion-layout` | 250ms | Mover o que já está na tela: indicador, altura, reordenação | `VAccordion`, `VSplitView`, `VStepper` |
+| `--v-motion-slow` | 300ms | Transições amplas e de maior área | `VCard`, `VStepper`, `VTimeline` |
+| `--v-motion-emphasis` | 300ms | Destaque pontual: barras que crescem, pop de status, wake do slider | `VBarChart`, `VStatusMark`, `VSlider` (wake bars) |
+| `--v-motion-spring-duration` | 240ms | Duração usada junto com `--v-ease-spring` | `VSwitch` (thumb) |
+| `--v-motion-ambient` | 1600ms | Animação ambiente contínua (pulso) | `VCard`, `VAudioRecorder`, `VMasonryGrid` |
+| `--v-motion-stagger-tight` | 40ms | Atraso entre itens de um grupo compacto | `VSlider` (barras do wake), `VThoughtLine`, `VAccordion` |
+| `--v-motion-stagger-normal` | 60ms | Atraso entre itens de um grupo maior | `VNotificationCenter`, `VSpinner` |
+| `--v-ease-out` | `cubic-bezier(0.23, 1, 0.32, 1)` | Entrada e resposta (hover, press, abrir) | Maioria das micro-interações |
+| `--v-ease-standard` | `cubic-bezier(0.23, 1, 0.32, 1)` | Mesmo valor de `--v-ease-out`; mantido por compatibilidade | Utility `ease-standard` em `VSegmentedControl` |
+| `--v-ease-in-out` | `cubic-bezier(0.65, 0, 0.35, 1)` | Mover o que já está na tela | `VSegmentedControl`, `VSplitView`, `VAccordion` |
+| `--v-ease-in` | `cubic-bezier(0.4, 0, 1, 1)` | Saída | `VDialog`, `VToast`, `VTooltip` |
+| `--v-ease-spring` | `cubic-bezier(0.32, 1.06, 0.48, 1)` | Mola suave, sem quique visível | `VSwitch`, `VToast`, `VSwipeRow` |
 
 Regras de uso:
 
-- Micro-interações animam apenas `transform` e `opacity`. Animar `width`, `height` ou `top` é exceção e deve ter justificativa.
+- Entrar e responder usam `--v-ease-out`. Mover o que já está na tela usa `--v-ease-in-out`. Sair usa `--v-ease-in` e dura menos que a entrada.
+- Sem quique visível. As durações de interface ficam entre 100 e 300ms; só animações contínuas (ambiente, spinner, skeleton) passam disso.
+- O movimento usa `transform` e `opacity`; cor, borda e sombra podem transicionar no hover. Animar `width`, `height` ou `top` é exceção e deve ter justificativa.
 - Durante gesto direto (arraste), não animar. A resposta é 1:1 ao ponteiro e a transição só entra ao soltar.
 - Stagger usa `animation-delay` com `index * token`, sem somar durações no código.
 - Não crie um novo valor de duração para uma micro-interação. Escolha o token mais próximo.
@@ -58,10 +68,14 @@ Quando o usuário ativa `prefers-reduced-motion: reduce`, o mixin `v-motion-redu
 | Token | Com reduced motion |
 |---|---|
 | `--v-motion-fast`, `--v-motion-card-hover`, `--v-motion-normal`, `--v-motion-press`, `--v-motion-slow` | `0ms` |
+| `--v-motion-hover`, `--v-motion-enter`, `--v-motion-exit`, `--v-motion-layout` | `0ms` |
 | `--v-motion-feedback`, `--v-motion-emphasis`, `--v-motion-ambient` | `0ms` |
 | `--v-motion-stagger-tight`, `--v-motion-stagger-normal` | `0ms` |
 | `--v-motion-spring-duration` | `0ms` |
-| `--v-motion-spin-duration` | Mantém `--v-motion-ambient` (o spinner gira devagar em vez de parar) |
+| Durações de componente (`--v-dropdown-motion-*`, `--v-overlay-motion-*`, `--v-tabs-motion-*`, `--v-skeleton-duration` e outras) | `0ms` |
+| `--v-state-press-scale`, `--v-state-press-scale-spring`, `--v-overlay-scale-from` | `1` |
+| `--v-overlay-offset` | `0px` |
+| `--v-motion-spin-duration` | `1600ms`, o valor padrão de `--v-motion-ambient` (o spinner gira devagar em vez de parar) |
 
 Efeitos práticos:
 

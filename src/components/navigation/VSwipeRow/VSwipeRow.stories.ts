@@ -22,7 +22,7 @@ const meta = {
     docs: {
       description: {
         component: [
-          'Linha com ações reveladas por **swipe horizontal** (arraste o conteúdo para a esquerda; as ações ficam à direita, então arrastar para a direita é bloqueado). Teclado: **Seta esquerda** revela as ações, **Seta direita**/**Esc** fecha; clicar fora também fecha. Emite `action` com a ação clicada.',
+          'Linha com ações reveladas por **swipe horizontal** (arraste o conteúdo para a esquerda; as ações ficam à direita, então arrastar para a direita é bloqueado). Teclado: **Seta esquerda** revela as ações, **Seta direita**/**Esc** fecha; clicar fora também fecha. O arraste só funciona com `motion="expressive"`; soltar depois de um quarto do caminho abre as ações (ou fecha, na volta), e um gesto rápido decide antes disso. Emite `action` com a ação clicada.',
           '',
           '```vue',
           '<VSwipeRow :actions="[{ key: \'delete\', label: \'Excluir\', intent: \'destructive\' }]" @action="onAction">',

@@ -1,0 +1,1002 @@
+/* ==========================================================================
+   Landing — proposta com motion (revisão sem enfeite)
+   Regras desta versão:
+   - fundo liso; nada de brilho, grade de pontos ou vidro;
+   - superfície em repouso tem borda fina e sombra de 1px (--site-shadow-rest);
+     sombra em camadas (--site-shadow-lift) só nos cards do hero e na barra da prévia, que flutuam;
+   - índigo só em quem age: botões, controles ligados, o ponto das curvas;
+   - texto não anima ao rolar. Ao entrar na tela, a régua da seção se desenha e a demonstração funciona;
+   - nenhuma curva com quique fora da demonstração das curvas da lib.
+   Hover, press e trocas de estado usam os tokens da lib (--v-motion-*, --v-ease-*).
+   Entradas usam os tokens locais do site (--site-motion-enter, --site-ease-out, --site-stagger).
+   ========================================================================== */
+
+.landing {
+  position: relative;
+}
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--site-accent);
+  color: var(--site-on-accent);
+}
+.skip:focus {
+  top: 12px;
+}
+
+.display {
+  font-family: var(--site-display);
+  font-weight: var(--site-display-weight);
+  letter-spacing: var(--site-display-tracking);
+}
+
+/* ---------- entradas ---------- */
+@keyframes lp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes lp-word {
+  from {
+    transform: translateY(112%);
+  }
+  to {
+    transform: none;
+  }
+}
+/* cada card do hero chega do seu lado da bancada (--fx / --fy) */
+@keyframes lp-float {
+  from {
+    opacity: 0;
+    transform: translate(var(--fx, 0px), var(--fy, 0px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.up {
+  animation: lp-rise var(--site-motion-enter) var(--site-ease-out) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* régua de seção: se desenha da esquerda quando o bloco entra na tela */
+.rule {
+  display: block;
+  height: 1px;
+  background: var(--site-border);
+  transform-origin: 0 50%;
+  transition: transform var(--site-motion-enter) var(--site-ease-out);
+}
+.landing.is-ready [data-reveal]:not(.is-in) .rule {
+  transform: scaleX(0);
+}
+
+/* troca de texto (abas, nota de acessibilidade) */
+.swap-enter-active {
+  transition:
+    opacity var(--v-motion-normal) var(--v-ease-out),
+    transform var(--v-motion-normal) var(--v-ease-out);
+}
+.swap-leave-active {
+  transition:
+    opacity var(--v-motion-fast) var(--v-ease-in),
+    transform var(--v-motion-fast) var(--v-ease-in);
+}
+.swap-enter-from {
+  opacity: 0;
+  transform: translateY(6px);
+}
+.swap-leave-to {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+/* ---------- aviso ---------- */
+.announce {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px 14px;
+  flex-wrap: wrap;
+  padding: 8px 16px;
+  font-size: 13px;
+  background: var(--site-well);
+  color: var(--site-text-muted);
+  border-bottom: 1px solid var(--site-border);
+}
+.announce__link {
+  color: var(--site-text);
+  font-weight: 500;
+}
+
+/* ---------- hero ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 76px 0 0;
+}
+.hero__copy {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+.hero__kicker {
+  margin: 0 0 18px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--site-text-muted);
+}
+.hero__title {
+  margin: 0;
+  font-family: var(--site-display);
+  font-weight: var(--site-display-weight);
+  letter-spacing: var(--site-display-tracking);
+  font-size: calc(clamp(38px, 5vw, 68px) * var(--site-display-scale, 1));
+  line-height: 1.04;
+  color: var(--site-text);
+}
+.hero__line {
+  display: block;
+}
+/* uma cor só no título; a segunda linha só muda de estilo no modo serifa da prévia */
+.hero__line--accent {
+  font-style: var(--site-display-accent-style);
+}
+/* cada palavra sobe de trás de uma máscara; a folga evita cortar descendentes e o itálico */
+.word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.08em 0.05em 0.16em;
+  margin: -0.08em -0.05em -0.16em;
+}
+.word__in {
+  display: inline-block;
+  animation: lp-word var(--site-motion-enter) var(--site-ease-out) both;
+  animation-delay: calc(120ms + var(--i, 0) * var(--site-stagger));
+}
+.hero__sub {
+  max-width: 520px;
+  margin: 22px 0 0;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--site-text-muted);
+}
+.hero__ctas {
+  display: flex;
+  gap: 12px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 5px 5px 5px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--site-border);
+  background: var(--site-surface);
+  font: 13px/1 var(--site-mono);
+  color: var(--site-text-muted);
+}
+.chip__prompt {
+  color: var(--site-text-muted);
+}
+.chip code {
+  all: unset;
+  font-family: var(--site-mono);
+  color: var(--site-text);
+}
+.chip__copy {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--site-text-muted);
+  cursor: pointer;
+  transition:
+    background-color var(--v-motion-normal) var(--v-ease-out),
+    color var(--v-motion-normal) var(--v-ease-out),
+    scale var(--v-motion-press) var(--v-ease-out);
+}
+.chip__copy:hover {
+  background: var(--site-well);
+  color: var(--site-text);
+}
+.chip__copy:active {
+  scale: 0.9;
+}
+.chip__ico {
+  grid-area: 1 / 1;
+  transition:
+    opacity var(--v-motion-normal) var(--v-ease-out),
+    scale var(--v-motion-normal) var(--v-ease-out);
+}
+.chip__ico--ok {
+  opacity: 0;
+  scale: 0.4;
+  color: var(--v-color-success-strong, var(--site-accent-text));
+}
+.chip__copy.is-done .chip__ico--copy {
+  opacity: 0;
+  scale: 0.4;
+}
+.chip__copy.is-done .chip__ico--ok {
+  opacity: 1;
+  scale: 1;
+}
+
+/* ---------- palco: cards flutuantes ---------- */
+.stage {
+  position: relative;
+  height: 500px;
+  margin-top: -40px;
+}
+/* fora: posição, entrada e paralaxe leve (--px/--py vêm do ponteiro). dentro: inclinação e hover.
+   Os cards não ficam balançando: quem se mexe são os componentes dentro deles. */
+.float {
+  position: absolute;
+  translate: calc(var(--px, 0) * var(--depth, 6) * 1px) calc(var(--py, 0) * var(--depth, 6) * 0.7px);
+  animation: lp-float var(--site-motion-enter) var(--site-ease-out) both;
+  animation-delay: calc(360ms + var(--i, 0) * 70ms);
+}
+.float:hover {
+  z-index: 6;
+}
+.float__card {
+  padding: 18px;
+  border-radius: 20px;
+  background: var(--site-surface);
+  box-shadow: var(--site-shadow-lift);
+  rotate: var(--rot, 0deg);
+  transition: rotate var(--v-motion-slow) var(--v-ease-standard);
+}
+.float:hover .float__card {
+  rotate: 0deg;
+}
+.float__title {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--site-text-muted);
+}
+
+.f-select {
+  left: -24px;
+  top: -206px;
+  width: 260px;
+  z-index: 3;
+}
+/* o painel do VSelect é o real: o card abre espaço para ele e encolhe quando fecha */
+.f-select__wrap {
+  height: 72px;
+  transition: height var(--v-motion-slow) var(--v-ease-standard);
+}
+.f-select__wrap.is-open {
+  height: 270px;
+}
+.f-select__wrap .v-select__control-shell {
+  position: relative;
+}
+.f-select__wrap .v-select__panel {
+  position: absolute !important;
+  top: calc(100% + 6px) !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: auto !important;
+  width: auto !important;
+  max-height: none !important;
+  transform: none !important;
+}
+.f-deploy {
+  left: 4%;
+  top: 150px;
+  width: 300px;
+}
+.f-deploy__head,
+.f-quota__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.f-deploy__head .float__title,
+.f-quota__head .float__title {
+  margin: 0;
+}
+.f-deploy__status {
+  font-size: 12px;
+  color: var(--site-text-muted);
+}
+.f-tags {
+  right: -16px;
+  top: -222px;
+}
+.f-tags .float__card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.f-tags__row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.f-tabs {
+  right: -28px;
+  top: -104px;
+  width: 300px;
+}
+.f-tabs__body {
+  margin: 14px 2px 0;
+  min-height: 42px;
+  font-size: 14px;
+  color: var(--site-text-muted);
+}
+.f-tabs__body p {
+  margin: 0;
+}
+.f-chart {
+  left: 50%;
+  margin-left: -230px;
+  top: 150px;
+  width: 460px;
+  z-index: 2;
+}
+.f-chart__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+.f-chart__head .float__title {
+  margin-bottom: 2px;
+}
+.f-chart__value {
+  margin: 0;
+  font-family: var(--site-display);
+  font-weight: var(--site-display-weight);
+  letter-spacing: -0.04em;
+  font-size: 36px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--site-text);
+}
+.f-quota {
+  right: 3%;
+  top: 150px;
+  width: 280px;
+}
+.f-quota__value {
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--site-text);
+}
+.f-quota__note {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--site-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.stage__pause {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  translate: -50% 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 14px 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--site-border);
+  background: var(--site-surface);
+  color: var(--site-text-muted);
+  font: 500 13px var(--site-sans);
+  cursor: pointer;
+  animation: lp-rise var(--site-motion-enter) var(--site-ease-out) 900ms both;
+  transition:
+    color var(--v-motion-normal) var(--v-ease-out),
+    border-color var(--v-motion-normal) var(--v-ease-out),
+    scale var(--v-motion-press) var(--v-ease-out);
+}
+.stage__pause:hover {
+  color: var(--site-text);
+  border-color: color-mix(in srgb, var(--site-text) 30%, var(--site-border));
+}
+.stage__pause:active {
+  scale: 0.96;
+}
+
+/* ---------- números: ficha da lib, sem painel ---------- */
+.specs {
+  padding: 64px 0 0;
+}
+.specs__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0;
+}
+.spec {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 6px;
+  padding: 22px 16px 0 0;
+}
+.spec + .spec {
+  padding-left: 20px;
+  border-left: 1px solid var(--site-border);
+}
+.spec dt {
+  font-size: 13px;
+  color: var(--site-text-muted);
+}
+.spec dd {
+  margin: 0;
+  font-family: var(--site-display);
+  font-weight: var(--site-display-weight);
+  letter-spacing: -0.04em;
+  font-size: calc(clamp(28px, 3.4vw, 42px) * var(--site-display-scale, 1));
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--site-text);
+}
+
+/* ---------- features ---------- */
+.features {
+  padding: 104px 0 0;
+}
+.section-head {
+  margin-bottom: 40px;
+}
+.section-head h2 {
+  margin: 0;
+  font-size: calc(clamp(28px, 3.6vw, 44px) * var(--site-display-scale, 1));
+  line-height: 1.08;
+}
+.section-head p {
+  margin: 10px 0 0;
+  font-size: 17px;
+  color: var(--site-text-muted);
+}
+.feat {
+  padding: 0 0 56px;
+}
+.feat__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 56px;
+  align-items: center;
+  padding-top: 40px;
+}
+.feat__text,
+.feat__demo {
+  min-width: 0;
+}
+.feat--rev .feat__text {
+  order: 2;
+}
+.feat__label {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--site-text-muted);
+}
+.feat__text h3 {
+  margin: 8px 0 12px;
+  font-size: calc(clamp(24px, 2.8vw, 32px) * var(--site-display-scale, 1));
+  line-height: 1.12;
+}
+.feat__text > p:not(.feat__label) {
+  margin: 0 0 16px;
+  color: var(--site-text-muted);
+  font-size: 16px;
+}
+.more {
+  display: inline-block;
+  font-weight: 500;
+  color: var(--site-text);
+}
+/* fundo liso; raio de dentro = raio de fora menos a folga */
+.feat__demo {
+  padding: 12px;
+  border-radius: 28px;
+  background: var(--site-well);
+}
+.feat__hint {
+  margin: 12px 0 4px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--site-text-muted);
+}
+.demo-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--site-surface);
+  box-shadow: var(--site-shadow-rest);
+}
+.demo-card__head,
+.demo-card__row {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  flex-wrap: wrap;
+}
+.demo-card__title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+.demo-card__meta {
+  margin: -6px 0 0;
+  font-size: 13px;
+  color: var(--site-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.demo-card__note {
+  min-height: 46px;
+  font-size: 14px;
+  color: var(--site-text-muted);
+}
+.demo-card__note p {
+  margin: 0;
+}
+
+/* as durações da lib, lado a lado, na curva escolhida */
+.lanes {
+  align-self: stretch;
+  display: grid;
+  gap: 10px;
+}
+.lane {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  align-items: center;
+  gap: 10px;
+}
+.lane__name,
+.lane__ms {
+  font: 12px var(--site-mono);
+  color: var(--site-text-muted);
+}
+.lane__ms {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.lane__track {
+  display: block;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--site-well);
+}
+.lane__run {
+  display: block;
+  transition: transform var(--dur, var(--v-motion-normal)) var(--ease, var(--v-ease-out));
+}
+.lane__dot {
+  display: block;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--site-accent);
+}
+.lanes.is-end .lane__run {
+  transform: translateX(calc(100% - 22px));
+}
+
+/* o mesmo bloco em light e dark: o de cima é recortado no divisor */
+.split {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: var(--site-shadow-rest);
+}
+.split__pane {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 24px;
+  background: var(--v-color-surface);
+  color: var(--v-color-text);
+}
+.split__pane--top {
+  position: absolute;
+  inset: 0;
+  -webkit-clip-path: inset(0 0 0 var(--split, 50%));
+  clip-path: inset(0 0 0 var(--split, 50%));
+}
+.split__pane .v-progress {
+  align-self: stretch;
+}
+.split__head {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.split__attr {
+  font: 12px var(--site-mono);
+  color: var(--v-color-text-muted);
+}
+.split__actions {
+  display: flex;
+  gap: 8px;
+}
+.split__handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--split, 50%);
+  width: 40px;
+  margin-left: -20px;
+  display: grid;
+  place-items: center;
+  cursor: ew-resize;
+  touch-action: none;
+  outline: none;
+}
+.split__handle::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--site-text-muted);
+}
+.split__grip {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--site-text-muted);
+  color: var(--site-bg);
+  transition: scale var(--v-motion-normal) var(--v-ease-out);
+}
+.split__handle:hover .split__grip,
+.split.is-dragging .split__grip {
+  scale: 1.08;
+}
+.split__handle:focus-visible .split__grip {
+  outline: 2px solid var(--v-color-focus);
+  outline-offset: 3px;
+}
+
+/* o VSidebar encostado na lateral de uma página vazia; nada passa da moldura */
+.nav-demo {
+  display: flex;
+  height: 560px;
+  max-width: 440px;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--site-bg);
+  box-shadow: var(--site-shadow-rest);
+}
+.nav-demo .v-sidebar {
+  flex: none;
+  max-width: 100%;
+}
+.nav-demo__page {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- instalação: seção lisa, dois blocos de código ---------- */
+.install {
+  padding: 40px 0 104px;
+}
+.install__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 56px;
+  align-items: start;
+  padding-top: 40px;
+}
+.install h2 {
+  margin: 0 0 12px;
+  font-size: calc(clamp(28px, 3.6vw, 44px) * var(--site-display-scale, 1));
+  line-height: 1.08;
+}
+.install__copy > p {
+  margin: 0;
+  font-size: 17px;
+  color: var(--site-text-muted);
+}
+.install__ctas {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+.install__code {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.install__code .code {
+  margin: 0;
+  border-radius: 16px;
+}
+.code__copy {
+  border: 0;
+  background: transparent;
+  color: var(--site-text-muted);
+  font: 500 12px/1 var(--site-sans);
+  padding: 7px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    background-color var(--v-motion-normal) var(--v-ease-out),
+    color var(--v-motion-normal) var(--v-ease-out),
+    scale var(--v-motion-press) var(--v-ease-out);
+}
+.code__copy:hover {
+  background: var(--site-well);
+  color: var(--site-text);
+}
+.code__copy:active {
+  scale: 0.95;
+}
+
+/* ---------- rodapé ---------- */
+.foot {
+  padding: 56px 0 96px;
+  border-top: 1px solid var(--site-border);
+}
+.foot__inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+.foot__brand p {
+  margin: 12px 0 0;
+  color: var(--site-text-muted);
+  font-size: 14px;
+  max-width: 300px;
+}
+.foot__cols {
+  display: flex;
+  gap: 64px;
+}
+.foot__cols div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 14px;
+}
+.foot__cols p {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--site-text-muted);
+}
+.foot__cols a {
+  color: var(--site-text);
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size var(--v-motion-slow) var(--v-ease-standard);
+}
+.foot__cols a:hover {
+  background-size: 100% 1px;
+}
+.foot__base {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--site-border);
+  font-size: 13px;
+  color: var(--site-text-muted);
+}
+
+/* ---------- controles só desta prévia ---------- */
+.lab {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  z-index: 70;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100% - 24px);
+  padding: 6px 6px 6px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--site-border);
+  background: var(--site-surface);
+  box-shadow: var(--site-shadow-lift);
+  animation: lp-rise var(--site-motion-enter) var(--site-ease-out) 1100ms both;
+}
+.lab__label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--site-text-muted);
+}
+.lab__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 14px 0 11px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--site-text);
+  color: var(--site-bg);
+  font: 500 13px var(--site-sans);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: scale var(--v-motion-press) var(--v-ease-out);
+}
+.lab__btn:active {
+  scale: 0.95;
+}
+html[data-display='serif'],
+html[data-display='serif'] [data-theme] {
+  --site-display: var(--site-serif);
+  --site-display-weight: 400;
+  --site-display-tracking: -0.035em;
+  --site-display-accent-style: italic;
+  --site-display-scale: 1.26;
+}
+
+/* ---------- responsivo ---------- */
+/* abaixo de 1180 px os cards saem do posicionamento absoluto e viram linhas que quebram (flex, sem grade) */
+@media (max-width: 1180px) {
+  .stage {
+    height: auto;
+    margin-top: 56px;
+    padding-bottom: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .float {
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    margin: 0;
+    width: auto;
+    min-width: 0;
+    flex: 1 1 calc(50% - 12px);
+    translate: none;
+  }
+  .f-chart,
+  .f-quota {
+    flex-basis: 100%;
+  }
+  .stage__pause {
+    position: static;
+    translate: none;
+    margin-inline: auto;
+  }
+}
+@media (max-width: 860px) {
+  .feat__grid,
+  .install__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .feat__grid {
+    padding-top: 28px;
+  }
+  .feat--rev .feat__text {
+    order: 0;
+  }
+  .specs__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 8px;
+  }
+  .spec:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+@media (max-width: 620px) {
+  .hero {
+    padding-top: 48px;
+  }
+  /* no celular os cards empilham numa coluna só, na largura da página */
+  .stage {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .float {
+    flex: none;
+  }
+  .stage__pause {
+    align-self: center;
+    margin-inline: 0;
+  }
+  .float__card {
+    rotate: 0deg;
+  }
+  .hero__title {
+    font-size: calc(34px * var(--site-display-scale, 1));
+  }
+  /* código quebra de linha em vez de rolar de lado: nada fica mais largo que o cartão */
+  .code__pre {
+    padding: 14px;
+    font-size: 12px;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+  }
+  .hero__sub {
+    font-size: 16px;
+  }
+  .demo-card,
+  .split__pane {
+    padding: 16px;
+  }
+  .specs {
+    padding-top: 40px;
+  }
+  .features {
+    padding-top: 72px;
+  }
+  .lab__label {
+    display: none;
+  }
+  .lab {
+    padding-left: 6px;
+  }
+}
+
+/* ---------- menos movimento: nada se mexe sozinho ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .float,
+  .word__in,
+  .up,
+  .stage__pause,
+  .lab {
+    animation: none !important;
+  }
+  .float {
+    translate: none;
+  }
+}

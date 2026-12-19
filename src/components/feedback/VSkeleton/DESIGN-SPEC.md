@@ -62,10 +62,10 @@ Elementos da seção "In context — A real-world example of VSkeleton in action
 
 | Interação | Comportamento |
 |---|---|
-| Início de espera | Skeletons substituem o conteúdo; shimmer inicia (800ms ease-in-out, loop) |
+| Início de espera | Skeletons substituem o conteúdo; o pulso de opacidade inicia (1600ms ease-in-out, loop) |
 | Fim de espera | Conteúdo real substitui o skeleton com fade; leitores de ecrã anunciam via `aria-busy="false"` |
 | Paused | Animação congelada a pedido (botão `⏸` / prop); forma estática mantida |
-| Reduced motion | Shimmer desativado automaticamente via `prefers-reduced-motion` |
+| Reduced motion | Pulso desativado automaticamente via `prefers-reduced-motion` |
 | Sem informação essencial | Skeleton nunca transporta texto/dados reais — apenas forma (ver acessibilidade) |
 
 ## 6) Motion ("Motion — A subtle shimmer animation", sequência Initial → Shimmer → Loop)
@@ -73,12 +73,12 @@ Elementos da seção "In context — A real-world example of VSkeleton in action
 | Movimento | Duração / easing (literal da imagem) | Token `--v-*` correspondente |
 |---|---|---|
 | Initial | Estado base (`--skeleton-bg`, opacidade 1) | `--v-motion-instant` (ponto de partida) |
-| Shimmer | **800ms ease-in-out** (literal do rodapé do card) | `--v-motion-slow: 300ms` não cobre; usar token dedicado `--v-skeleton-duration: 800ms` + `--v-ease-in-out`; gradiente highlight a atravessar |
+| Shimmer | **800ms ease-in-out** (literal do rodapé do card) | Implementado como pulso de opacidade, sem gradiente atravessando: token dedicado `--v-skeleton-duration: 1600ms` + `--v-ease-in-out`; um véu liso de `--v-skeleton-highlight` vai de opacidade 0 a 0.45 e volta |
 | Loop | Repetição contínua do shimmer | `infinite`; `prefers-reduced-motion: reduce` congela no estado base |
 
 Regras gerais: animação subtil e contida que não distrai ("A smooth, understated animation that doesn't distract."); animar apenas `transform`/`opacity` (ou `background-position` do gradiente); `prefers-reduced-motion: reduce` → estado estático.
 
-Exemplo SCSS (tokens `--v-*`, convenção do repo):
+Exemplo SCSS (intenção do poster, com shimmer em gradiente; o código atual usa o pulso de opacidade descrito acima):
 
 ```scss
 .v-skeleton {

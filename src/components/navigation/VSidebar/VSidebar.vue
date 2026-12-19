@@ -22,6 +22,11 @@ import './VSidebar.scss'
 
 const props = withDefaults(defineProps<VSidebarProps>(), {
 
+  // Booleanos sem padrão viram `false` no Vue: `collapsed` ausente escondia um `v-model` que começava true.
+  collapsed: undefined,
+
+  modelValue: undefined,
+
   size: 'md',
 
   variant: 'default',

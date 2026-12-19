@@ -3,7 +3,7 @@
 > Status: ✅ Concluído e validado
 > Data: 2026-09-20
 > Testes: `pnpm build` ok; unit `VDropdownMenu.spec.ts` — 16/16; e2e harness `VDropdownMenu.e2e.spec.ts` — 6/6 (`pnpm harness` + `http://localhost:8321/VDropdownMenu.html`).
-> Validação visual: trigger primary/secondary/ghost/destructive, tamanhos sm/md/lg (32/40/48px), menu min-width 200px, item 36px, radius trigger 12px / menu 8px, sombra `0 8px 24px rgba(0,0,0,0.08)`, separator, item destrutivo, submenu lateral, motion hover 120ms / press 70ms / open 120ms / close 100ms.
+> Validação visual: trigger primary/secondary/ghost/destructive, tamanhos sm/md/lg (32/40/48px), menu min-width 200px, item 36px, radius trigger 12px / menu 14px / item 8px, sombra `0 8px 24px rgba(0,0,0,0.08)`, separator, item destrutivo, submenu lateral, motion hover 150ms / press 100ms / open 180ms / close 120ms.
 > Blockers: Storybook sem `.storybook/main.*` no repo; e2e requer `pnpm harness` + `pnpm exec playwright install chromium`.
 
 ## 1) Objetivo do componente
@@ -61,7 +61,8 @@ submenus, keyboard navigation, and more." Link vueui.dev.
 
 Variantes de trigger (4 pills "••• Dropdown ⌄"):
 
-- **Primary** — preenchido índigo, texto branco ("Main actions, high
+- **Primary** — preenchido com a cor primária (hoje tinta escura; no pôster
+  era índigo), texto em `--v-color-on-primary` ("Main actions, high
   emphasis").
 - **Secondary** — fundo claro, texto escuro ("Supporting actions").
 - **Ghost** — mínimo, sem fundo ("Minimal style").
@@ -81,15 +82,15 @@ Trigger (4 + menu aberto):
 
 - **Default trigger** — "Options" repouso.
 - **Hover trigger** — tint de fundo.
-- **Focus trigger** — anel azul (`focus ring on trigger and items`).
+- **Focus trigger** — anel de foco em `--v-color-focus` (`focus ring on trigger and items`).
 - **Open** — trigger ativo + chevron "^" + menu visível ("View details /
   Rename / Delete").
 
 Itens (5):
 
 - **Item hover** — fundo tintado.
-- **Item focus** — anel/borda azul.
-- **Selected item** — check azul + fundo tintado.
+- **Item focus** — anel de foco interno em `--v-color-focus`.
+- **Selected item** — check na cor primária + fundo neutro e texto em peso médio.
 - **Disabled item** — texto apagado, sem interação.
 - **Destructive item** — fundo vermelho claro + texto/ícone vermelhos.
 - Sem `loading` no pôster (ação assíncrona usaria spinner no item — fora do
@@ -117,13 +118,15 @@ Faixa Motion ("Smooth and purposeful interactions", 5 estágios):
 
 Mapeamento (DESIGN.md §10/§20):
 
-- 120ms ≈ `var(--v-motion-normal) (160ms)` (ou `fast` 100ms — sem token de
-  120ms; documentar a aproximação, nunca hardcodar).
-- 70ms press → `var(--v-motion-fast) (100ms)` (mais próximo disponível).
-- 100ms close → `var(--v-motion-fast)` exato.
-- Easing `ease-out` → `var(--v-ease-out)`; padrão `var(--v-ease-standard)`.
-- Abertura = fade (0–100%) + slide-up (4–24px); press = `scale(0.98)`
-  (faixa 0.98–1.02).
+- Hover do gatilho → `var(--v-dropdown-motion-hover)` = `--v-motion-hover`
+  (150ms); realce de item no menu → `var(--v-motion-fast)` (100ms).
+- Press → `var(--v-dropdown-motion-press)` = `--v-motion-press` (100ms).
+- Open → `var(--v-dropdown-motion-open)` (180ms) em `var(--v-ease-out)`;
+  close → `var(--v-dropdown-motion-close)` (120ms) em `var(--v-ease-in)`.
+- Giro da seta do gatilho → `var(--v-motion-normal)` (200ms) em
+  `var(--v-ease-in-out)`.
+- Abertura = fade (0–100%) + deslocamento de 4px + escala a partir de 0.98,
+  com origem no lado do gatilho; press = `scale(0.98)`.
 - Só `transform`/`opacity` (+ tint de `background-color`, propriedade barata).
 - `prefers-reduced-motion`: abre/fecha instantâneo.
 

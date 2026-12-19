@@ -9,10 +9,10 @@
  "typesFile": "src/components/feedback/VToast/VToast.types.ts",
  "storyFile": "src/components/feedback/VToast/VToast.stories.ts",
  "title": "Toast",
- "description": "Mensagem transitória de feedback (transient feedback message) que informa ação, evento de sistema ou atualização de status de forma breve e não intrusiva. Aparece temporariamente, mantém o usuário informado e desaparece automaticamente. Promessa hero: \"Deliver feedback without interruption.",
+ "description": "Mensagem transitória que informa o resultado de uma ação ou um evento do sistema sem interromper o fluxo; some sozinha depois de alguns segundos e pode ser empilhada com `VToastStack`.",
  "tagline": "",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { VToast } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VToast message=\"New updates are available.\" size=\"md\" variant=\"info\" :duration=\"5000\" />\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -367,6 +367,36 @@
    }
   },
   {
+   "key": "StackDepth",
+   "name": "Pilha com profundidade",
+   "description": "Com `depth`, o aviso mais novo fica nítido e os anteriores recuam: um pouco menores, desfocados e mais apagados. Passar o ponteiro, tocar ou focar a pilha traz todos de volta ao foco.",
+   "args": {
+    "message": "New updates are available.",
+    "size": "md",
+    "variant": "info",
+    "duration": 5000
+   },
+   "render": {
+    "template": "<div style=\"display:flex;gap:8px;flex-wrap:wrap;align-items:center;\">\n      <VToastStack ref=\"stack\" placement=\"bottom-right\" depth />\n      <VButton variant=\"primary\" @click=\"pushThree\">Disparar três avisos</VButton>\n      <VButton variant=\"outline\" @click=\"push\">Mais um</VButton>\n      <VButton variant=\"ghost\" @click=\"clear\">Limpar</VButton>\n    </div>",
+    "state": {
+     "stack": null
+    },
+    "kinds": {
+     "stack": "ref",
+     "push": "plain",
+     "pushThree": "plain",
+     "clear": "plain"
+    },
+    "fns": {
+     "push": "() => {\n        const i = n++ % messages.length;\n        stack.value?.push({ message: messages[i], variant: variants[i], duration: 8e3 });\n      }",
+     "pushThree": "() => {\n        push();\n        setTimeout(push, 250);\n        setTimeout(push, 500);\n      }",
+     "clear": "() => stack.value?.clear()"
+    },
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
    "key": "Disabled",
    "name": "Disabled",
    "description": "Variação **Desabilitado**. Props: `disabled=true`, `duration=0`.",
@@ -387,10 +417,10 @@
   "duration": 5000
  },
  "docs": {
-  "accessibility": "Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.",
-  "states": "Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.",
-  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | background/transform | 100ms | standard |\n| Focus | outline/box-shadow | 100ms | standard |\n| Enter/Exit | opacity/transform | 160ms | standard |\n\nRespeitar `prefers-reduced-motion`.",
-  "anatomy": ""
+  "accessibility": "- A raiz tem `role=\"status\"` e `aria-live=\"polite\"`; na variante `error`, `role=\"alert\"` e `aria-live=\"assertive\"`. Sempre com `aria-atomic`, e `aria-busy` em loading.\n- O timer de auto-dismiss pausa com o ponteiro sobre o toast ou com foco dentro dele; `Escape` com foco no toast dispensa.\n- O botão de fechar é um `VButton` com `aria-label` (`dismissLabel`); o ícone e a barra de progresso têm `aria-hidden`.",
+  "states": "Default · Paused (ponteiro sobre o toast ou foco dentro dele: timer parado e ícone de pausa no botão de fechar) · Dismissed (saindo) · Loading (spinner no lugar do ícone) · Disabled (sem interação e sem auto-dismiss).",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Entrar | opacidade / translateY e escala | `220ms` / `300ms` | `ease-out` |\n| Sair | opacidade, translateY, escala | `150ms` | `ease-in` |\n| Entrar ou sair | altura e margem (os vizinhos da pilha deslizam) | `250ms` | `ease-in-out` |\n| Soltar o arrasto sem dispensar | translateY de volta | `200ms` | `spring` |\n| Hover | fundo | `150ms` | `ease-out` |\n| Pilha com `depth` | escala, desfoque e opacidade dos avisos de trás | `250ms` | `ease-in-out` |\n\nCom `motion=\"expressive\"` (padrão), arrastar o toast para baixo e soltar depois de um quarto da própria altura, ou com um gesto rápido, dispensa o aviso, que sai no sentido do gesto. Sem `expressive` não há arrasto e a entrada inteira leva `220ms`.",
+  "anatomy": "Root → container → ícone (spinner em loading) → mensagem → botão de fechar → barra de progresso opcional. `VToastStack`: pilha teleportada para o `body`, com um `VToast` por item da fila."
  },
  "libCategory": "feedback",
  "navParent": null

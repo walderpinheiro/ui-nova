@@ -9,10 +9,10 @@
  "typesFile": "src/components/feedback/VDrawer/VDrawer.types.ts",
  "storyFile": "src/components/feedback/VDrawer/VDrawer.stories.ts",
  "title": "Drawer",
- "description": "Painel contextual slide-in que revela detalhes e ações sem tirar o usuário da página atual. Usar para detalhes, settings, filtros ou fluxos de criação mantendo o contexto. Promessa hero: \"Reveal details without leaving context. A slide-in panel for every moment.\" Pilares: Contextual (keep users in flow without navigation), Flexible (supports multiple sizes and content), Versatile (details, forms, settings).",
+ "description": "Painel que desliza de uma borda da tela e revela detalhes e ações sem tirar o usuário da página atual; use para detalhes, configurações, filtros ou fluxos de criação.",
  "tagline": "",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { VButton, VDrawer } from 'vueui-nova-kit'\n\nconst aberto = ref(false)\n</script>\n\n<template>\n  <VButton variant=\"secondary\" @click=\"aberto = true\">Ver detalhes do pedido</VButton>\n\n  <VDrawer v-model=\"aberto\" title=\"Pedido 1042\" placement=\"right\" size=\"sm\" close-label=\"Fechar\">\n    <p>Cliente: Marina Souza</p>\n    <p>Total: R$ 248,90</p>\n    <p>Entrega prevista para 22 de dezembro.</p>\n    <template #footer>\n      <VButton variant=\"primary\" @click=\"aberto = false\">Marcar como enviado</VButton>\n    </template>\n  </VDrawer>\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -27,7 +27,7 @@
     "kind": "boolean"
    },
    "declaredIn": "src/components/feedback/VDrawer/VDrawer.types.ts",
-   "default": "undefined"
+   "default": null
   },
   {
    "name": "open",
@@ -40,7 +40,7 @@
     "kind": "boolean"
    },
    "declaredIn": "src/components/feedback/VDrawer/VDrawer.types.ts",
-   "default": "undefined"
+   "default": null
   },
   {
    "name": "title",
@@ -53,7 +53,7 @@
     "kind": "text"
    },
    "declaredIn": "src/components/feedback/VDrawer/VDrawer.types.ts",
-   "default": "undefined"
+   "default": null
   },
   {
    "name": "placement",
@@ -198,7 +198,7 @@
     "kind": "text"
    },
    "declaredIn": "src/components/feedback/VDrawer/VDrawer.types.ts",
-   "default": "undefined"
+   "default": null
   },
   {
    "name": "ariaDescribedby",
@@ -211,7 +211,7 @@
     "kind": "text"
    },
    "declaredIn": "src/components/feedback/VDrawer/VDrawer.types.ts",
-   "default": "undefined"
+   "default": null
   },
   {
    "name": "closeLabel",
@@ -292,13 +292,13 @@
   }
  ],
  "defaults": {
-  "placement": "right",
-  "size": "md",
   "showClose": true,
   "dismissible": true,
   "disabled": false,
   "loading": false,
-  "closeLabel": "Close drawer"
+  "closeLabel": "Close drawer",
+  "placement": "right",
+  "size": "md"
  },
  "hasModel": true,
  "stories": [
@@ -313,7 +313,7 @@
     "modelValue": false
    },
    "render": {
-    "template": "<VButton data-test-id=\"drawer-trigger-open\" @click=\"isOpen = true\">Open drawer</VButton>\n<VDrawer v-bind=\"args\" v-model=\"isOpen\">\n  <p>A modern marketing website for Acme Inc.</p>\n  <template #footer>\n    <VButton variant=\"ghost\" data-test-id=\"drawer-action-cancel\" @click=\"isOpen = false\">Cancel</VButton>\n    <VButton data-test-id=\"drawer-action-save\" @click=\"isOpen = false\">Save</VButton>\n  </template>\n</VDrawer>",
+    "template": "<VButton data-test-id=\"drawer-trigger-open\" @click=\"isOpen = true\">Open drawer</VButton>\n<VDrawer v-bind=\"args\" v-model=\"isOpen\">\n  <p>Marketing site for the spring launch. Last deployed on March 4.</p>\n  <template #footer>\n    <VButton variant=\"ghost\" data-test-id=\"drawer-action-cancel\" @click=\"isOpen = false\">Cancel</VButton>\n    <VButton data-test-id=\"drawer-action-save\" @click=\"isOpen = false\">Save</VButton>\n  </template>\n</VDrawer>",
     "state": {
      "args": {
       "title": "Project details",
@@ -343,7 +343,7 @@
     "modelValue": false
    },
    "render": {
-    "template": "<VButton data-test-id=\"drawer-trigger-open\" @click=\"isOpen = true\">Open drawer</VButton>\n<VDrawer v-bind=\"args\" v-model=\"isOpen\">\n  <p>A modern marketing website for Acme Inc.</p>\n  <template #footer>\n    <VButton variant=\"ghost\" data-test-id=\"drawer-action-cancel\" @click=\"isOpen = false\">Cancel</VButton>\n    <VButton data-test-id=\"drawer-action-save\" @click=\"isOpen = false\">Save</VButton>\n  </template>\n</VDrawer>",
+    "template": "<VButton data-test-id=\"drawer-trigger-open\" @click=\"isOpen = true\">Open drawer</VButton>\n<VDrawer v-bind=\"args\" v-model=\"isOpen\">\n  <p>Marketing site for the spring launch. Last deployed on March 4.</p>\n  <template #footer>\n    <VButton variant=\"ghost\" data-test-id=\"drawer-action-cancel\" @click=\"isOpen = false\">Cancel</VButton>\n    <VButton data-test-id=\"drawer-action-save\" @click=\"isOpen = false\">Save</VButton>\n  </template>\n</VDrawer>",
     "state": {
      "args": {
       "title": "Filters",
@@ -373,7 +373,7 @@
     "modelValue": false
    },
    "render": {
-    "template": "<VButton data-test-id=\"drawer-trigger-open\" @click=\"isOpen = true\">Open drawer</VButton>\n<VDrawer v-bind=\"args\" v-model=\"isOpen\">\n  <p>A modern marketing website for Acme Inc.</p>\n  <template #footer>\n    <VButton variant=\"ghost\" data-test-id=\"drawer-action-cancel\" @click=\"isOpen = false\">Cancel</VButton>\n    <VButton data-test-id=\"drawer-action-save\" @click=\"isOpen = false\">Save</VButton>\n  </template>\n</VDrawer>",
+    "template": "<VButton data-test-id=\"drawer-trigger-open\" @click=\"isOpen = true\">Open drawer</VButton>\n<VDrawer v-bind=\"args\" v-model=\"isOpen\">\n  <p>Marketing site for the spring launch. Last deployed on March 4.</p>\n  <template #footer>\n    <VButton variant=\"ghost\" data-test-id=\"drawer-action-cancel\" @click=\"isOpen = false\">Cancel</VButton>\n    <VButton data-test-id=\"drawer-action-save\" @click=\"isOpen = false\">Save</VButton>\n  </template>\n</VDrawer>",
     "state": {
      "args": {
       "title": "Notifications",
@@ -403,7 +403,7 @@
     "modelValue": false
    },
    "render": {
-    "template": "<VButton data-test-id=\"drawer-trigger-open\" @click=\"isOpen = true\">Open drawer</VButton>\n<VDrawer v-bind=\"args\" v-model=\"isOpen\">\n  <p>A modern marketing website for Acme Inc.</p>\n  <template #footer>\n    <VButton variant=\"ghost\" data-test-id=\"drawer-action-cancel\" @click=\"isOpen = false\">Cancel</VButton>\n    <VButton data-test-id=\"drawer-action-save\" @click=\"isOpen = false\">Save</VButton>\n  </template>\n</VDrawer>",
+    "template": "<VButton data-test-id=\"drawer-trigger-open\" @click=\"isOpen = true\">Open drawer</VButton>\n<VDrawer v-bind=\"args\" v-model=\"isOpen\">\n  <p>Marketing site for the spring launch. Last deployed on March 4.</p>\n  <template #footer>\n    <VButton variant=\"ghost\" data-test-id=\"drawer-action-cancel\" @click=\"isOpen = false\">Cancel</VButton>\n    <VButton data-test-id=\"drawer-action-save\" @click=\"isOpen = false\">Save</VButton>\n  </template>\n</VDrawer>",
     "state": {
      "args": {
       "title": "Quick actions",
@@ -433,7 +433,7 @@
     "modelValue": false
    },
    "render": {
-    "template": "<VButton data-test-id=\"drawer-trigger-open\" @click=\"isOpen = true\">Open drawer</VButton>\n<VDrawer v-bind=\"args\" v-model=\"isOpen\">\n  <p>A modern marketing website for Acme Inc.</p>\n  <template #footer>\n    <VButton variant=\"ghost\" data-test-id=\"drawer-action-cancel\" @click=\"isOpen = false\">Cancel</VButton>\n    <VButton data-test-id=\"drawer-action-save\" @click=\"isOpen = false\">Save</VButton>\n  </template>\n</VDrawer>",
+    "template": "<VButton data-test-id=\"drawer-trigger-open\" @click=\"isOpen = true\">Open drawer</VButton>\n<VDrawer v-bind=\"args\" v-model=\"isOpen\">\n  <p>Marketing site for the spring launch. Last deployed on March 4.</p>\n  <template #footer>\n    <VButton variant=\"ghost\" data-test-id=\"drawer-action-cancel\" @click=\"isOpen = false\">Cancel</VButton>\n    <VButton data-test-id=\"drawer-action-save\" @click=\"isOpen = false\">Save</VButton>\n  </template>\n</VDrawer>",
     "state": {
      "args": {
       "title": "Compact drawer",
@@ -463,7 +463,7 @@
     "modelValue": false
    },
    "render": {
-    "template": "<VButton data-test-id=\"drawer-trigger-open\" @click=\"isOpen = true\">Open drawer</VButton>\n<VDrawer v-bind=\"args\" v-model=\"isOpen\">\n  <p>A modern marketing website for Acme Inc.</p>\n  <template #footer>\n    <VButton variant=\"ghost\" data-test-id=\"drawer-action-cancel\" @click=\"isOpen = false\">Cancel</VButton>\n    <VButton data-test-id=\"drawer-action-save\" @click=\"isOpen = false\">Save</VButton>\n  </template>\n</VDrawer>",
+    "template": "<VButton data-test-id=\"drawer-trigger-open\" @click=\"isOpen = true\">Open drawer</VButton>\n<VDrawer v-bind=\"args\" v-model=\"isOpen\">\n  <p>Marketing site for the spring launch. Last deployed on March 4.</p>\n  <template #footer>\n    <VButton variant=\"ghost\" data-test-id=\"drawer-action-cancel\" @click=\"isOpen = false\">Cancel</VButton>\n    <VButton data-test-id=\"drawer-action-save\" @click=\"isOpen = false\">Save</VButton>\n  </template>\n</VDrawer>",
     "state": {
      "args": {
       "title": "Complex drawer",
@@ -506,7 +506,7 @@
     "disabled": true
    },
    "render": {
-    "template": "<VButton data-test-id=\"drawer-trigger-open\" @click=\"isOpen = true\">Open drawer</VButton>\n<VDrawer v-bind=\"args\" v-model=\"isOpen\">\n  <p>A modern marketing website for Acme Inc.</p>\n  <template #footer>\n    <VButton variant=\"ghost\" data-test-id=\"drawer-action-cancel\" @click=\"isOpen = false\">Cancel</VButton>\n    <VButton data-test-id=\"drawer-action-save\" @click=\"isOpen = false\">Save</VButton>\n  </template>\n</VDrawer>",
+    "template": "<VButton data-test-id=\"drawer-trigger-open\" @click=\"isOpen = true\">Open drawer</VButton>\n<VDrawer v-bind=\"args\" v-model=\"isOpen\">\n  <p>Marketing site for the spring launch. Last deployed on March 4.</p>\n  <template #footer>\n    <VButton variant=\"ghost\" data-test-id=\"drawer-action-cancel\" @click=\"isOpen = false\">Cancel</VButton>\n    <VButton data-test-id=\"drawer-action-save\" @click=\"isOpen = false\">Save</VButton>\n  </template>\n</VDrawer>",
     "state": {
      "args": {
       "title": "Project details",
@@ -538,7 +538,7 @@
     "loading": true
    },
    "render": {
-    "template": "<VButton data-test-id=\"drawer-trigger-open\" @click=\"isOpen = true\">Open drawer</VButton>\n<VDrawer v-bind=\"args\" v-model=\"isOpen\">\n  <p>A modern marketing website for Acme Inc.</p>\n  <template #footer>\n    <VButton variant=\"ghost\" data-test-id=\"drawer-action-cancel\" @click=\"isOpen = false\">Cancel</VButton>\n    <VButton data-test-id=\"drawer-action-save\" @click=\"isOpen = false\">Save</VButton>\n  </template>\n</VDrawer>",
+    "template": "<VButton data-test-id=\"drawer-trigger-open\" @click=\"isOpen = true\">Open drawer</VButton>\n<VDrawer v-bind=\"args\" v-model=\"isOpen\">\n  <p>Marketing site for the spring launch. Last deployed on March 4.</p>\n  <template #footer>\n    <VButton variant=\"ghost\" data-test-id=\"drawer-action-cancel\" @click=\"isOpen = false\">Cancel</VButton>\n    <VButton data-test-id=\"drawer-action-save\" @click=\"isOpen = false\">Save</VButton>\n  </template>\n</VDrawer>",
     "state": {
      "args": {
       "title": "Project details",
@@ -652,10 +652,10 @@
   "modelValue": false
  },
  "docs": {
-  "accessibility": "Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.",
-  "states": "Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.",
-  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | background/transform | 100ms | standard |\n| Focus | outline/box-shadow | 100ms | standard |\n| Enter/Exit | opacity/transform | 160ms | standard |\n\nRespeitar `prefers-reduced-motion`.",
-  "anatomy": ""
+  "accessibility": "- O painel é uma `<section>` com `role=\"dialog\"` e `aria-modal=\"true\"`, nomeada pelo título (`aria-labelledby`) ou por `ariaLabel`.\n- Ao abrir, o foco vai para o primeiro elemento focável do painel; `Tab` e `Shift+Tab` ficam presos nele; ao fechar, o foco volta para o elemento que estava focado antes.\n- `Escape` e clique no backdrop fecham quando `dismissible` está ligado; o botão de fechar recebe `aria-label` de `closeLabel`.\n- `disabled` e `loading` expõem `aria-disabled` e `aria-busy` no painel.",
+  "states": "Closed · Opening · Open · Closing (em `data-state`) · Disabled (painel esmaecido, sem interação) · Loading (`aria-busy` e spinner no conteúdo).",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Abrir | translate do painel a partir da borda | `250ms` | `ease-out` |\n| Abrir | opacidade do backdrop | `220ms` | `ease-out` |\n| Fechar | translate do painel de volta à borda | `200ms` | `ease-in` |\n| Fechar | opacidade do backdrop | `150ms` | `ease-in` |\n| Hover no botão de fechar | fundo (do `VButton`) | `150ms` | `ease-out` |\n| Loading | rotação do spinner | `700ms` | `linear` |",
+  "anatomy": "Root → backdrop → painel → header (título, slot `actions`, botão de fechar) → slot `tabs` opcional → divisor → conteúdo rolável → footer opcional."
  },
  "libCategory": "feedback",
  "navParent": null

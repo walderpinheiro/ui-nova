@@ -4,7 +4,7 @@ import * as VBottomUtilityBarStories from './VBottomUtilityBar.stories';
 <Meta of={VBottomUtilityBarStories} />
 # Bottom Utility Bar
 **Categoria:** navigation  
-Componente VueUI Nova para **bottom utility bar**, seguindo tokens semânticos e Light Mode como referência principal.
+Barra de rodapé com status à esquerda, conteúdo no meio e ações à direita; use fixa na base da tela ou encaixada no fim de um painel de editor.
 
 ## Component
 <Canvas of={VBottomUtilityBarStories.Default} />
@@ -25,16 +25,15 @@ Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variaç�
 ## Props
 <Controls />
 ## States
-Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.
+Default · Disabled (`disabled`) · Loading (`loading`, com spinner no início da barra).
 ## Motion
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Hover | background/transform | 100ms | standard |
-| Focus | outline/box-shadow | 100ms | standard |
-| Enter/Exit | opacity/transform | 160ms | standard |
-
-Respeitar `prefers-reduced-motion`.
+| Disabled / loading | opacity | 150ms | ease-out |
+| Troca de variante | background | 150ms | ease-out |
 ## Accessibility
-Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.
+- A raiz é um `<footer>` com `role="contentinfo"` e `aria-label` (padrão "Utility bar", trocável pela prop `ariaLabel`).
+- `disabled` põe `aria-disabled="true"` e desliga os eventos de ponteiro; `loading` põe `aria-busy="true"`.
+- O spinner de carregamento é decorativo (`aria-hidden`); a barra não trata teclado, o foco fica com os controles colocados nos slots.
 ## Anatomy
-Root → optional leading visual → content/slot → optional actions/feedback.
+Root (`footer`) → loader (spinner, só com `loading`) → status (slot `status`) → content (slot padrão) → actions (slot `actions`).

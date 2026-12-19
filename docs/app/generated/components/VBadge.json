@@ -12,7 +12,7 @@
  "description": "Badge é um rótulo compacto para **status**, contagens e indicadores. Não é um chip de ação.",
  "tagline": "",
  "usageNotes": "",
- "example": "<VBadge>New</VBadge>\n<VBadge variant=\"success\">Active</VBadge>\n\n<VBadge dot variant=\"success\">Online</VBadge>\n<VBadge dot variant=\"danger\">Offline</VBadge>\n<VBadge dot dotColor=\"#8b5cf6\">Custom</VBadge>\n<VBadge variant=\"primary\" icon=\"crown\">Pro</VBadge>",
+ "example": "<VBadge>New</VBadge>\n<VBadge variant=\"success\">Active</VBadge>\n<VBadge :count=\"12\" />\n<VBadge dot variant=\"success\">Online</VBadge>\n<VBadge dot variant=\"danger\">Offline</VBadge>\n<VBadge dot dotColor=\"#8b5cf6\">Custom</VBadge>\n<VBadge variant=\"primary\" icon=\"crown\">Pro</VBadge>",
  "returns": [],
  "demo": false,
  "props": [
@@ -167,7 +167,7 @@
     "kind": "boolean"
    },
    "declaredIn": "src/components/feedback/VBadge/VBadge.types.ts",
-   "default": "undefined"
+   "default": null
   },
   {
    "name": "disabled",
@@ -632,8 +632,8 @@
  "docs": {
   "accessibility": "O estado não depende apenas de cor: o label permanece textual, count/dot usam conteúdo semântico, e os estados interativos usam `button`, `aria-pressed`, `aria-disabled`, `aria-busy` e foco visível. Use `ariaLabel` para labels que não estejam completos no slot.",
   "states": "Badges não-interativos são `span`s e não entram na ordem de tabulação. Com `interactive`, o componente usa um `button` nativo com hover, `:focus-visible`, pressed/selected, disabled e loading.",
-  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Enter | `opacity`, `transform: scale()` | `--v-motion-normal` (160ms) | `--v-ease-out` |\n| Hover / pressed | `background-color`, `transform` | `--v-motion-fast` (100ms) | `--v-ease-standard` |\n| Loading | `transform: rotate()` | `--v-motion-spin-duration` | `linear` |\n\n`prefers-reduced-motion: reduce` remove animações e transições não essenciais.",
-  "anatomy": "1. **Container** — a pílula com fundo, borda e estados visuais.\n2. **Label** — o texto do slot padrão.\n3. **Optional leading visual** — ícone, dot de status ou contador.\n\nCada parte relevante expõe um `data-test-id` estável: `badge`, `badge-label`, `badge-icon`, `badge-dot`, `badge-count` e `badge-loader`."
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Entrada (só com `animate`) | opacidade, escala | `200ms` | `ease-out` |\n| Hover / press (interativo) | fundo, escala no press | `150ms` / `100ms` | `ease-out` |\n| Contador muda | opacidade, translateY do número | `200ms` | `ease-out` |\n| Dot com `live` | opacidade (pulso em laço) | `1600ms` | `ease-in-out` |\n| Saída (`leaving`) | opacidade, escala | `150ms` | `ease-in` |\n| Loading | rotação do spinner | `700ms` | `linear` |",
+  "anatomy": "1. **Container**: a pílula com fundo, borda e estados visuais.\n2. **Optional leading visual**: spinner de loading, ícone ou dot de status, antes do label.\n3. **Label**: o texto do slot padrão. Sem texto, um badge com ícone ou contador não mostra palavra reserva.\n4. **Count**: contador opcional depois do label.\n5. **Remove button**: botão de remover, só com `removable`.\n\nCada parte relevante expõe um `data-test-id` estável: `badge`, `badge-label`, `badge-icon`, `badge-dot`, `badge-count`, `badge-loader` e `badge-remove`."
  },
  "libCategory": "feedback",
  "navParent": null

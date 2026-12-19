@@ -11,11 +11,19 @@ Toggle binário on/off para configurações e preferências, com thumb animado e
 ## Uso
 ```vue
 <script setup lang="ts">
+import { ref } from 'vue'
 import { VSwitch } from 'vueui-nova-kit'
+
+const notificacoes = ref(true)
 </script>
 
 <template>
-  <VSwitch size="md" />
+  <VSwitch
+    v-model="notificacoes"
+    label="Notificações por e-mail"
+    description="Receba um resumo dos pedidos toda manhã."
+  />
+  <p>{{ notificacoes ? 'Resumo diário ativado.' : 'Resumo diário desativado.' }}</p>
 </template>
 ```
 Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variação tem uma story com o código ("Show code").
@@ -29,13 +37,14 @@ Off · Hover Off · Focus Off · On · Hover On · Focus On · Pressed · Disabl
 ## Motion
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Toggle | transform/background | 160ms | standard |
-| Hover | box-shadow/tint | 100ms | ease-out |
-| Focus ring | box-shadow | 120ms | ease-out |
-| Pressed | thumb scale | 70ms | ease-in |
+| Toggle | thumb translateX | 200ms | ease-in-out |
+| Toggle | track background-color | 200ms | ease-out |
+| Hover | track box-shadow | 150ms | ease-out |
+| Pressed | thumb scaleX(1.08) | 100ms | ease-in-out |
+| Icon swap (`showIcon`) | opacity/scale(.8→1) | 150ms | ease-out |
+| Toggle (`motion="expressive"`) | thumb translateX | 240ms | spring |
 
-Respeitar `prefers-reduced-motion`.
 ## Accessibility
-`role="switch"`, Space/Enter para alternar, label visível, foco com anel de 2px, opacidade no disabled, área mínima 44×24px.
+`role="switch"`, Space/Enter para alternar, label visível, foco com anel de 2px, opacidade no disabled, área mínima de toque 44×44px.
 ## Anatomy
 Root (`v-switch`) → input → track → icon → thumb → label/description. Data-test-ids: `v-switch`, `v-switch-input`, `v-switch-track`, `v-switch-thumb`, `v-switch-icon`, `v-switch-label`, `v-switch-description`.

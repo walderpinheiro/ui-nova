@@ -29,11 +29,12 @@ Default · Hover · Focus-visible · Pressed · Checked · Indeterminate · Disa
 ## Motion
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Check icon | opacity/scale | 100ms | ease-out |
-| Hover background | background-color | 100ms | ease-out |
-| Focus ring | box-shadow | 100ms | ease-out |
+| Check icon | opacity/scale(.85→1) | 150ms | ease-out |
+| Hover | background-color/border-color | 150ms | ease-out |
+| Press | scale(.96) | 100ms | ease-out |
+| Error message | opacity/translateY | 200ms | ease-out |
+| Check (`motion="expressive"`) | fill/tick/label via JS | ~200ms | spring |
 
-Respeitar `prefers-reduced-motion`.
 ## Accessibility
 Label associado via `<label>`, `aria-checked="mixed"` no indeterminate, Space para alternar, foco visível, área mínima 44×44px, `aria-invalid` no erro.
 ## Anatomy

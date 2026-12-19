@@ -4,7 +4,7 @@ import VGroupAvatar from './VGroupAvatar.vue'
 
 const meta = {
   parameters: {
-    docs: { description: { component: 'Representar pessoas, times ou entidades: ajuda a reconhecer "quem é quem", mostra presença (online/busy) e dá toque humano ao produto. Hero: "PRIMARY ACTION — Show people, teams, and presence. Avatars bring your product to life." Três atributos: **Recognizable** (pessoas, times e marcas), **Flexible** (imagens, iniciais e ícones), **Expressive** (estados de presença e uso contextual). Anotação: "Real people.' } },
+    docs: { description: { component: 'Representa uma pessoa, um time ou uma entidade com foto, iniciais ou ícone, e pode mostrar presença (`online`, `busy`, `offline`), selo e seleção. `VGroupAvatar` empilha vários avatares e resume o excedente em "+N".' } },
   },
   title: 'images/VAvatar',
   component: VAvatar,

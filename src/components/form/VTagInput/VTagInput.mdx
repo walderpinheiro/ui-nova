@@ -29,11 +29,13 @@ Empty · Typing · Focus · Hover tag · Selected suggestion · Disabled · Read
 ## Motion
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Chip add | transform/opacity | 150ms | ease-out |
-| Chip remove | transform/opacity | 120ms | ease-out |
-| Suggestions | translateY/opacity | 200ms | ease-out |
+| Focus | border-color/box-shadow | 150ms | ease-out |
+| Chip add | opacity/scale(.98→1) | 220ms | ease-out |
+| Chip remove | opacity/scale(.9) | 150ms | ease-in |
+| Reflow | transform (tags and field) | 250ms | ease-in-out |
+| Suggestions open | opacity/translateY/scale | 180ms | ease-out |
+| Suggestions close | opacity/transform | 120ms | ease-in |
 
-Respeitar `prefers-reduced-motion`.
 ## Accessibility
 Combobox com `aria-expanded`, remove com `aria-label`, `aria-live` para adições/remoções, navegação por teclado.
 ## Anatomy

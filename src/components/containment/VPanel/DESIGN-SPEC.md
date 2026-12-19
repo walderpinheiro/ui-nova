@@ -44,6 +44,8 @@ Elementos visíveis no hero "Project Overview" (todos fazem parte da spec):
 
 Variantes mostram sempre: ícone documento + 2 barras skeleton + `…`. Tamanhos mostram versões compactas do mesmo trio.
 
+Implementação atual: o ícone do cabeçalho fica solto, em `--v-color-text-muted`, sem o quadrado azul-claro do poster.
+
 ## 3) Variantes e tamanhos visíveis
 
 Variantes (4 cartões, cada um com label + descrição):
@@ -68,6 +70,8 @@ Design tokens listados no poster (mapeiam tamanhos e variantes):
 `--panel-bg`, `--panel-surface`, `--panel-border`, `--panel-radius`, `--panel-shadow`,
 `--panel-padding-sm`, `--panel-padding-md`, `--panel-padding-lg`,
 `--panel-title-color`, `--panel-text-color`, `--panel-footer-bg`, `--panel-divider`.
+
+Implementação atual: o raio acompanha o tamanho (sm 12px · md 16px · lg 20px). A variante Elevated tem borda fina e a sombra de repouso `--v-panel-shadow: 0 1px 2px rgba(16, 24, 40, 0.06)`. A variante Filled usa `--v-color-elevated` (cinza neutro `#fafafa`), sem matiz azul. O hover e o pressed do painel interativo são neutros (mistura de `--v-color-text`) e o painel não reduz a escala ao ser pressionado.
 
 Exemplo de uso Vue (transcrito do poster):
 
@@ -126,14 +130,14 @@ Cruzamento com tokens `DESIGN.md` (secções 10–11, 20):
 
 | Conceito do poster | Token `--v-*` real | Uso no Panel |
 |---|---|---|
-| Entrada 150ms | `--v-motion-normal: 160ms` (≈150ms do poster) | `opacity 0→100%` + `translateY(4–8px → 0)` (slide 4–24px do pôster) |
-| Saída 100ms | `--v-motion-fast: 100ms` | `opacity 100→0%` + `translateY(0 → 4–8px)` |
-| Easing natural | `--v-ease-out` (entrada), `--v-ease-in` (saída), `--v-ease-standard: cubic-bezier(.2,.8,.2,1)` | entrada ease-out, saída ease-in |
+| Entrada 150ms | `--v-panel-motion-enter` = `--v-motion-enter: 220ms` | `opacity 0→100%` + `translateY(4px → 0)` (`--v-overlay-offset`) + `scale(0.98 → 1)` |
+| Saída 100ms | `--v-panel-motion-exit` = `--v-motion-exit: 150ms` | `opacity 100→0%` + `translateY(0 → 4px)` + `scale(1 → 0.98)` |
+| Easing natural | `--v-ease-out` (entrada), `--v-ease-in` (saída), `--v-ease-standard: cubic-bezier(0.23, 1, 0.32, 1)` | entrada ease-out, saída ease-in |
 | Escala 0.98–1.02 | `transform: scale(0.98)` no pressed | botões/menu do painel |
 
 Regras obrigatórias: animar apenas `transform`/`opacity`; `transition: opacity …, transform …`;
 `@media (prefers-reduced-motion: reduce) { transition: none; }`.
-Sombras por camada: variante Elevated usa `--v-shadow-md` (cards/surface).
+Sombras por camada: variante Elevated usa `--v-panel-shadow` (sombra de repouso de 1px), não `--v-shadow-md`.
 
 ## 7) Acessibilidade observada
 

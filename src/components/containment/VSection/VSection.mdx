@@ -15,7 +15,7 @@ Contentor flexível para organizar conteúdo relacionado numa secção clara e e
 
 ## Anatomy
 
-1. **Icon (optional)** — contentor arredondado à esquerda do título
+1. **Icon (optional)** — ícone solto à esquerda do título, sem fundo
 2. **Heading** — título semântico (`h2`/`h3`)
 3. **Description** — subtítulo descritivo
 4. **Actions (optional)** — slot para botões/menus à direita
@@ -36,7 +36,7 @@ Small (12px) · Medium (24px, default) · Large (32px)
 
 ## States
 
-Default · Hover · Focus-visible (quando `interactive`) · Disabled · Loading
+Default · Hover (fundo muda) · Focus-visible (anel, só se quem usa der `tabindex` à seção).
 
 ## Props
 
@@ -50,18 +50,16 @@ Slots: `default`, `icon`, `title`, `description`, `header`, `actions`, `footer`.
 
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Hover | background | 150ms | ease-out |
-| Focus | outline | 150ms | ease-out |
-| Elevated | box-shadow | 150ms | ease-out |
-
-Respeitar `prefers-reduced-motion`.
+| Hover | background-color | 150ms | ease-out |
+| Ações: hover | fundo, cor | 150ms | ease-out |
+| Ações: press | fundo, scale .98 | 100ms | ease-out |
 
 ## Accessibility
 
 - Landmark `<section>` nativo
 - `aria-labelledby` apontando para o heading quando há título
 - Ações internas focáveis por teclado
-- Anel de foco visível em secções `interactive`
+- Anel de foco de 2px em `:focus-visible` na seção (quando ela é focável) e nos filhos diretos do slot de ações
 - Contraste WCAG AA para título e descrição
 
 ## Examples
@@ -71,11 +69,27 @@ Respeitar `prefers-reduced-motion`.
 ## Uso
 ```vue
 <script setup lang="ts">
-import { VSection } from 'vueui-nova-kit'
+import { ref } from 'vue'
+import { VButton, VSection, VSwitch } from 'vueui-nova-kit'
+
+const resumoDiario = ref(true)
+const alertasDeEstoque = ref(false)
 </script>
 
 <template>
-  <VSection size="md" variant="default" title="Personal Information" description="Manage your public profile and personal details." />
+  <VSection
+    variant="bordered"
+    icon="settings"
+    title="Notificações"
+    description="Escolha o que a loja envia para o seu e-mail."
+  >
+    <template #actions>
+      <VButton variant="ghost" size="sm">Restaurar padrão</VButton>
+    </template>
+    <VSwitch v-model="resumoDiario" label="Resumo diário de pedidos" />
+    <VSwitch v-model="alertasDeEstoque" label="Alertas de estoque baixo" />
+    <template #footer>As mudanças valem a partir do próximo envio.</template>
+  </VSection>
 </template>
 ```
 Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variação tem uma story com o código ("Show code").

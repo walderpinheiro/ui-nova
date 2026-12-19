@@ -2,7 +2,7 @@
  "source": {
   "from": "ui-nova-a2ui",
   "commit": "",
-  "syncedAt": "2026-11-21T22:45:44.412Z"
+  "syncedAt": "2026-12-19T05:21:48.674Z"
  },
  "conformance": {
   "passed": 38,
@@ -9260,7 +9260,7 @@
     "references/tokens.md"
    ],
    "title": "Tema e tokens da ui-nova",
-   "lines": 56
+   "lines": 71
   },
   {
    "name": "ui-nova-vue",

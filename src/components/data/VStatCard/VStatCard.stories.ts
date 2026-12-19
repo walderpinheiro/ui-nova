@@ -27,7 +27,7 @@ const meta = {
     docs: {
       description: {
         component: [
-          'Cartão de KPI: rótulo, valor em destaque, variação com tendência e métricas secundárias. Slots: `header-trailing` (ex.: seletor de período), `value-trailing`, default (gráfico) e `footer`.',
+          'Cartão de KPI: rótulo, valor em destaque, variação com tendência (texto colorido com seta, sem pílula) e métricas secundárias. Slots: `header-trailing` (ex.: seletor de período), `value-trailing`, default (gráfico) e `footer`.',
           '',
           '```vue',
           '<VStatCard label="Recovered this month" value="$84,620" delta="14.8%" delta-caption="vs $73,710 in August" />',
@@ -84,7 +84,7 @@ export const EdgeHealthGrid: Story = {
 }
 
 export const HeroWithStats: Story = {
-  parameters: { docs: { description: { story: 'Variação **Hero** (Clawback): `size="lg"`, `variant="elevated"`, `icon`, seletor em `#header-trailing` e `stats` com pontos coloridos.' } } },
+  parameters: { docs: { description: { story: 'Variação **Hero** (Clawback): `size="lg"`, `variant="elevated"` (borda e sombra leve), `icon`, seletor em `#header-trailing` e `stats` com pontos coloridos.' } } },
   render: () => ({
     components: { VStatCard, VButton },
     setup: () => ({

@@ -29,10 +29,12 @@ Thinking (timer ativo) · Complete (`duration` > 0) · Expanded/Collapsed trace.
 ## Motion
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Expand trace | height/opacity | 200ms | ease-out |
-| Step reveal | opacity/transform | stagger 60ms | ease-out |
-
-Respeitar `prefers-reduced-motion`.
+| Abrir trace | altura, padding | `250ms` | `ease-in-out` |
+| Abrir trace | opacidade | `200ms` | `ease-out` |
+| Fechar trace | altura / opacidade | `250ms` / `150ms` | `ease-in-out` / `ease-in` |
+| Abrir/fechar | rotação do chevron | `250ms` | `ease-in-out` |
+| Passo aparece | opacidade, translateY | `200ms` (atraso de `40ms` por passo, até `200ms`) | `ease-out` |
+| Thinking | rotação do spinner | `700ms` | `linear` |
 ## Accessibility
 Header como `<button>` com `aria-expanded`. Trace oculto quando colapsado.
 ## Anatomy

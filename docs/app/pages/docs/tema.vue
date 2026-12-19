@@ -30,6 +30,11 @@ const { theme, resolvedTheme, setTheme, toggleTheme } = useTheme({
 const scoped = `<!-- data-theme vale para a subárvore: dá para ter uma seção escura numa página clara -->
 <section data-theme="dark">
   <VCard>Sempre escuro</VCard>
+</section>
+
+<!-- as classes v-theme-dark e v-theme-light fazem o mesmo -->
+<section class="v-theme-dark">
+  <VCard>Sempre escuro</VCard>
 </section>`
 
 const noFlash = `// nuxt.config.ts — aplica o tema salvo antes da primeira pintura
@@ -49,6 +54,10 @@ const own = `/* seus estilos também podem reagir ao tema usando os tokens */
   background: var(--v-color-surface);
   color: var(--v-color-text);
   border: 1px solid var(--v-color-border);
+}
+.meu-selo {
+  background: var(--v-color-primary);
+  color: var(--v-color-on-primary); /* branco no claro, escuro no tema escuro */
 }
 [data-theme='dark'] .minha-caixa {
   box-shadow: none;
@@ -71,6 +80,12 @@ const own = `/* seus estilos também podem reagir ao tema usando os tokens */
       <code>prefers-color-scheme</code>.
     </p>
     <CodeBlock :code="attr" lang="html" title="index.html" />
+    <p>
+      No escuro, superfícies, texto e bordas trocam de valor, e a escala da primária inverte: a cor de destaque é
+      tinta escura no claro e fica clara no escuro. Por isso o texto sobre a primária vem de
+      <code>--v-color-on-primary</code>, que acompanha o tema. Nos seus estilos, use esse token em vez de branco
+      fixo.
+    </p>
 
     <h2 id="runtime">Troca em runtime com useTheme()</h2>
     <p>

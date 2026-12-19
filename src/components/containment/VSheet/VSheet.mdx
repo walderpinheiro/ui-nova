@@ -4,18 +4,37 @@ import * as VSheetStories from './VSheet.stories';
 <Meta of={VSheetStories} />
 # Sheet
 **Categoria:** containment  
-Superfície edge-attached que desliza da borda para tarefas focadas (settings, details, creation flows), sem tirar o usuário do contexto. Light Mode como referência principal.
+Superfície presa a uma borda da tela que desliza para dentro para tarefas focadas (configurações, detalhes, fluxos de criação), sem tirar o usuário do contexto.
 
 ## Component
 <Canvas of={VSheetStories.Default} />
 ## Uso
 ```vue
 <script setup lang="ts">
-import { VSheet } from 'vueui-nova-kit'
+import { ref } from 'vue'
+import { VButton, VSheet } from 'vueui-nova-kit'
+
+const aberto = ref(false)
 </script>
 
 <template>
-  <VSheet open side="right" size="md" />
+  <VButton variant="secondary" @click="aberto = true">Abrir filtros</VButton>
+
+  <VSheet
+    v-model="aberto"
+    side="right"
+    size="sm"
+    title="Filtros"
+    description="Refine a lista de pedidos."
+    close-label="Fechar"
+  >
+    <p>Período: últimos 30 dias</p>
+    <p>Situação: aguardando envio</p>
+    <template #footer>
+      <VButton variant="ghost" @click="aberto = false">Cancelar</VButton>
+      <VButton variant="primary" @click="aberto = false">Aplicar filtros</VButton>
+    </template>
+  </VSheet>
 </template>
 ```
 Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variação tem uma story com o código ("Show code").
@@ -29,12 +48,11 @@ Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variaç�
 ## Motion
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Slide in (open) | `transform`/`opacity` | `--v-motion-normal` (≈200ms) | `--v-ease-out` |
-| Slide out (close) | `transform`/`opacity` | `--v-motion-card-hover` (150ms) | `--v-ease-in` |
-| Backdrop fade | `opacity` | `--v-motion-normal` | `--v-ease-out` |
-| Close button focus | `outline` | `--v-motion-fast` | `--v-ease-standard` |
+| Abrir | transform (desliza da borda) | 250ms | ease-out |
+| Fechar | transform | 200ms | ease-in |
+| Backdrop entra | opacity | 220ms | ease-out |
+| Backdrop sai | opacity | 150ms | ease-in |
 
-Respeitar `prefers-reduced-motion` (slide/transições neutralizados).
 ## Accessibility
 Segue o padrão dialog WAI-ARIA: `role="dialog"` + `aria-modal="true"`, título como heading (`h2`) ligado via `aria-labelledby` (+ `aria-describedby` via `description`; `ariaLabel`/`ariaDescribedby` como override), focus-trap dialog padrão (Tab/Shift+Tab circulam presos, foco inicial no primeiro focável), Escape + backdrop dispensável fecham (`dismissible`), retorno de foco ao fechar, backdrop acessível com fechamento por clique.
 ## Anatomy

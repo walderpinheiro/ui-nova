@@ -72,8 +72,9 @@ Fileira States (6 miniaturas, 2 linhas no doc principal):
 - **Closed** — "Not visible" (só o gatilho tracejado com badge "⌘ K").
 - **Hover result** — mouse sobre a linha (fundo tintado; cursor visível).
 - **Focus input** — "Input is active" (anel/borda azul no campo).
-- **Selected result** — "Keyboard selection" (linha preenchida azul + texto
-  branco + ícone em badge circular).
+- **Selected result** — "Keyboard selection" (no pôster, linha preenchida azul +
+  texto branco + ícone em badge circular; no código, fundo neutro
+  `--v-color-neutral-100` com texto e ícone na cor padrão).
 - **Loading** — "Searching…" (linhas skeleton + spinner circular).
 - **Empty** — "No results found" ("No results" + ícone lupa/doc).
 - Sem `disabled`/`pressed` próprios; ação destrutiva não aparece nos pôsteres.
@@ -103,11 +104,13 @@ Painel Motion (3 diagramas):
 
 Mapeamento (DESIGN.md §10/§20):
 
-- 150ms → `var(--v-motion-normal) (160ms)` (sem token de 150ms; documentar).
-- Highlight 100ms → `var(--v-motion-fast) (100ms)`.
-- Easing `ease-out` → `var(--v-ease-out)` (entrada);
-  padrão `var(--v-ease-standard) cubic-bezier(.2,.8,.2,1)`.
-- Escala dentro de 0.98–1.02; fade 0–100%.
+- Abrir → `var(--v-motion-enter) (220ms)` em `var(--v-ease-out)`; fechar →
+  `var(--v-motion-exit) (150ms)` em `var(--v-ease-in)` (saída mais curta que a
+  entrada). O fundo escurecido acompanha os mesmos tempos e não tem blur.
+- Highlight 100ms → `var(--v-motion-fast) (100ms)` em `var(--v-ease-out)`.
+- Easing `ease-out` → `var(--v-ease-out)` `cubic-bezier(.23,1,.32,1)` (entrada);
+  saída em `var(--v-ease-in)`.
+- Entra de escala 0.98 e 4px acima; fade 0–100%.
 - Só `transform`/`opacity` no painel e no highlight.
 - `prefers-reduced-motion`: abre/fecha instantâneo, sem scale/fade.
 

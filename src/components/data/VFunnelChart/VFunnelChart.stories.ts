@@ -24,7 +24,7 @@ const meta = {
     docs: {
       description: {
         component: [
-          'Funil de pipeline em colunas: valor por etapa, cápsula proporcional à maior etapa e taxa de conversão entre etapas.',
+          'Funil de pipeline em colunas: valor por etapa, cápsula proporcional à maior etapa e taxa de conversão entre etapas. `showDropoff` mostra, sob cada etapa, a perda contra a etapa anterior e a fatia que resta do início; `shareLabel` troca o texto dessa fatia (padrão `of entry`).',
           '',
           '```vue',
           '<VFunnelChart :stages="stages" />',

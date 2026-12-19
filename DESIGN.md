@@ -159,7 +159,7 @@ Animações suaves e naturais:
 | Slide | 4–24px |
 | Spring | suave |
 
-Implementado hoje: `--v-motion-fast: 100ms`, `--v-motion-normal: 160ms`, `--v-ease-standard: cubic-bezier(.2,.8,.2,1)`, com `prefers-reduced-motion` zerando durações. Motion apenas em `transform`, `opacity` e propriedades baratas.
+Implementado hoje, por intenção: `--v-motion-press: 100ms`, `--v-motion-hover: 150ms`, `--v-motion-normal: 200ms` (troca de estado), `--v-motion-enter: 220ms`, `--v-motion-exit: 150ms`, `--v-motion-layout: 250ms` e `--v-motion-emphasis: 300ms`, com `prefers-reduced-motion` zerando durações. Entrar usa `--v-ease-out`, mover o que já está na tela usa `--v-ease-in-out`, sair usa `--v-ease-in` e é mais rápido que a entrada; não há quique visível. Os mesmos valores existem em JS (`V_MOTION_DURATION`, `V_MOTION_EASING` em `src/motion/tokens.ts`).
 
 ## 11. Easings (10)
 
@@ -272,12 +272,12 @@ import { VButton } from '@/components/actions/VButton'
 // VButton.scss — BEM leve + nesting + tokens (fonte: src/tokens/_tokens.scss via var(--v-*))
 .v-button {
   background: var(--v-color-primary);
-  color: var(--v-color-surface);
+  color: var(--v-color-on-primary);
   border-radius: var(--v-radius-md);
   padding: var(--v-space-3) var(--v-space-4);
   transition:
-    background var(--v-motion-normal) var(--v-ease-standard),
-    transform var(--v-motion-fast) var(--v-ease-standard);
+    background var(--v-motion-hover) var(--v-ease-out),
+    transform var(--v-motion-press) var(--v-ease-out);
 
   &:hover { background: var(--v-color-primary-hover); }
   &:active { transform: scale(0.98); }
@@ -314,7 +314,7 @@ Expansão total: 145 tokens. Paleta base Tailwind v3 documentada no topo de `_to
 | Raios 0–24 | `--v-radius-0/4/8/12/16/24` + alias sm/md/lg/full | OK |
 | Sombras sm–xl | `--v-shadow-sm/md/lg/xl` | OK |
 | Bordas default/focus/disabled | `--v-border-width(-focus)`, `--v-color-border(-disabled)` | OK |
-| Motion 100/160/300 + spin | `--v-motion-fast/normal/slow/spin-duration` | OK |
+| Motion 100–300 + spin | `--v-motion-press/hover/normal/enter/exit/layout/emphasis` (+ `fast/slow/spin-duration`) | OK |
 | Easings out/in/in-out/spring | `--v-ease-out/in/in-out/spring` (+ standard) | OK |
 | Estados hover/pressed/disabled/loading | `--v-state-hover-mix/pressed-mix/disabled-opacity/loading-opacity` | OK |
 | Breakpoints xs–2xl + grid | `--v-breakpoint-*`, `--v-grid-columns/gutter/margins/max-width` | OK |

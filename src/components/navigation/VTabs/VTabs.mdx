@@ -11,11 +11,25 @@ Ajudar o utilizador a navegar entre conteúdos relacionados dentro do mesmo cont
 ## Uso
 ```vue
 <script setup lang="ts">
+import { ref } from 'vue'
 import { VTabs } from 'vueui-nova-kit'
+
+const aba = ref('resumo')
+const abas = [
+  { value: 'resumo', label: 'Resumo', icon: 'home' },
+  { value: 'pedidos', label: 'Pedidos' },
+  { value: 'clientes', label: 'Clientes' },
+  { value: 'ajustes', label: 'Ajustes', icon: 'settings' },
+]
 </script>
 
 <template>
-  <VTabs size="md" variant="underline" />
+  <VTabs v-model="aba" :items="abas" aria-label="Seções da loja">
+    <p v-if="aba === 'resumo'">Vendas de hoje: R$ 3.480,00 em 27 pedidos.</p>
+    <p v-else-if="aba === 'pedidos'">5 pedidos aguardando envio.</p>
+    <p v-else-if="aba === 'clientes'">12 clientes novos nesta semana.</p>
+    <p v-else>Horário de atendimento: das 9h às 18h.</p>
+  </VTabs>
 </template>
 ```
 Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variação tem uma story com o código ("Show code").
@@ -29,16 +43,20 @@ Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variaç�
 ## Props
 <Controls />
 ## States
-Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.
+Aba: Default · Hover · Focus-visible · Pressed · Active (selecionada) · Disabled. Barra: Overflow (as abas que não cabem vão para o menu "…").
 ## Motion
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Hover | background/transform | 100ms | standard |
-| Focus | outline/box-shadow | 100ms | standard |
-| Enter/Exit | opacity/transform | 160ms | standard |
+| Hover da aba | background-color, color | 150ms | ease-out |
+| Press da aba | transform (0.98) | 100ms | ease-out |
+| Troca de aba (indicador) | transform (e width na variante `pill`) | 250ms | ease-in-out |
+| Painel entra | opacity, transform | 200ms | ease-out |
+| Painel sai | opacity, transform | 150ms | ease-in |
 
-Respeitar `prefers-reduced-motion`.
+Na montagem o indicador não anima. O painel novo entra vindo do lado da aba escolhida.
 ## Accessibility
-Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.
+- A lista tem `role="tablist"` e `aria-label` (prop `ariaLabel`); cada aba é um `<button role="tab">` com `aria-selected`, `aria-disabled` e, quando há painel, `aria-controls`. O painel tem `role="tabpanel"`, `aria-labelledby` e `tabindex="0"`.
+- Só a aba selecionada entra na tabulação (`tabindex="0"`); setas para a esquerda e para a direita, Home e End movem o foco e já selecionam a aba, pulando as desabilitadas.
+- As abas que não cabem ficam num menu com `aria-label="More tabs"`.
 ## Anatomy
-Root → optional leading visual → content/slot → optional actions/feedback.
+Root → bar → list (`tablist`) → indicator → tab (ícone opcional → label) → divider (opcional) → overflow (menu "…") → actions (slot `actions`) → panel (`tabpanel`, slot padrão).

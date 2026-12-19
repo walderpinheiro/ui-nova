@@ -1,5 +1,6 @@
 import { defineComponent, h, reactive, ref, resolveComponent, type Component } from 'vue'
 import { playgroundSlots, wrapPlaygroundPreview } from '~/utils/playgroundSlots'
+import { cloneData } from '~/utils/dates'
 
 export interface StoryRender {
   template: string
@@ -9,7 +10,8 @@ export interface StoryRender {
   aliases: Record<string, string>
 }
 
-const clone = <T>(v: T): T => (v === undefined ? v : JSON.parse(JSON.stringify(v)))
+// cópia que devolve `Date` onde o gerador gravou `{ $date }` (ver utils/dates.ts)
+const clone = <T>(v: T): T => cloneData(v)
 
 /**
  * Reconstrói um componente a partir do render() de uma story do Storybook

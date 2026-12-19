@@ -29,11 +29,11 @@ Default · Hover · Focus-visible · Filled · Invalid · Success · Disabled ·
 ## Motion
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Focus ring | border-color/box-shadow/transform | 100ms | ease-out |
+| Hover/Focus | border-color/box-shadow/background | 150ms | ease-out |
 | Placeholder → value | placeholder opacity | 100ms | ease-out |
-| Clear reveal | opacity/scale | 100ms | ease-out |
+| Status icon (error/success) | opacity/scale(.98→1) | 200ms | ease-out |
+| Error/Success message | opacity/translateY | 200ms | ease-out |
 
-Respeitar `prefers-reduced-motion`.
 ## Accessibility
 Label associado via `for`/`id`, `aria-describedby` para helper/erro/sucesso, `aria-invalid` no erro, clear focável com `aria-label`, ícones decorativos com `aria-hidden`, suporte a `autocomplete`/`name`/`type`.
 ## Anatomy

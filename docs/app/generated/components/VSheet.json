@@ -9,10 +9,10 @@
  "typesFile": "src/components/containment/VSheet/VSheet.types.ts",
  "storyFile": "src/components/containment/VSheet/VSheet.stories.ts",
  "title": "Sheet",
- "description": "Superfície edge-attached que desliza da borda para tarefas focadas (settings, details, creation flows), sem tirar o usuário do contexto. Light Mode como referência principal.",
+ "description": "Superfície presa a uma borda da tela que desliza para dentro para tarefas focadas (configurações, detalhes, fluxos de criação), sem tirar o usuário do contexto.",
  "tagline": "",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { VButton, VSheet } from 'vueui-nova-kit'\n\nconst aberto = ref(false)\n</script>\n\n<template>\n  <VButton variant=\"secondary\" @click=\"aberto = true\">Abrir filtros</VButton>\n\n  <VSheet\n    v-model=\"aberto\"\n    side=\"right\"\n    size=\"sm\"\n    title=\"Filtros\"\n    description=\"Refine a lista de pedidos.\"\n    close-label=\"Fechar\"\n  >\n    <p>Período: últimos 30 dias</p>\n    <p>Situação: aguardando envio</p>\n    <template #footer>\n      <VButton variant=\"ghost\" @click=\"aberto = false\">Cancelar</VButton>\n      <VButton variant=\"primary\" @click=\"aberto = false\">Aplicar filtros</VButton>\n    </template>\n  </VSheet>\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -27,7 +27,7 @@
     "kind": "boolean"
    },
    "declaredIn": "src/components/containment/VSheet/VSheet.types.ts",
-   "default": "undefined"
+   "default": null
   },
   {
    "name": "modelValue",
@@ -40,7 +40,7 @@
     "kind": "boolean"
    },
    "declaredIn": "src/components/containment/VSheet/VSheet.types.ts",
-   "default": "undefined"
+   "default": null
   },
   {
    "name": "side",
@@ -107,7 +107,7 @@
     "kind": "text"
    },
    "declaredIn": "src/components/containment/VSheet/VSheet.types.ts",
-   "default": "undefined"
+   "default": null
   },
   {
    "name": "description",
@@ -120,7 +120,7 @@
     "kind": "text"
    },
    "declaredIn": "src/components/containment/VSheet/VSheet.types.ts",
-   "default": "undefined"
+   "default": null
   },
   {
    "name": "showClose",
@@ -203,7 +203,7 @@
     "kind": "text"
    },
    "declaredIn": "src/components/containment/VSheet/VSheet.types.ts",
-   "default": "undefined"
+   "default": null
   },
   {
    "name": "ariaDescribedby",
@@ -216,7 +216,7 @@
     "kind": "text"
    },
    "declaredIn": "src/components/containment/VSheet/VSheet.types.ts",
-   "default": "undefined"
+   "default": null
   },
   {
    "name": "rootClass",
@@ -229,7 +229,7 @@
     "kind": "text"
    },
    "declaredIn": "src/components/containment/VSheet/VSheet.types.ts",
-   "default": "undefined"
+   "default": null
   },
   {
    "name": "surfaceClass",
@@ -242,7 +242,7 @@
     "kind": "text"
    },
    "declaredIn": "src/components/containment/VSheet/VSheet.types.ts",
-   "default": "undefined"
+   "default": null
   },
   {
    "name": "testIds",
@@ -255,7 +255,7 @@
     "kind": "json"
    },
    "declaredIn": "src/components/containment/VSheet/VSheet.types.ts",
-   "default": "undefined"
+   "default": null
   },
   {
    "name": "rootDataAttrs",
@@ -268,7 +268,7 @@
     "kind": "json"
    },
    "declaredIn": "src/components/containment/VSheet/VSheet.types.ts",
-   "default": "undefined"
+   "default": null
   }
  ],
  "events": [
@@ -614,8 +614,8 @@
  "docs": {
   "accessibility": "Segue o padrão dialog WAI-ARIA: `role=\"dialog\"` + `aria-modal=\"true\"`, título como heading (`h2`) ligado via `aria-labelledby` (+ `aria-describedby` via `description`; `ariaLabel`/`ariaDescribedby` como override), focus-trap dialog padrão (Tab/Shift+Tab circulam presos, foco inicial no primeiro focável), Escape + backdrop dispensável fecham (`dismissible`), retorno de foco ao fechar, backdrop acessível com fechamento por clique.",
   "states": "`data-state` expõe o ciclo **closed → opening → open → closing** durante transições Vue (`v-sheet-surface`). Interativos internos seguem hover/focus/pressed do sistema. Estados adicionais: **disabled**, **loading**.",
-  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Slide in (open) | `transform`/`opacity` | `--v-motion-normal` (≈200ms) | `--v-ease-out` |\n| Slide out (close) | `transform`/`opacity` | `--v-motion-card-hover` (150ms) | `--v-ease-in` |\n| Backdrop fade | `opacity` | `--v-motion-normal` | `--v-ease-out` |\n| Close button focus | `outline` | `--v-motion-fast` | `--v-ease-standard` |\n\nRespeitar `prefers-reduced-motion` (slide/transições neutralizados).",
-  "anatomy": ""
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Abrir | transform (desliza da borda) | 250ms | ease-out |\n| Fechar | transform | 200ms | ease-in |\n| Backdrop entra | opacity | 220ms | ease-out |\n| Backdrop sai | opacity | 150ms | ease-in |",
+  "anatomy": "Container (backdrop + panel) → Header (title, actions, close) → Content area → Footer."
  },
  "libCategory": "containment",
  "navParent": null

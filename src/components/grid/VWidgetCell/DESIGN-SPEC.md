@@ -60,9 +60,9 @@ Anatomia oficial exibida no diagrama "Anatomy — The building blocks of a VWidg
 
 | Interação | Comportamento |
 |---|---|
-| Hover | Hover lift: elevação subtil + sombra `--widget-hover-shadow`; cursor adequado |
-| Click / selecção | Aplica estado Selected (anel `--widget-selected-ring`); `aria-selected` quando seleccionável |
-| Content refresh | Shimmer/skeleton enquanto carrega novos dados; depois estado Loading → conteúdo |
+| Hover | No código só a célula seleccionável reage: borda mais escura + sombra pequena, sem deslocar (a célula comum não muda no hover); cursor adequado |
+| Click / selecção | Aplica estado Selected (borda + anel de 1px em `--v-color-primary`, sem halo); botão ✓ com `aria-pressed` quando seleccionável |
+| Content refresh | Spinner sobre um véu chapado, com o conteúdo esmaecido, enquanto carrega novos dados (sem shimmer); depois estado Loading → conteúdo |
 | Drag / reorder | Reorder feedback: lift + sombra durante o arrasto (via Drag handle opcional) |
 | Accções do header | Botão `…` abre menu (menu, more); `×` fecha/dispensa a célula (ex.: Build faster together) |
 | Footer links | "View details →" navega para detalhe; "Share"/"Invite team →" disparam CTA |
@@ -73,11 +73,11 @@ Anatomia oficial exibida no diagrama "Anatomy — The building blocks of a VWidg
 
 | Movimento | Duração / easing (literal da imagem) | Token `--v-*` correspondente |
 |---|---|---|
-| Hover lift | **(sem valor; "Subtle elevation and shadow.")** | `--v-motion-fast: 100ms` + `--v-ease-out` (`transform`/`box-shadow`) |
-| Content refresh | **(sem valor; "Shimmer while loading new data.")** | `--v-motion-normal: 200ms` + `--v-ease-out` (shimmer `linear` em loop; respeitar reduced-motion) |
+| Hover lift | **(sem valor; "Subtle elevation and shadow.")** | `--v-motion-hover: 150ms` + `--v-ease-out` (`border-color`/`box-shadow`, sem `transform`; só na célula seleccionável); press em `--v-motion-press: 100ms` |
+| Content refresh | **(sem valor; "Shimmer while loading new data.")** | No código não há shimmer: `VSpinner` sobre um véu chapado e conteúdo na opacidade de loading, sem animação própria da célula |
 | Reorder feedback | **(sem valor; "Lift and shadow during drag.")** | `--v-motion-fast: 100ms` + `--v-ease-out` (`transform`/`box-shadow`) |
 
-Regras gerais: animar apenas `transform`/`opacity` (shimmer com `opacity`/`background-position` barato); `prefers-reduced-motion: reduce` desliga lift, shimmer e drag-lift.
+Regras gerais: animar apenas `box-shadow`/`border-color`/`opacity`; `prefers-reduced-motion: reduce` desliga as transições da célula.
 
 Exemplo SCSS (tokens `--v-*`, convenção do repo):
 
@@ -87,16 +87,16 @@ Exemplo SCSS (tokens `--v-*`, convenção do repo):
   border: 1px solid #e5e7eb;
   border-radius: 16px;
   padding: 20px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  box-shadow: none; // em repouso só a borda
   transition:
-    transform var(--v-motion-fast) var(--v-ease-out),
-    box-shadow var(--v-motion-fast) var(--v-ease-out);
+    box-shadow var(--v-motion-hover) var(--v-ease-out),
+    border-color var(--v-motion-hover) var(--v-ease-out);
 
   &__header { min-height: 56px; }
   &__footer { min-height: 48px; }
 
-  &:hover { box-shadow: 0 8px 24px rgba(99, 102, 241, 0.12); transform: translateY(-2px); }
-  &[data-selected="true"] { box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.3); }
+  &--selectable:hover { border-color: var(--v-color-neutral-300); box-shadow: var(--v-shadow-sm); } // sem translate
+  &--selected { border-color: var(--v-color-primary); box-shadow: 0 0 0 1px var(--v-color-primary); }
 
   @media (prefers-reduced-motion: reduce) { transition: none; }
 }
@@ -141,7 +141,7 @@ Exemplo SCSS (tokens `--v-*`, convenção do repo):
 | `--widget-hover-shadow` | `0 8px 24px rgba(99, 102, 241, 0.12)` |
 | `--widget-selected-ring` | `0 0 0 2px rgba(99, 102, 241, 0.3)` |
 
-No repo equivalem a `--v-radius-lg`, `--v-space-5`, `--v-shadow-*`, `--v-color-focus`, `--v-motion-fast` + `--v-ease-out`.
+No repo equivalem a `--v-radius-lg`, `--v-space-4`, `--v-color-primary` (borda e anel da selecção), `--v-color-focus` e `--v-motion-hover` + `--v-ease-out`. A célula não tem sombra em repouso (`--v-shadow-sm` só no hover da célula seleccionável).
 
 ## Uso Vue (transcrição literal do card "Vue usage — Use in your Vue components.")
 

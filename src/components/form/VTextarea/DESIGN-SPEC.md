@@ -38,7 +38,7 @@ Seção "States — Visual states for clear interaction feedback" (8 caixas):
 
 - **Empty** — placeholder "Your message...".
 - **Hover** — borda levemente escurecida.
-- **Focus** — borda/anel de foco azul.
+- **Focus** — borda `--v-color-primary` + halo de 3px da mesma cor a 24% (no poster, azul).
 - **Typing** — valor parcial com caret ("Hello|").
 - **Filled** — "This is a filled textarea."
 - **Invalid** — borda vermelha + "This field is required." (erro com anúncio apropriado).
@@ -60,8 +60,8 @@ Seção "States — Visual states for clear interaction feedback" (8 caixas):
 
 Seção "Motion — Smooth and subtle by default": "Grows smoothly as content increases." (ilustração campo vazio → campo expandido com linhas de skeleton). A imagem não imprime duração/easing literais para o textarea; aplicar o padrão do sistema (DESIGN.md §10/§20):
 
-- Auto-resize / expansão: altura em transição suave → `--v-motion-normal: 160ms` (ou `--v-motion-slow: 300ms` para blocos maiores) + `--v-ease-standard: cubic-bezier(.2,.8,.2,1)` / `--v-ease-out` para entrada; animar `height`/`transform` com contenção (evitar layout shift brusco).
-- Hover/focus do contorno: `--v-motion-fast: 100ms` + `--v-ease-out` em `border-color`/`box-shadow`/`opacity` (mesmo padrão dos demais inputs).
+- Auto-resize / expansão: altura em transição suave → no código, `--v-motion-normal: 200ms` + `--v-ease-in-out` (`cubic-bezier(0.65, 0, 0.35, 1)`) em `height`, só com `autoResize`.
+- Hover/focus do contorno: `--v-motion-hover: 150ms` + `--v-ease-out` em `border-color`/`box-shadow`/`background-color` (mesmo padrão dos demais inputs).
 - `prefers-reduced-motion`: expansão instantânea (zera durações).
 
 ## 7) Acessibilidade observada

@@ -9,10 +9,10 @@
  "typesFile": "src/components/navigation/VStepper/VStepper.types.ts",
  "storyFile": "src/components/navigation/VStepper/VStepper.stories.ts",
  "title": "Stepper",
- "description": "Componente VueUI Nova para **stepper**, seguindo tokens semânticos e Light Mode como referência principal.",
+ "description": "Indicador de progresso em etapas numeradas (concluída, atual e pendente) ligadas por uma linha; use em fluxos de várias telas, como cadastro e checkout, ou para acompanhar um processo em execução.",
  "tagline": "",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { VStepper } from 'vueui-nova-kit'\n\nconst etapa = ref<string | number>('entrega')\nconst etapas = [\n  { value: 'carrinho', label: 'Carrinho', description: '3 itens' },\n  { value: 'entrega', label: 'Entrega', description: 'Frete grátis' },\n  { value: 'pagamento', label: 'Pagamento', description: 'Cartão ou Pix' },\n]\n</script>\n\n<template>\n  <VStepper v-model=\"etapa\" :steps=\"etapas\" aria-label=\"Etapas da compra\" />\n  <p>Etapa atual: {{ etapa }}</p>\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -69,6 +69,33 @@
    "declaredIn": "src/components/navigation/VStepper/VStepper.types.ts",
    "default": "false",
    "defaultValue": false
+  },
+  {
+   "name": "running",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "A etapa atual está em execução: o marcador mostra o indicador girando no lugar do número.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/navigation/VStepper/VStepper.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "progress",
+   "type": "number",
+   "expandedType": "number",
+   "required": false,
+   "description": "Avanço da etapa atual, de 0 a 1: o conector até a próxima etapa enche nessa proporção.",
+   "deprecated": false,
+   "control": {
+    "kind": "number"
+   },
+   "declaredIn": "src/components/navigation/VStepper/VStepper.types.ts",
+   "default": null
   },
   {
    "name": "size",
@@ -138,6 +165,7 @@
  "defaults": {
   "disabled": false,
   "loading": false,
+  "running": false,
   "size": "md",
   "variant": "default"
  },
@@ -328,6 +356,87 @@
    }
   },
   {
+   "key": "Pipeline",
+   "name": "Pipeline em execução",
+   "description": "Etapas com estado: concluída (verde com check), em execução (`running`, indicador girando e conector que enche com `progress`) e pendente. `meta` mostra a duração em fonte mono.",
+   "args": {
+    "modelValue": "profile",
+    "steps": [
+     {
+      "value": "account",
+      "label": "Account"
+     },
+     {
+      "value": "profile",
+      "label": "Profile"
+     },
+     {
+      "value": "review",
+      "label": "Review"
+     },
+     {
+      "value": "confirm",
+      "label": "Confirm"
+     }
+    ],
+    "size": "md",
+    "variant": "default"
+   },
+   "render": {
+    "template": "<div style=\"display:flex;flex-direction:column;gap:20px;\">\n  <div style=\"display:flex;align-items:center;justify-content:space-between;gap:12px;\">\n    <strong style=\"font-size:14px;\">Release 2.4.0</strong>\n    <VBadge :variant=\"done ? 'success' : 'neutral'\" size=\"sm\">{{ status }}</VBadge>\n  </div>\n  <VStepper\n    :steps=\"steps\"\n    :model-value=\"done ? 4 : index\"\n    :running=\"running\"\n    :progress=\"running ? elapsed : undefined\"\n    aria-label=\"Etapas do release\"\n  />\n  <div>\n    <VButton v-if=\"!running\" variant=\"primary\" size=\"sm\" @click=\"start\">{{ done ? 'Rodar de novo' : 'Rodar pipeline' }}</VButton>\n    <VButton v-else variant=\"outline\" size=\"sm\" @click=\"stop\">Cancelar</VButton>\n  </div>\n</div>",
+    "state": {
+     "steps": [
+      {
+       "value": 0,
+       "label": "Build",
+       "meta": "–"
+      },
+      {
+       "value": 1,
+       "label": "Testes",
+       "meta": "–"
+      },
+      {
+       "value": 2,
+       "label": "Análise",
+       "meta": "–"
+      },
+      {
+       "value": 3,
+       "label": "Deploy",
+       "meta": "–"
+      },
+      {
+       "value": 4,
+       "label": "Verificação",
+       "meta": "–"
+      }
+     ],
+     "index": 0,
+     "elapsed": 0,
+     "running": false,
+     "done": false,
+     "status": "Pronto"
+    },
+    "kinds": {
+     "steps": "ref",
+     "index": "ref",
+     "elapsed": "ref",
+     "running": "ref",
+     "done": "ref",
+     "start": "plain",
+     "stop": "plain",
+     "status": "ref"
+    },
+    "fns": {
+     "start": "() => {\n        stop();\n        index.value = 0;\n        elapsed.value = 0;\n        done.value = false;\n        running.value = true;\n        timer = setInterval(() => {\n          elapsed.value = Math.min(1, elapsed.value + 0.125);\n          if (elapsed.value < 1) return;\n          if (index.value === names.length - 1) {\n            done.value = true;\n            stop();\n            return;\n          }\n          index.value += 1;\n          elapsed.value = 0;\n        }, 300);\n      }",
+     "stop": "() => {\n        if (timer) clearInterval(timer);\n        timer = null;\n        running.value = false;\n      }"
+    },
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
    "key": "Disabled",
    "name": "Disabled",
    "description": "Variação **Desabilitado**. Props: `disabled=true`.",
@@ -484,10 +593,10 @@
   "variant": "default"
  },
  "docs": {
-  "accessibility": "Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.",
-  "states": "Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.",
-  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | background/transform | 100ms | standard |\n| Focus | outline/box-shadow | 100ms | standard |\n| Enter/Exit | opacity/transform | 160ms | standard |\n\nRespeitar `prefers-reduced-motion`.",
-  "anatomy": ""
+  "accessibility": "- A raiz é um `<nav>` com `aria-label` (padrão \"Progress\") e, conforme o estado, `aria-disabled` e `aria-busy`; as etapas ficam numa lista ordenada (`<ol>`) e a etapa atual recebe `aria-current=\"step\"`.\n- Cada marcador é um botão com `aria-label` no formato \"rótulo, step N of T\"; só o marcador da etapa atual entra na tabulação (`tabindex=\"0\"`).\n- Setas para a direita ou para baixo e para a esquerda ou para cima levam o foco à próxima ou à anterior etapa habilitada; Enter e Espaço selecionam a etapa (emitem `update:modelValue` e `step-click`).\n- Os conectores são decorativos (`aria-hidden`).",
+  "states": "Etapa: Upcoming · Current · Completed · Disabled · Running (`running`, spinner no marcador da etapa atual) · Hover e Focus-visible no marcador. Componente: Disabled · Loading.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Etapa concluída | transform (scaleX da linha) | 250ms | ease-in-out |\n| Avanço com `progress` | transform (scaleX da linha) | 300ms | linear |\n| Troca de etapa | color do rótulo | 150ms | ease-out |\n| Hover do marcador | background, border, color | 150ms | ease-out |\n\nA linha cresce a partir da etapa concluída e recolhe pelo mesmo caminho ao voltar.",
+  "anatomy": "Root (`nav`) → loader (spinner, só com `loading`) → list (`ol`) → step (`li`) → marker (número, check ou spinner) → label → description → meta → connector (linha até a próxima etapa)."
  },
  "libCategory": "navigation",
  "navParent": null

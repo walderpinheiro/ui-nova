@@ -170,3 +170,23 @@ describe('VPopover', () => {
     w.unmount()
   })
 })
+
+describe('VPopover v-model inicial', () => {
+  it('abre de saída quando o v-model já começa true', async () => {
+    const w = mountPopover({ props: { modelValue: true, title: 'Aberto' } })
+    await flushPromises()
+    expect(document.querySelector('[data-test-id="v-popover-container"]')).toBeTruthy()
+    expect(w.get('[data-test-id="v-popover-trigger"]').attributes('aria-expanded')).toBe('true')
+    w.unmount()
+  })
+
+  it('segue o v-model quando `open` não é passado', async () => {
+    const w = mountPopover({ props: { modelValue: false } })
+    await flushPromises()
+    expect(document.querySelector('[data-test-id="v-popover-container"]')).toBeNull()
+    await w.setProps({ modelValue: true })
+    await flushPromises()
+    expect(document.querySelector('[data-test-id="v-popover-container"]')).toBeTruthy()
+    w.unmount()
+  })
+})

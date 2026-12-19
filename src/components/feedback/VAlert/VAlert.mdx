@@ -47,12 +47,14 @@ Use an alert for information that should be announced immediately. Keep the mess
 
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Close / enter | `opacity`, `transform` | `--v-motion-normal` | `--v-ease-in` |
-| Close button hover | `background` | `--v-motion-normal` | `--v-ease-out` |
-| Close button press | `transform` | `--v-motion-press` | `--v-ease-out` |
-| Loading | `transform` | `--v-motion-spin-duration` | `linear` |
+| Entrar | opacidade, translateY | `220ms` | `ease-out` |
+| Dispensar | opacidade | `150ms` | `ease-in` |
+| Dispensar | altura, padding, margem | `250ms` | `ease-in-out` |
+| Troca de variante | fundo, borda, cor do ícone | `200ms` | `ease-out` |
+| Hover no botão fechar | fundo (do `VButton`) | `150ms` | `ease-out` |
+| Loading | rotação do spinner | `700ms` | `linear` |
 
-`prefers-reduced-motion: reduce` removes transitions, transforms, and the loading animation.
+Com movimento reduzido, as transições e o deslocamento de entrada são removidos; o spinner de loading continua girando, mais devagar (`1600ms` por volta).
 
 ## Accessibility
 

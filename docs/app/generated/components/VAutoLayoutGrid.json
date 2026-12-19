@@ -9,10 +9,10 @@
  "typesFile": "src/components/grid/VAutoLayoutGrid/VAutoLayoutGrid.types.ts",
  "storyFile": "src/components/grid/VAutoLayoutGrid/VAutoLayoutGrid.stories.ts",
  "title": "AutoLayoutGrid",
- "description": "Grelha que decide sozinha quantas colunas cabem: cada coluna tem no mínimo `minItemWidth` px e cresce para ocupar o espaço livre. Ao redimensionar o container, os itens reorganizam-se sem media queries. `behavior` escolhe auto-fit (colunas vazias colapsam), auto-fill (mantém colunas vazias), dense (preenche buracos deixados por itens com `colSpan`/`rowSpan`) ou equal-height (linhas com a mesma altura).",
+ "description": "Grade que decide sozinha quantas colunas cabem: cada coluna tem no mínimo `minItemWidth` px (limitado a 100% do container, para não vazar em tela estreita) e cresce para ocupar o espaço livre. Ao redimensionar o container, os itens reorganizam-se sem media queries.",
  "tagline": "A flexible auto-flow layout grid for arranging responsive cards and content blocks.",
  "usageNotes": "",
- "example": "<template>\n  <VAutoLayoutGrid\n    :min-item-width=\"280\"\n    :gap=\"16\"\n  >\n    <ProjectCard\n      v-for=\"project in projects\"\n      :key=\"project.id\"\n    />\n  </VAutoLayoutGrid>\n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { VAutoLayoutGrid, VAutoLayoutGridItem, VCard } from 'vueui-nova-kit'\n\nconst projetos = [\n  { id: 'site', titulo: 'Site institucional', etapa: 'Em revisão' },\n  { id: 'app', titulo: 'Aplicativo de entregas', etapa: 'Sprint 4' },\n  { id: 'crm', titulo: 'Integração com o CRM', etapa: 'Planejado' },\n  { id: 'loja', titulo: 'Loja virtual', etapa: 'Publicado' },\n]\n</script>\n\n<template>\n  <VAutoLayoutGrid :min-item-width=\"200\" :gap=\"12\" aria-label=\"Projetos\">\n    <VAutoLayoutGridItem v-for=\"projeto in projetos\" :id=\"projeto.id\" :key=\"projeto.id\" :interactive=\"false\">\n      <VCard :title=\"projeto.titulo\" :description=\"projeto.etapa\" variant=\"outlined\" />\n    </VAutoLayoutGridItem>\n  </VAutoLayoutGrid>\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -624,7 +624,7 @@
     "size": "medium"
    },
    "render": {
-    "template": "<div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:24px\">\n  <VAutoLayoutGrid v-for=\"b in ['auto-fit','dense']\" :key=\"b\" :behavior=\"b\" :min-item-width=\"90\" :gap=\"8\" style=\"grid-template-columns:repeat(4,1fr);grid-auto-rows:72px\">\n    <VAutoLayoutGridItem v-for=\"t in tiles\" :key=\"t.id\" :col-span=\"t.c\" :row-span=\"t.r\" :interactive=\"false\" style=\"min-height:0\">\n      <strong>{{ t.t }}</strong>\n    </VAutoLayoutGridItem>\n  </VAutoLayoutGrid>\n</div>",
+    "template": "<div style=\"display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:24px\">\n  <VAutoLayoutGrid v-for=\"b in ['auto-fit','dense']\" :key=\"b\" :behavior=\"b\" :min-item-width=\"90\" :gap=\"8\" style=\"grid-template-columns:repeat(4,1fr);grid-auto-rows:72px\">\n    <VAutoLayoutGridItem v-for=\"t in tiles\" :key=\"t.id\" :col-span=\"t.c\" :row-span=\"t.r\" :interactive=\"false\" style=\"min-height:0\">\n      <strong>{{ t.t }}</strong>\n    </VAutoLayoutGridItem>\n  </VAutoLayoutGrid>\n</div>",
     "state": {
      "tiles": [
       {

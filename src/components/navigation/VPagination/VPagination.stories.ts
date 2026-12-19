@@ -141,10 +141,10 @@ export const Interactive: Story = {
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <VButton variant="secondary" size="sm" @click="disabled = !disabled">
             {{ disabled ? 'Habilitar' : 'Desabilitar' }}
-          </button>
+          </VButton>
           <VButton variant="secondary" size="sm" @click="loading = !loading">
             {{ loading ? 'Parar loading' : 'Simular loading' }}
-          </button>
+          </VButton>
         </div>
       </div>
     `,

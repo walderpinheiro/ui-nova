@@ -27,6 +27,12 @@ Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variaç�
 ## States
 Default · Hover · Focus · Typing · With value · Suggestions open · Loading · Disabled.
 ## Motion
-Hover 120ms · focus ring 120ms · painel fade+slide 160ms · clear fade/scale 100ms.
+| Trigger | Property | Duration | Easing |
+|---|---|---:|---|
+| Hover/Focus | border-color/box-shadow/background | 150ms | ease-out |
+| Panel open | opacity/translateY/scale(.98→1) | 180ms | ease-out |
+| Panel close | opacity/transform | 120ms | ease-in |
+| Clear/Loading enter | opacity/scale(.98→1) | 150ms | ease-out |
+
 ## Accessibility
 Nome acessível, `role="combobox"` + `listbox`, `aria-activedescendant`, clear com `aria-label`, foco visível.

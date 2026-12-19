@@ -1,0 +1,355 @@
+<div ref="landing" class="landing">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <div class="announce">
+    <span>vueui-nova-kit {{ version }} · {{ componentTotal }} componentes e {{ moduleTotal }} composables</span>
+    <DocLink to="/docs/ia" class="announce__link">Seção de IA e A2UI</DocLink>
+  </div>
+
+  <SiteHeader />
+
+  <main id="conteudo">
+    <!-- ================= HERO ================= -->
+    <section class="hero" aria-labelledby="hero-title" data-pointer>
+      <div class="hero__copy site-wrap">
+        <p class="hero__kicker up" style="--d: 0ms">Biblioteca de componentes para Vue 3</p>
+        <h1 id="hero-title" class="hero__title">
+          <span class="visually-hidden">Componentes Vue 3 com motion de fábrica.</span>
+          <span v-for="(line, l) in titleLines" :key="l" class="hero__line" :class="{ 'hero__line--accent': l === 1 }" aria-hidden="true">
+            <template v-for="(word, w) in line" :key="word">
+              <span class="word"><span class="word__in" :style="{ '--i': l * 3 + w }">{{ word }}</span></span>{{ ' ' }}
+            </template>
+          </span>
+        </h1>
+        <p class="hero__sub up" style="--d: 420ms">
+          Seletores, abas, gráficos e outros 100 componentes com teclado, tema claro e escuro e
+          durações em tokens. Para Nuxt e Vite.
+        </p>
+        <div class="hero__ctas up" style="--d: 480ms">
+          <VButton variant="primary" size="lg" shape="pill" @click="go('/docs/instalacao')">Começar</VButton>
+          <VButton variant="outline" size="lg" shape="pill" @click="go('/docs/components/vbutton')">Ver componentes</VButton>
+        </div>
+        <div class="chip up" style="--d: 540ms">
+          <span class="chip__prompt" aria-hidden="true">$</span>
+          <code>{{ installCode }}</code>
+          <button type="button" class="chip__copy" :class="{ 'is-done': copied }" :aria-label="copied ? 'Comando copiado' : 'Copiar comando de instalação'" @click="copyInstall">
+            <svg class="chip__ico chip__ico--copy" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2" /><path d="M5 15V6a2 2 0 0 1 2-2h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+            <svg class="chip__ico chip__ico--ok" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- cards flutuantes com componentes reais, que mudam de estado sozinhos -->
+      <div class="stage site-wrap" :class="{ 'is-paused': paused }" data-ambient="stage">
+        <div class="float f-select" :class="{ 'is-live': live === 'select' }" style="--rot: -2deg; --i: 0; --depth: 8; --fx: -32px">
+          <div class="float__card" data-hover-pause>
+            <p class="float__title">Plano</p>
+            <div ref="selectWrap" class="f-select__wrap" :class="{ 'is-open': selectOpen }">
+              <VSelect v-model="plan" :options="planOptions" label="Escolha o plano" :teleport="false" size="md" />
+            </div>
+          </div>
+        </div>
+
+        <div class="float f-deploy" style="--rot: 1.5deg; --i: 2; --depth: 5; --fx: -32px" data-ambient="deploy">
+          <div class="float__card" data-hover-pause>
+            <div class="f-deploy__head">
+              <p class="float__title">Publicação</p>
+              <span class="f-deploy__status">{{ deployStatus }}</span>
+            </div>
+            <VTimeline :items="deployItems" :running="deployRunning" :progress="deployRunning ? deployProgress : undefined" mono size="sm" aria-label="Etapas da publicação" />
+          </div>
+        </div>
+
+        <div class="float f-tags" :class="{ 'is-live': live === 'tags' }" style="--rot: -1deg; --i: 3; --depth: 10; --fx: 32px">
+          <div class="float__card" data-hover-pause>
+            <div class="f-tags__row">
+              <VBadge variant="primary">Novo</VBadge>
+              <VBadge variant="success">Estável</VBadge>
+              <VBadge variant="count" :count="inbox">Avisos</VBadge>
+            </div>
+            <div class="f-tags__row">
+              <VTag variant="soft">motion</VTag>
+              <VTag variant="outline">a11y</VTag>
+              <VTag>tokens</VTag>
+            </div>
+          </div>
+        </div>
+
+        <div class="float f-tabs" :class="{ 'is-live': live === 'tabs' }" style="--rot: 1.25deg; --i: 1; --depth: 7; --fx: 32px">
+          <div class="float__card" data-hover-pause>
+            <VTabs v-model="tab" :items="tabItems" variant="pill" size="sm" aria-label="Seções da conta">
+              <div class="f-tabs__body">
+                <Transition name="swap" mode="out-in">
+                  <p :key="tab">{{ tabNote[tab] }}</p>
+                </Transition>
+              </div>
+            </VTabs>
+          </div>
+        </div>
+
+        <div class="float f-chart" :class="{ 'is-live': live === 'chart' }" style="--rot: 0deg; --i: 4; --depth: 3; --fy: 28px">
+          <div class="float__card" data-hover-pause>
+            <div class="f-chart__head">
+              <div>
+                <p class="float__title">Instalações</p>
+                <p class="f-chart__value">{{ installsLabel }}</p>
+              </div>
+              <VSegmentedControl v-model="period" :options="periodOptions" size="sm" aria-label="Período" />
+            </div>
+            <VBarChart v-model:active="chartActive" :data="chartData" :height="120" variant="pill" tone="primary" show-value="active" interactive :threshold="60" threshold-label="Meta 60k" aria-label="Instalações por dia" />
+          </div>
+        </div>
+
+        <div class="float f-quota" :class="{ 'is-live': live === 'quota' }" style="--rot: 2deg; --i: 5; --depth: 6; --fx: 32px">
+          <div class="float__card" data-hover-pause>
+            <div class="f-quota__head">
+              <p class="float__title">Cota de builds</p>
+              <span class="f-quota__value">{{ quota }}%</span>
+            </div>
+            <VProgress variant="linear" :segments="12" :value="quota" state="determinate" :label="false" aria-label="Cota de builds usada" />
+            <p class="f-quota__note">{{ quota * 5 }} de 500 builds neste mês</p>
+          </div>
+        </div>
+
+        <button v-show="!reduced" type="button" class="stage__pause" :aria-pressed="paused" @click="paused = !paused">
+          <svg v-if="!paused" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" /></svg>
+          <svg v-else viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
+          {{ paused ? 'Retomar demonstração' : 'Pausar demonstração' }}
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= NÚMEROS ================= -->
+    <section class="specs site-wrap" aria-label="A biblioteca em números" data-reveal="stats">
+      <span class="rule" aria-hidden="true"></span>
+      <dl class="specs__grid">
+        <div v-for="s in stats" :key="s.label" class="spec">
+          <dt>{{ s.label }}</dt>
+          <dd>{{ int(s.value) }}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ================= FEATURES ================= -->
+    <section class="features site-wrap" aria-labelledby="features-title">
+      <header class="section-head">
+        <h2 id="features-title" class="display">O que já vem resolvido</h2>
+        <p>Quatro coisas que você não precisa escrever de novo a cada projeto.</p>
+      </header>
+
+      <div class="feat" data-reveal="motion" data-ambient="motion">
+        <span class="rule" aria-hidden="true"></span>
+        <div class="feat__grid">
+        <div class="feat__text">
+          <p class="feat__label">Motion</p>
+          <h3 class="display">Durações e curvas vêm de tokens.</h3>
+          <p>
+            Entrada, pressão e foco de cada componente usam <code>--v-motion-*</code> e <code>--v-ease-*</code>.
+            A prop <code>motion</code> escolhe entre <em>default</em>, <em>expressive</em> e <em>none</em>.
+          </p>
+          <DocLink to="/docs/customizacao#motion" class="more">Tokens de motion</DocLink>
+        </div>
+        <div class="feat__demo">
+          <div class="demo-card">
+            <div class="demo-card__head">
+              <p class="demo-card__title">Durações da lib</p>
+              <VSegmentedControl v-model="curve" :options="curveOptions" size="sm" aria-label="Curva" />
+            </div>
+            <div class="lanes" :class="{ 'is-end': laneEnd }" :style="{ '--ease': `var(--v-ease-${curve})` }" aria-hidden="true">
+              <div v-for="lane in lanes" :key="lane.name" class="lane">
+                <span class="lane__name">{{ lane.name }}</span>
+                <span class="lane__track"><span class="lane__run" :style="{ '--dur': `var(--v-motion-${lane.name})` }"><span class="lane__dot"></span></span></span>
+                <span class="lane__ms">{{ lane.ms }}</span>
+              </div>
+            </div>
+            <p class="demo-card__meta">Curva: <code>--v-ease-{{ curve }}</code></p>
+            <div class="demo-card__row">
+              <VButton variant="primary" motion="expressive" @click="motionPress++">Pressione ({{ motionPress }})</VButton>
+              <VSwitch v-model="spring" motion="expressive" label="Spring" />
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+
+      <div class="feat feat--rev" data-reveal="themes">
+        <span class="rule" aria-hidden="true"></span>
+        <div class="feat__grid">
+        <div class="feat__text">
+          <p class="feat__label">Temas</p>
+          <h3 class="display">Claro e escuro com um atributo.</h3>
+          <p>
+            Todos os valores vêm de tokens <code>--v-*</code>. Troque <code>data-theme</code> em qualquer
+            elemento e só aquela subárvore muda, sem re-render.
+          </p>
+          <DocLink to="/docs/tema" class="more">Configurar tema</DocLink>
+        </div>
+        <div class="feat__demo">
+          <div ref="splitEl" class="split" :class="{ 'is-dragging': dragging }" :style="{ '--split': split + '%' }">
+            <div
+              v-for="pane in ['light', 'dark']"
+              :key="pane"
+              class="split__pane"
+              :class="{ 'split__pane--top': pane === 'dark' }"
+              :data-theme="pane"
+              :inert="pane === 'dark'"
+              :aria-hidden="pane === 'dark' ? 'true' : undefined"
+            >
+              <div class="split__head">
+                <VBadge variant="primary">{{ pane }}</VBadge>
+                <span class="split__attr">data-theme="{{ pane }}"</span>
+              </div>
+              <VSwitch v-model="themeOn" label="Seguir o sistema" description="Usa o tema do aparelho" />
+              <VProgress variant="linear" :value="themeOn ? themeQuota : 28" state="determinate" aria-label="Cota de builds" />
+              <div class="split__actions">
+                <VButton size="sm" variant="primary">Salvar</VButton>
+                <VButton size="sm" variant="outline">Cancelar</VButton>
+              </div>
+            </div>
+            <div
+              class="split__handle"
+              role="slider"
+              tabindex="0"
+              aria-label="Divisor entre o tema claro e o escuro"
+              aria-valuemin="6"
+              aria-valuemax="94"
+              :aria-valuenow="Math.round(split)"
+              :aria-valuetext="`${Math.round(split)}% em tema claro`"
+              @pointerdown="startSplit"
+              @pointermove="dragSplit"
+              @pointerup="endSplit"
+              @pointercancel="endSplit"
+              @keydown="keySplit"
+            >
+              <span class="split__grip" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="14" height="14"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </span>
+            </div>
+          </div>
+          <p class="feat__hint">Arraste o divisor ou use as setas do teclado.</p>
+        </div>
+        </div>
+      </div>
+
+      <div class="feat" data-reveal="a11y" data-ambient="a11y">
+        <span class="rule" aria-hidden="true"></span>
+        <div class="feat__grid">
+        <div class="feat__text">
+          <p class="feat__label">Acessibilidade</p>
+          <h3 class="display">Teclado, leitor de tela e foco visível.</h3>
+          <p>
+            Papéis ARIA corretos, navegação por setas, foco sempre visível e respeito a
+            <code>prefers-reduced-motion</code>. Cada página documenta o comportamento de teclado.
+          </p>
+          <DocLink to="/docs/components/vselect#acessibilidade" class="more">Exemplo: VSelect</DocLink>
+        </div>
+        <div class="feat__demo">
+          <div class="demo-card" data-hover-pause>
+            <VSegmentedControl v-model="a11ySeg" :options="a11yOptions" aria-label="Recurso" />
+            <div class="demo-card__note">
+              <Transition name="swap" mode="out-in">
+                <p v-if="a11ySeg === 'teclado'" key="teclado">Use <VKbd :keys="['←', '→']" size="sm" /> para mudar e <VKbd :keys="['Tab']" size="sm" /> para sair.</p>
+                <p v-else-if="a11ySeg === 'leitor'" key="leitor">Rótulos, estados e mudanças anunciados via <code>aria-*</code>.</p>
+                <p v-else key="motion">Durações vão a zero quando o sistema pede menos movimento.</p>
+              </Transition>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+
+      <div class="feat feat--rev" data-reveal="nav" data-ambient="nav">
+        <span class="rule" aria-hidden="true"></span>
+        <div class="feat__grid">
+          <div class="feat__text">
+            <p class="feat__label">Navegação</p>
+            <h3 class="display">Sidebar com ação principal, contagens e atalhos.</h3>
+            <p>
+              O <code>VSidebar</code> já traz busca, grupos que abrem e fecham, conectores nos filhos e um trilho
+              de 56 px quando recolhe. O botão de ação, o dado no fim da linha e o atalho são props.
+            </p>
+            <DocLink to="/docs/components/vsidebar" class="more">Ver o VSidebar</DocLink>
+          </div>
+          <div class="feat__demo">
+            <div class="nav-demo" data-hover-pause>
+              <VSidebar
+                v-model:collapsed="navCollapsed"
+                v-model:active-item="navActive"
+                v-model:expanded-sections="navOpen"
+                :items="navItems"
+                :accordion="false"
+                brand-name="Nova"
+                action-label="Novo projeto"
+                action-shortcut="⌘ N"
+                user-name="Ana Lima"
+                user-email="Time de produto"
+                user-avatar="AL"
+                aria-label="Exemplo de navegação"
+              />
+              <div class="nav-demo__page" aria-hidden="true"></div>
+            </div>
+            <p class="feat__hint">Recolhe e abre sozinho. A seta do topo faz o mesmo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= INSTALL ================= -->
+    <section class="install site-wrap" aria-labelledby="install-title" data-reveal="install">
+      <span class="rule" aria-hidden="true"></span>
+      <div class="install__grid">
+        <div class="install__copy">
+          <h2 id="install-title" class="display">Instale com um comando</h2>
+          <p>Depois importe a folha de estilos uma vez e use os componentes onde quiser. Funciona com Nuxt e com Vite.</p>
+          <div class="install__ctas">
+            <VButton variant="primary" shape="pill" @click="go('/docs/instalacao')">Guia de instalação</VButton>
+            <DocLink to="/docs/customizacao" class="more">Personalizar tokens</DocLink>
+          </div>
+        </div>
+        <div class="install__code">
+          <CodeBlock :code="installCode" lang="bash" title="Terminal" />
+          <CodeBlock :code="usageCode" lang="vue" title="App.vue" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="site-wrap foot__inner">
+      <div class="foot__brand">
+        <SiteLogo />
+        <p>Componentes Vue 3 com motion, temas e acessibilidade.</p>
+      </div>
+      <nav class="foot__cols" aria-label="Rodapé">
+        <div>
+          <p>Guia</p>
+          <DocLink to="/docs">Introdução</DocLink>
+          <DocLink to="/docs/instalacao">Instalação</DocLink>
+          <DocLink to="/docs/tema">Tema</DocLink>
+          <DocLink to="/docs/customizacao">Customização</DocLink>
+        </div>
+        <div>
+          <p>Componentes</p>
+          <DocLink to="/docs/components/vbutton">VButton</DocLink>
+          <DocLink to="/docs/components/vselect">VSelect</DocLink>
+          <DocLink to="/docs/components/vtabs">VTabs</DocLink>
+          <DocLink to="/docs/components/vbarchart">VBarChart</DocLink>
+        </div>
+      </nav>
+    </div>
+    <div class="site-wrap foot__base">
+      <span>vueui-nova-kit {{ version }}</span>
+      <span>Documentação gerada a partir do código-fonte.</span>
+    </div>
+  </footer>
+
+  <!-- controles só desta prévia -->
+  <div class="lab" role="group" aria-label="Controles da prévia">
+    <span class="lab__label">Títulos</span>
+    <VSegmentedControl v-model="display" :options="displayOptions" size="sm" aria-label="Fonte dos títulos" />
+    <button type="button" class="lab__btn" @click="replay">
+      <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+      Repetir entrada
+    </button>
+  </div>
+</div>

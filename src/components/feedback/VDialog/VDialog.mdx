@@ -15,7 +15,7 @@ O contrato principal é `v-model`. O componente também aceita `open`/`update:op
 
 ## Anatomy
 
-- `dialog-backdrop`: overlay com escurecimento e blur.
+- `dialog-backdrop`: overlay que escurece a página, sem blur.
 - `dialog-container`: superfície central com borda, raio e sombra modal.
 - `dialog-icon`: slot opcional para o visual de contexto.
 - `dialog-title` e `dialog-description`: heading e texto ligados à semântica ARIA.
@@ -43,7 +43,7 @@ Estados cobertos: closed, open, hover/focus/pressed nos controles de ação forn
 
 | Prop | Tipo | Padrão | Descrição |
 |---|---|---|---|
-| `modelValue` | `boolean` | `true` | Controla a visibilidade via `v-model`. |
+| `modelValue` | `boolean` | — | Controla a visibilidade via `v-model`. Sem valor, o diálogo fica fechado. |
 | `open` | `boolean` | — | Alias explícito para `v-model:open`. |
 | `title` | `string` | — | Título ligado via `aria-labelledby`. |
 | `description` | `string` | — | Descrição ligada via `aria-describedby`. |
@@ -51,6 +51,9 @@ Estados cobertos: closed, open, hover/focus/pressed nos controles de ação forn
 | `variant` | `basic \| confirmation \| alert \| form \| fullscreen` | `basic` | Intenção visual e estrutural do diálogo. |
 | `showClose` | `boolean` | `true` | Exibe o botão de fechar. |
 | `dismissible` | `boolean` | `true` | Permite fechar por Escape e clique no backdrop. |
+| `persistent` | `boolean` | `false` | Impede fechar por Escape e clique no backdrop; nessas tentativas o painel dá um pulso curto. |
+| `intent` | `neutral \| destructive \| success` | `neutral` | Tom do ícone e da ação de confirmar em `confirmation` e `alert`. |
+| `cancelText` / `confirmText` | `string` | `Cancel` / `Confirm` | Textos das ações embutidas de `confirmation` e `alert` (em `alert` só existe a de confirmar). |
 | `disabled` | `boolean` | `false` | Bloqueia fechamento e interação do container. |
 | `loading` | `boolean` | `false` | Expõe `aria-busy` e indicador de atividade. |
 | `ariaLabel` | `string` | — | Nome acessível alternativo quando não há título. |
@@ -59,9 +62,9 @@ Estados cobertos: closed, open, hover/focus/pressed nos controles de ação forn
 
 ## Events and slots
 
-Events: `update:modelValue`, `update:open`, `open-change`, `close` e `dismiss`.
+Events: `update:modelValue`, `update:open`, `open-change`, `close`, `dismiss`, `confirm` e `cancel`.
 
-Slots: `default`, `title`, `description`, `icon`, `actions` e `footer`.
+Slots: `default`, `header`, `title`, `description`, `icon`, `actions` e `footer`.
 
 ```vue
 <VDialog v-model="isOpen" title="Turn on notifications?" description="Get notified about product updates, new features, and important activity.">
@@ -77,19 +80,19 @@ Slots: `default`, `title`, `description`, `icon`, `actions` e `footer`.
 
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Open/close backdrop | `opacity` | `--v-motion-normal` (160ms) | `--v-ease-out` |
-| Open/close container | `opacity`, `transform` | `--v-motion-normal` (160ms) | `--v-ease-out` |
-| Close button hover/press | `background-color`, `color`, `transform` | `--v-motion-fast` / `--v-motion-press` | `--v-ease-standard` |
-| Loading indicator | `transform` | `--v-motion-spin-duration` | `linear` |
-
-`prefers-reduced-motion: reduce` removes transitions and the loading animation while preserving the centered layout.
+| Abrir | opacidade do backdrop | `220ms` | `ease-out` |
+| Abrir | opacidade, translateY e escala do painel | `220ms` | `ease-out` |
+| Fechar | as mesmas, do backdrop e do painel | `150ms` | `ease-in` |
+| Escape ou clique fora sem poder fechar | escala do painel (pulso) | `200ms` | `ease-in-out` |
+| Hover no botão de fechar | fundo (do `VButton`) | `150ms` | `ease-out` |
+| Loading | rotação do spinner | `700ms` | `linear` |
 
 ## Accessibility
 
-- Usa `role="dialog"` e `aria-modal="true"`.
+- Usa `role="dialog"` (`alertdialog` na confirmação destrutiva) e `aria-modal="true"`.
 - Liga título e descrição ao container com `aria-labelledby` e `aria-describedby`.
 - Move o foco para o primeiro controle ao abrir, prende Tab/Shift+Tab e devolve o foco ao trigger ao fechar.
-- Escape e backdrop respeitam `dismissible`; o botão de fechar tem label configurável.
+- Escape e backdrop respeitam `dismissible` e `persistent`; o botão de fechar tem label configurável.
 - O conteúdo de ação deve manter contraste AA e usar controles nativos ou `VButton`.
 
 ## Do / Don't
@@ -102,11 +105,27 @@ Slots: `default`, `title`, `description`, `icon`, `actions` e `footer`.
 ## Uso
 ```vue
 <script setup lang="ts">
-import { VDialog } from 'vueui-nova-kit'
+import { ref } from 'vue'
+import { VButton, VDialog } from 'vueui-nova-kit'
+
+const aberto = ref(false)
+const excluido = ref(false)
 </script>
 
 <template>
-  <VDialog :model-value="false" title="Dialog title" description="Supporting description goes here." size="md" variant="basic" />
+  <VButton variant="destructive" @click="aberto = true">Excluir projeto</VButton>
+  <p v-if="excluido">Projeto excluído.</p>
+
+  <VDialog
+    v-model="aberto"
+    variant="confirmation"
+    intent="destructive"
+    title="Excluir o projeto Site institucional?"
+    description="Os 12 arquivos do projeto serão apagados. Essa ação não pode ser desfeita."
+    cancel-text="Cancelar"
+    confirm-text="Excluir projeto"
+    @confirm="excluido = true"
+  />
 </template>
 ```
 Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variação tem uma story com o código ("Show code").

@@ -26,7 +26,7 @@ Variantes de layout (seção "Variants — Different layouts for different conte
 
 - **Vertical (default)** — opções empilhadas; exemplo: Email notifications / Get notified via email (marcada), Push notifications / Get notified on your device, SMS notifications / Get text message alerts.
 - **Horizontal** — opções em linha; exemplo: Monthly (marcado), Yearly, Lifetime.
-- **Card radios** — cada opção é um card com radio + título + descrição; exemplo: Free / For getting started (selecionado, com borda destacada e fundo tintado), Pro / More features, Business / Advanced controls.
+- **Card radios** — cada opção é um card com radio + título + descrição; exemplo: Free / For getting started (selecionado, com borda destacada; o fundo tintado do poster saiu do código), Pro / More features, Business / Advanced controls.
 
 Tamanhos (seção "Sizes"):
 
@@ -64,11 +64,11 @@ Tabela "States — How the radio option looks in different states", 3 linhas (Op
 
 Valores literais da seção "Motion — Subtle, purposeful motion":
 
-- **Hover**: "Border darken 100ms ease-out." → `--v-motion-fast: 100ms` + `--v-ease-out`.
-- **Select**: "Inner dot scale from 0 to 1 + ring tint 140ms cubic-bezier (0.2, 0, 0, 0.2, 1)." → duração entre fast e normal; aproximar de `--v-motion-normal: 160ms` (ou token dedicado ~140ms) + `--v-ease-standard: cubic-bezier(.2,.8,.2,1)`; animar apenas `transform` (scale do dot) e `opacity`/`border-color` (tint do anel). A curva impressa parece variante de ease-out.
-- **Focus**: "Ring appear 120ms ease-out." → ~`--v-motion-fast`/`--v-motion-normal` + `--v-ease-out` em `opacity`/`box-shadow`.
-- **Pressed**: "Compress 1px 70ms ease-in." → duração curta (< fast) + `--v-ease-in` em `transform` (scale ~0.98, cf. DESIGN.md §10 escala 0.98–1.02).
-- **Card-radio select**: "Surface highlight 140ms ease-out." → ~`--v-motion-normal` + `--v-ease-out` em `background`/`border-color`/`opacity`.
+- **Hover**: "Border darken 100ms ease-out." → no código, `--v-motion-hover: 150ms` + `--v-ease-out`.
+- **Select**: "Inner dot scale from 0 to 1 + ring tint 140ms cubic-bezier (0.2, 0, 0, 0.2, 1)." → no código, o dot entra de `scale(0.5)` a 1 em `--v-motion-normal: 200ms` e a opacidade e a borda do anel em `--v-motion-hover: 150ms`, tudo com `--v-ease-out` (`cubic-bezier(0.23, 1, 0.32, 1)`); animar apenas `transform` (scale do dot) e `opacity`/`border-color` (tint do anel).
+- **Focus**: "Ring appear 120ms ease-out." → no código o anel de foco é um contorno (`outline`) de 2px em `--v-color-focus`, afastado 2px, e aparece sem transição.
+- **Pressed**: "Compress 1px 70ms ease-in." → no código, `--v-motion-press: 100ms` + `--v-ease-out` em `transform` (scale 0.96, `--v-state-press-scale-spring`).
+- **Card-radio select**: "Surface highlight 140ms ease-out." → no código, `--v-motion-hover: 150ms` + `--v-ease-out` em `background-color`/`border-color`; o cartão selecionado fica só com a borda `--v-color-primary`, sem fundo tingido.
 - Respeitar `prefers-reduced-motion` (zera durações, cf. DESIGN.md §20); motion apenas em propriedades baratas.
 
 ## 7) Acessibilidade observada

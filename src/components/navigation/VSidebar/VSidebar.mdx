@@ -26,7 +26,7 @@ Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variaç�
 Marca, ícones dos itens e avatar ficam centrados na mesma vertical, e o trilho recolhido mede 2x esse eixo (`--v-sidebar-width-rail`, 56px no `md`; `sm` e `lg` calculam pelo próprio tamanho). Por isso o ícone não anda ao recolher ou expandir. A largura anima em `--v-sidebar-motion-collapse` com `--v-ease-out`, e ao expandir os textos entram por opacidade. No trilho, um item com `badge` mostra um ponto no canto do ícone. Itens com `children` ganham um conector fino com canto arredondado; a cor vem de `--v-sidebar-guide` (use `transparent` para esconder a linha). No primeiro nível o ícone pode ser deduzido do `value` do item; filho de submenu só mostra ícone quando declara `icon`. Numa lista em que só alguns irmãos têm ícone, os que não têm reservam a coluna do ícone e os rótulos ficam alinhados.
 
 ## Icons rail
-Na variante `icons` o rail é plano: itens 40×40 com raio 12, sem borda nem fundo, e o ativo em tom suave do primário. Tokens: `--v-sidebar-icons-item-size`, `--v-sidebar-icons-item-radius`, `--v-sidebar-icons-gap`, `--v-sidebar-icons-active-bg`, `--v-sidebar-icons-active-fg`. Cada item expõe `title` e `aria-label` com seu label (tooltip). A animação de entrada da "ilha" só roda ao reexpandir a partir de colapsado (nunca na montagem) e é desligada com `prefers-reduced-motion`. Use `:show-collapse-toggle="false"` (padrão `true`) para esconder o botão de colapso.
+Na variante `icons` o rail é plano: itens 40×40 com raio 12, sem borda nem fundo, e o ativo com o preenchimento neutro de item ativo e o ícone na cor do texto. Tokens: `--v-sidebar-icons-item-size`, `--v-sidebar-icons-item-radius`, `--v-sidebar-icons-gap`, `--v-sidebar-icons-active-bg`, `--v-sidebar-icons-active-fg`. Cada item expõe `title` e `aria-label` com seu label (tooltip). A animação de entrada da "ilha" só roda ao reexpandir a partir de colapsado (nunca na montagem) e é desligada com `prefers-reduced-motion`. Use `:show-collapse-toggle="false"` (padrão `true`) para esconder o botão de colapso.
 <Canvas of={VSidebarStories.IconsNoToggle} />
 
 ## Multi-level, accordion & groups
@@ -36,7 +36,7 @@ Na variante `icons` o rail é plano: itens 40×40 com raio 12, sem borda nem fun
 - `accordion` (padrão `true`): abrir um item fecha seus irmãos abertos. Grupos são independentes, a menos que `accordionGroups`.
 - O ancestral do `activeItem` é aberto automaticamente (montagem e mudança) e rolado para dentro da vista.
 - `filterOnSearch` (padrão `true`): a busca filtra por label, mantém e expande os ancestrais dos resultados.
-- Extras por item: `badge` + `badgeTone: 'primary'`, `tag` ("Soon"), `iconColor`, `disabled`, `href`.
+- Extras por item: `badge` + `badgeTone: 'primary'`, `tag` ("Soon"), `meta` (texto curto no fim da linha, como "12m"), `shortcut` (atalho mostrado no fim da linha, como "⌘ J"), `iconColor`, `disabled`, `href`.
 
 ```vue
 <VSidebar v-model:active-item="active" :items="items" accordion>
@@ -64,8 +64,11 @@ Na variante `icons` o rail é plano: itens 40×40 com raio 12, sem borda nem fun
 | `groupDividers` | `false` | Linha `--v-sidebar-border` acima de cada grupo (exceto o primeiro bloco) |
 | `groupChevronOpen` | `'down'` | `'up'`: grupo mostra "v" fechado e "^" aberto (CareOps), sem rotação de -90° |
 | `chevron` | `'rotate'` | Chevron dos itens expansíveis. `'updown'`: "v" fechado, "^" aberto (Starline) |
+| `actionLabel` | — | Mostra o botão de ação principal no topo, acima da busca; o clique emite `action`. Sem rótulo, o botão não aparece. No trilho recolhido vira só o ícone, com `aria-label` e `title` |
+| `actionIcon` | `plus` | Ícone do botão de ação principal |
+| `actionShortcut` | — | Atalho mostrado no fim do botão de ação principal (ex.: "⌘ N") |
 
-Tokens: `--v-sidebar-chevron-bg` (quadrado sutil atrás do chevron em hover/expandido), `--v-sidebar-disabled-opacity` (0.4), `--v-sidebar-group-divider-gap` (12px). No tema claro, cores do sidebar usam cinza neutro (zinc), sem alterar as neutras globais.
+Tokens: `--v-sidebar-chevron-bg` (quadrado sutil atrás do chevron em hover/expandido), `--v-sidebar-disabled-opacity` (0.4), `--v-sidebar-group-divider-gap` (12px). No tema claro, as cores do sidebar usam cinza neutro (zinc), o mesmo das neutras globais.
 
 Somente o `<nav>` rola (`data-scroll-top` / `data-scroll-bottom` expõem o estado). Defina uma altura no host (`height` ou flex stretch) para ativar o scroll.
 
@@ -84,7 +87,7 @@ Cada peça dos templates **Sales Overview** e **Insights Detail** isolada. Os ex
 <Canvas of={VSidebarStories.RecipeIconsOnlyRail} />
 
 ### 2. Rail expansível (ícones ⇄ textos)
-O `#header` substitui a marca **e o toggle inline**: use `{ collapsed, toggle }` do slot para desenhar o botão de recolher. Recolhido, o `VSidebar` empilha o header abaixo do botão de expandir, centralizado no rail; o tema vira um único ícone para caber em 40px.
+O `#header` substitui a marca **e o toggle inline**: use `{ collapsed, toggle }` do slot para desenhar o botão de recolher. Recolhido, o `VSidebar` empilha o header abaixo do botão de expandir, centralizado no rail; o tema vira um único ícone para caber na largura do trilho.
 <Canvas of={VSidebarStories.RecipeExpandableRail} />
 
 ### 3. Menu com grupos e submenus
@@ -100,9 +103,9 @@ O `#header` substitui a marca **e o toggle inline**: use `{ collapsed, toggle }`
 <Controls />
 ## Anatomy
 1. **Brand area** — logo + nome do app + toggle de collapse  
-2. **Search** — input global com atalho `⌘K` (filtra os itens)  
-3. **Navigation item** — ícone + label + badge/chevron opcional  
-4. **Nested section** — submenu recursivo com guia vertical; **Group** — cabeçalho de seção colapsável  
+2. **Search** — input global com atalho `⌘K` (filtra os itens); acima dela pode ficar a ação principal (`actionLabel`), um botão com ícone, rótulo e atalho  
+3. **Navigation item** — ícone + label + extras opcionais no fim da linha (badge, tag, meta, atalho, chevron)  
+4. **Nested section** — submenu recursivo com conector fino de canto arredondado até cada filho; **Group** — cabeçalho de seção colapsável  
 5. **User area** — avatar, nome, e-mail e menu (`#footer` slot)
 
 ## States
@@ -111,12 +114,12 @@ Default · Hover · Focus-visible · Active · Expanded section · Collapsed rai
 ## Motion
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Collapse/expand | width, padding | 200ms | ease-out |
-| Item hover | background | 100ms | standard |
-| Chevron rotate | transform | 200ms | ease-out |
-| Submenu / group open | grid-template-rows, opacity | 200ms | ease-out |
-
-Respeitar `prefers-reduced-motion`.
+| Collapse/expand | width, padding | 250ms | ease-out |
+| Textos ao expandir | opacity | 250ms | ease-out |
+| Item hover | background-color, color | 150ms | ease-out |
+| Item press | background-color | 100ms | ease-out |
+| Chevron rotate | transform | 250ms | ease-out |
+| Submenu / group open | grid-template-rows, opacity | 250ms | ease-out |
 
 Ícones por nome (`icon: 'pie-chart' | 'sliders' | 'receipt' | 'chart-line' | 'dollar-sign' | 'help-circle' | 'log-out' | 'sun' | 'moon' …`) são resolvidos via registry Keyline.
 ## Accessibility

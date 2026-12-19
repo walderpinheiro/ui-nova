@@ -32,7 +32,7 @@ const meta = {
     docs: {
       description: {
         component: [
-          'Linha do tempo vertical. `steps` mostra o andamento de um processo (concluído, atual, próximo, erro); `feed` é um log de atividade agrupado por período. Slots: `marker`, `title`, `description`, `extra` (recebem `item`).',
+          'Linha do tempo vertical. `steps` mostra o andamento de um processo (concluído, atual, próximo, erro); `feed` é um log de atividade agrupado por período. Slots: `marker`, `title`, `description`, `extra` (recebem `item`). Em `steps`, `running` troca o marcador do passo atual por um indicador girando e `progress` (0 a 1) enche a linha até o próximo passo; `mono` põe descrição e tempo em fonte mono.',
           '',
           '```vue',
           '<VTimeline :items="steps" />',

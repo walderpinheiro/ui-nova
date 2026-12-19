@@ -9,7 +9,7 @@ import { VButton } from '../../form/VButton'
 const meta = {
   parameters: {
     layout: 'padded',
-    docs: { description: { component: 'Grelha que decide sozinha quantas colunas cabem: cada coluna tem no mínimo `minItemWidth` px e cresce para ocupar o espaço livre. Ao redimensionar o container, os itens reorganizam-se sem media queries. `behavior` escolhe auto-fit (colunas vazias colapsam), auto-fill (mantém colunas vazias), dense (preenche buracos deixados por itens com `colSpan`/`rowSpan`) ou equal-height (linhas com a mesma altura).' } },
+    docs: { description: { component: 'Grade que decide sozinha quantas colunas cabem: cada coluna tem no mínimo `minItemWidth` px (limitado a 100% do container, para não vazar em tela estreita) e cresce para ocupar o espaço livre. Ao redimensionar o container, os itens reorganizam-se sem media queries. `behavior` escolhe auto-fit (colunas vazias colapsam), auto-fill (mantém colunas vazias), dense (preenche buracos deixados por itens com `colSpan`/`rowSpan`) ou equal-height (linhas com a mesma altura).' } },
   },
   title: 'grid/VAutoLayoutGrid',
   component: VAutoLayoutGrid,

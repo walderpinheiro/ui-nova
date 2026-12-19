@@ -17,6 +17,7 @@ export default tseslint.config(
       'a2ui/**/dist/**',
       'a2ui/**/node_modules/**',
       'a2ui/packages/a2ui/reports/**',
+      'landing/preview/**',
     ],
   },
   js.configs.recommended,

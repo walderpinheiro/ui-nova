@@ -4,7 +4,7 @@ import * as VToastStories from './VToast.stories';
 <Meta of={VToastStories} />
 # Toast
 **Categoria:** feedback  
-Mensagem transitória de feedback (transient feedback message) que informa ação, evento de sistema ou atualização de status de forma breve e não intrusiva. Aparece temporariamente, mantém o usuário informado e desaparece automaticamente. Promessa hero: "Deliver feedback without interruption.
+Mensagem transitória que informa o resultado de uma ação ou um evento do sistema sem interromper o fluxo; some sozinha depois de alguns segundos e pode ser empilhada com `VToastStack`.
 
 ## Component
 <Canvas of={VToastStories.Default} />
@@ -25,16 +25,21 @@ Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variaç�
 ## Props
 <Controls />
 ## States
-Default · Hover · Focus-visible · Pressed/Active quando aplicável · Disabled · Loading quando aplicável.
+Default · Paused (ponteiro sobre o toast ou foco dentro dele: timer parado e ícone de pausa no botão de fechar) · Dismissed (saindo) · Loading (spinner no lugar do ícone) · Disabled (sem interação e sem auto-dismiss).
 ## Motion
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Hover | background/transform | 100ms | standard |
-| Focus | outline/box-shadow | 100ms | standard |
-| Enter/Exit | opacity/transform | 160ms | standard |
+| Entrar | opacidade / translateY e escala | `220ms` / `300ms` | `ease-out` |
+| Sair | opacidade, translateY, escala | `150ms` | `ease-in` |
+| Entrar ou sair | altura e margem (os vizinhos da pilha deslizam) | `250ms` | `ease-in-out` |
+| Soltar o arrasto sem dispensar | translateY de volta | `200ms` | `spring` |
+| Hover | fundo | `150ms` | `ease-out` |
+| Pilha com `depth` | escala, desfoque e opacidade dos avisos de trás | `250ms` | `ease-in-out` |
 
-Respeitar `prefers-reduced-motion`.
+Com `motion="expressive"` (padrão), arrastar o toast para baixo e soltar depois de um quarto da própria altura, ou com um gesto rápido, dispensa o aviso, que sai no sentido do gesto. Sem `expressive` não há arrasto e a entrada inteira leva `220ms`.
 ## Accessibility
-Semântica nativa primeiro, foco visível, labels acessíveis e teclado conforme o padrão WAI-ARIA correspondente.
+- A raiz tem `role="status"` e `aria-live="polite"`; na variante `error`, `role="alert"` e `aria-live="assertive"`. Sempre com `aria-atomic`, e `aria-busy` em loading.
+- O timer de auto-dismiss pausa com o ponteiro sobre o toast ou com foco dentro dele; `Escape` com foco no toast dispensa.
+- O botão de fechar é um `VButton` com `aria-label` (`dismissLabel`); o ícone e a barra de progresso têm `aria-hidden`.
 ## Anatomy
-Root → optional leading visual → content/slot → optional actions/feedback.
+Root → container → ícone (spinner em loading) → mensagem → botão de fechar → barra de progresso opcional. `VToastStack`: pilha teleportada para o `body`, com um `VToast` por item da fila.

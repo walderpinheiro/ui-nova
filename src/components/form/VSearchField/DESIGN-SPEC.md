@@ -14,8 +14,8 @@ API da doc: `<SearchField v-model="query" placeholder="Search products, docs, or
 - **Placeholder / value (text)** — texto fantasma ("Search for anything...") ou valor digitado ("Vue", "VueUI Nova").
 - **Keyboard shortcut pill (semibold)** — pílula `⌘ K` à direita (dois segmentos: tecla ⌘ + letra K), fonte 12px semibold, altura 24px, padding-X 8px.
 - **Clear action (16×16px)** — botão `×` para limpar o campo, visível quando há valor.
-- **Focus ring (2px offset)** — anel de foco primário de 2px ao redor do container.
-- **Suggestion panel (dropdown)** — painel suspenso com sugestões: linhas com ícone + rótulo + categoria à direita (ex.: `vue` → Search suggestion; `Vue components` → Documentation; `vue-router` → Package; `Vue CLI` → Command). Altura do item 40px, raio 12px, sombra `0 12px 32px rgba(16, 24, 64, 0.08)`.
+- **Focus ring (2px offset)** — anel de foco ao redor do container; no código, borda `--v-color-primary` + halo de 3px da mesma cor a 24%.
+- **Suggestion panel (dropdown)** — painel suspenso com sugestões: linhas com ícone + rótulo + categoria à direita (ex.: `vue` → Search suggestion; `Vue components` → Documentation; `vue-router` → Package; `Vue CLI` → Command). Altura do item 40px; no código o painel usa raio 14px (`--v-overlay-radius`) e sombra `0 8px 24px rgba(0, 0, 0, 0.08)` (`--v-overlay-shadow`); o poster mostra raio 12px e sombra `0 12px 32px rgba(16, 24, 64, 0.08)`.
 - **Hit area (min 44×44px)** — área mínima de toque (aplica-se sobretudo ao botão clear).
 - **Loading spinner** — indicador giratório no lugar do ícone quando pesquisando ("Searching...").
 
@@ -36,7 +36,7 @@ Seção "States" (8 linhas):
 
 - **Default** — "Resting state." placeholder cinza.
 - **Hover** — "Background tint." leve escurecimento/tinta.
-- **Focus** — "Focus ring visible." anel primário de 2px.
+- **Focus** — "Focus ring visible." borda `--v-color-primary` + halo de 3px.
 - **Typing** — "User typing input." valor parcial ("Vue|") com caret.
 - **With Value** — "Input with value." valor completo ("VueUI Nova") + botão clear `×`.
 - **Suggestions Open** — "With suggestions panel open." campo com valor + clear + dropdown de 4 sugestões.
@@ -47,7 +47,7 @@ Seção "States" (8 linhas):
 ## 5) Micro-interações (click, hover, teclado, overlays)
 
 - **Digitar**: filtra e abre o painel de sugestões; caret visível.
-- **Clear**: botão `×` limpa o valor com fade/scale de 100ms; ação anunciada (`aria-label="Clear search"`).
+- **Clear**: botão `×` limpa o valor; ele entra com fade/scale em 150ms; ação anunciada (`aria-label="Clear search"`).
 - **Atalho ⌘K**: foca/abre a busca de qualquer lugar (fast access anywhere).
 - **Teclado**: Tab foca; Esc fecha o painel; setas navegam sugestões (`aria-activedescendant`); Enter executa.
 - **Sugestões**: overlay `role="listbox"`; itens clicáveis com ícone, rótulo e categoria.
@@ -58,11 +58,11 @@ Seção "States" (8 linhas):
 
 Valores literais da seção "Motion — Purposeful, responsive motion":
 
-- **Hover**: "Tint + border darken. 120ms ease-out." → ~`--v-motion-fast`/`--v-motion-normal` + `--v-ease-out`.
-- **Focus**: "Ring appear. 120ms ease-out." → idem, em `box-shadow`/`opacity`.
-- **Suggestions panel**: "Fade + slide up. 160ms cubic-bezier (0.2, 0.8, 0.2, 1)." → exatamente `--v-motion-normal: 160ms` + `--v-ease-standard: cubic-bezier(.2,.8,.2,1)`; slide dentro da faixa 4–24px do DESIGN.md §10; animar `transform` + `opacity`.
-- **Clear action**: "Fade / scale. 100ms ease-out." → `--v-motion-fast: 100ms` + `--v-ease-out` (scale na faixa 0.98–1.02).
-- **Loading**: "Spinner rotate. 180ms linear loop." → rotação linear contínua (token de spin; DESIGN.md cita `--v-motion-spin-duration`).
+- **Hover**: "Tint + border darken. 120ms ease-out." → no código, `--v-motion-hover: 150ms` + `--v-ease-out` (borda e fundo neutros).
+- **Focus**: "Ring appear. 120ms ease-out." → no código, `--v-motion-hover: 150ms` + `--v-ease-out`, em `border-color`/`box-shadow`.
+- **Suggestions panel**: "Fade + slide up. 160ms cubic-bezier (0.2, 0.8, 0.2, 1)." → no código, abre em `--v-overlay-motion-open: 180ms` + `--v-ease-out` (`cubic-bezier(0.23, 1, 0.32, 1)`) e fecha em `--v-overlay-motion-close: 120ms` + `--v-ease-in`; slide de 4px + scale 0.98→1; animar `transform` + `opacity`.
+- **Clear action**: "Fade / scale. 100ms ease-out." → no código, `--v-motion-hover: 150ms` + `--v-ease-out` (entra de scale 0.98 a 1).
+- **Loading**: "Spinner rotate. 180ms linear loop." → rotação linear contínua em `--v-motion-spin-duration` (700ms por volta no código).
 - `prefers-reduced-motion`: zerar transições e o loop do spinner.
 
 ## 7) Acessibilidade observada

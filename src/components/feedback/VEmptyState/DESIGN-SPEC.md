@@ -70,11 +70,13 @@ Elementos da seção "In context — An empty project list in a real application
 
 | Movimento | Duração / easing (literal da imagem) | Token `--v-*` correspondente |
 |---|---|---|
-| Fade in | **200ms ease-out** | Sem token exato (entre normal 160ms e slow 300ms); `opacity` na entrada |
-| Gentle scale | **300ms ease-out** | `--v-motion-slow: 300ms` + `--v-ease-out` (ilustração `scale(0.96→1)`) |
-| Stagger content | **Staggered 100ms** | Sem token exato; atraso de 100ms entre ilustração → título → descrição → ação (`transition-delay`) |
+| Fade in | **200ms ease-out** | `--v-motion-normal: 200ms` + `--v-ease-out`; não implementado |
+| Gentle scale | **300ms ease-out** | `--v-motion-slow: 300ms` + `--v-ease-out` (ilustração `scale(0.96→1)`); não implementado |
+| Stagger content | **Staggered 100ms** | Sem token exato; não implementado |
 
 Regras gerais: motion subtil apenas em `transform`/`opacity`; `prefers-reduced-motion: reduce` mostra o estado final sem animação.
+
+Na implementação atual o componente não tem animação de entrada, escala da ilustração nem cascata: monta já no estado final. A ilustração padrão é um ícone solto em `--v-color-text-muted`, sem fundo colorido. O exemplo abaixo transcreve a intenção do poster, não o código.
 
 Exemplo SCSS (tokens `--v-*`, convenção do repo):
 
@@ -133,7 +135,7 @@ Exemplo SCSS (tokens `--v-*`, convenção do repo):
 | `--empty-spacing` | `16px` |
 | `--empty-border-radius` | `16px` |
 
-No repo equivalem a `--v-illustration-md`, `--v-color-text`, `--v-color-text-muted`, `--v-color-primary`, `--v-color-primary-hover`, `--v-space-12`, `--v-space-4`, `--v-radius-lg`.
+No repo equivalem a `--v-illustration-md`, `--v-color-text`, `--v-color-text-muted`, `--v-color-primary`, `--v-color-primary-hover`, `--v-space-12`, `--v-space-4`, `--v-radius-lg`. A primária do repo hoje é tinta escura (escala zinc), não o indigo `#6366F1` do poster.
 
 ## Uso Vue (transcrição literal do card "Vue usage — Use in your Vue components")
 

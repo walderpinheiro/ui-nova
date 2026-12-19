@@ -62,6 +62,8 @@ Elementos da seção "In context — Notifications in a real interface" (painel 
 | Pressed action | Botão `…` preenchido cinza (ação premida) |
 | Disabled | Item acinzentado (avatar e texto dessaturados), sem interação |
 
+Na implementação atual a não lida não muda o fundo: o que a marca é o ponto na cor primária, ao lado do horário, e o título em semibold. Hover e press usam fundos neutros (`--v-color-neutral-50` e `--v-color-neutral-100`).
+
 ## 5) Micro-interações
 
 | Interação | Comportamento |
@@ -78,13 +80,15 @@ Elementos da seção "In context — Notifications in a real interface" (painel 
 
 | Movimento | Duração / easing (literal da imagem) | Token `--v-*` correspondente |
 |---|---|---|
-| Appear | **120ms ease-out** | `--v-motion-fast: 100ms` (aprox.) + `--v-ease-out` (entrada do item) |
-| Hover | **80ms ease-out** | Sem token exato (abaixo de fast); aproximar com `--v-motion-fast`; `background` |
-| Press | **60ms ease-out** | Sem token exato; aproximar com `--v-motion-fast`; `transform: scale(0.99)` |
+| Appear | **120ms ease-out** | O item não anima a própria entrada; na lista plana do `VNotificationCenter` a entrada usa `--v-motion-enter: 220ms` + `--v-ease-out` |
+| Hover | **80ms ease-out** | `--v-motion-hover: 150ms` + `--v-ease-out`; `background-color` |
+| Press | **60ms ease-out** | `--v-motion-press: 100ms` + `--v-ease-out`; só `background-color`, sem `scale` |
+
+O ponto de não lida entra em `--v-motion-enter: 220ms` + `--v-ease-out` e sai em `--v-motion-exit: 150ms` + `--v-ease-in` (`opacity` e `scale(0.5)`).
 
 Regras gerais: animar apenas `transform`/`opacity` (+ `background` barato no hover); saída usa `ease-in`; `prefers-reduced-motion: reduce` elimina appear/hover animados.
 
-Exemplo SCSS (tokens `--v-*`, convenção do repo):
+Exemplo SCSS (intenção do poster, não o código atual; tokens `--v-*`, convenção do repo):
 
 ```scss
 .v-notification-item {

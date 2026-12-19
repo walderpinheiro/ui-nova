@@ -12,7 +12,7 @@
  "description": "Superfície flutuante contextual ancorada a um trigger — informação rápida, ações ou formulários sem sair da página.",
  "tagline": "",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { VButton, VPopover } from 'vueui-nova-kit'\n\nconst aberto = ref(false)\n</script>\n\n<template>\n  <VPopover v-model:open=\"aberto\" title=\"Frete grátis\" placement=\"bottom\" closable show-arrow>\n    <template #trigger>\n      <VButton variant=\"secondary\">Como funciona o frete?</VButton>\n    </template>\n    <p>Pedidos acima de R$ 150,00 têm frete grátis para todo o Brasil.</p>\n    <template #actions>\n      <VButton variant=\"primary\" size=\"sm\" @click=\"aberto = false\">Entendi</VButton>\n    </template>\n  </VPopover>\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -454,10 +454,10 @@
   "ariaLabelledby": "popover-title"
  },
  "docs": {
-  "accessibility": "`role=\"dialog\"` no painel; trigger com `aria-haspopup=\"dialog\"` e `aria-expanded`; suporte a `aria-labelledby`/`aria-describedby`; Esc fecha; foco entra no painel e retorna ao trigger; click fora fecha.",
-  "states": "Closed · Hover trigger · Focus trigger · Open (chevron/trigger ativo + painel visível) · Pressed action · Disabled.",
-  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Open | opacity/scale | 160ms | ease-out |\n| Close | opacity/scale | 160ms | ease-out |\n| Trigger hover/focus | background/outline | 100ms | ease-out |\n\nRespeitar `prefers-reduced-motion`.",
-  "anatomy": ""
+  "accessibility": "`role=\"dialog\"` no painel; trigger com `aria-haspopup=\"dialog\"` e `aria-expanded`; suporte a `aria-labelledby`/`aria-describedby`; Esc fecha; com `trigger=\"click\"` o foco entra no painel ao abrir e retorna ao trigger ao fechar; click fora fecha.",
+  "states": "Closed · Hover trigger · Focus trigger · Open (painel visível) · Pressed action · Disabled.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Open | opacity, transform | 180ms | ease-out |\n| Close | opacity, transform | 120ms | ease-in |\n\nO painel entra de escala 0.98 com 4px de deslocamento, a partir da borda encostada no trigger.",
+  "anatomy": "Trigger (`#trigger`) → arrow → container → header (title + close) → content → actions/footer. Data-test-ids: `v-popover`, `v-popover-trigger`, `v-popover-arrow`, `v-popover-container`, `v-popover-title`, `v-popover-close`, `v-popover-content`, `v-popover-actions`."
  },
  "libCategory": "navigation",
  "navParent": null

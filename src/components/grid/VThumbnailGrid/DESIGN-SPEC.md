@@ -59,8 +59,8 @@ Anatomia oficial numerada no diagrama "Anatomy — The building blocks of a thum
 
 | Interação | Comportamento |
 |---|---|
-| Hover na miniatura | Overlay escuro `rgba(0,0,0,0.6)` faz fade-in com acções rápidas (view/download/more); cursor pointer |
-| Click / selecção | Aplica anel + badge ✓; escala gentil; `aria-selected`; suporta single ou multiple selection |
+| Hover na miniatura | Véu escuro só no topo (`rgb(0 0 0 / 0.28)` até transparente; na imagem, overlay `rgba(0,0,0,0.6)`) faz fade-in com acções rápidas (view/download/more); cursor pointer |
+| Click / selecção | Aplica borda + anel + badge ✓ (o ✓ entra com fade e escala curta; a miniatura não escala); `aria-pressed`; suporta single ou multiple selection |
 | Lazy-load | Imagem faz fade-in ao entrar no viewport (lazy-load fade-in) |
 | Upload | Botão "+ Upload" adiciona ficheiros à grelha |
 | Filtros | Sidebar (All files/Images/Videos/Documents/Design/Trash) filtra o conteúdo |
@@ -72,8 +72,8 @@ Anatomia oficial numerada no diagrama "Anatomy — The building blocks of a thum
 
 | Movimento | Duração / easing (literal da imagem) | Token `--v-*` correspondente |
 |---|---|---|
-| Hover overlay | **150ms ease-out** ("Fade in actions") | `--v-motion-normal: 150–160ms` + `--v-ease-out` (`opacity` do overlay) |
-| Selection scale | **100ms ease-out** ("Gentle scale") | `--v-motion-fast: 100ms` + `--v-ease-out` (`transform: scale()`) |
+| Hover overlay | **150ms ease-out** ("Fade in actions") | `--v-motion-hover: 150ms` + `--v-ease-out` (`opacity` do véu e das acções) |
+| Selection scale | **100ms ease-out** ("Gentle scale") | No código a selecção não escala a miniatura: o ✓ entra com `opacity` + `scale` em `--v-motion-normal: 200ms` + `--v-ease-out`; o press usa `scale(0.98)` em `--v-motion-press: 100ms` |
 | Lazy-load fade-in | **300ms ease-out** ("Image fades in") | `--v-motion-slow: 300ms` + `--v-ease-out` (`opacity` da imagem) |
 
 Regras gerais: animar apenas `transform`/`opacity`; `prefers-reduced-motion: reduce` desliga overlay-fade, escala e lazy-fade (imagem aparece instantaneamente).
@@ -90,13 +90,13 @@ Exemplo SCSS (tokens `--v-*`, convenção do repo):
     width: var(--v-thumbnail-size-md, 96px);
     border: 1px solid var(--v-border-color);
     border-radius: var(--v-radius-md); // 12px
-    transition: transform var(--v-motion-fast) var(--v-ease-out);
+    transition: transform var(--v-motion-hover) var(--v-ease-out);
 
     &[data-size="sm"] { width: 64px; }
     &[data-size="lg"] { width: 128px; }
-    &[data-selected="true"] { box-shadow: 0 0 0 2px var(--v-color-focus); transform: scale(1.02); }
+    &[data-selected="true"] { border-color: var(--v-color-primary); box-shadow: 0 0 0 2px var(--v-color-focus); } // sem scale
 
-    &__overlay { background: rgba(0, 0, 0, 0.6); transition: opacity 150ms var(--v-ease-out); }
+    &__overlay { background: linear-gradient(180deg, rgb(0 0 0 / 0.28), transparent 45%); transition: opacity var(--v-motion-hover) var(--v-ease-out); }
     img { animation: v-thumbnail-fade-in 300ms var(--v-ease-out); }
   }
 
@@ -142,7 +142,7 @@ Exemplo SCSS (tokens `--v-*`, convenção do repo):
 | `--thumbnail-label-color` | `#1F2937` |
 | `--thumbnail-meta-color` | `#6B7280` |
 
-No repo equivalem a `--v-space-4`, `--v-radius-md`, `--v-text-*`, `--v-motion-fast/normal/slow` + `--v-ease-out`.
+No repo equivalem a `--v-space-4`, `--v-radius-md`, `--v-text-*`, `--v-motion-hover/normal/slow` + `--v-ease-out`.
 
 ## Uso Vue (transcrição literal do card "Vue usage — Use in your Vue components.")
 

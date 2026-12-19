@@ -151,6 +151,44 @@ function controlFor(type, typeText) {
   return { kind: 'json' }
 }
 
+/** Controle do playground para um tipo escrito no próprio .vue (sem programa TS por trás). */
+function controlForText(typeText) {
+  const t = typeText.replace(/\s*\|\s*undefined$/, '').trim()
+  if (t === 'boolean') return { kind: 'boolean' }
+  if (t === 'number') return { kind: 'number' }
+  if (t === 'string') return { kind: 'text' }
+  const lits = t.split('|').map((x) => x.trim())
+  if (lits.length > 1 && lits.every((x) => /^'[^']*'$/.test(x))) return { kind: 'select', options: lits.map((x) => x.slice(1, -1)) }
+  const decl = declIndex.get(t)
+  if (decl) return controlFor(checker.getTypeAtLocation(decl.name), t)
+  if (/=>/.test(t)) return { kind: 'none' }
+  return { kind: 'json' }
+}
+
+/** Props declaradas em linha: `defineProps<{ a?: X }>()` (ex.: VToastStack, VToolbarGroup). */
+function propsFromLiteral(node, sf, file) {
+  const props = []
+  for (const m of node.members) {
+    if (!ts.isPropertySignature(m) || !m.name || !m.type) continue
+    const typeText = m.type.getText(sf).replace(/\s+/g, ' ')
+    const decl = declIndex.get(typeText)
+    const expanded = decl
+      ? checker.typeToString(checker.getTypeAtLocation(decl.name), undefined, ts.TypeFormatFlags.NoTruncation | ts.TypeFormatFlags.InTypeAlias)
+      : typeText
+    props.push({
+      name: m.name.getText(sf),
+      type: typeText,
+      expandedType: expanded.replace(/\s+/g, ' '),
+      required: !m.questionToken,
+      description: ts.getJSDocCommentsAndTags(m).map((j) => (typeof j.comment === 'string' ? j.comment : '')).join(' ').trim(),
+      deprecated: ts.getJSDocTags(m).some((tag) => tag.tagName.text === 'deprecated'),
+      control: controlForText(typeText),
+      declaredIn: rel(file),
+    })
+  }
+  return props
+}
+
 function propsFromInterface(name) {
   const decl = declIndex.get(name)
   if (!decl) return null
@@ -225,6 +263,7 @@ function parseVue(file) {
   const script = scriptOf(src)
   const sf = ts.createSourceFile(file + '.ts', script, ts.ScriptTarget.Latest, true)
   let propsType = null
+  let propsInline = null
   const defaults = {}
   let emitsInline = null
   let emitsRef = null
@@ -236,6 +275,7 @@ function parseVue(file) {
       if (fn === 'defineProps' && n.typeArguments?.[0]) {
         const ta = n.typeArguments[0]
         if (ts.isTypeReferenceNode(ta)) propsType = ta.typeName.getText(sf)
+        else if (ts.isTypeLiteralNode(ta)) propsInline = ta
       }
       if (fn === 'withDefaults' && n.arguments[1] && ts.isObjectLiteralExpression(n.arguments[1])) {
         for (const p of n.arguments[1].properties) {
@@ -307,6 +347,7 @@ function parseVue(file) {
   }
   return {
     propsType,
+    inlineProps: propsInline ? propsFromLiteral(propsInline, sf, file) : null,
     defaults,
     events,
     slots: [...slots.entries()].map(([name, set]) => ({ name, props: [...set] })),
@@ -349,7 +390,13 @@ function parseStoryComponentDocs(meta) {
 function parseMdx(file) {
   const src = read(file)
   if (!src) return null
-  const body = src.replace(/^import .*$/gm, '').replace(/<[A-Z][^>]*\/>/g, '')
+  // Tira os imports e os blocos JSX do MDX (<Meta />, <Canvas />), mas só FORA dos blocos de código.
+  // Antes a limpeza passava também por dentro deles e apagava o `import { VX }` e o `<VX ... />`
+  // do exemplo de uso: a página mostrava um <script> e um <template> vazios.
+  const body = src
+    .split(/(```[\s\S]*?```)/g)
+    .map((seg, i) => (i % 2 ? seg : seg.replace(/^import .*$/gm, '').replace(/<[A-Z][^>]*\/>/g, '')))
+    .join('')
   const title = body.match(/^#\s+(.+)$/m)?.[1]?.trim()
   let description = ''
   const lines = body.split('\n')
@@ -362,7 +409,8 @@ function parseMdx(file) {
     if (/[.!]$/.test(l)) break
   }
   const section = (h) => {
-    const m = body.match(new RegExp(`^##\\s+${h}\\s*\\n([\\s\\S]*?)(?=^##\\s|\\Z)`, 'm'))
+    // fim do arquivo: (?![\\s\\S]). `\\Z` não existe em JavaScript (casa a letra Z), e a última seção de cada mdx ficava de fora.
+    const m = body.match(new RegExp(`^##\\s+${h}\\s*\\n([\\s\\S]*?)(?=^##\\s|(?![\\s\\S]))`, 'm'))
     return m ? m[1].trim() : ''
   }
   const usage = section('(?:Uso|Usage|Component)')
@@ -406,10 +454,20 @@ function parseSpec(file) {
 function applyOverride(meta) {
   const o = docsOverrides[meta.name]
   if (!o) return
-  for (const key of ['description', 'tagline', 'usageNotes', 'example']) {
+  for (const key of ['title', 'description', 'tagline', 'usageNotes', 'example']) {
     if (o[key]) meta[key] = o[key]
   }
   if (o.returns) meta.returns = o.returns
+  // Padrão efetivo que o componente aplica no código, depois de olhar um alias (não está no withDefaults).
+  if (o.propDefaults && Array.isArray(meta.props)) {
+    for (const prop of meta.props) {
+      if (!(prop.name in o.propDefaults) || prop.default != null) continue
+      const value = o.propDefaults[prop.name]
+      prop.default = JSON.stringify(value)
+      prop.defaultValue = value
+      meta.defaults = { ...(meta.defaults || {}), [prop.name]: value }
+    }
+  }
   if (o.demo != null) meta.demo = o.demo
   if (o.playgroundArgs && typeof o.playgroundArgs === 'object') {
     meta.playgroundArgs = { ...o.playgroundArgs, ...(meta.playgroundArgs || {}) }
@@ -488,7 +546,19 @@ const isPlainSerializable = (v, depth = 0) => {
   }
   return false
 }
-const toJSONSafe = (v) => JSON.parse(JSON.stringify(v, (k, x) => (typeof x === 'function' ? undefined : x)) ?? 'null')
+// Datas viram { $date: 'AAAA-MM-DDTHH:mm:ss' } em hora local (app/utils/dates.ts devolve o Date no site).
+// Antes saíam como texto ISO em UTC: o componente recebia uma string e o exemplo não renderizava.
+const pad2 = (n) => String(n).padStart(2, '0')
+const localIso = (d) =>
+  `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}T${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}`
+const toJSONSafe = (v) =>
+  JSON.parse(
+    JSON.stringify(v, function (k, x) {
+      const raw = this[k]
+      if (raw instanceof Date) return { $date: localIso(raw) }
+      return typeof x === 'function' ? undefined : x
+    }) ?? 'null',
+  )
 const stripFns = (o) => {
   if (!o || typeof o !== 'object') return o
   const out = {}
@@ -672,10 +742,12 @@ for (const e of entries) {
     meta.events = v.events
     meta.slots = v.slots
     const propsType = v.propsType
-    const props = propsType ? propsFromInterface(propsType) : []
+    const props = propsType ? propsFromInterface(propsType) : v.inlineProps || []
     if (propsType && !props) problems.push(`${e.name}: interface ${propsType} não encontrada`)
     meta.props = (props || []).map((p) => {
-      const d = v.defaults[p.name]
+      // `prop: undefined` no withDefaults não é um padrão: só impede o Vue de trocar a ausência por `false`.
+      const raw = v.defaults[p.name]
+      const d = raw && raw.text !== 'undefined' ? raw : null
       return { ...p, default: d ? d.text : null, defaultValue: d ? d.value : undefined }
     })
     meta.hasModel = meta.props.some((p) => p.name === 'modelValue') && meta.events.some((ev) => ev.name === 'update:modelValue')
@@ -725,7 +797,7 @@ for (const e of entries) {
 }
 
 // Motion: utilitários exportados de src/motion e src/composables
-const motionSrcs = ['motion/springs.ts', 'motion/gestures.ts', 'composables/useReducedMotion.ts', 'composables/useSpringValue.ts', 'composables/usePointerDrag.ts', 'composables/useTheme.ts', 'composables/useWarmTooltipGroup.ts', 'composables/useAudioRecorder.ts']
+const motionSrcs = ['motion/tokens.ts', 'motion/springs.ts', 'motion/gestures.ts', 'composables/useReducedMotion.ts', 'composables/useSpringValue.ts', 'composables/usePointerDrag.ts', 'composables/useTheme.ts', 'composables/useWarmTooltipGroup.ts', 'composables/useAudioRecorder.ts']
 for (const f of motionSrcs) {
   const p = path.join(SRC, f)
   if (!fs.existsSync(p)) continue
@@ -746,7 +818,8 @@ for (const f of motionSrcs) {
       }
     }
   })
-  const name = path.basename(f, '.ts')
+  // motion/tokens.ts vira a página `motionTokens` ("tokens" sozinho seria ambíguo com os tokens CSS)
+  const name = f === 'motion/tokens.ts' ? 'motionTokens' : path.basename(f, '.ts')
   const isComposable = name.startsWith('use')
   const meta = {
     name,

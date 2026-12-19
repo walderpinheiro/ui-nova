@@ -9,10 +9,10 @@
  "typesFile": "src/components/data/VKanbanBoard/VKanbanBoard.types.ts",
  "storyFile": "src/components/data/VKanbanBoard/VKanbanBoard.stories.ts",
  "title": "KanbanBoard",
- "description": "Quadro Kanban com cards ricos (tags, código, prioridade, prazo, checklist, responsável), drag-and-drop nativo e alternativa por teclado (**Alt + ←/→** muda de coluna, **Alt + ↑/↓** reordena) com anúncio em live region. Controlado via `v-model:columns`; o helper puro `moveKanbanItem` também é exportado. Slot `card` substitui o conteúdo do card.",
+ "description": "Quadro Kanban com cards ricos (tags, código, prioridade, prazo, checklist, responsável), drag-and-drop nativo e alternativa por teclado (**Alt + ←/→** muda de coluna, **Alt + ↑/↓** reordena) com anúncio em live region. Controlado via `v-model:columns`; o helper puro `moveKanbanItem` também é exportado. Slot `card` substitui o conteúdo do card. `done: true` no item esmaece o título e põe um check na frente.",
  "tagline": "",
  "usageNotes": "",
- "example": "<VKanbanBoard v-model:columns=\"columns\" @add=\"openNewTask\" />",
+ "example": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { VKanbanBoard } from 'vueui-nova-kit'\nimport type { VKanbanColumn } from 'vueui-nova-kit'\n\nconst colunas = ref<VKanbanColumn[]>([\n  {\n    id: 'a-fazer',\n    title: 'A fazer',\n    items: [\n      { id: 'WEB-148', code: 'WEB-148', title: 'Migrar o blog para o novo CMS', priority: 2, due: '21 out' },\n      { id: 'WEB-130', code: 'WEB-130', title: 'Escrever os textos da home', priority: 1, due: '11 out' },\n    ],\n  },\n  {\n    id: 'andamento',\n    title: 'Em andamento',\n    items: [\n      { id: 'WEB-112', code: 'WEB-112', title: 'Finalizar a navegação', priority: 3, progress: { done: 1, total: 3 }, due: 'Hoje', dueTone: 'warning' },\n    ],\n  },\n  {\n    id: 'concluido',\n    title: 'Concluído',\n    items: [{ id: 'WEB-101', code: 'WEB-101', title: 'Reunião de início com o cliente', done: true }],\n  },\n])\n</script>\n\n<template>\n  <VKanbanBoard v-model:columns=\"colunas\" :addable=\"false\" aria-label=\"Quadro do site\" />\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -176,7 +176,7 @@
   {
    "key": "Default",
    "name": "Default",
-   "description": "Variação **Padrão**. Arraste cards entre colunas ou foque um card e use Alt + setas.",
+   "description": "Variação **Padrão**. Arraste cards entre colunas ou foque um card e use Alt + setas. Ao arrastar, um vão listrado mostra onde o card vai cair; o card da coluna Done usa `done: true` (título esmaecido com check).",
    "args": {
     "columns": [
      {
@@ -390,7 +390,8 @@
          }
         ],
         "priority": 1,
-        "due": "Sep 2"
+        "due": "Sep 2",
+        "done": true
        }
       ]
      }
@@ -617,7 +618,8 @@
            }
           ],
           "priority": 1,
-          "due": "Sep 2"
+          "due": "Sep 2",
+          "done": true
          }
         ]
        }
@@ -840,7 +842,8 @@
           }
          ],
          "priority": 1,
-         "due": "Sep 2"
+         "due": "Sep 2",
+         "done": true
         }
        ]
       }
@@ -1083,7 +1086,8 @@
          }
         ],
         "priority": 1,
-        "due": "Sep 2"
+        "due": "Sep 2",
+        "done": true
        }
       ]
      }
@@ -1310,7 +1314,8 @@
            }
           ],
           "priority": 1,
-          "due": "Sep 2"
+          "due": "Sep 2",
+          "done": true
          }
         ]
        }
@@ -1533,7 +1538,8 @@
           }
          ],
          "priority": 1,
-         "due": "Sep 2"
+         "due": "Sep 2",
+         "done": true
         }
        ]
       }
@@ -1776,7 +1782,8 @@
          }
         ],
         "priority": 1,
-        "due": "Sep 2"
+        "due": "Sep 2",
+        "done": true
        }
       ]
      }
@@ -2003,7 +2010,8 @@
            }
           ],
           "priority": 1,
-          "due": "Sep 2"
+          "due": "Sep 2",
+          "done": true
          }
         ]
        }
@@ -2441,7 +2449,8 @@
          }
         ],
         "priority": 1,
-        "due": "Sep 2"
+        "due": "Sep 2",
+        "done": true
        }
       ]
      }
@@ -2668,7 +2677,8 @@
            }
           ],
           "priority": 1,
-          "due": "Sep 2"
+          "due": "Sep 2",
+          "done": true
          }
         ]
        }
@@ -2891,7 +2901,8 @@
           }
          ],
          "priority": 1,
-         "due": "Sep 2"
+         "due": "Sep 2",
+         "done": true
         }
        ]
       }
@@ -3131,7 +3142,8 @@
        }
       ],
       "priority": 1,
-      "due": "Sep 2"
+      "due": "Sep 2",
+      "done": true
      }
     ]
    }

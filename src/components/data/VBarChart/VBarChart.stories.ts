@@ -25,7 +25,7 @@ const meta = {
     docs: {
       description: {
         component: [
-          'Gráfico de barras verticais leve (sem dependências) para tendências curtas — barras em cápsula com destaque na barra ativa, como no hero do Clawback.',
+          'Gráfico de barras verticais leve (sem dependências) para tendências curtas — barras em cápsula com destaque na barra ativa, como no hero do Clawback. `threshold` desenha uma linha tracejada de referência (meta ou limite), com `thresholdLabel` na ponta. `tone: "danger"` ou `"warning"` no dado pinta só aquela barra com a cor de status. A linha só aparece quando `threshold` cabe na escala do gráfico.',
           '',
           '```vue',
           '<VBarChart :data="months" v-model:active="month" interactive />',
@@ -66,6 +66,32 @@ export const InverseOnGradient: Story = {
       <VBarChart v-bind="args" />
     </div>`,
   }),
+}
+
+export const GoalAbove: Story = {
+  name: 'Meta acima das barras',
+  parameters: {
+    docs: {
+      description: {
+        story: 'A meta ainda não foi alcançada: sem `max`, a escala cresce para incluir o `threshold`, a linha fica no topo e as barras encolhem para caber. Props: `threshold`, `thresholdLabel`.',
+      },
+    },
+  },
+  args: {
+    variant: 'solid',
+    tone: 'neutral',
+    showValue: 'active',
+    height: 120,
+    threshold: 120,
+    thresholdLabel: 'Meta 120',
+    data: [
+      { label: 'Jan', value: 42 },
+      { label: 'Fev', value: 51 },
+      { label: 'Mar', value: 64 },
+      { label: 'Abr', value: 70 },
+      { label: 'Mai', value: 83 },
+    ],
+  },
 }
 
 export const Anomaly: Story = {

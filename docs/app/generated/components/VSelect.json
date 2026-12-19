@@ -12,7 +12,7 @@
  "description": "Campo de seleção single-choice com label, placeholder, ícone opcional, validação e menu suspenso acessível.",
  "tagline": "",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { VSelect } from 'vueui-nova-kit'\n\nconst estado = ref('')\nconst estados = [\n  { value: 'sp', label: 'São Paulo' },\n  { value: 'rj', label: 'Rio de Janeiro' },\n  { value: 'mg', label: 'Minas Gerais' },\n  { value: 'ba', label: 'Bahia' },\n]\n</script>\n\n<template>\n  <VSelect v-model=\"estado\" :options=\"estados\" label=\"Estado\" placeholder=\"Selecione o estado\" clearable />\n  <p>Valor selecionado: {{ estado || 'nenhum' }}</p>\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -247,7 +247,7 @@
    "args": {
     "size": "md",
     "label": "Product",
-    "placeholder": "Select option",
+    "placeholder": "Choose a category",
     "options": [
      {
       "value": "product",
@@ -315,7 +315,7 @@
    "args": {
     "size": "md",
     "label": "Product",
-    "placeholder": "Select option",
+    "placeholder": "Choose a category",
     "options": [
      {
       "value": "product",
@@ -355,7 +355,7 @@
    "args": {
     "size": "md",
     "label": "Product",
-    "placeholder": "Select option",
+    "placeholder": "Choose a category",
     "options": [
      {
       "value": "product",
@@ -390,7 +390,7 @@
    "args": {
     "size": "md",
     "label": "Product",
-    "placeholder": "Select option",
+    "placeholder": "Choose a category",
     "options": [
      {
       "value": "product",
@@ -425,7 +425,7 @@
    "args": {
     "size": "md",
     "label": "Product",
-    "placeholder": "Select option",
+    "placeholder": "Choose a category",
     "options": [
      {
       "value": "product",
@@ -494,7 +494,7 @@
    "args": {
     "size": "md",
     "label": "Product",
-    "placeholder": "Select option",
+    "placeholder": "Choose a category",
     "options": [
      {
       "value": "product",
@@ -561,7 +561,7 @@
    "args": {
     "size": "md",
     "label": "Product",
-    "placeholder": "Select option",
+    "placeholder": "Choose a category",
     "options": [
      {
       "value": "product",
@@ -628,7 +628,7 @@
    "args": {
     "size": "md",
     "label": "Product",
-    "placeholder": "Select option",
+    "placeholder": "Choose a category",
     "options": [
      {
       "value": "product",
@@ -695,7 +695,7 @@
    "args": {
     "size": "md",
     "label": "Product",
-    "placeholder": "Select option",
+    "placeholder": "Choose a category",
     "options": [
      {
       "value": "product",
@@ -759,7 +759,7 @@
  "playgroundArgs": {
   "size": "md",
   "label": "Product",
-  "placeholder": "Select option",
+  "placeholder": "Choose a category",
   "options": [
    {
     "value": "product",
@@ -787,8 +787,8 @@
  "docs": {
   "accessibility": "Combobox/listbox com `aria-expanded`, `aria-controls`, `aria-selected`, `aria-invalid` e `aria-describedby` para erros. Teclado: Tab, ↑/↓, Enter, Esc. Label via `for`/`id` ou `aria-label`.",
   "states": "Default · Hover · Focus · Open · Selected · Error · Disabled.",
-  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | border-color/background | 120ms | ease-out |\n| Focus ring | box-shadow/transform | 120ms | ease-out |\n| Open | chevron rotate + panel fade/slide | 160ms | standard |\n| Option hover | background | 100ms | ease-out |\n| Check reveal | opacity/transform | 120ms | ease-out |\n\nRespeitar `prefers-reduced-motion`.",
-  "anatomy": ""
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover/Focus | border-color/box-shadow/background | 150ms | ease-out |\n| Open | panel opacity/translateY/scale(.98→1) | 180ms | ease-out |\n| Close | panel opacity/transform | 120ms | ease-in |\n| Open/Close | chevron rotate(180deg) | 200ms | ease-in-out |\n| Option hover | background | 100ms | ease-out |\n| Error message | opacity/translateY | 200ms | ease-out |",
+  "anatomy": "Root (`v-select`) → label → control-shell → trigger (leading icon, value, chevron) → teleported panel (options + check) → error. Data-test-ids: `v-select`, `v-select-label`, `v-select-trigger`, `v-select-value`, `v-select-chevron`, `v-select-panel`, `v-select-option-{value}`, `v-select-check-{value}`, `v-select-error`."
  },
  "libCategory": "form",
  "navParent": null

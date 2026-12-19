@@ -12,7 +12,7 @@
  "description": "Contentor flexível para organizar conteúdo relacionado numa secção clara e estruturada. Suporta cabeçalho (ícone, título, descrição), ações, área de conteúdo arbitrária e rodapé opcional.",
  "tagline": "A flexible container for organizing related content into a clear, structured section.",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { VButton, VSection, VSwitch } from 'vueui-nova-kit'\n\nconst resumoDiario = ref(true)\nconst alertasDeEstoque = ref(false)\n</script>\n\n<template>\n  <VSection\n    variant=\"bordered\"\n    icon=\"settings\"\n    title=\"Notificações\"\n    description=\"Escolha o que a loja envia para o seu e-mail.\"\n  >\n    <template #actions>\n      <VButton variant=\"ghost\" size=\"sm\">Restaurar padrão</VButton>\n    </template>\n    <VSwitch v-model=\"resumoDiario\" label=\"Resumo diário de pedidos\" />\n    <VSwitch v-model=\"alertasDeEstoque\" label=\"Alertas de estoque baixo\" />\n    <template #footer>As mudanças valem a partir do próximo envio.</template>\n  </VSection>\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -205,7 +205,7 @@
     "icon": "user"
    },
    "render": {
-    "template": "<VSection v-bind=\"args\">\n  <template #actions><VButton variant=\"ghost\" size=\"sm\">Edit</VButton></template>\n  <div>Profile fields go here.</div>\n  <template #footer>ⓘ Your profile information is visible to your team members.</template>\n</VSection>",
+    "template": "<VSection v-bind=\"args\">\n  <template #actions><VButton variant=\"ghost\" size=\"sm\">Edit</VButton></template>\n  <div>Marta Reyes · Leeds, UK · Operations lead</div>\n  <template #footer>Your team can see this profile.</template>\n</VSection>",
     "state": {
      "args": {
       "size": "md",
@@ -234,7 +234,7 @@
     "description": "Manage your public profile and personal details."
    },
    "render": {
-    "template": "<div style=\"display:grid;gap:16px;\">\n  <VSection data-test-id=\"docs-section-variant-default\" title=\"Team\" description=\"Manage team members and permissions.\" variant=\"default\">Default</VSection>\n  <VSection data-test-id=\"docs-section-variant-elevated\" title=\"Settings\" description=\"Adds subtle shadow.\" variant=\"elevated\">Elevated</VSection>\n  <VSection data-test-id=\"docs-section-variant-bordered\" title=\"Documentation\" description=\"Uses a clear border.\" variant=\"bordered\">Bordered</VSection>\n  <VSection data-test-id=\"docs-section-variant-borderless\" title=\"Integrations\" description=\"No border for a cleaner look.\" variant=\"borderless\">Borderless</VSection>\n  <VSection data-test-id=\"docs-section-variant-tinted\" title=\"Upgrade\" description=\"Subtle background tint.\" variant=\"tinted\">Tinted</VSection>\n</div>",
+    "template": "<div style=\"display:grid;gap:16px;\">\n  <VSection data-test-id=\"docs-section-variant-default\" title=\"Team\" description=\"Manage team members and permissions.\" variant=\"default\">Default</VSection>\n  <VSection data-test-id=\"docs-section-variant-elevated\" title=\"Settings\" description=\"Border plus a resting shadow.\" variant=\"elevated\">Elevated</VSection>\n  <VSection data-test-id=\"docs-section-variant-bordered\" title=\"Documentation\" description=\"Uses a clear border.\" variant=\"bordered\">Bordered</VSection>\n  <VSection data-test-id=\"docs-section-variant-borderless\" title=\"Integrations\" description=\"No border, for use inside a card.\" variant=\"borderless\">Borderless</VSection>\n  <VSection data-test-id=\"docs-section-variant-tinted\" title=\"Usage\" description=\"Tinted background, to set one block apart.\" variant=\"tinted\">Tinted</VSection>\n</div>",
     "state": {},
     "kinds": {},
     "fns": {},
@@ -283,10 +283,10 @@
   "headingLevel": "3"
  },
  "docs": {
-  "accessibility": "- Landmark `<section>` nativo\n- `aria-labelledby` apontando para o heading quando há título\n- Ações internas focáveis por teclado\n- Anel de foco visível em secções `interactive`\n- Contraste WCAG AA para título e descrição",
-  "states": "Default · Hover · Focus-visible (quando `interactive`) · Disabled · Loading",
-  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | background | 150ms | ease-out |\n| Focus | outline | 150ms | ease-out |\n| Elevated | box-shadow | 150ms | ease-out |\n\nRespeitar `prefers-reduced-motion`.",
-  "anatomy": "1. **Icon (optional)** — contentor arredondado à esquerda do título\n2. **Heading** — título semântico (`h2`/`h3`)\n3. **Description** — subtítulo descritivo\n4. **Actions (optional)** — slot para botões/menus à direita\n5. **Content area** — conteúdo principal\n6. **Footer (optional)** — metadados com separador superior"
+  "accessibility": "- Landmark `<section>` nativo\n- `aria-labelledby` apontando para o heading quando há título\n- Ações internas focáveis por teclado\n- Anel de foco de 2px em `:focus-visible` na seção (quando ela é focável) e nos filhos diretos do slot de ações\n- Contraste WCAG AA para título e descrição",
+  "states": "Default · Hover (fundo muda) · Focus-visible (anel, só se quem usa der `tabindex` à seção).",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | background-color | 150ms | ease-out |\n| Ações: hover | fundo, cor | 150ms | ease-out |\n| Ações: press | fundo, scale .98 | 100ms | ease-out |",
+  "anatomy": "1. **Icon (optional)** — ícone solto à esquerda do título, sem fundo\n2. **Heading** — título semântico (`h2`/`h3`)\n3. **Description** — subtítulo descritivo\n4. **Actions (optional)** — slot para botões/menus à direita\n5. **Content area** — conteúdo principal\n6. **Footer (optional)** — metadados com separador superior"
  },
  "libCategory": "containment",
  "navParent": null

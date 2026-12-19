@@ -53,7 +53,7 @@ Seção "States — Common states for better interaction feedback" (5 mini-mocks
 
 ## 6) Motion (durações, easing, transições, cruzando com tokens --v-motion-*/--v-ease-*)
 
-Valor literal da seção "Motion — Smooth and subtle by default": "Sidebar collapses with a smooth 200ms ease-out animation." (ilustração em 3 quadros: shell → sidebar estreitando → sidebar colapsada). Cruzamento com tokens: 200ms fica entre `--v-motion-normal: 160ms` e `--v-motion-slow: 300ms` (usar `--v-motion-slow` ou token dedicado ~200ms) + `--v-ease-out`; animar `width`/`transform` da sidebar (preferir `transform` + `opacity` do conteúdo) e respeitar `prefers-reduced-motion` (colapso instantâneo).
+Valor literal da seção "Motion — Smooth and subtle by default": "Sidebar collapses with a smooth 200ms ease-out animation." (ilustração em 3 quadros: shell → sidebar estreitando → sidebar colapsada). Cruzamento com tokens: no código o colapso anima `width` e `flex-basis` da sidebar com `--v-motion-layout: 250ms` + `--v-ease-out`. O painel utilitário entra com `opacity` + `transform` em `--v-motion-enter: 220ms` + `--v-ease-out` e sai em `--v-motion-exit: 150ms` + `--v-ease-in`; no modo tablet ele desliza da borda (`transform`) em `--v-motion-layout: 250ms` + `--v-ease-out` na entrada e `--v-motion-normal: 200ms` + `--v-ease-in` na saída. Com `prefers-reduced-motion` não há transição (colapso instantâneo).
 
 ## 7) Acessibilidade observada
 

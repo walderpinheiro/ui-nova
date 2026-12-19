@@ -9,10 +9,10 @@
  "typesFile": "src/components/containment/VSplitView/VSplitView.types.ts",
  "storyFile": "src/components/containment/VSplitView/VSplitView.stories.ts",
  "title": "Split View",
- "description": "Workspace multi-pane ajustavel (2-3 panes: sidebar, conteudo, inspector) com divisores arrastaveis, seguindo tokens semânticos e Light Mode como referência principal.",
+ "description": "Área de trabalho com 2 ou 3 painéis lado a lado ou empilhados (sidebar, conteúdo, inspector), separados por divisores que podem ser arrastados, movidos pelo teclado ou recolhidos.",
  "tagline": "",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { VSplitView } from 'vueui-nova-kit'\n\nconst tamanhos = ref<(number | string)[]>([140, 1])\nconst pastas = ['Caixa de entrada', 'Enviados', 'Rascunhos']\n</script>\n\n<template>\n  <VSplitView\n    v-model:sizes=\"tamanhos\"\n    :min-size=\"96\"\n    :max-size=\"220\"\n    aria-label=\"Pastas e mensagem\"\n    style=\"height: 320px\"\n  >\n    <template #start>\n      <div v-for=\"pasta in pastas\" :key=\"pasta\">{{ pasta }}</div>\n    </template>\n    <strong>Pedido 1042 enviado</strong>\n    <p>Olá, Marina. Seu pedido saiu para entrega e chega até 22 de dezembro.</p>\n  </VSplitView>\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -418,8 +418,8 @@
  "docs": {
   "accessibility": "Divisores `role=\"separator\"` focaveis com `aria-orientation`, `aria-valuemin/max/now` e label \"Redimensionar paineis N e N+1\"; teclado: vertical Left/Right e horizontal Up/Down ajustam 24px, Home/End vao a min/max, Enter/Space recolhe; `aria-expanded=\"false\"` quando colapsado; `persist-key=\"ide-layout\"` salva/restaura sizes via localStorage; panes `role=\"group\"` com label \"Pane N de M\"; ordem logica de tab entre panes; contraste para divisores/handles; `aria-disabled` quando fixo/desabilitado. Segue WAI-ARIA (separator).",
   "states": "Default (divisor `border`) · Hover (highlight `primary`) · Dragging (ativo `primary`) · Collapsed (pane em tamanho minimo `space-12`) · Disabled (opacidade `state-disabled-opacity`, sem interacao).",
-  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover divisor/handle | background/opacity | 100ms | standard |\n| Drag/resize | grid-template | 120ms | standard |\n| Collapse/expand | grid-template | 120ms | standard |\n| Focus | outline/box-shadow | 100ms | standard |\n\nRespeitar `prefers-reduced-motion`.",
-  "anatomy": ""
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover no divisor | background-color | 150ms | ease-out |\n| Press no divisor | background-color | 100ms | ease-out |\n| Recolher, expandir, teclado | grid-template | 250ms | ease-in-out |\n| Arraste | grid-template direto, `transition: none` | — | — |",
+  "anatomy": "Root (`group`, Split view) → track (grid) → pane (slots `pane-1/2/3` ou `start`/`default`/`end`, ex.: Sidebar/Content/Inspector) → divider (`separator`) → handle (visual) → collapse (botao opcional com chevron contextual)."
  },
  "libCategory": "containment",
  "navParent": null

@@ -1,0 +1,100 @@
+{
+ "name": "motionTokens",
+ "slug": "motiontokens",
+ "category": "composables",
+ "parent": null,
+ "implemented": true,
+ "exported": true,
+ "kind": "module",
+ "source": "src/motion/tokens.ts",
+ "title": "Tokens de motion em JS",
+ "description": "As durações e curvas da lib como constantes JavaScript, com os mesmos valores das variáveis CSS `--v-motion-*` e `--v-ease-*`. Servem para animação feita por script.",
+ "usageNotes": "No CSS, use as variáveis `--v-motion-*` e `--v-ease-*`. Use estas constantes quando quem anima é o script (Web Animations API, `requestAnimationFrame`) ou quando o código fica fora dos componentes, como numa landing. `vMotionDuration(nome)` devolve `0` quando o sistema pede movimento reduzido. A regra da lib: entrar com `out`, mover o que já está na tela com `inOut`, sair com `in` e mais rápido que a entrada.",
+ "example": "import { V_MOTION_EASING, vMotionDuration } from 'vueui-nova-kit'\n\n// entrada de um painel com a Web Animations API\npainel.animate(\n  [\n    { opacity: 0, transform: 'translateY(4px)' },\n    { opacity: 1, transform: 'none' },\n  ],\n  { duration: vMotionDuration('enter'), easing: V_MOTION_EASING.out },\n)",
+ "returns": [
+  {
+   "name": "V_MOTION_DURATION",
+   "type": "{ press: 100, hover: 150, ui: 200, enter: 220, exit: 150, layout: 250, emphasis: 300 }",
+   "description": "Durações em ms, por intenção."
+  },
+  {
+   "name": "V_MOTION_EASING",
+   "type": "{ out, inOut, in, spring }",
+   "description": "Curvas como texto `cubic-bezier(...)`, prontas para CSS ou Web Animations."
+  },
+  {
+   "name": "V_MOTION_DISTANCE",
+   "type": "{ rise: 4, scaleFrom: 0.98, pressScale: 0.98, stagger: 40 }",
+   "description": "Deslocamento (px), escalas e intervalo de cascata (ms) usados nas entradas."
+  },
+  {
+   "name": "vPrefersReducedMotion",
+   "type": "() => boolean",
+   "description": "Verdadeiro quando o sistema pede menos movimento. Seguro no servidor."
+  },
+  {
+   "name": "vMotionDuration",
+   "type": "(name) => number",
+   "description": "A duração em ms, ou 0 com movimento reduzido."
+  }
+ ],
+ "demo": true,
+ "api": [
+  {
+   "kind": "const",
+   "name": "V_MOTION_DURATION",
+   "signature": "V_MOTION_DURATION = { /** Toque/press: scale .98 e volta. */ press: 100, /** Hover, cor e borda. */ hover: 150, /** Troca de estado em controles (switch, checkbox, campo). */ ui: 200, /** Overlay entrando (dialog, popover, menu, toast). */ enter: 220, /** Overlay saindo: sempre mais rápido que a ent",
+   "description": "Durações em ms: press, hover, ui, enter, exit, layout e emphasis.",
+   "exported": true
+  },
+  {
+   "kind": "const",
+   "name": "V_MOTION_EASING",
+   "signature": "V_MOTION_EASING = { out: 'cubic-bezier(0.23, 1, 0.32, 1)', inOut: 'cubic-bezier(0.65, 0, 0.35, 1)', in: 'cubic-bezier(0.4, 0, 1, 1)', /** Mola suave, sem quique visível. */ spring: 'cubic-bezier(0.32, 1.06, 0.48, 1)', } as const",
+   "description": "Curvas out, inOut, in e spring (sem quique visível).",
+   "exported": true
+  },
+  {
+   "kind": "const",
+   "name": "V_MOTION_DISTANCE",
+   "signature": "V_MOTION_DISTANCE = { /** Subida de overlays e conteúdo que aparece. */ rise: 4, /** Escala inicial de overlays (dialog, menu, popover). Espelha `$v-overlay-scale-from`. */ scaleFrom: 0.98, /** Escala do press. */ pressScale: 0.98, /** Intervalo de cascata entre itens. */ stagger: 40, } as const",
+   "description": "Subida de 4px, escala inicial de overlays, escala do press e intervalo de cascata.",
+   "exported": true
+  },
+  {
+   "kind": "type",
+   "name": "VMotionDurationName",
+   "signature": "export type VMotionDurationName = keyof typeof V_MOTION_DURATION",
+   "description": "Nomes aceitos por `vMotionDuration`.",
+   "exported": true
+  },
+  {
+   "kind": "type",
+   "name": "VMotionEasingName",
+   "signature": "export type VMotionEasingName = keyof typeof V_MOTION_EASING",
+   "description": "Nomes das curvas de `V_MOTION_EASING`.",
+   "exported": true
+  },
+  {
+   "kind": "function",
+   "name": "vPrefersReducedMotion",
+   "signature": "vPrefersReducedMotion(): boolean",
+   "description": "Lê `prefers-reduced-motion: reduce`; devolve false fora do navegador.",
+   "exported": true
+  },
+  {
+   "kind": "function",
+   "name": "vMotionDuration",
+   "signature": "vMotionDuration(name: VMotionDurationName): number",
+   "description": "Duração efetiva em ms: 0 quando o sistema pede movimento reduzido.",
+   "exported": true
+  }
+ ],
+ "props": [],
+ "events": [],
+ "slots": [],
+ "stories": [],
+ "playgroundArgs": {},
+ "libCategory": "motion",
+ "navParent": null
+}

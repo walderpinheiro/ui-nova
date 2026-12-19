@@ -12,7 +12,7 @@
  "description": "Barra compacta de intervalo de horário `12:00 → 12:30 · 30min`, usando `<input type=\"time\">` nativo (teclado e leitores de tela inclusos). Emite `change` com `{ start, end, minutes }`.",
  "tagline": "",
  "usageNotes": "",
- "example": "<VTimeRange v-model:start=\"start\" v-model:end=\"end\" @close=\"hide\" />",
+ "example": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { VTimeRange } from 'vueui-nova-kit'\n\nconst inicio = ref('14:00')\nconst fim = ref('15:30')\n</script>\n\n<template>\n  <VTimeRange\n    v-model:start=\"inicio\"\n    v-model:end=\"fim\"\n    :step=\"15\"\n    :closable=\"false\"\n    start-label=\"Início\"\n    end-label=\"Fim\"\n  />\n</template>",
  "returns": [],
  "demo": false,
  "props": [

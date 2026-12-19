@@ -41,6 +41,8 @@ Anatomia do complemento (5 partes): 1. **Traffic lights** (semáforo `🔴🟡�
 Ou seja: os dois posters divergem só no lado esquerdo da titlebar — ícone da app (principal) vs. semáforo
 macOS (complemento); ambos mantêm título, ações, área de conteúdo e resize handle.
 
+Implementação atual: o ícone da app é neutro (fundo `--v-color-neutral-100`, glifo em `--v-color-text-muted`), não azul. A janela usa raio `--v-radius-lg` (16px).
+
 Elementos do hero (todos cobertos): titlebar completa; sidebar com 5 itens iconizados (item ativo em azul-claro);
 títulos de seccção ("Overview", "Good Morning, Alex! 👋", "Recent activity"); cartões de estatística com ícone de
 contorno + número grande + legenda; linhas de atividade (dot azul/magenta/verde + texto + "2m/1h/3h ago");
@@ -100,6 +102,8 @@ Hover/focus/pressed aplicam-se aos botões da titlebar (`–`/`▢`/`×` com hov
 padrão desktop; anel de foco 2px; pressed com scale) e ao resize handle, seguindo DESIGN.md 08–09.
 Loading não ilustrado: inferido — skeleton no content area + spinner, titlebar mantida.
 Modal acrescenta o estado de backdrop (overlay escuro atrás da janela centrada).
+Implementação atual: a janela ativa não usa contorno azul; ela firma a borda (`--v-color-border-strong`) e sobe a
+sombra para `--v-shadow-xl`, com a titlebar na cor da superfície. O anel de foco do teclado continua em `:focus-visible`.
 
 ## 5) Micro-interações (click, hover, teclado, overlays)
 
@@ -127,13 +131,14 @@ Sem durações impressas para Window; cruzar com o padrão do sistema (DESIGN.md
 
 | Conceito | Token `--v-*` | Uso no Window |
 |---|---|---|
-| Abertura (scale+fade) | `--v-motion-normal: 160ms` (aberturas modais típicas) | `opacity 0→1` + `scale(0.98→1)`, `var(--v-ease-out)` |
-| Fecho | `--v-motion-fast: 100ms` | reverso com `var(--v-ease-in)` |
+| Abertura (scale+fade) | `--v-motion-enter: 220ms` | `opacity 0→1` + `translate 0 4px→0` + `scale(0.98→1)`, `var(--v-ease-out)` |
+| Fecho | `--v-motion-exit: 150ms` | `opacity 1→0` + `scale(1→0.98)` com `var(--v-ease-in)` |
 | Resize ao vivo | sem transição durante o drag | dimensões diretas; sem settle animado (feedback 1:1) |
 | Escala 0.98–1.02 | `scale(0.98)` inicial | escala suave de entrada/saída |
-| Slide 4–24px | deslocamento subtil opcional | modal pode combinar `translateY(8px→0)` |
+| Slide 4–24px | `--v-overlay-offset: 4px` | a entrada sobe 4px em todas as variantes |
+| Backdrop (modal) | `--v-motion-enter: 220ms` / `--v-motion-exit: 150ms` | fade de `opacity`, `var(--v-ease-out)` na entrada e `var(--v-ease-in)` na saída |
 
-Regras: só `transform`/`opacity`; sombra `--v-shadow-lg/xl` no contentor (janela/modal);
+Regras: só `transform`/`opacity`; sombra `--v-shadow-lg/xl` no contentor (janela/modal; `--v-shadow-md` em Minimal e Borderless);
 `prefers-reduced-motion` reduz a abertura a fade simples ou nada.
 
 ## 7) Acessibilidade observada

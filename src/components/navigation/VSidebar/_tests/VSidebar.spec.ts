@@ -319,3 +319,15 @@ describe('VSidebar group extras', () => {
     expect(w.find('[data-test-id="v-nav-item-shortcut"]').exists()).toBe(false)
   })
 })
+
+describe('VSidebar v-model inicial', () => {
+  it('começa recolhido quando o v-model já começa true e `collapsed` não é passado', () => {
+    const w = mount(VSidebar, { props: { items: DEFAULT_SIDEBAR_ITEMS, modelValue: true } })
+    expect(w.get('[data-test-id="v-sidebar"]').attributes('data-collapsed')).toBe('true')
+  })
+
+  it('`collapsed` continua vencendo o v-model', () => {
+    const w = mount(VSidebar, { props: { items: DEFAULT_SIDEBAR_ITEMS, collapsed: false, modelValue: true } })
+    expect(w.get('[data-test-id="v-sidebar"]').attributes('data-collapsed')).toBe('false')
+  })
+})

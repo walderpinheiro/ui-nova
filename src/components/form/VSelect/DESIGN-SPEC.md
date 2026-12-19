@@ -36,9 +36,9 @@ Seção "States" (7 linhas + menu aberto ilustrado ao lado):
 
 - **Default** — "Resting state." campo com "Product", chevron para baixo.
 - **Hover** — "Border darken + tint."
-- **Focus** — "Focus ring appears." anel primário.
+- **Focus** — "Focus ring appears." borda `--v-color-primary` + halo de 3px da mesma cor a 24%.
 - **Open** — "Menu is visible." campo com chevron para cima + painel com 5 opções e check na selecionada.
-- **Selected** — "Value is selected." campo com fundo tintado/lavanda e texto primário.
+- **Selected** — "Value is selected." no poster, campo com fundo tintado/lavanda e texto primário; no código, o valor fica em peso médio na cor do texto, sem fundo tingido.
 - **Error** — "Error state with helpful feedback." campo com borda/texto vermelhos.
 - **Disabled** — "Non-interactive state." campo apagado.
 - **Loading**: não exibido na imagem (não se aplica; só faria sentido com busca remota).
@@ -56,11 +56,11 @@ Seção "States" (7 linhas + menu aberto ilustrado ao lado):
 
 Faixa da seção "Motion — Subtle, purposeful motion":
 
-- **Hover**: "Border darken + tint. 120ms ease-out." → ~`--v-motion-fast`/`--v-motion-normal` + `--v-ease-out`.
-- **Focus**: "Ring appear. 120ms ease-out." → idem em `box-shadow`/`opacity`.
-- **Open**: "Chevron rotate 180°. Menu fade/slide. 160ms cubic-bezier (0,2,0,8,0,2,1)" [leia-se (0.2, 0.8, 0.2, 1)]. → `--v-motion-normal: 160ms` + `--v-ease-standard: cubic-bezier(.2,.8,.2,1)`; chevron em `transform: rotate`; menu em `transform` (slide 4–24px) + `opacity`.
+- **Hover**: "Border darken + tint. 120ms ease-out." → no código, `--v-motion-hover: 150ms` + `--v-ease-out` (borda e fundo neutros).
+- **Focus**: "Ring appear. 120ms ease-out." → no código, `--v-motion-hover: 150ms` + `--v-ease-out` em `border-color`/`box-shadow`.
+- **Open**: "Chevron rotate 180°. Menu fade/slide. 160ms cubic-bezier (0,2,0,8,0,2,1)" [leia-se (0.2, 0.8, 0.2, 1)]. → no código, o chevron gira em `--v-motion-normal: 200ms` + `--v-ease-in-out`; o menu abre em `--v-overlay-motion-open: 180ms` + `--v-ease-out` (`cubic-bezier(0.23, 1, 0.32, 1)`) e fecha em `--v-overlay-motion-close: 120ms` + `--v-ease-in`, em `transform` (slide de 4px + scale 0.98→1) + `opacity`.
 - **Option hover**: "Option background tint. 100ms ease-out." → `--v-motion-fast: 100ms` + `--v-ease-out`.
-- **Option select**: "Check fade in. 120ms ease-out." → ~fast/normal + `--v-ease-out` em `opacity` (e leve `transform`).
+- **Option select**: "Check fade in. 120ms ease-out." → no código, `--v-motion-hover: 150ms` + `--v-ease-out` em `opacity` e `transform: scale(0.98 → 1)`.
 - `prefers-reduced-motion`: sem rotação/slide (estado final imediato).
 
 ## 7) Acessibilidade observada

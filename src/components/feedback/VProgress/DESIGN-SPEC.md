@@ -35,6 +35,8 @@ Variantes (5 cards):
 - **Indeterminate** — "For unknown duration" (bloco animado sem % fixo).
 - **Success** — "Shows completion" (barra verde + check).
 
+Na implementação: `variant` aceita `linear` e `circular`; os blocos vêm da prop `segments` (2 a 24, só na barra linear com valor conhecido) e indeterminado, sucesso e erro vêm da prop `state`.
+
 Tamanhos (3 células, todas 72%):
 - **Small (SM)**, **Medium — MD (default)** (destacado), **Large (LG)** — diferem em
   altura/espessura da barra e do anel; "Three sizes for different densities."
@@ -58,14 +60,14 @@ Seção "States — Visual states for different situations" (7 células):
   `:label="s{uploadProgress}%"`).
 - Hover/focus dão destaque/anel mas não mudam o valor; foco via teclado expõe o ring.
 - Paused indica processo pausável/retomável (ícone pause sobre o fill).
-- Indeterminate comunica duração desconhecida com shimmer/loop contínuo.
+- Indeterminate comunica duração desconhecida com loop contínuo (um trecho atravessa a trilha ou um arco gira; sem shimmer).
 - Sem overlay próprio; quando usado em cards de upload/onboarding, acompanha textos
   auxiliares (MB, steps) que atualizam junto.
 
 ## 6) Motion (durações, easing, transições, cruzando com tokens --v-motion-*/--v-ease-*)
 
 - "Smooth and subtle by default." Diagrama de 3 quadros (trilho vazio → fill parcial → fill maior): o fill anima suavemente até o novo valor.
-- Mapeamento para tokens (DESIGN.md §10/§20): transição do fill em `--v-motion-normal: 160ms` a `--v-motion-slow: 300ms` com `--v-ease-standard: cubic-bezier(.2,.8,.2,1)` (dentro da faixa do pôster 100–300ms, ease-out na entrada); loop do indeterminate usa `--v-motion-spin-duration` com easing linear; respeitar `prefers-reduced-motion` (animações zeradas — ver acessibilidade).
+- Mapeamento para tokens (DESIGN.md §10/§20): transição do fill em `--v-motion-layout: 250ms` com `--v-ease-in-out: cubic-bezier(.65,0,.35,1)` (dentro da faixa do pôster 100–300ms); troca de cor entre estados e blocos em `--v-motion-normal: 200ms` com `--v-ease-out`; loop do indeterminate linear usa `--v-motion-ambient: 1600ms` com `--v-ease-in-out` e o circular usa `--v-motion-spin-duration` com easing linear; respeitar `prefers-reduced-motion` (animações zeradas — ver acessibilidade).
 - Animar só `transform`/`opacity` (ex.: `scaleX` do fill ou `stroke-dashoffset` do anel) e nunca layout.
 
 ## 7) Acessibilidade observada

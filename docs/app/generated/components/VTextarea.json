@@ -12,7 +12,7 @@
  "description": "Campo multilinha com auto-resize, contador de caracteres, helper e erro.",
  "tagline": "",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { VTextarea } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VTextarea size=\"md\" placeholder=\"Enter your text...\" label=\"Your message\" />\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -181,7 +181,7 @@
     "kind": "number"
    },
    "declaredIn": "src/components/form/VTextarea/VTextarea.types.ts",
-   "default": "undefined"
+   "default": null
   },
   {
    "name": "name",
@@ -275,10 +275,10 @@
   {
    "key": "Default",
    "name": "Default",
-   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo. Props: `label=\"Your message\"`, `placeholder=\"Enter your text...\"`.",
+   "description": "Variação **Padrão**. Estado padrão do componente; use a aba **Controls** para experimentar as props ao vivo. Props: `label=\"Your message\"`, `placeholder=\"Tell us what happened and what you expected\"`.",
    "args": {
     "size": "md",
-    "placeholder": "Enter your text...",
+    "placeholder": "Tell us what happened and what you expected",
     "label": "Your message",
     "helperText": "We usually reply within one business day."
    },
@@ -290,7 +290,7 @@
    "description": "Variação **Auto Resize**. Interativo: o estado é mantido na própria story (`v-model`).",
    "args": {
     "size": "md",
-    "placeholder": "Enter your text...",
+    "placeholder": "Tell us what happened and what you expected",
     "label": "Your message"
    },
    "render": {
@@ -344,7 +344,7 @@
    "description": "Counter turns to the error color when the limit is exceeded.",
    "args": {
     "size": "md",
-    "placeholder": "Enter your text...",
+    "placeholder": "Tell us what happened and what you expected",
     "label": "Tagline",
     "counter": 40,
     "errorMessage": "Tagline must be 40 characters or fewer."
@@ -354,7 +354,7 @@
     "state": {
      "args": {
       "size": "md",
-      "placeholder": "Enter your text...",
+      "placeholder": "Tell us what happened and what you expected",
       "label": "Tagline",
       "counter": 40,
       "errorMessage": "Tagline must be 40 characters or fewer."
@@ -389,7 +389,7 @@
    "description": "Variação **Desabilitado**. Props: `label=\"Your message\"`, `placeholder=\"Your message...\"`, `disabled=true`.",
    "args": {
     "size": "md",
-    "placeholder": "Enter your text...",
+    "placeholder": "Tell us what happened and what you expected",
     "label": "Your message",
     "modelValue": "Comments are closed for this thread.",
     "helperText": "You no longer have permission to edit this field.",
@@ -403,7 +403,7 @@
    "description": "Variação **Tamanhos**.",
    "args": {
     "size": "md",
-    "placeholder": "Enter your text...",
+    "placeholder": "Tell us what happened and what you expected",
     "label": "Your message"
    },
    "render": {
@@ -418,12 +418,12 @@
   {
    "key": "Readonly",
    "name": "Readonly",
-   "description": "Variação **Somente leitura**. Props: `label=\"Read only\"`, `modelValue=\"Read only content.\"`, `readonly=true`.",
+   "description": "Variação **Somente leitura**. Props: `label=\"Moderator note\"`, `modelValue=\"Thread locked after the fix shipped in 2.4.1.\"`, `readonly=true`.",
    "args": {
     "size": "md",
-    "placeholder": "Enter your text...",
-    "label": "Read only",
-    "modelValue": "Read only content.",
+    "placeholder": "Tell us what happened and what you expected",
+    "label": "Moderator note",
+    "modelValue": "Thread locked after the fix shipped in 2.4.1.",
     "readonly": true
    },
    "render": null
@@ -434,7 +434,7 @@
    "description": "Variação **Rows obrigatório**. Props: `rows=6`, `required=true`, `label=\"Descrição\"`.",
    "args": {
     "size": "md",
-    "placeholder": "Enter your text...",
+    "placeholder": "Tell us what happened and what you expected",
     "label": "Descrição",
     "rows": 6,
     "required": true
@@ -447,7 +447,7 @@
    "description": "Realistic usage: required field with helper, counter and auto-resize.",
    "args": {
     "size": "md",
-    "placeholder": "Enter your text...",
+    "placeholder": "Tell us what happened and what you expected",
     "label": "Your message"
    },
    "render": {
@@ -469,7 +469,7 @@
    "description": "Resize behavior: none, vertical (default) and auto-resize.",
    "args": {
     "size": "md",
-    "placeholder": "Enter your text...",
+    "placeholder": "Tell us what happened and what you expected",
     "label": "Your message"
    },
    "render": {
@@ -484,14 +484,14 @@
  ],
  "playgroundArgs": {
   "size": "md",
-  "placeholder": "Enter your text...",
+  "placeholder": "Tell us what happened and what you expected",
   "label": "Your message",
   "helperText": "We usually reply within one business day."
  },
  "docs": {
-  "accessibility": "Checklist literal (\"Accessibility — Built with accessibility in mind\"):\n\n- ARIA compliant (aria-labelledby, aria-describedby).\n- Keyboard navigation (Tab, Shift+Tab).\n- Screen reader friendly.\n- Proper error announcement.\n- Resizable via keyboard.\n- Supports required and read-only states.",
+  "accessibility": "Label associado via `for`/`id`, `aria-describedby` para helper/erro/contador, `aria-invalid` no erro ou acima do limite, erro com `role=\"alert\"`, estados `required` (`aria-required`) e `readonly`.",
   "states": "Empty · Hover · Focus · Typing · Filled · Invalid · Disabled · Read-only.",
-  "motion": "Auto-resize com transição suave de altura; hover/focus em 100ms ease-out.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover/Focus | border-color/box-shadow/background | 150ms | ease-out |\n| Auto-resize | height | 200ms | ease-in-out |\n| Counter over limit | color | 150ms | ease-out |\n| Error message | opacity/translateY | 200ms | ease-out |",
   "anatomy": ""
  },
  "libCategory": "form",

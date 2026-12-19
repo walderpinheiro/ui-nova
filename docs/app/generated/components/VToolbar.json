@@ -12,7 +12,7 @@
  "description": "Barra de ações compacta para fluxos de produtividade — agrupa ícones, divisórias, spacer e ação primária (Save) conforme o pôster VueUI Nova.",
  "tagline": "",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { ref } from 'vue'\nimport { VToolbar, VToolbarButton, VToolbarDivider, VToolbarGroup, VToolbarSpacer } from 'vueui-nova-kit'\n\nconst negrito = ref(false)\nconst maisAcoes = [\n  { value: 'duplicar', label: 'Duplicar', icon: 'duplicate' },\n  { value: 'baixar', label: 'Baixar em PDF', icon: 'download' },\n]\n</script>\n\n<template>\n  <VToolbar aria-label=\"Ações do documento\">\n    <VToolbarGroup aria-label=\"Histórico\">\n      <VToolbarButton icon=\"undo\" aria-label=\"Desfazer\" />\n      <VToolbarButton icon=\"redo\" aria-label=\"Refazer\" />\n    </VToolbarGroup>\n    <VToolbarDivider />\n    <VToolbarButton variant=\"toggle\" icon=\"bold\" aria-label=\"Negrito\" :active=\"negrito\" @click=\"negrito = !negrito\" />\n    <VToolbarButton icon=\"link\" aria-label=\"Inserir link\" />\n    <VToolbarSpacer />\n    <VToolbarButton variant=\"primary\" icon=\"save\" label=\"Salvar\" />\n    <VToolbarButton icon=\"more-h\" aria-label=\"Mais ações\" :menu=\"maisAcoes\" />\n  </VToolbar>\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -281,10 +281,10 @@
   "disabled": true
  },
  "docs": {
-  "accessibility": "- Icon buttons têm `aria-labels` descritivos / nomes acessíveis.\n- Navegação por teclado (Tab, Arrow keys; Nav: + Enter, Space).\n- Indicadores de foco visíveis; grupos/divisórias anunciados adequadamente; funciona com screen readers (roles + labels; Nav: layouts horizontal e vertical, responsivo e contextual).\n- Contraste suficiente; suporta ações icon-only e icon+label; segue WAI-ARIA.",
-  "states": "Default · Hover (fade + slide-up 120ms) · Focus-visible · Pressed (scale 0.98, 100ms) · Active/toggle · Disabled · Loading no container.",
-  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | background/transform | 120ms | out |\n| Press | transform | 100ms | standard |\n| Focus | outline | 120ms | out |\n\nRespeitar `prefers-reduced-motion`.",
-  "anatomy": "Container (`VToolbar`) → Group (`VToolbarGroup`) → Icon actions (`VToolbarButton`) → Divider (`VToolbarDivider`) → Spacer (`VToolbarSpacer`) → Primary action → Overflow menu (`VToolbarButton` + `:menu`)."
+  "accessibility": "`role=\"toolbar\"` no container; `role=\"group\"` nos grupos; `role=\"separator\"` nas divisórias; `aria-label` em botões icon-only; ArrowLeft/Right/Home/End entre botões; Enter/Space ativam; overflow com `aria-expanded` + `role=\"menu\"`.",
+  "states": "Default · Hover (fundo neutro, sem levantar) · Focus-visible · Pressed (scale 0.98, 100ms) · Active/toggle · Menu aberto · Disabled · Loading no container.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover | background, color | 150ms | ease-out |\n| Press | transform (0.98) | 100ms | ease-out |\n| Abrir overflow | opacity, transform | 180ms | ease-out |\n| Fechar overflow | opacity, transform | 120ms | ease-in |\n| Disabled / loading | opacity | 150ms | ease-out |",
+  "anatomy": "Container (`VToolbar`) → Group (`VToolbarGroup`) → Icon actions (`VToolbarButton`) → Divider (`VToolbarDivider`) → Spacer (`VToolbarSpacer`) → Primary action → Overflow menu (`VToolbarButton` + `:menu`). Em largura estreita, os grupos quebram para a linha de baixo em vez de sair do contêiner."
  },
  "libCategory": "navigation",
  "navParent": null

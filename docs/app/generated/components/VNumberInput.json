@@ -12,7 +12,7 @@
  "description": "Campo numérico com stepper, prefixo/sufixo e validação min/max.",
  "tagline": "A numeric input component with step controls and validation.",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { VNumberInput } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VNumberInput size=\"md\" label=\"Quantity\" :model-value=\"42\" />\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -478,9 +478,9 @@
   "modelValue": 42
  },
  "docs": {
-  "accessibility": "1. **Keyboard support (ArrowUp / ArrowDown)** — ajustar valor sem rato; stepper focável e operável por teclado.\n2. **Proper labels and aria attributes** — `label` associado (`for`), `aria-label`/`aria-describedby` para prefixo/sufixo e ajuda.\n3. **Validation errors announced to screen readers** — erro (`Must be ≥ 0`) via `aria-live`/`role=\"alert\"`, com `aria-invalid=\"true\"`.\n4. **Sufficient target size (minimum 44x44px)** — botões do stepper com área de acerto mínima.\n5. **Supports min, max, step constraints** — expostos como atributos `min`/`max`/`step` e `aria-valuemin`/`aria-valuemax`/`aria-valuenow` (semântica `spinbutton`).\n6. **Compatible with screen readers** — valor e limites anunciados; prefixo/sufixo não poluem a leitura.\n7. **Clear focus indication** — anel de foco sempre visível via `:focus-visible`, nunca removido sem substituto.",
+  "accessibility": "`role=\"spinbutton\"`, ArrowUp/ArrowDown, `aria-valuemin/max/now`, stepper focável, erro com `role=\"alert\"`.",
   "states": "Default · Hover · Focus · Pressed stepper · Invalid · Disabled.",
-  "motion": "Step feedback scale 100ms · hover/focus 100ms ease-out.",
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Hover/Focus | border-color/box-shadow/background | 150ms | ease-out |\n| Stepper press | transform scale(.98) | 100ms | ease-out |\n| Error message | opacity/translateY | 200ms | ease-out |",
   "anatomy": ""
  },
  "libCategory": "form",

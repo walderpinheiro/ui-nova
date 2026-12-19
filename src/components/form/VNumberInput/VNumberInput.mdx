@@ -27,6 +27,11 @@ Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variaç�
 ## States
 Default · Hover · Focus · Pressed stepper · Invalid · Disabled.
 ## Motion
-Step feedback scale 100ms · hover/focus 100ms ease-out.
+| Trigger | Property | Duration | Easing |
+|---|---|---:|---|
+| Hover/Focus | border-color/box-shadow/background | 150ms | ease-out |
+| Stepper press | transform scale(.98) | 100ms | ease-out |
+| Error message | opacity/translateY | 200ms | ease-out |
+
 ## Accessibility
 `role="spinbutton"`, ArrowUp/ArrowDown, `aria-valuemin/max/now`, stepper focável, erro com `role="alert"`.

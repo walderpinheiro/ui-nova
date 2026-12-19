@@ -61,7 +61,7 @@ Target mínimo de toque **44×44px** no toggle olho (ver acessibilidade).
 |---|---|
 | Default | `•••••••` + olho, borda neutra |
 | Hover | `•••••••` + olho com fundo/borda subtilmente alterados |
-| Focus | `•••••••` + olho com anel de foco azul |
+| Focus | `•••••••` + olho com borda e halo de foco em `--v-color-primary` |
 | Revealed | Texto claro `VueNova2024` + ícone olho-cortado |
 | Invalid | `•••••••` + olho com borda vermelha (`--vpi-error #EF4444`) |
 | Disabled | `•••••••` + olho-cortado acinzentados, sem interação |
@@ -86,11 +86,11 @@ Mascarado usa `type="password"` nativo (compatível com gestores de senhas); rev
 
 | Movimento | Duração / easing (literal da imagem) | Token `--v-*` correspondente |
 |---|---|---|
-| Toggle reveal | **"Quick fade between masked and revealed"** | `--v-motion-fast: 100ms` + `--v-ease-out` (`opacity` do valor/ícone) |
-| Focus ring | **"Smooth 100ms ease-out transition"** (literal) | `--v-motion-fast: 100ms` + `--v-ease-out` (`box-shadow` do anel) |
-| Strength bar fill | **"Animated fill as user types (200ms ease-out)"** (literal) | Sem token exato (entre normal 160ms e slow 300ms); aproximar com token dedicado ou `--v-motion-normal`; anima `width`/`scaleX` com `ease-out` |
+| Toggle reveal | **"Quick fade between masked and revealed"** | No código a troca entre mascarado e visível é imediata (sem fade); o botão do olho tem só o press do VButton (`--v-motion-press: 100ms`) |
+| Focus ring | **150ms ease-out** (o poster diz "Smooth 100ms ease-out transition") | `--v-motion-hover: 150ms` + `--v-ease-out` (`border-color`/`box-shadow` do halo) |
+| Strength bar fill | **"Animated fill as user types (200ms ease-out)"** (literal) | `--v-motion-normal: 200ms` + `--v-ease-out`; o medidor tem 3 segmentos que trocam `background-color`, um após o outro (`--v-motion-stagger-tight: 40ms`) |
 
-Regras gerais: motion apenas em `transform`/`opacity` (e `box-shadow`/`width` do medidor); `prefers-reduced-motion: reduce` zera fade/preenchimento animado (mudança instantânea + texto).
+Regras gerais: motion apenas em `transform`/`opacity` (e `box-shadow` do campo e `background-color` do medidor); `prefers-reduced-motion: reduce` zera fade/preenchimento animado (mudança instantânea + texto).
 
 Exemplo SCSS (tokens `--v-*`, convenção do repo):
 
@@ -100,19 +100,19 @@ Exemplo SCSS (tokens `--v-*`, convenção do repo):
   border: 1px solid var(--v-color-border); // #E5E7EB
   border-radius: var(--v-radius-md); // 12px
   transition:
-    border-color var(--v-motion-fast) var(--v-ease-out),
-    box-shadow var(--v-motion-fast) var(--v-ease-out);
+    border-color var(--v-motion-hover) var(--v-ease-out),
+    box-shadow var(--v-motion-hover) var(--v-ease-out);
 
   &:hover { border-color: var(--v-color-border-hover); }
   &:focus-within {
-    border-color: var(--v-color-primary); // #6366F1
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3);
+    border-color: var(--v-color-primary); // #27272a
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--v-color-primary) 24%, transparent);
   }
   &[aria-invalid="true"] { border-color: var(--v-color-danger); } // #EF4444
   &:disabled { opacity: 0.5; cursor: not-allowed; }
 
-  .v-password-input__toggle { color: #6b7280; transition: color var(--v-motion-fast) var(--v-ease-out); &:hover { color: #374151; } }
-  .v-password-input__meter-fill { transition: width 200ms ease-out; }
+  .v-password-input__toggle { color: #6b7280; transition: color var(--v-motion-hover) var(--v-ease-out); &:hover { color: #374151; } }
+  .v-password-input__meter-segment { transition: background-color var(--v-motion-normal) var(--v-ease-out); } // 200ms
 
   @media (prefers-reduced-motion: reduce) { transition: none; .v-password-input__meter-fill { transition: none; } }
 }
@@ -144,13 +144,13 @@ Exemplo SCSS (tokens `--v-*`, convenção do repo):
 - `docs-password-size-{sm,md,lg}`
 - `docs-password-state-{default,hover,focus,revealed,invalid,disabled}`
 
-## Tokens da página (transcrição literal do card "Design tokens — Key tokens for customization")
+## Tokens da página (card "Design tokens — Key tokens for customization", com os valores do código atual)
 
 | Token | Valor |
 |---|---|
 | `--vpi-bg` | `#FFFFFF` |
 | `--vpi-border` | `#E5E7EB` |
-| `--vpi-border-focus` | `#6366F1` |
+| `--vpi-border-focus` | `#27272a` (`--v-color-primary`; no poster, indigo `#6366F1`) |
 | `--vpi-icon` | `#6B7280` |
 | `--vpi-icon-hover` | `#374151` |
 | `--vpi-error` | `#EF4444` |

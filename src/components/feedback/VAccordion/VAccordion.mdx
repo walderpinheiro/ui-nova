@@ -5,7 +5,7 @@ import * as VAccordionStories from './VAccordion.stories';
 
 # Accordion
 
-Progressive disclosure for FAQs, settings panels, and any content that benefits from a clear, compact hierarchy.
+Revela e recolhe seções de conteúdo sob títulos clicáveis; use em FAQs, painéis de configuração e qualquer conteúdo que peça uma hierarquia compacta.
 
 ## Overview
 
@@ -29,7 +29,7 @@ Each item is composed of a full-width trigger, an optional leading visual, a tit
 
 <Canvas of={VAccordionStories.States} />
 
-Available sizes are `sm`, `md` (default), and `lg`. Triggers expose collapsed, expanded, disabled, and loading states through `aria-expanded`, `aria-disabled`, `aria-busy`, `data-state`, and stable test IDs.
+Available sizes are `sm`, `md` (default), and `lg`. Triggers expose collapsed, expanded, and disabled states through `aria-expanded`, `aria-disabled`, `data-state`, and stable test IDs.
 
 ## Attached mode
 
@@ -67,10 +67,9 @@ Setting `disabled` on `VAccordion` disables every trigger in the group; it works
 | `size` | `sm \| md \| lg` | `md` | Density and typography scale. |
 | `attached` | `boolean` | `false` | Stacked mode: removes the gap between items and shares a single 1px border line. Spaced mode is the default. |
 | `disabled` | `boolean` | `false` | Disables all triggers. |
-| `loading` | `boolean` | `false` | Marks the accordion busy and renders panel skeletons while keeping triggers usable. |
 | `ariaLabel` | `string` | `undefined` | Accessible name for the accordion group. |
 
-`VAccordionItem` accepts `id`, `value`, `title`, `disabled`, `loading`, and `ariaLabel`.
+`VAccordionItem` accepts `id`, `value`, `title`, `disabled`, and `ariaLabel`.
 
 ## Events and slots
 
@@ -82,16 +81,21 @@ Setting `disabled` on `VAccordion` disables every trigger in the group; it works
 
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Hover/pressed | background/color | `--v-motion-fast` | `--v-ease-out` |
-| Focus-visible | outline | `--v-motion-fast` | `--v-ease-out` |
-| Expand/collapse | grid rows/opacity | `--v-motion-normal` | `--v-ease-out` |
-| Indicator | transform | `--v-motion-fast` | `--v-ease-standard` |
+| Hover | fundo do trigger | `150ms` | `ease-out` |
+| Press | fundo do trigger | `100ms` | `ease-out` |
+| Abrir | altura do painel | `250ms` | `ease-in-out` |
+| Abrir | opacidade do conteúdo | `200ms` (atraso `40ms`) | `ease-out` |
+| Fechar | opacidade / altura | `150ms` / `250ms` | `ease-in` / `ease-in-out` |
+| Abrir/fechar | rotação do chevron | `250ms` | `ease-in-out` |
 
-The panel uses a grid-row transition so content pushes the following item instead of floating over it. `prefers-reduced-motion: reduce` disables all accordion transitions.
+O painel anima `grid-template-rows`, então o conteúdo empurra o item seguinte em vez de flutuar sobre ele.
 
 ## Accessibility
 
-Triggers are native buttons with `aria-expanded`, `aria-controls`, and a visible `:focus-visible` ring. Panels use `role="region"` and `aria-labelledby`. `Enter` and `Space` use native button activation; Arrow Up/Down/Left/Right, Home, and End move focus between enabled triggers. Disabled triggers are removed from the tab order by native `disabled` semantics.
+- Cada trigger é um `<button>` nativo com `aria-expanded`, `aria-controls` e anel de foco em `:focus-visible`; o grupo tem `role="group"` e aceita `ariaLabel`.
+- Cada painel tem `role="region"` e `aria-labelledby`; fechado, recebe `aria-hidden` e `inert`.
+- `Enter` e `Space` usam a ativação nativa do botão; setas, `Home` e `End` movem o foco entre os triggers do grupo.
+- Item desabilitado usa `aria-disabled="true"`: continua focável, mas o clique não abre nem fecha.
 
 ## Usage
 

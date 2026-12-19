@@ -22,6 +22,7 @@ Diagrama "Anatomy — The building blocks of a toast" sobre "New updates are ava
 - **Progress bar (optional)**: barra fina na base do toast indicando tempo de auto-dismiss (visível no diagrama e no estado "Paused on hover").
 - Extras: variante Loading troca ícone por spinner + texto "Saving changes…"; estado Paused mostra ícone de pause no lugar do close; Dismissed aparece apagado/fantasma.
 - Props do code: `type="success"`, `message="Project saved successfully."`, `duration="5000"`, `@close="onClose"`.
+- Na implementação atual o container tem superfície neutra (`--v-color-surface`), borda fina, raio 16px (`--v-radius-lg`) e sombra `--v-shadow-md`; a severidade aparece só na cor do ícone.
 
 ## 3) Variantes e tamanhos visíveis
 
@@ -61,10 +62,13 @@ Tabela "States" (7 linhas, todas com exemplo Info + Description):
 ## 6) Motion (durações, easing, transições, cruzando com tokens --v-motion-*/--v-ease-*)
 
 Storyboard de 4 fases com valores explícitos:
-- **Enter**: "Fade + slide up. 160ms ease-out." (= `--v-motion-normal: 160ms` + `--v-ease-out`).
-- **Settle**: "Subtle scale (0.98 → 1). 120ms ease-out." (≈ `--v-motion-fast: 100ms` + `--v-ease-out`; escala dentro da faixa 0.98–1.02 do DS).
+- **Enter**: "Fade + slide up. 160ms ease-out." (implementado com `--v-motion-enter: 220ms` + `--v-ease-out`; no modo `expressive`, padrão, o deslocamento usa `--v-motion-emphasis: 300ms`).
+- **Settle**: "Subtle scale (0.98 → 1). 120ms ease-out." (implementado junto com a entrada: a escala parte de 0.98, ou 0.96 no modo `expressive`, e termina em 1 com `--v-ease-out`).
 - **Progress**: "Determinate/indeterminate progress. Auto-dismiss after 3–5s."
-- **Exit**: "Fade + slide up. 120ms ease-in." (≈ `--v-motion-fast` + `--v-ease-in`; ease-in = saída).
+- **Exit**: "Fade + slide up. 120ms ease-in." (implementado com `--v-motion-exit: 150ms` + `--v-ease-in`; ease-in = saída).
+- Na entrada e na saída, a altura e a margem do toast abrem e fecham em `--v-motion-layout: 250ms` + `--v-ease-in-out`, e os vizinhos da pilha deslizam em vez de saltar.
+- No modo `expressive`, arrastar para baixo e soltar depois de 25% da própria altura (ou com um gesto rápido) dispensa; soltar antes devolve o toast com `--v-ease-spring` em `--v-motion-normal: 200ms`.
+- `VToastStack` com `depth`: os avisos de trás recuam (escala, desfoque e opacidade) em `--v-motion-layout: 250ms` + `--v-ease-in-out`.
 - Slide na faixa 4–24px do DS; fade 0–100%; animar só `transform`/`opacity`; `prefers-reduced-motion` desativa (ver acessibilidade).
 
 ## 7) Acessibilidade observada
@@ -94,4 +98,4 @@ Tabela "Accessibility — Inclusive by design" (8 linhas):
 - `toast-loading`
 - `toast-paused`
 
-Tokens de design vistos na imagem: container height MD 48px; container padding 12px 16px; border radius 12px (`--v-radius-md`); backgrounds `var(--color-success-bg/info-bg/warning-bg/error-bg)` (mapear para `--v-color-success/info/warning/error-soft`); text color `var(--color-fg-primary)` (`--v-color-text`); icon size 16px; close button size 16px; font size MD 14px (`--v-font-size-medium`); progress height 2px; gap (icon to text) 12px.
+Tokens de design vistos na imagem: container height MD 48px; container padding 12px 16px; border radius 12px (implementado com 16px, `--v-radius-lg`); backgrounds `var(--color-success-bg/info-bg/warning-bg/error-bg)` (no poster; a implementação usa superfície neutra e põe o tom só no ícone, com `--v-color-success/info/warning/error-strong`); text color `var(--color-fg-primary)` (`--v-color-text`); icon size 16px; close button size 16px; font size MD 14px (`--v-font-size-medium`); progress height 2px; gap (icon to text) 12px.

@@ -7,7 +7,7 @@ import * as ColorsStories from './Colors.stories';
 
 **Categoria:** Foundations
 
-Paleta Tailwind v3 (slate, indigo, semânticas) exposta como `--v-color-*`. Classes `bg-*`, `text-*` e `border-*` consomem os mesmos tokens.
+Paleta baseada no Tailwind v3 e exposta como `--v-color-*`: neutros em zinc (cinza puro), cor de destaque em tinta escura (a escala `--v-color-primary-*` usa tons de zinc e inverte no tema escuro), semânticas (emerald, blue, amber, red) e tons especiais. Classes `bg-*`, `text-*` e `border-*` consomem os mesmos tokens.
 
 ## 1. Classes funcionais
 
@@ -17,13 +17,15 @@ Paleta Tailwind v3 (slate, indigo, semânticas) exposta como `--v-color-*`. Clas
 
 Neutros, brand primary, semânticas e aliases de superfície (`bg`, `surface`, `text`, `border`).
 
+A cor primária fica só em ação primária, controle ligado, indicador de posição, link e foco; hover e seleção usam neutros. Texto e ícone sobre a primária usam `--v-color-on-primary` (branco no tema claro, `#18181b` no escuro). Para branco fixo nos dois temas (ícone sobre swatch do usuário, alça do seletor de cor), use `--v-color-white`.
+
 <Canvas of={ColorsStories.DefaultPalette} />
 
 Use o toggle **Paleta default / Paleta customizada** para comparar o tema base com um override de exemplo.
 
 ## 3. Como customizar
 
-Comece pelos **aliases** (`--v-color-primary`, `--v-color-text`, `--v-color-surface`) antes de redefinir escalas 50–900 inteiras.
+Comece pelos **aliases** (`--v-color-text`, `--v-color-surface`, `--v-color-border`) antes de redefinir escalas 50–900 inteiras. Para trocar a cor de destaque, o alias `--v-color-primary` sozinho não basta: botão primário, slider, segmented control e o foco de alguns campos leem os passos `--v-color-primary-500`, `-600` e `-700` direto. Defina esses passos, os aliases (`--v-color-primary`, `--v-color-primary-hover`, `--v-color-focus`) e `--v-color-on-primary`, que precisa contrastar com a nova cor nos dois temas.
 
 <Canvas of={ColorsStories.Customize} />
 

@@ -28,7 +28,8 @@ const controls = computed(() => props.propsMeta.filter((p) => p.control.kind !==
 const primary = computed(() => controls.value.filter((p) => !ADVANCED.test(p.name)))
 const advanced = computed(() => controls.value.filter((p) => ADVANCED.test(p.name)))
 
-const clone = <T,>(v: T): T => (v === undefined ? v : JSON.parse(JSON.stringify(v)))
+const clone = <T,>(v: T): T => cloneData(v)
+const toJson = (v: unknown) => JSON.stringify(tagDates(v), null, 2)
 function initialValues() {
   const v: Record<string, unknown> = {}
   for (const p of controls.value) {
@@ -43,7 +44,7 @@ const values = reactive<Record<string, unknown>>(initialValues())
 const slotText = ref(props.defaultSlotText ?? '')
 const jsonDrafts = reactive<Record<string, string>>({})
 const jsonErrors = reactive<Record<string, boolean>>({})
-for (const p of controls.value) if (p.control.kind === 'json') jsonDrafts[p.name] = values[p.name] === undefined ? '' : JSON.stringify(values[p.name], null, 2)
+for (const p of controls.value) if (p.control.kind === 'json') jsonDrafts[p.name] = values[p.name] === undefined ? '' : toJson(values[p.name])
 
 function commitJson(name: string) {
   const raw = jsonDrafts[name]?.trim()
@@ -53,7 +54,7 @@ function commitJson(name: string) {
     return
   }
   try {
-    values[name] = JSON.parse(raw)
+    values[name] = cloneData(JSON.parse(raw))
     jsonErrors[name] = false
   } catch {
     jsonErrors[name] = true
@@ -63,7 +64,7 @@ function commitJson(name: string) {
 const renderKey = ref(0)
 function reset() {
   Object.assign(values, initialValues())
-  for (const p of controls.value) if (p.control.kind === 'json') jsonDrafts[p.name] = values[p.name] === undefined ? '' : JSON.stringify(values[p.name], null, 2)
+  for (const p of controls.value) if (p.control.kind === 'json') jsonDrafts[p.name] = values[p.name] === undefined ? '' : toJson(values[p.name])
   slotText.value = props.defaultSlotText ?? ''
   renderKey.value++
 }
@@ -242,7 +243,7 @@ const canvas = ref<'auto' | 'light' | 'dark'>('auto')
 }
 .pg__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
   gap: 14px 18px;
 }
 .pg__row--wide {
@@ -272,5 +273,18 @@ const canvas = ref<'auto' | 'light' | 'dark'>('auto')
 }
 .pg__code {
   margin: 0 18px 18px;
+}
+/* Celular: menos respiro em volta, mais largura para o componente e os controles. */
+@media (max-width: 640px) {
+  .pg__canvas {
+    min-height: 200px;
+    padding: 28px 12px 32px;
+  }
+  .pg__controls {
+    padding: 14px;
+  }
+  .pg__code {
+    margin: 0 14px 14px;
+  }
 }
 </style>

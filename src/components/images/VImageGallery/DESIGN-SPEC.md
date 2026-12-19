@@ -84,10 +84,11 @@ Legenda literal: "Opens in a smooth zoom animation with a subtle fade."
 
 | Movimento | Duração / easing (literal ou inferido da imagem) | Token `--v-*` correspondente |
 |---|---|---|
-| Open lightbox (zoom + fade) | Zoom suave + fade subtil (duração padrão do sistema; tokens de transição da galeria) | `--v-gallery-transition` + `--v-motion-normal/--v-motion-slow` + `--v-ease-out` |
-| Thumbnail loading (skeleton → imagem) | Fade de entrada (padrão subtil) | `--v-gallery-transition` |
-| Hover overlay | Fade/tint rápido (padrão 100–150ms do sistema) | `--v-motion-fast` + `--v-ease-out` |
-| Setas / filmstrip | Transição de slide/fade da imagem (padrão) | `--v-gallery-transition` |
+| Open lightbox (zoom + fade) | Zoom suave + fade subtil (duração padrão do sistema; tokens de transição da galeria) | Superfície e backdrop vêm do `VDialog` (fullscreen); a imagem entra com fade + `scale(0.98 → 1)` em `--v-motion-enter` (220ms) + `--v-ease-out` |
+| Thumbnail loading (skeleton → imagem) | Fade de entrada (padrão subtil) | `opacity` em `--v-motion-normal` (200ms) + `--v-ease-out` |
+| Hover overlay | Fade/tint rápido (padrão 100–150ms do sistema) | `--v-motion-hover` (150ms) + `--v-ease-out`; a foto não faz zoom |
+| Setas / filmstrip | Transição de slide/fade da imagem (padrão) | A cada troca a imagem repete a entrada (fade + `scale(0.98 → 1)`, `--v-motion-enter` 220ms); as miniaturas do filmstrip fora da atual ficam com `opacity: 0.6` |
+| Selection indicator | (não ilustrado) | O check entra com fade + `scale(0.85 → 1)` em `--v-motion-normal` (200ms) + `--v-ease-out` |
 
 Regras gerais: motion apenas em `transform`/`opacity`; `prefers-reduced-motion: reduce` desativa zoom/fade (abertura instantânea da lightbox); skeleton estático sem shimmer.
 
@@ -99,8 +100,8 @@ Exemplo SCSS (tokens `--v-*`, convenção do repo):
   gap: var(--v-gallery-gap);
 
   .v-image-gallery__thumb {
-    border-radius: var(--v-gallery-radius);
-    transition: var(--v-gallery-transition);
+    border-radius: var(--v-gallery-radius); // 12px
+    transition-duration: var(--v-motion-hover); // via mixin v-interactive-transition, ease-out
 
     &:focus-visible {
       outline: 2px solid var(--v-gallery-focus-ring);
@@ -165,7 +166,7 @@ Alvos de toque mínimos 44×44px para fechar/setas/filmstrip; Escape fecha sempr
 | `--v-gallery-selected-bg` | (swatch azul-claro) |
 | `--v-gallery-transition` | (swatch amarelo) |
 
-Valores de cor/comprimento não impressos no poster; usar os tokens `--v-*` equivalentes do tema (espaçamento, radius, cores de overlay/foco/seleção, transição padrão).
+Valores de cor/comprimento não impressos no poster; usar os tokens `--v-*` equivalentes do tema (espaçamento, radius, cores de overlay/foco/seleção, transição padrão). No repo: `--v-gallery-radius` 12px, `--v-gallery-selected-bg` neutro (`--v-color-neutral-100`) e `--v-gallery-selected-border` `--v-color-primary-600`, que na escala atual é tinta escura e não azul. O filmstrip mostra uma janela de 5 miniaturas que acompanha a imagem atual.
 
 ## Uso Vue (transcrição literal do card "Vue usage — A simple example to get you started")
 

@@ -12,7 +12,7 @@
  "description": "Lista de descrição (`<dl>`) para metadados e detalhamentos com total. Slots `value-{key}` ou `value` permitem badges/links no valor.",
  "tagline": "",
  "usageNotes": "",
- "example": "<VDescriptionList :items=\"items\" :total=\"{ label: 'Claimed', value: '$1,840' }\" dividers />",
+ "example": "<script setup lang=\"ts\">\nimport { VDescriptionList } from 'vueui-nova-kit'\n\nconst itens = [\n  { label: 'Plano Profissional', hint: '5 usuários, cobrança mensal', value: 'R$ 249,00' },\n  { label: 'Armazenamento extra', hint: '100 GB', value: 'R$ 39,90' },\n  { label: 'Suporte prioritário', hint: 'Resposta em até 2 horas', value: 'R$ 59,00' },\n]\n</script>\n\n<template>\n  <VDescriptionList\n    :items=\"itens\"\n    :total=\"{ label: 'Total', value: 'R$ 347,90' }\"\n    dividers\n    aria-label=\"Resumo da assinatura\"\n  />\n</template>",
  "returns": [],
  "demo": false,
  "props": [

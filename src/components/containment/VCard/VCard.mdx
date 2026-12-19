@@ -11,11 +11,22 @@ Contentor flexível para agrupar conteúdo relacionado, ações e metadados de f
 ## Uso
 ```vue
 <script setup lang="ts">
-import { VCard } from 'vueui-nova-kit'
+import { VButton, VCard } from 'vueui-nova-kit'
 </script>
 
 <template>
-  <VCard size="md" variant="elevated" />
+  <VCard
+    variant="outlined"
+    title="Plano Profissional"
+    description="Até 10 usuários, relatórios e suporte por chat."
+    badge="Mais escolhido"
+  >
+    <p>R$ 89,00 por mês, cobrado anualmente.</p>
+    <template #actions>
+      <VButton variant="primary" size="sm">Assinar</VButton>
+      <VButton variant="ghost" size="sm">Ver detalhes</VButton>
+    </template>
+  </VCard>
 </template>
 ```
 Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variação tem uma story com o código ("Show code").
@@ -25,17 +36,18 @@ Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variaç�
 ## Props
 <Controls />
 ## States
-Default · Hover (lift + shadow, 150ms) · Focus-visible (anel 2px, 150ms) · Pressed/Active scale(.98, 100ms) · Selected (check + borda primary) · Disabled · Loading (skeleton). Comportamento interativo via variante `interactive` ou prop `interactive` (classe `v-card--actionable`).
+Default · Hover (a borda escurece; no cartão acionável a sombra sobe um degrau, 150ms, sem levantar) · Focus-visible (anel 2px) · Pressed/Active (a sombra recolhe e a borda firma, 100ms, sem encolher) · Selected (check + borda primary, fundo neutro) · Loading (skeleton, `aria-busy`) · Refine frame (`queued`, `generating`, `refining`, `complete`) · Flipped (com `motion="expressive"` e slot `#back`). Comportamento interativo via variante `interactive` ou prop `interactive` (classe `v-card--actionable`).
 ## Motion
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Default → Hover | box-shadow/transform lift | 150ms | ease-out |
-| Hover → Pressed | transform scale(.98) | 100ms | ease-out |
-| Focus | outline/box-shadow ring | 150ms | ease-out |
+| Hover | border-color, box-shadow | 150ms | ease-out |
+| Press | box-shadow, border-color | 100ms | ease-out |
+| Selecionar | check: opacity, scale | 200ms | ease-out |
+| Virar (`expressive`) | transform rotateY | 300ms | ease-in-out |
+| Refine em andamento | opacity (pulso) | 1600ms | ease-in-out |
 
-Respeitar `prefers-reduced-motion`.
 ## Accessibility
-`<article>` para conteúdo autónomo; cartão interativo com `role="button"` + teclado Enter/Space, foco visível 2px, `aria-selected`/`aria-disabled`/`aria-busy`, imagem com `alt`, seleção nunca só por cor (check ✓).
+`<article>` para conteúdo autónomo; cartão interativo com `role="button"`, `tabindex="0"` e teclado Enter/Space (só quando o foco está no próprio cartão; teclas vindas de um botão ou link interno ficam com ele), foco visível 2px, `aria-selected`/`aria-busy`, `aria-label` a partir de `ariaLabel` ou `title`, imagem com `alt`, seleção nunca só por cor (check ✓).
 ## Badge vs Tag no Card
 - Prop `badge` / slot `#badge` — **Tag overlay** (`VTag` variant `overlay`, não interativa). Ex.: “Product” sobre a mídia.
 - Slot `#header-trailing` — **Badge** de status. Ex.: “Ready”, “Completed”.

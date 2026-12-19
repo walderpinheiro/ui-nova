@@ -9,10 +9,10 @@
  "typesFile": "src/components/data/VFunnelChart/VFunnelChart.types.ts",
  "storyFile": "src/components/data/VFunnelChart/VFunnelChart.stories.ts",
  "title": "FunnelChart",
- "description": "Funil de pipeline em colunas: valor por etapa, cápsula proporcional à maior etapa e taxa de conversão entre etapas.",
+ "description": "Funil de pipeline em colunas: valor por etapa, cápsula proporcional à maior etapa e taxa de conversão entre etapas. `showDropoff` mostra, sob cada etapa, a perda contra a etapa anterior e a fatia que resta do início; `shareLabel` troca o texto dessa fatia (padrão `of entry`).",
  "tagline": "",
  "usageNotes": "",
- "example": "<VFunnelChart :stages=\"stages\" />",
+ "example": "<script setup lang=\"ts\">\nimport { VFunnelChart } from 'vueui-nova-kit'\n\nconst etapas = [\n  { label: 'Visitas', value: 12000, display: '12 mil', caption: 'no mês' },\n  { label: 'Carrinho', value: 3000, display: '3 mil', caption: 'com produto' },\n  { label: 'Pagamento', value: 1800, display: '1.800', caption: 'iniciados' },\n  { label: 'Pedidos', value: 1440, display: '1.440', caption: 'concluídos' },\n]\n</script>\n\n<template>\n  <VFunnelChart :stages=\"etapas\" show-dropoff share-label=\"do início\" aria-label=\"Funil de compra\" />\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -56,6 +56,34 @@
    "declaredIn": "src/components/data/VFunnelChart/VFunnelChart.types.ts",
    "default": "true",
    "defaultValue": true
+  },
+  {
+   "name": "showDropoff",
+   "type": "boolean",
+   "expandedType": "boolean",
+   "required": false,
+   "description": "Sob cada etapa, a perda em relação à anterior (em vermelho) e a fatia que resta do início.",
+   "deprecated": false,
+   "control": {
+    "kind": "boolean"
+   },
+   "declaredIn": "src/components/data/VFunnelChart/VFunnelChart.types.ts",
+   "default": "false",
+   "defaultValue": false
+  },
+  {
+   "name": "shareLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Texto depois da fatia do início (ex.: \"do início\"). Default `of entry`.",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/data/VFunnelChart/VFunnelChart.types.ts",
+   "default": "\"of entry\"",
+   "defaultValue": "of entry"
   },
   {
    "name": "tone",
@@ -107,6 +135,8 @@
  "defaults": {
   "height": 120,
   "showConversion": true,
+  "showDropoff": false,
+  "shareLabel": "of entry",
   "tone": "primary"
  },
  "hasModel": false,
@@ -158,7 +188,7 @@
   {
    "key": "OnGradient",
    "name": "On Gradient",
-   "description": "Variação **Inverse** sobre gradiente (página Recovery).",
+   "description": "Variação **Inverse** sobre um painel de cor chapada (página Recovery).",
    "args": {
     "stages": [
      {
@@ -198,7 +228,7 @@
     "ariaLabel": "Recovery pipeline"
    },
    "render": {
-    "template": "<div style=\"padding:24px 24px 28px;border-radius:20px;background:linear-gradient(120deg,#e0e7ff,#bfdbfe 50%,#93c5fd);\">\n      <VFunnelChart v-bind=\"args\" />\n    </div>",
+    "template": "<div style=\"padding:24px 24px 28px;border-radius:20px;background:#c7d2fe;\">\n      <VFunnelChart v-bind=\"args\" />\n    </div>",
     "state": {
      "args": {
       "stages": [
@@ -246,6 +276,47 @@
     "aliases": {},
     "icons": {}
    }
+  },
+  {
+   "key": "Dropoff",
+   "name": "Perda por etapa",
+   "description": "Sob cada etapa, a perda contra a anterior e a fatia que resta do início. Props: `showDropoff`, `shareLabel`.",
+   "args": {
+    "stages": [
+     {
+      "label": "Gatilho",
+      "value": 8211,
+      "display": "8.211"
+     },
+     {
+      "label": "E-mail 1",
+      "value": 7990,
+      "display": "7.990"
+     },
+     {
+      "label": "Canal",
+      "value": 7548,
+      "display": "7.548"
+     },
+     {
+      "label": "Oferta",
+      "value": 5297,
+      "display": "5.297"
+     },
+     {
+      "label": "Compra",
+      "value": 1406,
+      "display": "1.406"
+     }
+    ],
+    "height": 120,
+    "showConversion": false,
+    "tone": "primary",
+    "ariaLabel": "Recovery pipeline",
+    "showDropoff": true,
+    "shareLabel": "do início"
+   },
+   "render": null
   },
   {
    "key": "ThreeStages",

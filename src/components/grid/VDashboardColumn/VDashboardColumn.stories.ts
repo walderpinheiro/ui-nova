@@ -82,7 +82,7 @@ const block = 'height:72px;border-radius:10px;background:var(--v-color-surface);
 
 export const Variants: Story = {
   parameters: {
-    docs: { description: { story: '**fixed** (largura em px), **fluid** (preenche o espaço), **collapsible** (recolhe para um trilho pelo botão do cabeçalho, com `aria-expanded`) e **sticky** (fica visível na rolagem, com topo destacado).' } },
+    docs: { description: { story: '**fixed** (largura em px), **fluid** (preenche o espaço), **collapsible** (recolhe para um trilho pelo botão do cabeçalho, com `aria-expanded`) e **sticky** (fica visível na rolagem).' } },
   },
   render: () => ({
     components: { VDashboardColumn },

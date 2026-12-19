@@ -12,7 +12,7 @@
  "description": "Painel de navegação persistente com brand, busca global (com filtro), menus multi-nível com acordeão, grupos colapsáveis e área de usuário. Segue tokens `--v-sidebar-*` e Light Mode como referência principal.",
  "tagline": "",
  "usageNotes": "",
- "example": "<script setup lang=\"ts\">\n\n</script>\n\n<template>\n  \n</template>",
+ "example": "<script setup lang=\"ts\">\nimport { VSidebar } from 'vueui-nova-kit'\n</script>\n\n<template>\n  <VSidebar size=\"md\" brand-name=\"VueUI Nova\" user-name=\"Alex Chen\" user-email=\"alex@nova.dev\" />\n</template>",
  "returns": [],
  "demo": false,
  "props": [
@@ -191,6 +191,45 @@
    "declaredIn": "src/components/navigation/VSidebar/VSidebar.types.ts",
    "default": "\"⌘K\"",
    "defaultValue": "⌘K"
+  },
+  {
+   "name": "actionLabel",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Ação principal no topo (ex.: \"Nova pesquisa\"). Sem rótulo, o botão não aparece. Emite `action`.",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VSidebar/VSidebar.types.ts",
+   "default": null
+  },
+  {
+   "name": "actionIcon",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Ícone da ação principal. Default `plus`.",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VSidebar/VSidebar.types.ts",
+   "default": null
+  },
+  {
+   "name": "actionShortcut",
+   "type": "string",
+   "expandedType": "string",
+   "required": false,
+   "description": "Atalho mostrado no fim do botão da ação principal (ex.: \"⌘ N\").",
+   "deprecated": false,
+   "control": {
+    "kind": "text"
+   },
+   "declaredIn": "src/components/navigation/VSidebar/VSidebar.types.ts",
+   "default": null
   },
   {
    "name": "userName",
@@ -506,6 +545,11 @@
   {
    "name": "search",
    "payload": "query: string",
+   "description": ""
+  },
+  {
+   "name": "action",
+   "payload": "",
    "description": ""
   }
  ],
@@ -926,6 +970,218 @@
      ],
      "collapsed": false,
      "wrapStyle": "display:flex;"
+    },
+    "kinds": {
+     "args": "plain",
+     "active": "ref",
+     "expanded": "ref",
+     "collapsed": "ref",
+     "wrapStyle": "plain"
+    },
+    "fns": {},
+    "aliases": {},
+    "icons": {}
+   }
+  },
+  {
+   "key": "PrimaryAction",
+   "name": "Ação principal, meta e atalho",
+   "description": "Botão de ação no topo com atalho (`actionLabel`, `actionIcon`, `actionShortcut`, evento `action`) e itens com informação de apoio no fim da linha (`meta`, `shortcut`). No trilho recolhido o botão fica só com o ícone.",
+   "args": {
+    "size": "md",
+    "brandName": "Quire",
+    "userName": "Helena Park",
+    "userEmail": "Time de pesquisa",
+    "items": [
+     {
+      "value": "library",
+      "label": "Biblioteca",
+      "icon": "book",
+      "meta": "38"
+     },
+     {
+      "value": "notebooks",
+      "label": "Cadernos",
+      "icon": "folder"
+     },
+     {
+      "value": "monitor",
+      "label": "Monitor da web",
+      "icon": "globe",
+      "badge": 3
+     },
+     {
+      "value": "open",
+      "label": "Caderno aberto",
+      "type": "group",
+      "collapsible": false,
+      "children": [
+       {
+        "value": "climate",
+        "label": "Política climática",
+        "icon": "folder",
+        "children": [
+         {
+          "value": "review",
+          "label": "Revisão de literatura",
+          "icon": "file",
+          "meta": "18 pp"
+         },
+         {
+          "value": "sources",
+          "label": "Mapa de fontes",
+          "icon": "file",
+          "meta": "42"
+         },
+         {
+          "value": "ask",
+          "label": "Perguntar ao caderno",
+          "icon": "sparkles",
+          "shortcut": "⌘ J"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "value": "history",
+      "label": "Histórico",
+      "type": "group",
+      "collapsible": false,
+      "children": [
+       {
+        "value": "carbon",
+        "label": "Preço do carbono na Europa",
+        "icon": "message",
+        "meta": "12m"
+       },
+       {
+        "value": "grid",
+        "label": "Custo de armazenamento",
+        "icon": "message",
+        "meta": "3h"
+       },
+       {
+        "value": "heat",
+        "label": "Bombas de calor em aluguéis",
+        "icon": "message",
+        "meta": "1d"
+       }
+      ]
+     }
+    ],
+    "actionLabel": "Nova pesquisa",
+    "actionIcon": "sparkles",
+    "actionShortcut": "⌘ N",
+    "activeItem": "climate",
+    "expandedSections": [
+     "climate"
+    ],
+    "accordion": false,
+    "userAvatar": "HP"
+   },
+   "render": {
+    "template": "<div :style=\"wrapStyle\"><VSidebar v-bind=\"args\" v-model:activeItem=\"active\" v-model:expandedSections=\"expanded\" v-model:collapsed=\"collapsed\" /></div>",
+    "state": {
+     "args": {
+      "size": "md",
+      "brandName": "Quire",
+      "userName": "Helena Park",
+      "userEmail": "Time de pesquisa",
+      "items": [
+       {
+        "value": "library",
+        "label": "Biblioteca",
+        "icon": "book",
+        "meta": "38"
+       },
+       {
+        "value": "notebooks",
+        "label": "Cadernos",
+        "icon": "folder"
+       },
+       {
+        "value": "monitor",
+        "label": "Monitor da web",
+        "icon": "globe",
+        "badge": 3
+       },
+       {
+        "value": "open",
+        "label": "Caderno aberto",
+        "type": "group",
+        "collapsible": false,
+        "children": [
+         {
+          "value": "climate",
+          "label": "Política climática",
+          "icon": "folder",
+          "children": [
+           {
+            "value": "review",
+            "label": "Revisão de literatura",
+            "icon": "file",
+            "meta": "18 pp"
+           },
+           {
+            "value": "sources",
+            "label": "Mapa de fontes",
+            "icon": "file",
+            "meta": "42"
+           },
+           {
+            "value": "ask",
+            "label": "Perguntar ao caderno",
+            "icon": "sparkles",
+            "shortcut": "⌘ J"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "value": "history",
+        "label": "Histórico",
+        "type": "group",
+        "collapsible": false,
+        "children": [
+         {
+          "value": "carbon",
+          "label": "Preço do carbono na Europa",
+          "icon": "message",
+          "meta": "12m"
+         },
+         {
+          "value": "grid",
+          "label": "Custo de armazenamento",
+          "icon": "message",
+          "meta": "3h"
+         },
+         {
+          "value": "heat",
+          "label": "Bombas de calor em aluguéis",
+          "icon": "message",
+          "meta": "1d"
+         }
+        ]
+       }
+      ],
+      "actionLabel": "Nova pesquisa",
+      "actionIcon": "sparkles",
+      "actionShortcut": "⌘ N",
+      "activeItem": "climate",
+      "expandedSections": [
+       "climate"
+      ],
+      "accordion": false,
+      "userAvatar": "HP"
+     },
+     "active": "climate",
+     "expanded": [
+      "climate"
+     ],
+     "collapsed": false,
+     "wrapStyle": "display:flex;height:640px;"
     },
     "kinds": {
      "args": "plain",
@@ -1361,7 +1617,7 @@
     "userEmail": "alex@nova.dev"
    },
    "render": {
-    "template": "<VSidebar v-bind=\"args\" v-model:activeItem=\"active\" v-model:expandedSections=\"expanded\" v-model:collapsed=\"collapsed\">\n  <template #footer=\"{ collapsed: isCollapsed }\">\n    <div style=\"display:flex;align-items:center;gap:8px;min-height:var(--v-sidebar-item-height)\">\n      <VAvatar initials=\"JD\" size=\"sm\" decorative />\n      <span v-if=\"!isCollapsed\" style=\"display:grid;min-width:0;line-height:1.25\">\n        <strong style=\"font-size:13px;font-weight:600;color:var(--v-color-text)\">Jane Doe</strong>\n        <span style=\"font-size:12px;color:var(--v-color-text-muted)\">Product designer</span>\n      </span>\n    </div>\n  </template>\n</VSidebar>",
+    "template": "<VSidebar v-bind=\"args\" v-model:activeItem=\"active\" v-model:expandedSections=\"expanded\" v-model:collapsed=\"collapsed\">\n  <template #footer=\"{ collapsed: isCollapsed }\">\n    <div style=\"display:flex;align-items:center;gap:8px;min-height:var(--v-sidebar-item-height)\">\n      <VAvatar initials=\"PR\" size=\"sm\" decorative />\n      <span v-if=\"!isCollapsed\" style=\"display:grid;min-width:0;line-height:1.25\">\n        <strong style=\"font-size:13px;font-weight:600;color:var(--v-color-text)\">Priya Raman</strong>\n        <span style=\"font-size:12px;color:var(--v-color-text-muted)\">Product designer</span>\n      </span>\n    </div>\n  </template>\n</VSidebar>",
     "state": {
      "args": {
       "size": "md",
@@ -2432,7 +2688,7 @@
     "userEmail": "alex@nova.dev"
    },
    "render": {
-    "template": "<div :style=\"frame + 'color:var(--v-color-text)'\">\n  <nav aria-label=\"Apps\" style=\"width:44px;flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 0;border-right:1px solid var(--v-color-divider);background:var(--v-color-bg)\">\n    <span style=\"width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--v-color-primary-400),var(--v-color-primary-700));margin-bottom:8px\"></span>\n    <VButton v-for=\"i in [icons.homeIcon, icons.folderIcon, icons.inboxIcon, icons.sparklesIcon]\" :key=\"i.body\" variant=\"ghost\" size=\"sm\" aria-label=\"Atalho do rail\"><template #icon><VIcon :icon=\"i\" size=\"sm\" /></template></VButton>\n    <span style=\"flex:1\"></span>\n    <VButton variant=\"ghost\" size=\"sm\" aria-label=\"Configurações\"><template #icon><VIcon :icon=\"icons.settingsIcon\" size=\"sm\" /></template></VButton>\n  </nav>\n  <VSidebar :items=\"items\" :width=\"216\" group-chevron=\"start\" group-dividers chevron=\"updown\" v-model:activeItem=\"active\" v-model:expandedSections=\"expanded\" v-model:collapsed=\"collapsed\" search-placeholder=\"Command\" search-shortcut=\"/\" show-footer>\n    <template #group-actions=\"{ group }\">\n      <VButton variant=\"ghost\" size=\"sm\" :aria-label=\"'More options for ' + group.label\"><template #icon><VIcon :icon=\"icons.moreIcon\" size=\"sm\" /></template></VButton>\n      <VButton variant=\"ghost\" size=\"sm\" :aria-label=\"'Add to ' + group.label\"><template #icon><VIcon :icon=\"icons.plusIcon\" size=\"sm\" /></template></VButton>\n    </template>\n    <template #header=\"{ collapsed: isCollapsed, toggle }\">\n      <span style=\"width:20px;height:20px;border-radius:6px;background:linear-gradient(135deg,var(--v-color-primary-400),var(--v-color-primary-700));flex:none\"></span>\n      <template v-if=\"!isCollapsed\">\n        <span style=\"flex:1;font-size:13px;font-weight:600;color:var(--v-color-text)\">Starline AI</span>\n        <VIcon :icon=\"icons.chevronsUpDownIcon\" size=\"sm\" style=\"color:var(--v-color-text-muted)\" />\n        <VButton variant=\"ghost\" size=\"sm\" aria-label=\"Collapse sidebar\" @click=\"toggle\"><template #icon><VIcon :icon=\"icons.panelLeftIcon\" size=\"sm\" /></template></VButton>\n      </template>\n    </template>\n    <template #after-nav>\n      <div style=\"border:1px solid var(--v-color-divider);border-radius:12px;overflow:hidden;background:var(--v-color-neutral-50)\">\n        <div style=\"height:48px;background:linear-gradient(120deg,var(--v-color-primary-700),var(--v-color-primary-500) 60%,var(--v-color-primary-300))\"></div>\n        <div style=\"padding:10px 12px 12px;display:grid;gap:8px\">\n          <span style=\"font-size:12px;color:var(--v-color-text-muted);line-height:16px\">Unlock unlimited projects and AI triage.</span>\n          <VButton variant=\"inverse\" size=\"sm\">Upgrade Plan</VButton>\n        </div>\n      </div>\n    </template>\n    <template #footer=\"{ collapsed: isCollapsed }\">\n      <div :style=\"{ display: 'flex', flexDirection: isCollapsed ? 'column' : 'row', alignItems: 'center', gap: '4px' }\">\n        <VButton v-for=\"i in [icons.helpIcon, icons.bellIcon, icons.settingsIcon]\" :key=\"i.body\" variant=\"ghost\" size=\"sm\" aria-label=\"Atalho do rodapé\"><template #icon><VIcon :icon=\"i\" size=\"sm\" /></template></VButton>\n      </div>\n    </template>\n  </VSidebar>\n  <main style=\"flex:1\"></main>\n</div>",
+    "template": "<div :style=\"frame + 'color:var(--v-color-text)'\">\n  <nav aria-label=\"Apps\" style=\"width:44px;flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 0;border-right:1px solid var(--v-color-divider);background:var(--v-color-bg)\">\n    <span style=\"width:26px;height:26px;border-radius:8px;background:var(--v-color-text);margin-bottom:8px\"></span>\n    <VButton v-for=\"i in [icons.homeIcon, icons.folderIcon, icons.inboxIcon, icons.searchIcon]\" :key=\"i.body\" variant=\"ghost\" size=\"sm\" aria-label=\"Atalho do rail\"><template #icon><VIcon :icon=\"i\" size=\"sm\" /></template></VButton>\n    <span style=\"flex:1\"></span>\n    <VButton variant=\"ghost\" size=\"sm\" aria-label=\"Configurações\"><template #icon><VIcon :icon=\"icons.settingsIcon\" size=\"sm\" /></template></VButton>\n  </nav>\n  <VSidebar :items=\"items\" :width=\"216\" group-chevron=\"start\" group-dividers chevron=\"updown\" v-model:activeItem=\"active\" v-model:expandedSections=\"expanded\" v-model:collapsed=\"collapsed\" search-placeholder=\"Command\" search-shortcut=\"/\" show-footer>\n    <template #group-actions=\"{ group }\">\n      <VButton variant=\"ghost\" size=\"sm\" :aria-label=\"'More options for ' + group.label\"><template #icon><VIcon :icon=\"icons.moreIcon\" size=\"sm\" /></template></VButton>\n      <VButton variant=\"ghost\" size=\"sm\" :aria-label=\"'Add to ' + group.label\"><template #icon><VIcon :icon=\"icons.plusIcon\" size=\"sm\" /></template></VButton>\n    </template>\n    <template #header=\"{ collapsed: isCollapsed, toggle }\">\n      <span style=\"width:20px;height:20px;border-radius:6px;background:var(--v-color-text);flex:none\"></span>\n      <template v-if=\"!isCollapsed\">\n        <span style=\"flex:1;font-size:13px;font-weight:600;color:var(--v-color-text)\">Starline</span>\n        <VIcon :icon=\"icons.chevronsUpDownIcon\" size=\"sm\" style=\"color:var(--v-color-text-muted)\" />\n        <VButton variant=\"ghost\" size=\"sm\" aria-label=\"Collapse sidebar\" @click=\"toggle\"><template #icon><VIcon :icon=\"icons.panelLeftIcon\" size=\"sm\" /></template></VButton>\n      </template>\n    </template>\n    <template #after-nav>\n      <div style=\"border:1px solid var(--v-color-divider);border-radius:12px;overflow:hidden;background:var(--v-color-neutral-50)\">\n        <div style=\"padding:10px 12px 12px;display:grid;gap:8px\">\n          <span style=\"font-size:12px;color:var(--v-color-text-muted);line-height:16px\">3 of 5 projects used on the Free plan.</span>\n          <VButton variant=\"inverse\" size=\"sm\">Upgrade Plan</VButton>\n        </div>\n      </div>\n    </template>\n    <template #footer=\"{ collapsed: isCollapsed }\">\n      <div :style=\"{ display: 'flex', flexDirection: isCollapsed ? 'column' : 'row', alignItems: 'center', gap: '4px' }\">\n        <VButton v-for=\"i in [icons.helpIcon, icons.bellIcon, icons.settingsIcon]\" :key=\"i.body\" variant=\"ghost\" size=\"sm\" aria-label=\"Atalho do rodapé\"><template #icon><VIcon :icon=\"i\" size=\"sm\" /></template></VButton>\n      </div>\n    </template>\n  </VSidebar>\n  <main style=\"flex:1\"></main>\n</div>",
     "state": {
      "items": [
       {
@@ -2581,11 +2837,6 @@
        "height": 24,
        "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M9.8826 3.31L9.6447 5.26C9.5876 5.73 9.3203 6.14 8.9222 6.37L8.7712 6.46C8.3732 6.7 7.8905 6.73 7.467 6.55L5.6993 5.78C5.0174 5.49 4.228 5.76 3.8579 6.41L3.1967 7.59C2.8267 8.24 2.9918 9.07 3.5819 9.53L5.1117 10.71C5.4781 11 5.6935 11.44 5.6935 11.91V12.09C5.6935 12.56 5.4781 13 5.1117 13.29L3.5819 14.47C2.9918 14.93 2.8267 15.76 3.1967 16.41L3.8579 17.59C4.228 18.24 5.0174 18.51 5.6993 18.22L7.467 17.45C7.8905 17.27 8.3732 17.3 8.7712 17.54L8.9222 17.63C9.3203 17.86 9.5876 18.27 9.6447 18.74L9.8826 20.69C9.9744 21.44 10.5987 22 11.3388 22H12.6612C13.4013 22 14.0256 21.44 14.1173 20.69L14.3554 18.74C14.4124 18.27 14.6798 17.86 15.0778 17.63L15.2287 17.54C15.6268 17.3 16.1095 17.27 16.5329 17.45L18.3007 18.22C18.9826 18.51 19.772 18.24 20.1421 17.59L20.8033 16.41C21.1733 15.76 21.0082 14.93 20.4181 14.47L18.8883 13.29C18.5219 13 18.3066 12.56 18.3066 12.09V11.91C18.3066 11.44 18.5219 11 18.8883 10.71L20.4181 9.53C21.0082 9.07 21.1733 8.24 20.8033 7.59L20.1421 6.41C19.772 5.76 18.9826 5.49 18.3007 5.78L16.5329 6.55C16.1095 6.73 15.6268 6.7 15.2287 6.46L15.0778 6.37C14.6798 6.14 14.4124 5.73 14.3554 5.26L14.1173 3.31C14.0256 2.56 13.4013 2 12.6612 2H11.3388C10.5987 2 9.9744 2.56 9.8826 3.31ZM12 9.5C13.3807 9.5 14.5 10.6193 14.5 12C14.5 13.3807 13.3807 14.5 12 14.5C10.6193 14.5 9.5 13.3807 9.5 12C9.5 10.6193 10.6193 9.5 12 9.5Z\"/>"
       },
-      "sparklesIcon": {
-       "width": 24,
-       "height": 24,
-       "body": "<path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" d=\"M15.4651 9.1794L16.7409 12.4141C16.8933 12.8006 17.1994 13.1067 17.5859 13.2591L20.8206 14.5349C21.0117 14.6102 21.1372 14.7947 21.1372 15C21.1372 15.2053 21.0117 15.3898 20.8206 15.4651L17.5859 16.7409C17.1994 16.8933 16.8933 17.1994 16.7409 17.5859L15.4651 20.8206C15.3898 21.0117 15.2053 21.1372 15 21.1372C14.7947 21.1372 14.6102 21.0117 14.5349 20.8206L13.2591 17.5859C13.1067 17.1994 12.8006 16.8933 12.4141 16.7409L9.1794 15.4651C8.9883 15.3898 8.8628 15.2053 8.8628 15C8.8628 14.7947 8.9883 14.6102 9.1794 14.5349L12.4141 13.2591C12.8006 13.1067 13.1067 12.8006 13.2591 12.4141L14.5349 9.1794C14.6102 8.9883 14.7947 8.8628 15 8.8628C15.2053 8.8628 15.3898 8.9883 15.4651 9.1794ZM6.7151 3.1794L7.2131 4.4419C7.3655 4.8285 7.6715 5.1345 8.0581 5.2869L9.3206 5.7849C9.5117 5.8602 9.6372 6.0447 9.6372 6.25C9.6372 6.4553 9.5117 6.6398 9.3206 6.7151L8.0581 7.2131C7.6715 7.3655 7.3655 7.6715 7.2131 8.0581L6.7151 9.3206C6.6398 9.5117 6.4553 9.6372 6.25 9.6372C6.0447 9.6372 5.8602 9.5117 5.7849 9.3206L5.2869 8.0581C5.1345 7.6715 4.8285 7.3655 4.4419 7.2131L3.1794 6.7151C2.9883 6.6398 2.8628 6.4553 2.8628 6.25C2.8628 6.0447 2.9883 5.8602 3.1794 5.7849L4.4419 5.2869C4.8285 5.1345 5.1345 4.8285 5.2869 4.4419L5.7849 3.1794C5.8602 2.9883 6.0447 2.8628 6.25 2.8628C6.4553 2.8628 6.6398 2.9883 6.7151 3.1794Z\"/>"
-      },
       "bellIcon": {
        "width": 24,
        "height": 24,
@@ -2634,7 +2885,6 @@
      "icons.searchIcon": "search",
      "icons.folderIcon": "folder",
      "icons.settingsIcon": "settings",
-     "icons.sparklesIcon": "sparkles",
      "icons.bellIcon": "bell",
      "icons.panelLeftIcon": "panel-left",
      "icons.chevronsUpDownIcon": "chevrons-up-down"
@@ -3970,7 +4220,7 @@
       },
       {
        "value": "acme",
-       "label": "acme.ai"
+       "label": "harborline.co"
       },
       {
        "value": "new",
@@ -4172,7 +4422,7 @@
       },
       {
        "value": "acme",
-       "label": "acme.ai"
+       "label": "harborline.co"
       },
       {
        "value": "new",
@@ -4215,10 +4465,10 @@
   "disabled": true
  },
  "docs": {
-  "accessibility": "- ARIA compliant (`aria-expanded`, `aria-current`).\n- Navegação por teclado (Tab, Enter, Arrow keys).\n- Foco visível; screen-reader friendly; labels e estrutura claros.\n- \"Works in both single and multiple mode\" (expansão simples ou múltipla de seções).",
+  "accessibility": "`aside` semântico, `aria-current=\"page\"` no item ativo, `aria-expanded` em seções, navegação por Tab/Enter/Space; ↑/↓ percorrem os itens visíveis, → abre/entra, ← fecha/volta ao pai, Home/End; `aria-controls` aponta para o submenu; foco visível.",
   "states": "Default · Hover · Focus-visible · Active · Expanded section · Collapsed rail · Disabled",
-  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Collapse/expand | width, padding | 200ms | ease-out |\n| Item hover | background | 100ms | standard |\n| Chevron rotate | transform | 200ms | ease-out |\n| Submenu / group open | grid-template-rows, opacity | 200ms | ease-out |\n\nRespeitar `prefers-reduced-motion`.\n\nÍcones por nome (`icon: 'pie-chart' | 'sliders' | 'receipt' | 'chart-line' | 'dollar-sign' | 'help-circle' | 'log-out' | 'sun' | 'moon' …`) são resolvidos via registry Keyline.",
-  "anatomy": "1. **Brand area** — logo + nome do app + toggle de collapse  \n2. **Search** — input global com atalho `⌘K` (filtra os itens)  \n3. **Navigation item** — ícone + label + badge/chevron opcional  \n4. **Nested section** — submenu recursivo com guia vertical; **Group** — cabeçalho de seção colapsável  \n5. **User area** — avatar, nome, e-mail e menu (`#footer` slot)"
+  "motion": "| Trigger | Property | Duration | Easing |\n|---|---|---:|---|\n| Collapse/expand | width, padding | 250ms | ease-out |\n| Textos ao expandir | opacity | 250ms | ease-out |\n| Item hover | background-color, color | 150ms | ease-out |\n| Item press | background-color | 100ms | ease-out |\n| Chevron rotate | transform | 250ms | ease-out |\n| Submenu / group open | grid-template-rows, opacity | 250ms | ease-out |\n\nÍcones por nome (`icon: 'pie-chart' | 'sliders' | 'receipt' | 'chart-line' | 'dollar-sign' | 'help-circle' | 'log-out' | 'sun' | 'moon' …`) são resolvidos via registry Keyline.",
+  "anatomy": "1. **Brand area** — logo + nome do app + toggle de collapse  \n2. **Search** — input global com atalho `⌘K` (filtra os itens); acima dela pode ficar a ação principal (`actionLabel`), um botão com ícone, rótulo e atalho  \n3. **Navigation item** — ícone + label + extras opcionais no fim da linha (badge, tag, meta, atalho, chevron)  \n4. **Nested section** — submenu recursivo com conector fino de canto arredondado até cada filho; **Group** — cabeçalho de seção colapsável  \n5. **User area** — avatar, nome, e-mail e menu (`#footer` slot)"
  },
  "libCategory": "navigation",
  "navParent": null

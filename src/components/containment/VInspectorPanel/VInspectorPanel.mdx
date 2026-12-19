@@ -33,7 +33,7 @@ Painel lateral flexível para inspecionar e editar conteúdo, propriedades e def
 | `default` | Inspector completo com 3 tabs e secções padrão. |
 | `minimal` | Layout compacto com Properties + Styles. |
 | `tabs` | Três tabs incluindo Meta. |
-| `floating` | Painel destacado sem tabs, com ações no header. |
+| `floating` | Painel destacado sem tabs, com ações no header. É a única variante com sombra. |
 
 ## Sizes
 
@@ -69,11 +69,12 @@ Default · Hover row · Focus field · Collapsed group · Loading · Disabled
 
 | Trigger | Property | Duration | Easing |
 |---|---|---:|---|
-| Slide in/out | transform, opacity | 300ms / 100ms | ease-out |
-| Tab switch | color, underline | 100ms | ease-out |
-| Section collapse | opacity | 160ms | ease-out |
-
-Respeitar `prefers-reduced-motion`.
+| Abrir | transform, opacity | 250ms, 150ms | ease-out |
+| Fechar | transform, opacity | 200ms | ease-in |
+| Troca de aba | opacity | 150ms entra, 100ms sai | ease-out, ease-in |
+| Recolher grupo | altura, opacity | 250ms, 200ms | ease-in-out, ease-out |
+| Hover de linha e botão | background-color | 150ms | ease-out |
+| Press (ações, fechar) | scale(.98) | 100ms | ease-out |
 
 ## Accessibility
 
@@ -86,11 +87,31 @@ Respeitar `prefers-reduced-motion`.
 ## Uso
 ```vue
 <script setup lang="ts">
-import { VInspectorPanel } from 'vueui-nova-kit'
+import { ref } from 'vue'
+import { VButton, VInspectorPanel } from 'vueui-nova-kit'
+
+const aberto = ref(true)
+const abas = [
+  { value: 'propriedades', label: 'Propriedades' },
+  { value: 'estilo', label: 'Estilo' },
+]
+const secoes = [
+  { value: 'geral', label: 'Geral', tab: 'propriedades', expanded: true },
+  { value: 'tamanho', label: 'Tamanho', tab: 'propriedades' },
+  { value: 'tipografia', label: 'Tipografia', tab: 'estilo', expanded: true },
+]
 </script>
 
 <template>
-  <VInspectorPanel size="default" variant="default" title="Inspector" open />
+  <VButton variant="secondary" size="sm" @click="aberto = !aberto">
+    {{ aberto ? 'Ocultar propriedades' : 'Mostrar propriedades' }}
+  </VButton>
+
+  <VInspectorPanel v-model="aberto" title="Botão Comprar" size="compact" :tabs="abas" :sections="secoes">
+    <template #geral>Rótulo: Comprar agora</template>
+    <template #tamanho>Largura: 160 px. Altura: 40 px.</template>
+    <template #tipografia>Fonte: Inter, 14 px, peso 600.</template>
+  </VInspectorPanel>
 </template>
 ```
 Todas as props, eventos e slots estão na tabela **Props** abaixo; cada variação tem uma story com o código ("Show code").

@@ -67,6 +67,8 @@ Tamanhos customizados via `v-model:size` + props `min`/`max` (ver Uso Vue).
 | Collapsed | Painel recolhido a faixa estreita com trigger `›` (Collapsed state) |
 | Disabled | Handle cinzento claro esmaecido, sem interação (Non-interactive) |
 
+Implementação atual: o painel não tem sombra e o trilho da alça não desenha linha em repouso (a borda do painel separa). A alça é um grip cinzento de 4px por 32px; em hover e foco aparece uma linha de 2px e o grip passa à cor primária, que no repo é tinta escura e não azul. Ao pegar a alça o grip engrossa 1,5 vez. A linha guia tracejada e as marcas de mínimo e máximo só aparecem durante o arraste ou com foco na alça, e o tamanho em px aparece no centro do painel enquanto se arrasta.
+
 ## 5) Micro-interações
 
 | Interação | Comportamento |
@@ -84,8 +86,8 @@ Tamanhos customizados via `v-model:size` + props `min`/`max` (ver Uso Vue).
 
 | Movimento | Duração / easing (literal da imagem) | Token `--v-*` correspondente |
 |---|---|---|
-| Resize | **Fluid resizing with subtle transitions** (sem valor; token `--vp-transition: 200ms cubic-bezier(0.4, 0, 0.2, 1)`) | `--v-motion-normal: 160ms` ≈ 200ms + `--v-ease-out` (largura/altura; durante o drag usar `transition: none` e animar só no programático/colapso) |
-| Collapse / Expand | **Smooth open and close animation** (sem valor; mesmo token de transição) | `--v-motion-normal` + `--v-ease-out` (`width`/`transform`/`opacity`) |
+| Resize | **Fluid resizing with subtle transitions** (sem valor; token `--vp-transition: 200ms cubic-bezier(0.4, 0, 0.2, 1)`) | `--v-motion-layout: 250ms` + `--v-ease-in-out` (largura/altura; durante o drag usar `transition: none` e animar só no programático/colapso) |
+| Collapse / Expand | **Smooth open and close animation** (sem valor; mesmo token de transição) | `--v-motion-layout: 250ms` + `--v-ease-in-out` (`width`/`height`) |
 
 Regras gerais: durante o arrasto contínuo desativar transição para 60fps (só `transform`/tamanho direto); animar apenas mudanças programáticas (colapso, presets, teclado); `prefers-reduced-motion: reduce` torna resize/colapso instantâneos.
 
@@ -95,7 +97,7 @@ Exemplo SCSS (tokens `--v-*`, convenção do repo):
 .v-resizable-panel {
   background: var(--v-color-surface, #ffffff); // --vp-panel-bg
   border: 1px solid var(--v-color-border, #e5e7eb); // --vp-panel-border
-  transition: width 200ms cubic-bezier(0.4, 0, 0.2, 1); // --vp-transition
+  transition: width var(--v-motion-layout) var(--v-ease-in-out); // 250ms no repo; --vp-transition do poster é 200ms
 
   &--dragging { transition: none; }
 
@@ -152,7 +154,7 @@ Exemplo SCSS (tokens `--v-*`, convenção do repo):
 | `--vp-collapsed-size` | `48px` |
 | `--vp-transition` | `200ms cubic-bezier(0.4, 0, 0.2, 1)` |
 
-No repo equivalem a `--v-color-surface`, `--v-color-border`, `--v-color-primary` (+ hover/active), `--v-space-1` (aprox. 4px), `--v-motion-normal` + `--v-ease-out`.
+No repo equivalem a `--v-color-surface`, `--v-color-border`, `--v-color-primary` (+ hover/active), `--v-space-1` (aprox. 4px), `--v-motion-layout` + `--v-ease-in-out`. A primária do repo é tinta escura (escala zinc), não os azuis `--vp-handle-*` do poster.
 
 ## Uso Vue (transcrição literal do card "Vue usage — Use in your Vue components")
 

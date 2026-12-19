@@ -143,7 +143,7 @@ export const Sizes: Story = {
 
 export const States: Story = {
   parameters: {
-    docs: { description: { story: 'Estados: **padrão**, **hover** (borda mais escura), **foco** (anel no `:focus-within`), **selecionada** (`selectable` + `v-model:selected`; clique na superfície ou use o botão ✓ com `aria-pressed`), **carregando** (spinner sobre um véu e `aria-busy`) e **desativada**.' } },
+    docs: { description: { story: 'Estados: **padrão**, **hover** (na célula selecionável: borda mais escura e sombra pequena), **foco** (anel no `:focus-within`), **selecionada** (`selectable` + `v-model:selected`; clique na superfície ou use o botão ✓ com `aria-pressed`), **carregando** (spinner sobre um véu e `aria-busy`) e **desativada**.' } },
   },
   render: () => ({
     components: { VWidgetCell },
