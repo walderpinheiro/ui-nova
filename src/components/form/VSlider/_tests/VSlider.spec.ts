@@ -117,4 +117,29 @@ describe('VSlider', () => {
     const w = mount(VSlider)
     expect(w.get('[data-test-id="v-slider-track"]').attributes('style')).toBeUndefined()
   })
+
+  it('positions the tooltip anchor on the thumb instead of the track start', async () => {
+    const w = mount(VSlider, {
+      attachTo: document.body,
+      props: { modelValue: 68, showTooltip: true },
+    })
+    const anchor = w.get('.v-slider__thumb-anchor')
+    expect(anchor.attributes('style')).toContain('left: 68%')
+    expect(w.get('[data-test-id="v-slider-thumb"]').attributes('style') ?? '').not.toContain('left:')
+
+    await w.get('[data-test-id="v-slider-thumb"]').trigger('focus')
+    await w.vm.$nextTick()
+    const tip = document.querySelector('[data-test-id="tooltip-default"]') as HTMLElement | null
+    expect(tip).toBeTruthy()
+    expect(tip?.textContent).toContain('68')
+    w.unmount()
+  })
+
+  it('moves range tooltip anchors with both thumbs', () => {
+    const w = mount(VSlider, { props: { range: true, modelValue: [20, 80] } })
+    const anchors = w.findAll('.v-slider__thumb-anchor')
+    expect(anchors).toHaveLength(2)
+    expect(anchors[0].attributes('style')).toContain('left: 20%')
+    expect(anchors[1].attributes('style')).toContain('left: 80%')
+  })
 })

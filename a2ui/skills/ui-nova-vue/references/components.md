@@ -1,4 +1,4 @@
-<!-- GERADO por scripts/gen-skill-refs.mjs a partir de app/generated/components/*.json — ui-nova 1.1.0. NÃO edite à mão. -->
+<!-- GERADO por scripts/gen-skill-refs.mjs a partir de app/generated/components/*.json — ui-nova 1.1.1. NÃO edite à mão. -->
 
 # Componentes da ui-nova (103 implementados)
 
@@ -532,7 +532,7 @@ Resumo de diff `+193 −130` com rótulo acessível e blocos de proporção opci
 ### VFilterBar
 Barra de controles para buscar, filtrar e refinar uma lista ou tabela: busca, selects, período e chips removíveis dos filtros ativos, com contagem de resultados.
 - **props**: `search?`: string; `filters?`: Record<string, string>; `dateRange?`: string; `chips?`: VFilterChip[] = []; `selects?`: VFilterSelect[] = []; `resultsCount?`: number; `totalCount?`: number; `activeCount?`: number; `size?`: "sm" \| "md" \| "lg" = "md"; `variant?`: "basic" \| "sticky" \| "chips" \| "advanced" = "basic"; `sticky?`: boolean = false; `loading?`: boolean = false; `disabled?`: boolean = false; `searchShortcut?`: boolean = true; `title?`: string; `dataTestId?`: string
-- **eventos**: `update:search` (string), `update:filters` (Record<string, string>), `update:dateRange` (string), `update:chips` (import('./VFilterBar.types').VFilterChip[]), `change`, `clear`, `chip-remove` (string)
+- **eventos**: `update:search` (value: string), `update:filters` (value: Record<string, string>), `update:dateRange` (value: string), `update:chips` (value: VFilterChip[]), `change`, `clear`, `chip-remove` (id: string)
 
 ### VGroupedTable
 Tabela agrupada e responsiva ao **container** (não à viewport): colunas aparecem/somem conforme a largura do painel e podem "colapsar" inline na coluna principal — o padrão "tables that split, stretch and snap".

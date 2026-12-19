@@ -1,4 +1,4 @@
-<!-- GERADO por scripts/gen-skill-refs.mjs a partir de ui-nova-build/src/tokens/_tokens.scss — ui-nova 1.1.0. NÃO edite à mão. -->
+<!-- GERADO por scripts/gen-skill-refs.mjs a partir de ui-nova-build/src/tokens/_tokens.scss — ui-nova 1.1.1. NÃO edite à mão. -->
 
 # Tokens --v-* (728 nomes únicos)
 

@@ -1,6 +1,6 @@
 # Component inventory
 
-93 componentes exportados em `src/index.ts` (v1.1.0), organizados em 9 categorias.
+93 componentes exportados em `src/index.ts` (v1.1.1), organizados em 9 categorias.
 
 ## containment (8)
 - VWindow

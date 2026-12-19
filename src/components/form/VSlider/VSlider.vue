@@ -39,6 +39,7 @@ const {
   activeThumb,
   showThumbTooltip,
   tooltipPlacement,
+  thumbStyle,
   thumbAttrs,
   onTrackPointerDown,
   onTrackPointerMove,
@@ -97,6 +98,7 @@ const {
           :placement="tooltipPlacement"
           :motion="motion"
           :open="showThumbTooltip('single')"
+          :style="thumbStyle(singleValue)"
         >
           <!-- Justificado: thumb com role=slider e aria-value* via thumbAttrs, alvo de arraste e teclado; o VButton não tem semântica de slider. -->
           <button
@@ -115,6 +117,7 @@ const {
             :placement="tooltipPlacement"
             :motion="motion"
             :open="showThumbTooltip('min')"
+            :style="thumbStyle(minValue)"
           >
             <!-- Justificado: thumb com role=slider e aria-value* via thumbAttrs, alvo de arraste e teclado; o VButton não tem semântica de slider. -->
             <button
@@ -131,6 +134,7 @@ const {
             :placement="tooltipPlacement"
             :motion="motion"
             :open="showThumbTooltip('max')"
+            :style="thumbStyle(maxValue)"
           >
             <!-- Justificado: thumb com role=slider e aria-value* via thumbAttrs, alvo de arraste e teclado; o VButton não tem semântica de slider. -->
             <button
@@ -153,7 +157,7 @@ const {
           :key="mark.value"
           class="v-slider__mark"
           :data-test-id="`v-slider-mark-${mark.value}`"
-          :style="thumbAttrs('single', mark.value).style"
+          :style="thumbStyle(mark.value)"
         >
           <span class="v-slider__mark-dot" />
           <span v-if="mark.label" class="v-slider__mark-label">{{ mark.label }}</span>

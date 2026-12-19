@@ -174,12 +174,14 @@ export function useVTooltip(props: VTooltipProps) {
   }
 
   const bindGlobalListeners = () => {
+    if (typeof document === 'undefined') return
     document.addEventListener('keydown', onDocumentKeydown)
     window.addEventListener('resize', updatePosition)
     window.addEventListener('scroll', updatePosition, true)
   }
 
   const unbindGlobalListeners = () => {
+    if (typeof document === 'undefined') return
     document.removeEventListener('keydown', onDocumentKeydown)
     window.removeEventListener('resize', updatePosition)
     window.removeEventListener('scroll', updatePosition, true)
@@ -289,21 +291,54 @@ export function useVTooltip(props: VTooltipProps) {
     style: positionStyle.value,
   }))
 
+  let followRaf = 0
+  const stopFollowingTrigger = () => {
+    if (!followRaf) return
+    cancelAnimationFrame(followRaf)
+    followRaf = 0
+  }
+  // O gatilho pode andar com o tooltip aberto (thumb do slider, âncora em movimento).
+  const followTrigger = () => {
+    stopFollowingTrigger()
+    if (typeof requestAnimationFrame !== 'function') return
+    const tick = () => {
+      if (!visible.value) {
+        followRaf = 0
+        return
+      }
+      updatePosition()
+      followRaf = requestAnimationFrame(tick)
+    }
+    followRaf = requestAnimationFrame(tick)
+  }
+
   watch(visible, async (openValue) => {
     syncDescribedBy(openValue)
     if (openValue) {
       bindGlobalListeners()
       await nextTick()
       updatePosition()
+      followTrigger()
       return
     }
+    stopFollowingTrigger()
     unbindGlobalListeners()
   })
+
+  watch(
+    () => [props.content, props.placement] as const,
+    async () => {
+      if (!visible.value) return
+      await nextTick()
+      updatePosition()
+    },
+  )
 
   onBeforeUnmount(() => {
     clearHideTimer()
     clearShowDelay()
     clearLongPressTimer()
+    stopFollowingTrigger()
     unbindGlobalListeners()
     syncDescribedBy(false)
     if (activeTooltip === self) activeTooltip = null
