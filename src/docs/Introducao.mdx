@@ -3,7 +3,7 @@ import * as IntroStories from './Introducao.stories';
 
 <Meta of={IntroStories} />
 
-# VueUI Nova Kit (v1.0.0)
+# VueUI Nova Kit (v1.1.0)
 
 Biblioteca de componentes **Vue 3** com tokens de design (`--v-*`), tema **light/dark** e movimento respeitando `prefers-reduced-motion`. São **93 componentes** organizados por categoria: `containment`, `data`, `feedback`, `form`, `grid`, `images`, `navigation`, `primitives` e `table`, além de _Templates_ completos.
 
@@ -47,6 +47,7 @@ const email = ref('')
 
 - Ative o tema escuro com `<html data-theme="dark">` ou use o composable `useTheme()` — veja [Docs / Temas](/?path=/docs/docs-temas--docs).
 - Todos os valores visuais vêm de tokens CSS `--v-*`: cores, espaçamento, raio, sombra, tipografia, movimento. Consulte [Foundations / Tokens](/?path=/docs/foundations-tokens--docs) e altere ao vivo com `setToken()`.
+- A cor de destaque padrão é tinta escura: a escala `--v-color-primary-*` usa tons de zinc e inverte no tema escuro. Para usar uma cor de marca, veja [Foundations / Colors](/?path=/docs/foundations-colors--docs).
 
 ## Onde encontrar cada coisa
 
@@ -54,7 +55,7 @@ const email = ref('')
 |---|---|
 | Entender temas e `useTheme()` | [Docs / Temas](/?path=/docs/docs-temas--docs) |
 | Composables (`useReducedMotion`, `useSpringValue`…) | [Docs / Composables](/?path=/docs/docs-composables--docs) |
-| Utilitários de mola e gestos | [Docs / Motion API](/?path=/docs/docs-motion-api--docs) |
+| Utilitários de mola e gestos, tokens de motion em JS | [Docs / Motion API](/?path=/docs/docs-motion-api--docs) |
 | Telas completas prontas | [Docs / Templates](/?path=/docs/docs-templates--docs) |
 | Rastreabilidade e capturas de evidência | [Docs / Evidências](/?path=/docs/docs-evidências--docs) |
 | Backlog e limitações conhecidas | [Docs / Lacunas](/?path=/docs/docs-lacunas--docs) |

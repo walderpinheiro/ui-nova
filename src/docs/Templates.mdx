@@ -4,7 +4,7 @@ import { Meta } from '@storybook/addon-docs/blocks';
 
 # Templates
 
-Composições completas de tela, montadas apenas com componentes da biblioteca (mais partes locais). Código em `src/templates/*`; gráficos locais em `src/templates/_charts`; alternador de tema compartilhado em `src/templates/_shared/ThemeToggle.vue` (baseado em `useTheme`). Todos suportam light e dark.
+Composições completas de tela, montadas apenas com componentes da biblioteca (mais partes locais). Código em `src/templates/*`; gráficos locais em `src/templates/_charts`; alternador de tema compartilhado em `src/templates/_shared/ThemeToggle.vue` (baseado em `useTheme`). Todos suportam light e dark. Os templates montados com `TemplateShell` aplicam um preset de cor primária de `src/templates/_shared/templateThemes.ts`: `ink` (padrão, a tinta escura da lib), `indigo`, `teal`, `rose` ou `amber`. A barra "Cor primária do projeto" (`TemplateThemeBar.vue`) troca o preset; as stories de Menu lateral escondem a barra.
 
 | Template | Abrir | Docs |
 |---|---|---|

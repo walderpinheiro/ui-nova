@@ -5,7 +5,7 @@ import * as MotionApiStories from './MotionApi.stories';
 
 # Motion API
 
-Utilitários puros (sem DOM) exportados por `vueui-nova-kit`. Os tokens de duração/easing estão em [Foundations / Motion](/?path=/docs/foundations-motion--docs).
+Utilitários de mola e de gesto puros (sem DOM) e os tokens de movimento em JS, exportados por `vueui-nova-kit`. Os tokens CSS de duração/easing estão em [Foundations / Motion](/?path=/docs/foundations-motion--docs).
 
 | Export | Descrição |
 |---|---|
@@ -16,6 +16,23 @@ Utilitários puros (sem DOM) exportados por `vueui-nova-kit`. Os tokens de dura�
 | `GESTURE_DEFAULTS` | `swipeThreshold`, `flickVelocity`, `rubberBandFactor` |
 | `rubberBand(value, min, max, factor?)` | Resistência elástica fora do intervalo |
 | `snapFromVelocity(offset, velocity, threshold?, flick?)` | Decide se o gesto completa |
+| `V_MOTION_DURATION` | Durações em ms: `press` 100, `hover` 150, `ui` 200, `enter` 220, `exit` 150, `layout` 250, `emphasis` 300 |
+| `V_MOTION_EASING` | Curvas `out`, `inOut`, `in` e `spring`, com os valores de `--v-ease-*` |
+| `V_MOTION_DISTANCE` | `rise` 4 (px), `scaleFrom` 0.98, `pressScale` 0.98, `stagger` 40 (ms) |
+| `vPrefersReducedMotion()` | `true` quando o sistema pede menos movimento; `false` no servidor |
+| `vMotionDuration(name)` | Duração de `V_MOTION_DURATION` em ms; `0` com movimento reduzido |
+| `V_MOTION_DEFAULT` | Nível de motion padrão dos componentes: `'expressive'` (tipo `VMotionLevel`: `default`, `expressive`, `none`) |
+
+As durações e as curvas em JS têm os mesmos valores de `src/tokens/_tokens.scss` e servem para animação feita por script (Web Animations API, `requestAnimationFrame`) ou fora dos componentes. No CSS, prefira `--v-motion-*` e `--v-ease-*`.
+
+```ts
+import { V_MOTION_EASING, vMotionDuration } from 'vueui-nova-kit'
+
+el.animate(
+  [{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }],
+  { duration: vMotionDuration('enter'), easing: V_MOTION_EASING.out },
+)
+```
 
 ## Molas
 <Canvas of={MotionApiStories.Springs} />
