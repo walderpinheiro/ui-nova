@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { h, resolveComponent } from 'vue'
 import { hasStructuredPlaygroundSlots, playgroundSlots, wrapPlaygroundPreview } from '~/utils/playgroundSlots'
+import { isDocOverlay } from '~/utils/overlayStory'
 
 interface PropMeta {
   name: string
@@ -37,6 +38,11 @@ function initialValues() {
     else if (p.name in props.defaults) v[p.name] = clone(props.defaults[p.name])
     else if (p.control.kind === 'boolean') v[p.name] = false
     else v[p.name] = undefined
+  }
+  // Paleta, diálogo e drawer abertos cobrem a página inteira do docs.
+  if (isDocOverlay(props.name)) {
+    if ('modelValue' in v) v.modelValue = false
+    if ('open' in v) v.open = false
   }
   return v
 }

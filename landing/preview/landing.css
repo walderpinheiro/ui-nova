@@ -133,6 +133,14 @@
   align-items: center;
   position: relative;
   z-index: 2;
+  /* A caixa ocupa a largura toda e cobria os cards da direita (abas e selos).
+     O texto não recebe clique; botões, links e o chip de instalação continuam clicáveis. */
+  pointer-events: none;
+}
+.hero__copy a,
+.hero__copy button,
+.hero__copy .chip {
+  pointer-events: auto;
 }
 .hero__kicker {
   margin: 0 0 18px;
