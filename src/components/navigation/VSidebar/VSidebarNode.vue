@@ -29,6 +29,12 @@ const itemChevronIcon = computed(() =>
     : SIDEBAR_UI_ICONS.expand,
 )
 const hasIcon = computed(() => Boolean(props.node.iconData || props.node.iconColor))
+
+function onChevronClick(event: MouseEvent) {
+  event.preventDefault()
+  event.stopPropagation()
+  ctx?.toggleSection(props.node.value)
+}
 </script>
 
 <template>
@@ -177,15 +183,25 @@ const hasIcon = computed(() => Boolean(props.node.iconData || props.node.iconCol
 
       <template v-if="ctx.labelsVisible.value && (node.hasChildren || trailingSlot)" #trailing>
         <SlotRender v-if="trailingSlot" :fn="trailingSlot" :args="{ item: node }" />
-        <VIcon
+        <!--
+          Chevron separado do clique da linha: em item com `href` e filhos, a linha navega
+          e só o chevron recolhe/expande. Sem `href`, o clique no chevron continua no item
+          (o handler da linha já alterna a seção).
+        -->
+        <span
           v-if="node.hasChildren"
-          :icon="itemChevronIcon"
-          size="sm"
-          class="v-sidebar__item-chevron"
-          :class="{ 'v-sidebar__item-chevron--updown': ctx.config.value.chevron === 'updown' }"
-          aria-hidden="true"
+          class="v-sidebar__item-chevron-hit"
           data-test-id="v-sidebar-nav-item-chevron"
-        />
+          @click="node.href ? onChevronClick($event) : undefined"
+        >
+          <VIcon
+            :icon="itemChevronIcon"
+            size="sm"
+            class="v-sidebar__item-chevron"
+            :class="{ 'v-sidebar__item-chevron--updown': ctx.config.value.chevron === 'updown' }"
+            aria-hidden="true"
+          />
+        </span>
       </template>
     </VNavItem>
 

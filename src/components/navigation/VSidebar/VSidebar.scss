@@ -1045,6 +1045,13 @@
     opacity: 0.8;
   }
 
+  &__item-chevron-hit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
   &__item-chevron {
     flex-shrink: 0;
     width: 14px;

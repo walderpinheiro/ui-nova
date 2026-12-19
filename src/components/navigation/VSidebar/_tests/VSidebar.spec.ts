@@ -320,6 +320,45 @@ describe('VSidebar group extras', () => {
   })
 })
 
+describe('VSidebar item com href e filhos', () => {
+  const linked = [
+    {
+      value: 'toolbar',
+      label: 'VToolbar',
+      href: '/docs/components/vtoolbar',
+      defaultOpen: true,
+      children: [{ value: 'toolbar-button', label: 'VToolbarButton', href: '/docs/components/vtoolbarbutton' }],
+    },
+  ]
+
+  it('navega no clique da linha e mantém o submenu aberto', async () => {
+    const w = mount(VSidebar, {
+      props: { items: linked, showBrand: false, showFooter: false, expandedSections: ['toolbar'] },
+    })
+    const row = w.get('[data-test-id="v-sidebar-nav-item-toolbar"]')
+    expect(row.element.tagName).toBe('A')
+    expect(row.attributes('href')).toBe('/docs/components/vtoolbar')
+    row.element.addEventListener('click', (event) => event.preventDefault())
+    await row.trigger('click')
+    expect(w.emitted('select')?.[0]).toEqual(['toolbar'])
+    expect(w.emitted('update:activeItem')?.[0]).toEqual(['toolbar'])
+    expect(w.find('[data-test-id="v-sidebar-nested-child-toolbar-button"]').exists()).toBe(true)
+    expect(w.emitted('section-toggle')).toBeUndefined()
+  })
+
+  it('recolhe e expande só pelo chevron, sem selecionar o pai', async () => {
+    const w = mount(VSidebar, {
+      props: { items: linked, showBrand: false, showFooter: false, expandedSections: ['toolbar'] },
+    })
+    await w.get('[data-test-id="v-sidebar-nav-item-chevron"]').trigger('click')
+    expect(w.find('[data-test-id="v-sidebar-nested-child-toolbar-button"]').exists()).toBe(false)
+    expect(w.emitted('select')).toBeUndefined()
+    expect(w.emitted('section-toggle')?.[0]).toEqual(['toolbar', false])
+    await w.get('[data-test-id="v-sidebar-nav-item-chevron"]').trigger('click')
+    expect(w.find('[data-test-id="v-sidebar-nested-child-toolbar-button"]').exists()).toBe(true)
+  })
+})
+
 describe('VSidebar v-model inicial', () => {
   it('começa recolhido quando o v-model já começa true e `collapsed` não é passado', () => {
     const w = mount(VSidebar, { props: { items: DEFAULT_SIDEBAR_ITEMS, modelValue: true } })

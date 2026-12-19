@@ -27,6 +27,7 @@ export interface VSidebarItem {
   /** `primary` renders the badge as a filled primary pill. */
   badgeTone?: VSidebarBadgeTone
   icon?: string
+  /** Renderiza o item como `<a>`. Com `children`, o clique navega e o chevron recolhe/expande. */
   href?: string
   to?: string
   badge?: string | number
