@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const mobileOpen = ref(false)
+const collapsed = ref(false)
 const route = useRoute()
 watch(() => route.path, () => (mobileOpen.value = false))
 </script>
@@ -9,7 +10,7 @@ watch(() => route.path, () => (mobileOpen.value = false))
     <SiteHeader docs @menu="mobileOpen = !mobileOpen" />
     <div class="docs__body">
       <div class="docs__side" :class="{ 'is-open': mobileOpen }">
-        <DocsSidebar @navigate="mobileOpen = false" />
+        <DocsSidebar v-model:collapsed="collapsed" @navigate="mobileOpen = false" />
       </div>
       <div v-if="mobileOpen" class="docs__scrim" aria-hidden="true" @click="mobileOpen = false" />
       <main id="conteudo" class="docs__main">
@@ -27,14 +28,13 @@ watch(() => route.path, () => (mobileOpen.value = false))
 <style scoped>
 .docs__body {
   display: grid;
-  grid-template-columns: 272px minmax(0, 1fr);
+  grid-template-columns: auto minmax(0, 1fr);
 }
 .docs__side {
   position: sticky;
   top: var(--site-header-h);
   height: calc(100vh - var(--site-header-h));
-  border-right: 1px solid var(--site-border);
-  background: color-mix(in srgb, var(--v-color-primary-500) 2.5%, var(--site-bg));
+  background: var(--v-sidebar-bg);
 }
 .docs__main {
   min-width: 0;
@@ -64,7 +64,7 @@ watch(() => route.path, () => (mobileOpen.value = false))
     top: var(--site-header-h);
     left: 0;
     width: min(300px, 86vw);
-    background: var(--site-bg);
+    background: var(--v-sidebar-bg);
     transform: translateX(-102%);
     transition: transform 0.3s var(--site-ease);
   }

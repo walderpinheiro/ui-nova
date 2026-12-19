@@ -406,10 +406,15 @@ export function useVSidebar(props: VSidebarProps, emit: VSidebarEmitFn) {
         // Rail mode: expand the sidebar and reveal this section.
         setCollapsed(false)
         openSection(item.value)
+      } else if (item.href) {
+        // Item com página própria: o clique navega e mantém o submenu aberto.
+        // Recolher/expandir fica no chevron.
+        if (!expandedSections.value.includes(item.value)) openSection(item.value)
       } else {
         toggleSection(item.value)
+        return
       }
-      return
+      if (!item.href) return
     }
     internalActiveItem.value = item.value
     emit('update:activeItem', item.value)
